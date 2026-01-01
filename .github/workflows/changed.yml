@@ -1,0 +1,58 @@
+name: changed
+# RG: tj-actions/changed-files (as in DavidAnson/markdownlint-cli2-action changed.yml) on a push with several
+# commits (published with harness/u_pub.py: plans ff and new). Pinned by SHA (v47).
+on:
+  push:
+    branches: ['fx/**']
+
+jobs:
+  cf:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: rg caches under runner.temp
+        shell: bash
+        run: echo "GIT_CONFIG_GLOBAL=$RUNNER_TEMP/gitconfig" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: tj-actions/changed-files@24d32ffd492484c1d75e0c0b894501ddb9d30d62 # v47
+        id: all
+      - uses: tj-actions/changed-files@24d32ffd492484c1d75e0c0b894501ddb9d30d62 # v47
+        id: data
+        with:
+          files: 'data/**'
+          separator: ","
+          dir_names: true
+      - uses: tj-actions/changed-files@24d32ffd492484c1d75e0c0b894501ddb9d30d62 # v47
+        id: md
+        with:
+          files: '**/*.md'
+          separator: ","
+      - name: difftest markers
+        if: always()
+        shell: bash
+        env:
+          ALL: ${{ steps.all.outputs.all_changed_files }}
+          ADDED: ${{ steps.all.outputs.added_files }}
+          DELETED: ${{ steps.all.outputs.deleted_files }}
+          MODIFIED: ${{ steps.all.outputs.modified_files }}
+          DATA: ${{ steps.data.outputs.all_changed_files }}
+        run: |
+          srt() { tr ' ,' '\n\n' | sed '/^$/d' | sort | tr '\n' ' '; }
+          echo "DIFF::all=$(echo "$ALL" | srt)"
+          echo "DIFF::added=$(echo "$ADDED" | srt)"
+          echo "DIFF::deleted=$(echo "$DELETED" | srt)"
+          echo "DIFF::modified=$(echo "$MODIFIED" | srt)"
+          echo "DIFF::any=${{ steps.all.outputs.any_changed }}"
+          echo "DIFF::count=${{ steps.all.outputs.all_changed_files_count }}"
+          echo "DIFF::data_dirs=$(echo "$DATA" | srt)"
+          echo "DIFF::data_any=${{ steps.data.outputs.any_changed }}"
+          echo "DIFF::md_any=${{ steps.md.outputs.any_changed }}"
+          echo "DIFF::md_files=${{ steps.md.outputs.all_changed_files }}"
+          echo "DIFF::outcomes=${{ steps.all.outcome }},${{ steps.data.outcome }},${{ steps.md.outcome }}"
+          echo "DIFF::event_before_zero=${{ github.event.before == '0000000000000000000000000000000000000000' }}"
+          echo "DIFF::head_parents=$(git rev-list --parents -n 1 HEAD | wc -w | tr -d ' ')"
