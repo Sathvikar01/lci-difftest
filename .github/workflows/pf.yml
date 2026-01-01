@@ -1,0 +1,99 @@
+name: pf
+# RG: dorny/paths-filter (pinned v3.0.2) and actions/github-script (pinned v7.0.1, no API call) on a push with
+# several commits (published with harness/u_pub.py: plans ff and new). On a push to a non-default branch
+# paths-filter compares with the default branch, so only counts are printed for the whole-repo filters.
+on:
+  push:
+    branches: ['fx/**']
+
+jobs:
+  pf:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: rg caches under runner.temp
+        shell: bash
+        run: echo "GIT_CONFIG_GLOBAL=$RUNNER_TEMP/gitconfig" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3.0.2
+        id: f
+        with:
+          list-files: shell
+          filters: |
+            data:
+              - 'data/**'
+            md:
+              - '**/*.md'
+            added_data:
+              - added: 'data/**'
+            deleted_any:
+              - deleted: '**'
+            deleted_data:
+              - deleted: 'data/**'
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        id: gs
+        with:
+          result-encoding: string
+          # lci gives no token (ADR 0034); the dummy fallback lets the script run locally (no API call is made)
+          github-token: ${{ github.token || 'rg-dummy-not-a-token' }}
+          script: |
+            const zero = /^0+$/.test(context.payload.before || '');
+            core.setOutput('event', context.eventName);
+            core.setOutput('ref', context.ref);
+            core.setOutput('before_zero', String(zero));
+            core.setOutput('sha_ok', String(context.sha === process.env.GITHUB_SHA));
+            core.setOutput('commits', String((context.payload.commits || []).length));
+            core.setOutput('repo', `${context.repo.owner}/${context.repo.repo}`);
+            core.setOutput('platform', process.platform);
+            core.setOutput('node_major', process.versions.node.split('.')[0]);
+            core.exportVariable('RG_GS_VAR', 'from-script');
+            return 'ret-' + context.eventName;
+      - name: difftest markers
+        shell: bash
+        env:
+          CHANGES: ${{ steps.f.outputs.changes }}
+          DATA: ${{ steps.f.outputs.data }}
+          DATA_FILES: ${{ steps.f.outputs.data_files }}
+          DATA_COUNT: ${{ steps.f.outputs.data_count }}
+          MD: ${{ steps.f.outputs.md }}
+          ADDED: ${{ steps.f.outputs.added_data_files }}
+          DELETED: ${{ steps.f.outputs.deleted_data_files }}
+          DEL_ANY_COUNT: ${{ steps.f.outputs.deleted_any_count }}
+          MD_COUNT: ${{ steps.f.outputs.md_count }}
+          GS_RESULT: ${{ steps.gs.outputs.result }}
+          GS_EVENT: ${{ steps.gs.outputs.event }}
+          GS_REF: ${{ steps.gs.outputs.ref }}
+          GS_BZ: ${{ steps.gs.outputs.before_zero }}
+          GS_SHA: ${{ steps.gs.outputs.sha_ok }}
+          GS_COMMITS: ${{ steps.gs.outputs.commits }}
+          GS_REPO: ${{ steps.gs.outputs.repo }}
+          GS_PLAT: ${{ steps.gs.outputs.platform }}
+          GS_NODE: ${{ steps.gs.outputs.node_major }}
+          OUTCOMES: ${{ steps.f.outcome }},${{ steps.gs.outcome }}
+        run: |
+          o=${{ runner.os }}
+          echo "DIFF::${o}_changes=$CHANGES"
+          echo "DIFF::${o}_data=$DATA"
+          echo "DIFF::${o}_data_files=$DATA_FILES"
+          echo "DIFF::${o}_data_count=$DATA_COUNT"
+          echo "DIFF::${o}_md=$MD"
+          echo "DIFF::${o}_added=$ADDED"
+          echo "DIFF::${o}_deleted=$DELETED"
+          echo "DIFF::${o}_deleted_any_count=$DEL_ANY_COUNT"
+          echo "DIFF::${o}_md_count=$MD_COUNT"
+          echo "DIFF::${o}_gs_result=$GS_RESULT"
+          echo "DIFF::${o}_gs_event=$GS_EVENT"
+          echo "DIFF::${o}_gs_ref_fx=$([[ $GS_REF == refs/heads/fx/* ]] && echo yes || echo no)"
+          echo "DIFF::${o}_gs_before_zero=$GS_BZ"
+          echo "DIFF::${o}_gs_sha_ok=$GS_SHA"
+          echo "DIFF::${o}_gs_commits=$GS_COMMITS"
+          echo "DIFF::${o}_gs_repo=$GS_REPO"
+          echo "DIFF::${o}_gs_platform=$GS_PLAT"
+          echo "DIFF::${o}_gs_node=$GS_NODE"
+          echo "DIFF::${o}_gs_var=${RG_GS_VAR:-unset}"
+          echo "DIFF::${o}_outcomes=$OUTCOMES"
