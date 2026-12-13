@@ -1,0 +1,7 @@
+name: sb-nn
+inputs:
+  name:
+    default: X
+runs:
+  using: node24
+  main: main.js

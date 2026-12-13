@@ -1,0 +1,68 @@
+name: sb-c
+inputs:
+  name:
+    default: X
+outputs:
+  o1: {value: "${{ steps.s1.outputs.o1 }}"}
+  o1b: {value: "${{ steps.s1.outputs.o1b }}"}
+  o2: {value: "${{ steps.s2.outputs.o2 }}"}
+  o2b: {value: "${{ steps.s2.outputs.o2b }}"}
+  o3: {value: "${{ steps.s3.outputs.o3 }}"}
+  o3b: {value: "${{ steps.s3.outputs.o3b }}"}
+  o4: {value: "${{ steps.s4.outputs.o4 }}"}
+  o5: {value: "${{ steps.s5.outputs.o5 }}"}
+  stopped: {value: "${{ steps.s1.outputs.stopped }}"}
+runs:
+  using: composite
+  steps:
+    - id: s1
+      shell: bash
+      run: |
+        echo "::add-mask::sbc_bash_${{ inputs.name }}"
+        echo "DIFF::c_${{ inputs.name }}_s1_self=sbc_bash_${{ inputs.name }}"
+        echo "CB_${{ inputs.name }}=cb" >> "$GITHUB_ENV"
+        echo "o1=bash-${{ inputs.name }}" >> "$GITHUB_OUTPUT"
+        echo "::set-output name=o1b::legacy-bash"
+        echo "::warning title=CompT ${{ inputs.name }}::comp warn ${{ inputs.name }}"
+        echo "::stop-commands::sbtokc${{ inputs.name }}"
+        echo "::set-output name=stopped::yes"
+        echo "::add-mask::sbc_stopped_${{ inputs.name }}"
+    - id: s2
+      shell: pwsh
+      run: |
+        Write-Output "DIFF::c_${{ inputs.name }}_s2_stopped=sbc_stopped_${{ inputs.name }}"
+        Write-Output "::add-mask::sbc_pwsh_${{ inputs.name }}"
+        Write-Output "DIFF::c_${{ inputs.name }}_s2_bash=sbc_bash_${{ inputs.name }}"
+        [Console]::Error.WriteLine("::add-mask::sbc_err_${{ inputs.name }}")
+        Write-Output "DIFF::c_${{ inputs.name }}_s2_err=sbc_err_${{ inputs.name }}"
+        Add-Content -Path $env:GITHUB_OUTPUT -Value "o2=ps-$([char]0xfc)"
+        Write-Output "::set-output name=o2b::a%25b%0Ac"
+        Add-Content -Path $env:GITHUB_ENV -Value "CP_${{ inputs.name }}=cp"
+        Write-Output "::stop-commands::sbtokp"
+        Write-Output "::sbtokp::"
+        Write-Output "::notice::pwsh note ${{ inputs.name }}"
+    - id: s3
+      shell: python
+      run: |
+        import os, sys
+        sys.stdout.write("::add-mask::sbc_py_${{ inputs.name }}\r\n")
+        print("DIFF::c_${{ inputs.name }}_s3_self=sbc_py_${{ inputs.name }}")
+        print("DIFF::c_${{ inputs.name }}_s3_cb=" + os.environ.get("CB_${{ inputs.name }}", "unset") + os.environ.get("CP_${{ inputs.name }}", "unset"))
+        sys.stdout.write("::set-output name=o3::py\r\n")
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8", newline="") as f:
+            f.write("o3b<<EOF\r\nx\r\ny\r\nEOF\r\n")
+        sys.stdout.flush()
+    - id: s4
+      shell: sh
+      run: |
+        printf '::notice file=README.md,line=3,title=ShT::%s\n' 'sh note'
+        printf 'o4=sh\n' >> "$GITHUB_OUTPUT"
+        printf '::add-mask::%s\n' 'sbc_sh_${{ inputs.name }}'
+    - id: s5
+      uses: ./.github/actions/nn
+      with: {name: "${{ inputs.name }}"}
+    - shell: bash
+      run: |
+        echo "DIFF::c_${{ inputs.name }}_end_masks=sbc_bash_${{ inputs.name }} sbc_pwsh_${{ inputs.name }} sbc_err_${{ inputs.name }} sbc_py_${{ inputs.name }} sbc_sh_${{ inputs.name }} sbc_node_${{ inputs.name }}"
+        echo "DIFF::c_${{ inputs.name }}_end_outs=${{ steps.s3.outputs.o3 }}|${{ steps.s5.outputs.o5 }}|${{ steps.s1.outputs.stopped }}"
+        echo "::stop-commands::sbtokend"
