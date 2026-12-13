@@ -1,0 +1,12 @@
+name: c8
+on: push
+jobs:
+  j:
+    strategy:
+      max-parallel: ${{ true }}
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

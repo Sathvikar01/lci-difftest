@@ -1,0 +1,14 @@
+name: c4
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        continue-on-error: ${{ 1 }}
+        run: exit 3
+      - shell: bash
+        run: echo "DIFF::c4=after"
