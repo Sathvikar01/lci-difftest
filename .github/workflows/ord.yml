@@ -1,0 +1,30 @@
+name: ord2
+on: push
+jobs:
+  ord:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: c
+        run: |
+          echo "::set-output name=zz::1"
+          echo "::set-output name=aa::2"
+      - id: f
+        run: |
+          echo "zz=1" >> "$GITHUB_OUTPUT"
+          echo "aa=2" >> "$GITHUB_OUTPUT"
+      - id: x
+        run: |
+          echo "::set-output name=zz::1"
+          echo "aa=2" >> "$GITHUB_OUTPUT"
+          echo "::set-output name=mm::3"
+      - run: |
+          echo 'DIFF::c=${{ join(steps.c.outputs.*, ',') }}'
+          echo 'DIFF::f=${{ join(steps.f.outputs.*, ',') }}'
+          echo 'DIFF::x=${{ join(steps.x.outputs.*, ',') }}'
