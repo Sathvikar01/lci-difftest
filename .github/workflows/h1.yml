@@ -1,0 +1,19 @@
+name: h1
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 0x1P4
+    env:
+      X_A: 0x1P4
+      X_B: 0X1p4
+      X_C: +0x1p4
+      X_D: 0x.8p1
+      X_E: 0x1p+4
+      X_F: 0x1.p1
+    steps:
+      - shell: bash
+        run: echo "DIFF::hexf=$X_A,$X_B,$X_C,$X_D,$X_E,$X_F"
