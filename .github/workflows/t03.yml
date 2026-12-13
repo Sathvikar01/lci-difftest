@@ -1,0 +1,8 @@
+name: t03
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - !!map
+        run: echo ok

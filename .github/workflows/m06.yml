@@ -1,0 +1,10 @@
+name: m06
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    services:
+      <<:
+        image: alpine
+    steps:
+      - run: echo ok

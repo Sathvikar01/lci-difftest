@@ -1,0 +1,12 @@
+name: m01
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      "<<":
+        type: string
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

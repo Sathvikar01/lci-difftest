@@ -1,0 +1,10 @@
+name: a04
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: &c true
+    env:
+      C: *c
+    steps:
+      - run: echo ok

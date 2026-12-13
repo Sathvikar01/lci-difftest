@@ -1,0 +1,10 @@
+name: d05
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    outputs:
+      o: a
+      O: b
+    steps:
+      - run: echo ok

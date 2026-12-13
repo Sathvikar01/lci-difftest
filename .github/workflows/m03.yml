@@ -1,0 +1,12 @@
+name: m03
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - <<: x
+            a: 1
+    steps:
+      - run: echo ok

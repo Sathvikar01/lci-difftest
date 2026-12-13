@@ -1,0 +1,10 @@
+name: a05
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps: &s
+      - run: echo ok
+  k:
+    runs-on: ubuntu-latest
+    steps: *s

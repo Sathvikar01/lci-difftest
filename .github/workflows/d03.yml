@@ -1,0 +1,11 @@
+name: d03
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 1
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 2

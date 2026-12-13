@@ -1,0 +1,8 @@
+name: i13
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: fromJSON('{')
+    steps:
+      - run: echo ok

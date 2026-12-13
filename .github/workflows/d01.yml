@@ -1,0 +1,10 @@
+name: d01
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      A: 1
+      a: 2
+    steps:
+      - run: echo ok

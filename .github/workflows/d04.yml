@@ -1,0 +1,10 @@
+name: d04
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - id: s1
+        run: echo 1
+      - id: S1
+        run: echo 2

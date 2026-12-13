@@ -1,0 +1,10 @@
+name: m05
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    concurrency:
+      <<: x
+      group: sc-m05-${{ github.sha }}
+    steps:
+      - run: echo ok

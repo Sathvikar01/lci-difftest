@@ -1,0 +1,8 @@
+name: i08
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: .nan
+    steps:
+      - run: echo ok

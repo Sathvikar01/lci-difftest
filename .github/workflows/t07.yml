@@ -1,0 +1,7 @@
+name: t07
+on: push
+jobs:
+  !!str j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

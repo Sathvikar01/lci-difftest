@@ -1,0 +1,8 @@
+name: t10
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: !!str true
+    steps:
+      - run: echo ok

@@ -1,0 +1,9 @@
+name: m02
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      <<: {A: 1}
+    steps:
+      - run: echo ok
