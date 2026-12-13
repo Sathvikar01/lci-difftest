@@ -1,0 +1,40 @@
+published sb-node d2764a5e2e
+published sb-comp a924ff3748
+linux sb-node done
+linux sb-comp done
+win sb-node done
+win sb-comp done
+gh sb-node 4 jobs
+gh sb-comp 4 jobs
+# sb-node
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49133662512
+
+## windows (lci exit 0, 31.9s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "node.yml/n", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "node.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 11.4s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "node.yml/n", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "node.yml/ok", "reason": "skip:os-mismatch"}]
+
+# sb-comp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49133667354
+
+## windows (lci exit 0, 33.2s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "comp.yml/c", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "comp.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 2.5s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "comp.yml/c", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "comp.yml/ok", "reason": "skip:os-mismatch"}]
+

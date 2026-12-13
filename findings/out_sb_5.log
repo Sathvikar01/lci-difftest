@@ -1,0 +1,75 @@
+published sb-echo2 065efc0687
+published sb-enc 37e9728dcd
+win sb-enc done
+linux sb-echo2 done
+win sb-echo2 done
+linux sb-enc done
+gh sb-echo2 2 jobs
+gh sb-enc 2 jobs
+# sb-echo2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135461909
+
+## windows (lci exit 1, 1.6s, 1 GitHub jobs)
+
+- `echo.yml/e (windows-latest)`: failing exit codes GitHub=[] lci=[1, 1, 1]
+- `echo.yml/e (windows-latest)` marker `e1`: GitHub='x ##[set-output name=e1]v' lci=None
+- `echo.yml/e (windows-latest)` marker `e10`: GitHub=None lci='x ##[echo]on'
+- `echo.yml/e (windows-latest)` marker `e10b`: GitHub='y ##[set-output name=e10b]v' lci=None
+- `echo.yml/e (windows-latest)` marker `e11d`: GitHub='w ##[set-output name=e11d]v' lci=None
+- `echo.yml/e (windows-latest)` marker `e12`: GitHub=None lci='x ##[debug]d12'
+- `echo.yml/e (windows-latest)` marker `e13`: GitHub=None lci='x ##[group]g13'
+- `echo.yml/e (windows-latest)` marker `e14`: GitHub=None lci='x ##[warning]w14'
+- `echo.yml/e (windows-latest)` marker `e15`: GitHub=None lci='x ##[endgroup]'
+- `echo.yml/e (windows-latest)` marker `e16`: GitHub=None lci='x ##[notice]n16'
+- `echo.yml/e (windows-latest)` marker `e17`: GitHub=None lci='x ##[error]e17'
+- `echo.yml/e (windows-latest)` marker `e19`: GitHub='x ##[set-output]v' lci=None
+- `echo.yml/e (windows-latest)` marker `e2`: GitHub=None lci='x ##[warning]w2'
+- `echo.yml/e (windows-latest)` marker `e20`: GitHub='x ##[add-path]/sb/e20' lci=None
+- `echo.yml/e (windows-latest)` marker `e5`: GitHub='x ##[save-state name=s5]v' lci=None
+- `echo.yml/e (windows-latest)` marker `e6`: GitHub=None lci='x ##[debug]d6'
+- `echo.yml/e (windows-latest)` marker `e9`: GitHub='x ##[set-env name=SBE9]v' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "echo.yml/e", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 1 GitHub jobs)
+
+- `echo.yml/e (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1, 1, 1]
+- `echo.yml/e (ubuntu-latest)` marker `e1`: GitHub='x ##[set-output name=e1]v' lci=None
+- `echo.yml/e (ubuntu-latest)` marker `e10`: GitHub=None lci='x ##[echo]on'
+- `echo.yml/e (ubuntu-latest)` marker `e10b`: GitHub='y ##[set-output name=e10b]v' lci=None
+- `echo.yml/e (ubuntu-latest)` marker `e11d`: GitHub='w ##[set-output name=e11d]v' lci=None
+- `echo.yml/e (ubuntu-latest)` marker `e12`: GitHub=None lci='x ##[debug]d12'
+- `echo.yml/e (ubuntu-latest)` marker `e13`: GitHub=None lci='x ##[group]g13'
+- `echo.yml/e (ubuntu-latest)` marker `e14`: GitHub=None lci='x ##[warning]w14'
+- `echo.yml/e (ubuntu-latest)` marker `e15`: GitHub=None lci='x ##[endgroup]'
+- `echo.yml/e (ubuntu-latest)` marker `e16`: GitHub=None lci='x ##[notice]n16'
+- `echo.yml/e (ubuntu-latest)` marker `e17`: GitHub=None lci='x ##[error]e17'
+- `echo.yml/e (ubuntu-latest)` marker `e19`: GitHub='x ##[set-output]v' lci=None
+- `echo.yml/e (ubuntu-latest)` marker `e2`: GitHub=None lci='x ##[warning]w2'
+- `echo.yml/e (ubuntu-latest)` marker `e20`: GitHub='x ##[add-path]/sb/e20' lci=None
+- `echo.yml/e (ubuntu-latest)` marker `e5`: GitHub='x ##[save-state name=s5]v' lci=None
+- `echo.yml/e (ubuntu-latest)` marker `e6`: GitHub=None lci='x ##[debug]d6'
+- `echo.yml/e (ubuntu-latest)` marker `e9`: GitHub='x ##[set-env name=SBE9]v' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "echo.yml/e", "reason": "skip:os-mismatch"}]
+
+# sb-enc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135466588
+
+## windows (lci exit 1, 1.7s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "enc.yml/enc", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.6s, 1 GitHub jobs)
+
+- `enc.yml/enc (ubuntu-latest)` marker `all_0`: GitHub='7b0a2020226f32223a202262c3a9e282acf09f9880222c0a2020226f31223a202262c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202262c3a9e282acf09f9880222c0a2020226f32223a202262c3a9e282acf09f9880220a7d'
+- `enc.yml/enc (ubuntu-latest)` marker `all_1`: GitHub='7b0a2020226f32223a202270c3a9e282acf09f9880222c0a2020226f31223a202270c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202270c3a9e282acf09f9880222c0a2020226f32223a202270c3a9e282acf09f9880220a7d'
+- `enc.yml/enc (ubuntu-latest)` marker `all_2`: GitHub='7b0a2020226f32223a202279c3a9e282ac222c0a2020226f31223a202279c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202279c3a9e282acf09f9880222c0a2020226f32223a202279c3a9e282ac220a7d'
+- `enc.yml/enc (ubuntu-latest)` marker `all_3`: GitHub='7b0a2020226f32223a20226ec3a9e282acf09f9880222c0a2020226f31223a20226ec3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a20226ec3a9e282acf09f9880222c0a2020226f32223a20226ec3a9e282acf09f9880220a7d'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "enc.yml/enc", "reason": "skip:os-mismatch"}]
+

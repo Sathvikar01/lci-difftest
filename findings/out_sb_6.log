@@ -1,0 +1,48 @@
+published sb-enc2 c27a42ea90
+published sb-anncap fc8c97d4a1
+linux sb-enc2 done
+win sb-anncap done
+win sb-enc2 done
+linux sb-anncap done
+gh sb-enc2 2 jobs
+gh sb-anncap 6 jobs
+# sb-enc2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135740066
+
+## windows (lci exit 0, 4.2s, 1 GitHub jobs)
+
+- `enc.yml/enc (windows-latest)` marker `all_0`: GitHub='7b0a2020226f32223a202262c3a9e282acf09f9880222c0a2020226f31223a202262c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202262c3a9e282acf09f9880222c0a2020226f32223a202262c3a9e282acf09f9880220a7d'
+- `enc.yml/enc (windows-latest)` marker `all_1`: GitHub='7b0a2020226f32223a202270c3a9e282acf09f9880222c0a2020226f31223a202270c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202270c3a9e282acf09f9880222c0a2020226f32223a202270c3a9e282acf09f9880220a7d'
+- `enc.yml/enc (windows-latest)` marker `all_2`: GitHub='7b0a2020226f32223a202279efbfbd222c0a2020226f31223a202279c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202279c3a9e282acf09f9880222c0a2020226f32223a202279efbfbd220a7d'
+- `enc.yml/enc (windows-latest)` marker `all_3`: GitHub='7b0a2020226f32223a20226ec3a9e282acf09f9880222c0a2020226f31223a20226ec3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a20226ec3a9e282acf09f9880222c0a2020226f32223a20226ec3a9e282acf09f9880220a7d'
+- `enc.yml/enc (windows-latest)` marker `all_4`: GitHub='7b0a2020226f32223a202277c383c2a9c3a2e2809ac2acc3b0c5b8cb9ce282ac222c0a2020226f31223a202277c3a9e282ac222c0a2020226f33223a202277c383c2a9c3a2e2809ac2acc3b0c5b8cb9ce282ac220a7d' lci='7b0a2020226f31223a202277c3a9e282ac222c0a2020226f32223a202277c383c2a9c3a2e2809ac2acc3b0c5b8cb9ce282ac222c0a2020226f33223a202277c383c2a9c3a2e2809ac2acc3b0c5b8cb9ce282ac220a7d'
+- `enc.yml/enc (windows-latest)` marker `all_5`: GitHub='7b0a2020226f32223a202263c3a9e282acf09f9880222c0a2020226f31223a202263c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202263c3a9e282acf09f9880222c0a2020226f32223a202263c3a9e282acf09f9880220a7d'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "enc.yml/enc", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 2.5s, 1 GitHub jobs)
+
+- `enc.yml/enc (ubuntu-latest)` marker `all_0`: GitHub='7b0a2020226f32223a202262c3a9e282acf09f9880222c0a2020226f31223a202262c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202262c3a9e282acf09f9880222c0a2020226f32223a202262c3a9e282acf09f9880220a7d'
+- `enc.yml/enc (ubuntu-latest)` marker `all_1`: GitHub='7b0a2020226f32223a202270c3a9e282acf09f9880222c0a2020226f31223a202270c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202270c3a9e282acf09f9880222c0a2020226f32223a202270c3a9e282acf09f9880220a7d'
+- `enc.yml/enc (ubuntu-latest)` marker `all_2`: GitHub='7b0a2020226f32223a202279c3a9e282ac222c0a2020226f31223a202279c3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a202279c3a9e282acf09f9880222c0a2020226f32223a202279c3a9e282ac220a7d'
+- `enc.yml/enc (ubuntu-latest)` marker `all_3`: GitHub='7b0a2020226f32223a20226ec3a9e282acf09f9880222c0a2020226f31223a20226ec3a9e282acf09f9880220a7d' lci='7b0a2020226f31223a20226ec3a9e282acf09f9880222c0a2020226f32223a20226ec3a9e282acf09f9880220a7d'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "enc.yml/enc", "reason": "skip:os-mismatch"}]
+
+# sb-anncap
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135746618
+
+## windows (lci exit 0, 2.6s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cap.yml/comp", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cap.yml/top", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cap.yml/nest", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.0s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cap.yml/comp", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cap.yml/top", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cap.yml/nest", "reason": "skip:os-mismatch"}]
+

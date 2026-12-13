@@ -1,0 +1,33 @@
+name: sb-comp
+on: push
+jobs:
+  c:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c1
+        uses: ./.github/actions/c
+        with: {name: A}
+      - shell: bash
+        run: |
+          echo "DIFF::after1_masks=sbc_bash_A sbc_pwsh_A sbc_err_A sbc_py_A sbc_sh_A sbc_node_A sbc_stopped_A"
+          echo "DIFF::after1_env=${CB_A:-unset}|${CP_A:-unset}"
+          echo "::set-output name=x::should-work-after-stop"
+      - id: c2
+        uses: ./.github/actions/c
+        with: {name: B}
+      - shell: bash
+        env:
+          O1: "${{ steps.c1.outputs.o1 }}|${{ steps.c1.outputs.o1b }}|${{ steps.c1.outputs.o2 }}|${{ steps.c1.outputs.o2b }}"
+          O2: "${{ steps.c1.outputs.o3 }}|${{ steps.c1.outputs.o3b }}|${{ steps.c1.outputs.o4 }}|${{ steps.c1.outputs.o5 }}|${{ steps.c1.outputs.stopped }}"
+          O3: "${{ steps.c2.outputs.o1 }}|${{ steps.c2.outputs.o5 }}"
+        run: |
+          echo "DIFF::after2_o1=$(printf '%s' "$O1" | od -An -tx1 | tr -d ' \n')"
+          echo "DIFF::after2_o2=$(printf '%s' "$O2" | od -An -tx1 | tr -d ' \n')"
+          echo "DIFF::after2_o3=$O3"
+  ok:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::ok=1"

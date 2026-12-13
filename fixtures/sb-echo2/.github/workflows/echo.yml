@@ -1,0 +1,86 @@
+name: sb-echo2
+on: push
+jobs:
+  e:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: e0
+        run: |
+          echo 'DIFF::e0=x ##[set-output name=e0]v'
+      - id: e1
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e1=x ##[set-output name=e1]v'
+      - id: e2
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e2=x ##[warning]w2'
+      - id: e3
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e3=x ##[add-mask]sbe3'
+          echo 'DIFF::e3b=sbe3'
+      - id: e4
+        run: |
+          echo '::echo::on'
+          echo '::echo::off'
+          echo 'DIFF::e4=x ##[set-output name=e4]v'
+      - id: e5
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e5=x ##[save-state name=s5]v'
+      - id: e6
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e6=x ##[debug]d6'
+      - id: e7
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e7=x ##[group]g7'
+          echo 'DIFF::e7b=x ##[endgroup]'
+      - id: e8a
+        run: |
+          echo '::echo::on'
+      - id: e8
+        run: |
+          echo 'DIFF::e8=x ##[set-output name=e8]v'
+      - id: e9
+        continue-on-error: true
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e9=x ##[set-env name=SBE9]v'
+      - id: e10
+        run: |
+          echo 'DIFF::e10=x ##[echo]on'
+          echo 'DIFF::e10b=y ##[set-output name=e10b]v'
+      - id: e11
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e11=x ##[stop-commands]sbtok11'
+          echo 'DIFF::e11b=y ##[set-output name=e11b]v'
+          echo 'DIFF::e11c=z ##[sbtok11]'
+          echo 'DIFF::e11d=w ##[set-output name=e11d]v'
+      - id: e12
+        run: |
+          echo 'DIFF::e12=x ##[debug]d12'
+          echo 'DIFF::e13=x ##[group]g13'
+          echo 'DIFF::e15=x ##[endgroup]'
+          echo 'DIFF::e14=x ##[warning]w14'
+          echo 'DIFF::e16=x ##[notice]n16'
+          echo 'DIFF::e17=x ##[error]e17'
+      - id: e19
+        continue-on-error: true
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e19=x ##[set-output]v'
+      - id: e20
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::e20=x ##[add-path]/sb/e20'
+      - env:
+          OUTS: "${{ toJSON(steps.e1.outputs) }}|${{ toJSON(steps.e0.outputs) }}|${{ steps.e10.outputs.e10b }}|${{ steps.e11.outputs.e11b }}|${{ steps.e11.outputs.e11d }}|${{ steps.e9.outcome }}|${{ steps.e19.outcome }}|${{ steps.e8.outputs.e8 }}"
+        run: echo "DIFF::outs=$(printf %s "$OUTS" | tr -d '\n ')"

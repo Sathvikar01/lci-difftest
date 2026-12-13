@@ -1,0 +1,114 @@
+published sb-rx2 e822bdf856
+published sb-ws 7458104f1d
+linux sb-rx2 done
+win sb-rx2 done
+win sb-ws done
+linux sb-ws done
+gh sb-rx2 4 jobs
+gh sb-ws 2 jobs
+# sb-rx2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134959675
+
+## windows (lci exit 0, 1.0s, 2 GitHub jobs)
+
+- `rx2.yml/p (windows-latest)` marker `br01`: GitHub='[***' lci='[Bearer\xa0abc]'
+- `rx2.yml/p (windows-latest)` marker `br02`: GitHub='[***\xa0def]' lci='[***'
+- `rx2.yml/p (windows-latest)` marker `br04`: GitHub='[***' lci='[Bearer'
+- `rx2.yml/p (windows-latest)` marker `br05`: GitHub='[_Bearer abc]' lci='[_***'
+- `rx2.yml/p (windows-latest)` marker `br07`: GitHub='[éBearer abc]' lci='[é***'
+- `rx2.yml/p (windows-latest)` marker `br09`: GitHub='[***' lci='[Bearer\u3000abc]'
+- `rx2.yml/p (windows-latest)` marker `br11`: GitHub='[1Bearer abc]' lci='[1***'
+- `rx2.yml/p (windows-latest)` marker `br12`: GitHub='[***' lci='[Bearer'
+- `rx2.yml/p (windows-latest)` marker `jw04`: GitHub='[eyJ<redacted>]' lci='[***'
+- `rx2.yml/p (windows-latest)` marker `jw06`: GitHub='[xeyJ<redacted>]' lci='[x***'
+- `rx2.yml/p (windows-latest)` marker `jw09`: GitHub='[***\xa0nb]' lci='[***'
+- `rx2.yml/p (windows-latest)` marker `jw10`: GitHub='[eyJ<redacted>]' lci='[***'
+- `rx2.yml/p (windows-latest)` marker `jw15`: GitHub='[éeyJ<redacted>]' lci='[é***'
+- `rx2.yml/p (windows-latest)` marker `jw16`: GitHub='[_eyJ<redacted>]' lci='[_***'
+- `rx2.yml/p (windows-latest)` marker `k02`: GitHub='[***]' lci='[***.x]'
+- `rx2.yml/p (windows-latest)` marker `k05`: GitHub='[***]' lci='[***.Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1]'
+- `rx2.yml/p (windows-latest)` marker `k06`: GitHub='[***]' lci='[***.ab]'
+- `rx2.yml/p (windows-latest)` marker `k07`: GitHub='[***]' lci='[***.]'
+- `rx2.yml/p (windows-latest)` marker `k08`: GitHub='[_ghp_<redacted>]' lci='[_***]'
+- `rx2.yml/p (windows-latest)` marker `k09`: GitHub='[ghp_<redacted>_]' lci='[***_]'
+- `rx2.yml/p (windows-latest)` marker `k10`: GitHub='[ghp_<redacted>é]' lci='[***é]'
+- `rx2.yml/p (windows-latest)` marker `k11`: GitHub='[éghp_<redacted>]' lci='[é***]'
+- `rx2.yml/p (windows-latest)` marker `k19`: GitHub='[***]' lci='[***.***]'
+- `rx2.yml/p (windows-latest)` marker `pw01`: GitHub='[épwd=x]' lci='[é***'
+- `rx2.yml/p (windows-latest)` marker `pw05`: GitHub='[***\xa0b]' lci='[***'
+- `rx2.yml/p (windows-latest)` marker `pw08`: GitHub='[***"y]' lci='[***'
+- `rx2.yml/p (windows-latest)` marker `pw10`: GitHub='[***\u3000b]' lci='[***'
+- `rx2.yml/p (windows-latest)` marker `pw11`: GitHub="[***'y z]" lci='[*** z]'
+- `rx2.yml/p (windows-latest)` marker `pw12`: GitHub='[１pwd=x]' lci='[１***'
+- `rx2.yml/p (windows-latest)` marker `ur01`: GitHub='[***h]' lci='[https://u٣:p@h]'
+- `rx2.yml/p (windows-latest)` marker `ur02`: GitHub='[***h]' lci='[https://u:p٣@h]'
+- `rx2.yml/p (windows-latest)` marker `ur03`: GitHub='[***h]' lci='[h٣***h]'
+- `rx2.yml/p (windows-latest)` marker `ur04`: GitHub='[***h]' lci='[https://u３:p@h]'
+- `rx2.yml/r (windows-latest)` marker `r_o_emptyq`: GitHub='11' lci=None
+- `rx2.yml/r (windows-latest)` marker `r_o_long`: GitHub='41' lci=None
+- `rx2.yml/r (windows-latest)` marker `r_o_pre`: GitHub='41' lci=None
+- `rx2.yml/r (windows-latest)` marker `r_o_tab`: GitHub=None lci='10'
+- `rx2.yml/r (windows-latest)` marker `r_o_xbearer`: GitHub='11' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rx2.yml/p", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rx2.yml/r", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 2 GitHub jobs)
+
+- `rx2.yml/p (ubuntu-latest)` marker `br01`: GitHub='[***' lci='[Bearer\xa0abc]'
+- `rx2.yml/p (ubuntu-latest)` marker `br02`: GitHub='[***\xa0def]' lci='[***'
+- `rx2.yml/p (ubuntu-latest)` marker `br04`: GitHub='[***' lci='[Bearer'
+- `rx2.yml/p (ubuntu-latest)` marker `br05`: GitHub='[_Bearer abc]' lci='[_***'
+- `rx2.yml/p (ubuntu-latest)` marker `br07`: GitHub='[éBearer abc]' lci='[é***'
+- `rx2.yml/p (ubuntu-latest)` marker `br09`: GitHub='[***' lci='[Bearer\u3000abc]'
+- `rx2.yml/p (ubuntu-latest)` marker `br11`: GitHub='[1Bearer abc]' lci='[1***'
+- `rx2.yml/p (ubuntu-latest)` marker `br12`: GitHub='[***' lci='[Bearer'
+- `rx2.yml/p (ubuntu-latest)` marker `jw04`: GitHub='[eyJ<redacted>]' lci='[***'
+- `rx2.yml/p (ubuntu-latest)` marker `jw06`: GitHub='[xeyJ<redacted>]' lci='[x***'
+- `rx2.yml/p (ubuntu-latest)` marker `jw09`: GitHub='[***\xa0nb]' lci='[***'
+- `rx2.yml/p (ubuntu-latest)` marker `jw10`: GitHub='[eyJ<redacted>]' lci='[***'
+- `rx2.yml/p (ubuntu-latest)` marker `jw15`: GitHub='[éeyJ<redacted>]' lci='[é***'
+- `rx2.yml/p (ubuntu-latest)` marker `jw16`: GitHub='[_eyJ<redacted>]' lci='[_***'
+- `rx2.yml/p (ubuntu-latest)` marker `k02`: GitHub='[***]' lci='[***.x]'
+- `rx2.yml/p (ubuntu-latest)` marker `k05`: GitHub='[***]' lci='[***.Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1]'
+- `rx2.yml/p (ubuntu-latest)` marker `k06`: GitHub='[***]' lci='[***.ab]'
+- `rx2.yml/p (ubuntu-latest)` marker `k07`: GitHub='[***]' lci='[***.]'
+- `rx2.yml/p (ubuntu-latest)` marker `k08`: GitHub='[_ghp_<redacted>]' lci='[_***]'
+- `rx2.yml/p (ubuntu-latest)` marker `k09`: GitHub='[ghp_<redacted>_]' lci='[***_]'
+- `rx2.yml/p (ubuntu-latest)` marker `k10`: GitHub='[ghp_<redacted>é]' lci='[***é]'
+- `rx2.yml/p (ubuntu-latest)` marker `k11`: GitHub='[éghp_<redacted>]' lci='[é***]'
+- `rx2.yml/p (ubuntu-latest)` marker `k19`: GitHub='[***]' lci='[***.***]'
+- `rx2.yml/p (ubuntu-latest)` marker `pw01`: GitHub='[épwd=x]' lci='[é***'
+- `rx2.yml/p (ubuntu-latest)` marker `pw05`: GitHub='[***\xa0b]' lci='[***'
+- `rx2.yml/p (ubuntu-latest)` marker `pw08`: GitHub='[***"y]' lci='[***'
+- `rx2.yml/p (ubuntu-latest)` marker `pw10`: GitHub='[***\u3000b]' lci='[***'
+- `rx2.yml/p (ubuntu-latest)` marker `pw11`: GitHub="[***'y z]" lci='[*** z]'
+- `rx2.yml/p (ubuntu-latest)` marker `pw12`: GitHub='[１pwd=x]' lci='[１***'
+- `rx2.yml/p (ubuntu-latest)` marker `ur01`: GitHub='[***h]' lci='[https://u٣:p@h]'
+- `rx2.yml/p (ubuntu-latest)` marker `ur02`: GitHub='[***h]' lci='[https://u:p٣@h]'
+- `rx2.yml/p (ubuntu-latest)` marker `ur03`: GitHub='[***h]' lci='[h٣***h]'
+- `rx2.yml/p (ubuntu-latest)` marker `ur04`: GitHub='[***h]' lci='[https://u３:p@h]'
+- `rx2.yml/r (ubuntu-latest)` marker `r_o_emptyq`: GitHub='11' lci=None
+- `rx2.yml/r (ubuntu-latest)` marker `r_o_long`: GitHub='41' lci=None
+- `rx2.yml/r (ubuntu-latest)` marker `r_o_pre`: GitHub='41' lci=None
+- `rx2.yml/r (ubuntu-latest)` marker `r_o_tab`: GitHub=None lci='10'
+- `rx2.yml/r (ubuntu-latest)` marker `r_o_xbearer`: GitHub='11' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rx2.yml/p", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rx2.yml/r", "reason": "skip:os-mismatch"}]
+
+# sb-ws
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134966523
+
+## windows (lci exit 0, 6.9s, 1 GitHub jobs)
+
+- `ws.yml/ws (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ws.yml/ws", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.4s, 1 GitHub jobs)
+
+- `ws.yml/ws (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ws.yml/ws", "reason": "skip:os-mismatch"}]
+

@@ -1,0 +1,46 @@
+published sb-min-ord 54c49e56d1
+published sb-min-echo 31720e741b
+linux sb-min-ord done
+win sb-min-echo done
+win sb-min-ord done
+linux sb-min-echo done
+gh sb-min-ord 2 jobs
+gh sb-min-echo 2 jobs
+# sb-min-ord
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49136151192
+
+## windows (lci exit 0, 1.7s, 1 GitHub jobs)
+
+- `ord.yml/ord (windows-latest)` marker `C`: GitHub='{"zz":"1","aa":"2"}' lci='{"aa":"2","zz":"1"}'
+- `ord.yml/ord (windows-latest)` marker `E`: GitHub='{"ZENV":"z","AENV":"a"}' lci='{"AENV":"a","ZENV":"z"}'
+- `ord.yml/ord (windows-latest)` marker `F`: GitHub='{"zz":"1","aa":"2"}' lci='{"aa":"2","zz":"1"}'
+- `ord.yml/ord (windows-latest)` marker `S`: GitHub='{"outputs":{"zz":"1","aa":"2"},"outcome":"success","conclusion":"success"}' lci='{"outputs":{"aa":"2","zz":"1"},"conclusion":"success","outcome":"success"}'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ord.yml/ord", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `ord.yml/ord (ubuntu-latest)` marker `C`: GitHub='{"zz":"1","aa":"2"}' lci='{"aa":"2","zz":"1"}'
+- `ord.yml/ord (ubuntu-latest)` marker `E`: GitHub='{"ZENV":"z","AENV":"a"}' lci='{"AENV":"a","ZENV":"z"}'
+- `ord.yml/ord (ubuntu-latest)` marker `F`: GitHub='{"zz":"1","aa":"2"}' lci='{"aa":"2","zz":"1"}'
+- `ord.yml/ord (ubuntu-latest)` marker `S`: GitHub='{"outputs":{"zz":"1","aa":"2"},"outcome":"success","conclusion":"success"}' lci='{"outputs":{"aa":"2","zz":"1"},"conclusion":"success","outcome":"success"}'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ord.yml/ord", "reason": "skip:os-mismatch"}]
+
+# sb-min-echo
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49136159698
+
+## windows (lci exit 0, 0.8s, 1 GitHub jobs)
+
+- `echo.yml/e (windows-latest)` marker `on`: GitHub='x ##[set-output name=o]v' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "echo.yml/e", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `echo.yml/e (ubuntu-latest)` marker `on`: GitHub='x ##[set-output name=o]v' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "echo.yml/e", "reason": "skip:os-mismatch"}]
+

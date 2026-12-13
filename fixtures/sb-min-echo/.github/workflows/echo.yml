@@ -1,0 +1,19 @@
+name: sb-min-echo
+on: push
+jobs:
+  e:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: on
+        run: |
+          echo '::echo::on'
+          echo 'DIFF::on=x ##[set-output name=o]v'
+      - id: off
+        run: |
+          echo 'DIFF::off=x ##[set-output name=o]v'
+      - run: |
+          echo 'DIFF::outs=${{ steps.on.outputs.o }}${{ steps.off.outputs.o }}'

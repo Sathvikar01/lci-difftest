@@ -1,0 +1,67 @@
+name: sb-enc2
+on: push
+jobs:
+  enc:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - shell: bash
+        run: echo "::add-mask::sbmé€😀"
+      - id: bash
+        shell: bash
+        run: |
+          echo "DIFF::bash_mask=[sbmé€😀]"
+          echo "o1=bé€😀" >> "$GITHUB_OUTPUT"
+          echo "::set-output name=o2::bé€😀"
+          echo "E_BASH=bé€😀" >> "$GITHUB_ENV"
+      - id: pwsh
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::pwsh_mask=[sbmé€😀]"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "o1=pé€😀"
+          Write-Output "::set-output name=o2::pé€😀"
+          Add-Content -Path $env:GITHUB_ENV -Value "E_PWSH=pé€😀"
+          Write-Output "DIFF::pwsh_len=$("é€😀".Length)"
+      - id: py
+        continue-on-error: true
+        shell: python
+        run: |
+          import os, sys
+          print("DIFF::py_enc=" + (sys.stdout.encoding or "none").lower())
+          print("::set-output name=o2::yé€")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("o1=yé€\U0001F600\n")
+          sys.stdout.flush()
+          sys.stdout.buffer.write("DIFF::py_mask=[sbmé€\U0001F600]\n".encode("utf-8"))
+          sys.stdout.flush()
+      - id: node
+        continue-on-error: true
+        uses: ./.github/actions/n
+      - id: ps5
+        continue-on-error: true
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          Write-Output "DIFF::ps5_mask=[sbmé€😀]"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "o1=wé€"
+          Write-Output "::set-output name=o2::wé€😀"
+          "o3=wé€😀" | Out-File -Append -Encoding utf8 -FilePath $env:GITHUB_OUTPUT
+          Write-Output "DIFF::ps5_len=$("é€😀".Length)"
+          Write-Output "DIFF::ps5_oenc=$([Console]::OutputEncoding.CodePage)|$($OutputEncoding.CodePage)"
+      - id: cmd
+        continue-on-error: true
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          echo DIFF::cmd_mask=[sbmé€😀]
+          echo o1=cé€😀>> "%GITHUB_OUTPUT%"
+          echo ::set-output name=o2::cé€😀
+          echo E_CMD=cé€😀>> "%GITHUB_ENV%"
+          chcp
+      - shell: bash
+        env:
+          ALL: "${{ toJSON(steps.bash.outputs) }}|${{ toJSON(steps.pwsh.outputs) }}|${{ toJSON(steps.py.outputs) }}|${{ toJSON(steps.node.outputs) }}|${{ toJSON(steps.ps5.outputs) }}|${{ toJSON(steps.cmd.outputs) }}|${{ env.E_BASH }}|${{ env.E_PWSH }}|${{ env.E_CMD }}"
+        run: |
+          printf '%s' "$ALL" | python -c "import sys; d=sys.stdin.buffer.read(); [print('DIFF::all_'+str(i)+'='+p.hex()) for i,p in enumerate(d.split(b'|'))]"

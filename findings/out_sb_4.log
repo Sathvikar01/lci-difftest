@@ -1,0 +1,64 @@
+published sb-min-rxover 5320f458cd
+published sb-echo 77cd659c32
+win sb-echo done
+win sb-min-rxover done
+linux sb-min-rxover done
+linux sb-echo done
+gh sb-min-rxover 4 jobs
+gh sb-echo 2 jobs
+# sb-min-rxover
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135296349
+
+## windows (lci exit 0, 0.6s, 2 GitHub jobs)
+
+- `m.yml/p (windows-latest)` marker `over_emptyq`: GitHub='[password="" next]' lci='[*** next]'
+- `m.yml/p (windows-latest)` marker `over_jwt`: GitHub='[eyJ<redacted>]' lci='[***'
+- `m.yml/p (windows-latest)` marker `over_prefix`: GitHub='[xghp_<redacted>]' lci='[x***]'
+- `m.yml/p (windows-latest)` marker `over_quote`: GitHub="[***'y]" lci='[***'
+- `m.yml/p (windows-latest)` marker `over_suffix`: GitHub='[ghp_<redacted>]' lci='[***x]'
+- `m.yml/p (windows-latest)` marker `over_xbearer`: GitHub='[xBearer abc]' lci='[x***'
+- `m.yml/p (windows-latest)` marker `under_ghsdot`: GitHub='[***]' lci='[***.x]'
+- `m.yml/p (windows-latest)` marker `under_tab`: GitHub='[***' lci='[Bearer\tabc]'
+- `m.yml/p (windows-latest)` marker `under_twospace`: GitHub='[***' lci='[Bearer  abc]'
+- `m.yml/r (windows-latest)` marker `len_o_emptyq`: GitHub='11' lci='0'
+- `m.yml/r (windows-latest)` marker `len_o_pre`: GitHub='41' lci='0'
+- `m.yml/r (windows-latest)` marker `len_o_tab`: GitHub='0' lci='10'
+- `m.yml/r (windows-latest)` marker `len_o_xbearer`: GitHub='11' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/p", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/r", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 2 GitHub jobs)
+
+- `m.yml/p (ubuntu-latest)` marker `over_emptyq`: GitHub='[password="" next]' lci='[*** next]'
+- `m.yml/p (ubuntu-latest)` marker `over_jwt`: GitHub='[eyJ<redacted>]' lci='[***'
+- `m.yml/p (ubuntu-latest)` marker `over_prefix`: GitHub='[xghp_<redacted>]' lci='[x***]'
+- `m.yml/p (ubuntu-latest)` marker `over_quote`: GitHub="[***'y]" lci='[***'
+- `m.yml/p (ubuntu-latest)` marker `over_suffix`: GitHub='[ghp_<redacted>]' lci='[***x]'
+- `m.yml/p (ubuntu-latest)` marker `over_xbearer`: GitHub='[xBearer abc]' lci='[x***'
+- `m.yml/p (ubuntu-latest)` marker `under_ghsdot`: GitHub='[***]' lci='[***.x]'
+- `m.yml/p (ubuntu-latest)` marker `under_tab`: GitHub='[***' lci='[Bearer\tabc]'
+- `m.yml/p (ubuntu-latest)` marker `under_twospace`: GitHub='[***' lci='[Bearer  abc]'
+- `m.yml/r (ubuntu-latest)` marker `len_o_emptyq`: GitHub='11' lci='0'
+- `m.yml/r (ubuntu-latest)` marker `len_o_pre`: GitHub='41' lci='0'
+- `m.yml/r (ubuntu-latest)` marker `len_o_tab`: GitHub='0' lci='10'
+- `m.yml/r (ubuntu-latest)` marker `len_o_xbearer`: GitHub='11' lci='0'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/p", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/r", "reason": "skip:os-mismatch"}]
+
+# sb-echo
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135302924
+
+## windows (lci exit 1, 0.5s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "echo.yml/e", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "echo.yml/e", "reason": "skip:os-mismatch"}]
+

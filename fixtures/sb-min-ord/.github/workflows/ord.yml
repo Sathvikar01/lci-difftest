@@ -1,0 +1,39 @@
+name: ord
+on: push
+jobs:
+  ord:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      ZENV: z
+      AENV: a
+    steps:
+      - id: f
+        run: |
+          echo "zz=1" >> "$GITHUB_OUTPUT"
+          echo "aa=2" >> "$GITHUB_OUTPUT"
+      - id: c
+        run: |
+          echo "::set-output name=zz::1"
+          echo "::set-output name=aa::2"
+      - id: m
+        run: |
+          echo "zz=1" >> "$GITHUB_OUTPUT"
+          echo "::set-output name=aa::2"
+      - env:
+          F: ${{ toJSON(steps.f.outputs) }}
+          C: ${{ toJSON(steps.c.outputs) }}
+          M: ${{ toJSON(steps.m.outputs) }}
+          MS: ${{ join(steps.m.outputs.*, ',') }}
+          S: ${{ toJSON(steps.f) }}
+          E: ${{ toJSON(env) }}
+        run: |
+          for v in F C M MS S E; do
+            printf 'DIFF::%s=%s\n' "$v" "$(printf '%s' "${!v}" | tr -d ' \r\n')"
+          done

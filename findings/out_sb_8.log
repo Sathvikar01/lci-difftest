@@ -1,0 +1,22 @@
+published sb-min-ord2 a79d3f4d07
+win sb-min-ord2 done
+linux sb-min-ord2 done
+gh sb-min-ord2 2 jobs
+# sb-min-ord2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49136489778
+
+## windows (lci exit 0, 0.8s, 1 GitHub jobs)
+
+- `ord.yml/ord (windows-latest)` marker `c`: GitHub='1,2' lci='2,1'
+- `ord.yml/ord (windows-latest)` marker `x`: GitHub='1,3,2' lci='3,1,2'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ord.yml/ord", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `ord.yml/ord (ubuntu-latest)` marker `c`: GitHub='1,2' lci='2,1'
+- `ord.yml/ord (ubuntu-latest)` marker `x`: GitHub='1,3,2' lci='3,1,2'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ord.yml/ord", "reason": "skip:os-mismatch"}]
+

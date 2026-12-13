@@ -1,0 +1,74 @@
+published sb-rx 7f2190c045
+published sb-jout e9fc63a844
+linux sb-rx done
+win sb-jout done
+win sb-rx done
+linux sb-jout done
+gh sb-rx 4 jobs
+gh sb-jout 6 jobs
+# sb-rx
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134322136
+
+## windows (lci exit 0, 1.6s, 2 GitHub jobs)
+
+- `rx.yml/rx (windows-latest)` marker `b04`: GitHub='[***' lci='[Bearer\tabc]'
+- `rx.yml/rx (windows-latest)` marker `b05`: GitHub='[***' lci='[Bearer  abc]'
+- `rx.yml/rx (windows-latest)` marker `b06`: GitHub='[xBearer abc]' lci='[x***'
+- `rx.yml/rx (windows-latest)` marker `b09`: GitHub='[***' lci='[*** x]'
+- `rx.yml/rx (windows-latest)` marker `j01`: GitHub='[eyJ<redacted>]' lci='[***'
+- `rx.yml/rx (windows-latest)` marker `j02`: GitHub='[eyJ<redacted>]' lci='[***'
+- `rx.yml/rx (windows-latest)` marker `j05`: GitHub='[xeyJ<redacted>]' lci='[x***'
+- `rx.yml/rx (windows-latest)` marker `j10`: GitHub='[eyJ<redacted>\ttab]' lci='[***\ttab]'
+- `rx.yml/rx (windows-latest)` marker `j11`: GitHub='[a=eyJ<redacted>,b]' lci='[a=***'
+- `rx.yml/rx (windows-latest)` marker `t03`: GitHub='[ghp_<redacted>]' lci='[***x]'
+- `rx.yml/rx (windows-latest)` marker `t04`: GitHub='[xghp_<redacted>]' lci='[x***]'
+- `rx.yml/rx (windows-latest)` marker `t08`: GitHub='[npm_<redacted>]' lci='[***9]'
+- `rx.yml/rx (windows-latest)` marker `t09`: GitHub='[***]' lci='[***.***]'
+- `rx.yml/rx (windows-latest)` marker `t11`: GitHub='[v1.<redacted>]' lci='[***f]'
+- `rx.yml/rx (windows-latest)` marker `t13`: GitHub='[xv1.<redacted>]' lci='[x***]'
+- `rx.yml/rx (windows-latest)` marker `w07`: GitHub='[Ñpwd=x]' lci='[Ñ***'
+- `rx.yml/rx (windows-latest)` marker `w08`: GitHub="[***'y]" lci='[***'
+- `rx.yml/rx (windows-latest)` marker `w10`: GitHub='[password="" next]' lci='[*** next]'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rx.yml/rx", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rx.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 2 GitHub jobs)
+
+- `rx.yml/rx (ubuntu-latest)` marker `b04`: GitHub='[***' lci='[Bearer\tabc]'
+- `rx.yml/rx (ubuntu-latest)` marker `b05`: GitHub='[***' lci='[Bearer  abc]'
+- `rx.yml/rx (ubuntu-latest)` marker `b06`: GitHub='[xBearer abc]' lci='[x***'
+- `rx.yml/rx (ubuntu-latest)` marker `b09`: GitHub='[***' lci='[*** x]'
+- `rx.yml/rx (ubuntu-latest)` marker `j01`: GitHub='[eyJ<redacted>]' lci='[***'
+- `rx.yml/rx (ubuntu-latest)` marker `j02`: GitHub='[eyJ<redacted>]' lci='[***'
+- `rx.yml/rx (ubuntu-latest)` marker `j05`: GitHub='[xeyJ<redacted>]' lci='[x***'
+- `rx.yml/rx (ubuntu-latest)` marker `j10`: GitHub='[eyJ<redacted>\ttab]' lci='[***\ttab]'
+- `rx.yml/rx (ubuntu-latest)` marker `j11`: GitHub='[a=eyJ<redacted>,b]' lci='[a=***'
+- `rx.yml/rx (ubuntu-latest)` marker `t03`: GitHub='[ghp_<redacted>]' lci='[***x]'
+- `rx.yml/rx (ubuntu-latest)` marker `t04`: GitHub='[xghp_<redacted>]' lci='[x***]'
+- `rx.yml/rx (ubuntu-latest)` marker `t08`: GitHub='[npm_<redacted>]' lci='[***9]'
+- `rx.yml/rx (ubuntu-latest)` marker `t09`: GitHub='[***]' lci='[***.***]'
+- `rx.yml/rx (ubuntu-latest)` marker `t11`: GitHub='[v1.<redacted>]' lci='[***f]'
+- `rx.yml/rx (ubuntu-latest)` marker `t13`: GitHub='[xv1.<redacted>]' lci='[x***]'
+- `rx.yml/rx (ubuntu-latest)` marker `w07`: GitHub='[Ñpwd=x]' lci='[Ñ***'
+- `rx.yml/rx (ubuntu-latest)` marker `w08`: GitHub="[***'y]" lci='[***'
+- `rx.yml/rx (ubuntu-latest)` marker `w10`: GitHub='[password="" next]' lci='[*** next]'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rx.yml/rx", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rx.yml/ok", "reason": "skip:os-mismatch"}]
+
+# sb-jout
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134328164
+
+## windows (lci exit 0, 2.0s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jout.yml/p", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jout.yml/q", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jout.yml/r", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.4s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jout.yml/p", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jout.yml/q", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jout.yml/r", "reason": "skip:os-mismatch"}]
+
