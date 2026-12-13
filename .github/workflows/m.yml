@@ -1,0 +1,48 @@
+name: sb-min-rxover
+on: push
+jobs:
+  p:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o_pre: ${{ steps.s.outputs.o_pre }}
+      o_xbearer: ${{ steps.s.outputs.o_xbearer }}
+      o_emptyq: ${{ steps.s.outputs.o_emptyq }}
+      o_tab: ${{ steps.s.outputs.o_tab }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          T="gh""p_$(printf 'Ab1%.0s' {1..12})"     # ghp_ + 36 letters/digits, built at run time
+          J="ey""JhbGci.ey""JzdWI.sig"
+          echo "DIFF::over_prefix=[x$T]"
+          echo "DIFF::over_suffix=[${T}x]"
+          echo "DIFF::over_xbearer=[xBearer abc]"
+          echo "DIFF::over_emptyq=[password=\"\" next]"
+          echo "DIFF::over_jwt=[$J]"
+          echo "DIFF::over_quote=[pwd=x'y]"
+          printf 'DIFF::under_tab=[Bearer\tabc]\n'
+          echo "DIFF::under_twospace=[Bearer  abc]"
+          echo "DIFF::under_ghsdot=[gh""s_$(printf 'Ab1%.0s' {1..12}).x]"
+          {
+            echo "o_pre=x$T"
+            echo "o_xbearer=xBearer abc"
+            echo 'o_emptyq=password=""'
+            printf 'o_tab=Bearer\tabc\n'
+          } >> "$GITHUB_OUTPUT"
+  r:
+    needs: p
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          O_PRE: ${{ needs.p.outputs.o_pre }}
+          O_XB: ${{ needs.p.outputs.o_xbearer }}
+          O_EQ: ${{ needs.p.outputs.o_emptyq }}
+          O_TAB: ${{ needs.p.outputs.o_tab }}
+        run: |
+          echo "DIFF::len_o_pre=${#O_PRE}"
+          echo "DIFF::len_o_xbearer=${#O_XB}"
+          echo "DIFF::len_o_emptyq=${#O_EQ}"
+          echo "DIFF::len_o_tab=${#O_TAB}"
