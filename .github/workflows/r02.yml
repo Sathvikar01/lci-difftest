@@ -1,0 +1,5 @@
+name: r02
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r02-callee.yml

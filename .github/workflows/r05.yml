@@ -1,0 +1,5 @@
+name: r05
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r05-callee.yml

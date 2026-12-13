@@ -1,0 +1,8 @@
+name: a
+description: d
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::ran=yes"
+      timeout-minutes: 5

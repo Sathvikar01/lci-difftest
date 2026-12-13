@@ -1,0 +1,6 @@
+name: r12
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r12-callee.yml
+    secrets: ~

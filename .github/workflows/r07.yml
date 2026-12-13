@@ -1,0 +1,5 @@
+name: r07
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r07-callee.yml

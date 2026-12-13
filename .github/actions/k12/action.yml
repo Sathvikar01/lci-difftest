@@ -1,0 +1,11 @@
+name: a
+description: d
+inputs:
+  x:
+    description: d
+    required: yes
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::ran=yes"

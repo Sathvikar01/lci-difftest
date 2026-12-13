@@ -1,0 +1,9 @@
+name: callee
+on:
+  workflow_call:
+jobs:
+  cj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 0x1P4
+    steps:
+      - run: echo "DIFF::callee=yes"

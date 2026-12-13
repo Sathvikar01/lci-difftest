@@ -1,0 +1,9 @@
+name: k08
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/k08
+      - run: echo "DIFF::after=yes"

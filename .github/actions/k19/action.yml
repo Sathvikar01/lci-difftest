@@ -1,0 +1,10 @@
+name: a
+description: d
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::ran=yes"
+      env:
+        0x10: a
+        16: b

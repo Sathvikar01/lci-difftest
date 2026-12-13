@@ -1,0 +1,9 @@
+name: a
+description: d
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with: ~
+    - shell: bash
+      run: echo "DIFF::ran=yes"
