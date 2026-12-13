@@ -1,0 +1,32 @@
+name: sb-node
+on: push
+jobs:
+  n:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::first_sbkeys=$(env | grep -c '^SB_' || true)"
+      - id: a
+        uses: sankalphs/lci-difftest/.github/actions/n@fx/sb-node
+        with: {name: A}
+      - id: b
+        uses: sankalphs/lci-difftest/.github/actions/n@fx/sb-node
+        with: {name: B}
+      - shell: bash
+        env:
+          AO: "${{ steps.a.outputs.pout }}|${{ steps.a.outputs.pout2 }}|${{ steps.a.outputs.mout }}|${{ steps.a.outputs.post_out }}"
+          BO: "${{ steps.b.outputs.pout }}|${{ steps.b.outputs.pout2 }}|${{ steps.b.outputs.mout }}"
+          EV: "${{ env.SB_A_PRE }}|${{ env.SB_B_PRE }}|${{ env.SB_A_MAIN }}"
+        run: |
+          echo "DIFF::after_ao=$AO"
+          echo "DIFF::after_bo=$BO"
+          echo "DIFF::after_ev=$EV"
+          echo "DIFF::after_masks=sbmask_A_pre sbmask_B_pre sbmask_A_main sbmask_B_main sbmask_A_prestopped sbmask_B_prestopped"
+          echo "DIFF::after_sbkeys=$(env | grep '^SB_' | cut -d= -f1 | sort | tr '\n' ',')"
+          echo "SB_LAST=last" >> "$GITHUB_ENV"
+  ok:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::ok=1"
