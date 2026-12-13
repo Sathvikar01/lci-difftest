@@ -1,0 +1,8 @@
+name: sb-anncap-c2
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/c
+      with: {tag: n}
+    - shell: bash
+      run: for i in 1 2 3 4 5 6; do echo "::warning::c2 run warning $i"; done

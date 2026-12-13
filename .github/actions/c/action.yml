@@ -1,0 +1,11 @@
+name: sb-anncap-c
+inputs:
+  tag:
+    default: c
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/p
+      with: {tag: "${{ inputs.tag }}1"}
+    - uses: ./.github/actions/p
+      with: {tag: "${{ inputs.tag }}2"}
