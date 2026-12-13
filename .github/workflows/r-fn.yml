@@ -1,0 +1,537 @@
+name: r-fn
+on: push
+jobs:
+  r:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: fn000
+        id: fn000
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn000
+          V: "${{ format('{0}{1}', 1, 2) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn001
+        id: fn001
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn001
+          V: "${{ format('{{0}}') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn002
+        id: fn002
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn002
+          V: "${{ format('{0}', null) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn003
+        id: fn003
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn003
+          V: "${{ format('{0}', true) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn004
+        id: fn004
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn004
+          V: "${{ format('{0}', 1.5) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn005
+        id: fn005
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn005
+          V: "${{ format('{0}', fromJSON('[1]')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn006
+        id: fn006
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn006
+          V: "${{ format('{0}', fromJSON('{}')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn007
+        id: fn007
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn007
+          V: "${{ format('{1}', 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn008
+        id: fn008
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn008
+          V: "${{ format('{ 0}', 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn009
+        id: fn009
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn009
+          V: "${{ format('{0}}', 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn010
+        id: fn010
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn010
+          V: "${{ format('{00}', 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn011
+        id: fn011
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn011
+          V: "${{ format('{0:x}', 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn012
+        id: fn012
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn012
+          V: "${{ format('a{', 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn013
+        id: fn013
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn013
+          V: "${{ format('{-1}', 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn014
+        id: fn014
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn014
+          V: "${{ format('}}{{') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn015
+        id: fn015
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn015
+          V: "${{ format('{0}{0}', 'x') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn016
+        id: fn016
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn016
+          V: "${{ format('', 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn017
+        id: fn017
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn017
+          V: "${{ format('{0 }', 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn018
+        id: fn018
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn018
+          V: "${{ format('{+0}', 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn019
+        id: fn019
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn019
+          V: "${{ format('{0,5}', 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn020
+        id: fn020
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn020
+          V: "${{ format('{1}{0}', 'a', 'b') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn021
+        id: fn021
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn021
+          V: "${{ format('{2147483648}', 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn022
+        id: fn022
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn022
+          V: "${{ format('{0}', format('{{')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn023
+        id: fn023
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn023
+          V: "${{ fromJSON(' 1 ') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn024
+        id: fn024
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn024
+          V: "${{ toJSON(fromJSON('1.0')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn025
+        id: fn025
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn025
+          V: "${{ toJSON(fromJSON('01')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn026
+        id: fn026
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn026
+          V: "${{ toJSON(fromJSON('-0')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn027
+        id: fn027
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn027
+          V: "${{ toJSON(fromJSON('1e400')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn028
+        id: fn028
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn028
+          V: "${{ toJSON(fromJSON('-1e400')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn029
+        id: fn029
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn029
+          V: "${{ toJSON(fromJSON('true ')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn030
+        id: fn030
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn030
+          V: "${{ toJSON(fromJSON('[1,]')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn031
+        id: fn031
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn031
+          V: "${{ toJSON(fromJSON('{a:1}')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn032
+        id: fn032
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn032
+          V: "${{ toJSON(fromJSON('''x''')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn033
+        id: fn033
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn033
+          V: "${{ toJSON(fromJSON('NaN')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn034
+        id: fn034
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn034
+          V: "${{ toJSON(fromJSON('Infinity')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn035
+        id: fn035
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn035
+          V: "${{ toJSON(fromJSON('-Infinity')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn036
+        id: fn036
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn036
+          V: "${{ toJSON(fromJSON('0x10')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn037
+        id: fn037
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn037
+          V: "${{ toJSON(fromJSON('1_0')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn038
+        id: fn038
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn038
+          V: "${{ toJSON(fromJSON('+1')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn039
+        id: fn039
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn039
+          V: "${{ toJSON(fromJSON('.5')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn040
+        id: fn040
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn040
+          V: "${{ toJSON(fromJSON('5.')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn041
+        id: fn041
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn041
+          V: "${{ toJSON(fromJSON('/* c */ 1')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn042
+        id: fn042
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn042
+          V: "${{ toJSON(fromJSON('undefined')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn043
+        id: fn043
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn043
+          V: "${{ toJSON(fromJSON('[1] [2]')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn044
+        id: fn044
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn044
+          V: "${{ toJSON(fromJSON('\"\\x41\"')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn045
+        id: fn045
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn045
+          V: "${{ toJSON(fromJSON('\"\\u00e9\"')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn046
+        id: fn046
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn046
+          V: "${{ toJSON(fromJSON('1e21')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn047
+        id: fn047
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn047
+          V: "${{ toJSON(fromJSON('123456789012345678901')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn048
+        id: fn048
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn048
+          V: "${{ toJSON(fromJSON('0.1e1')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn049
+        id: fn049
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn049
+          V: "${{ toJSON(fromJSON('1E2')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn050
+        id: fn050
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn050
+          V: "${{ toJSON(fromJSON('{\"a\":1,\"A\":2}')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn051
+        id: fn051
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn051
+          V: "${{ toJSON(fromJSON('')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn052
+        id: fn052
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn052
+          V: "${{ toJSON(fromJSON(' ')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn053
+        id: fn053
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn053
+          V: "${{ toJSON(fromJSON('null')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn054
+        id: fn054
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn054
+          V: "${{ toJSON(fromJSON('[]')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn055
+        id: fn055
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn055
+          V: "${{ toJSON(fromJSON(null)) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn056
+        id: fn056
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn056
+          V: "${{ toJSON(fromJSON(1)) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn057
+        id: fn057
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn057
+          V: "${{ toJSON(fromJSON(true)) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn058
+        id: fn058
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn058
+          V: "${{ toJSON(fromJSON('\"a\\u0000b\"')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn059
+        id: fn059
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn059
+          V: "${{ toJSON('<>&') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn060
+        id: fn060
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn060
+          V: "${{ toJSON('\u0009') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn061
+        id: fn061
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn061
+          V: "${{ toJSON('\u0001\u007f') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn062
+        id: fn062
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn062
+          V: "${{ toJSON('\u2028\u2029') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn063
+        id: fn063
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn063
+          V: "${{ toJSON('é') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn064
+        id: fn064
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn064
+          V: "${{ toJSON('😀') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fn065
+        id: fn065
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fn065
+          V: "${{ toJSON(null) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

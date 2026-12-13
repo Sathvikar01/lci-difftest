@@ -1,0 +1,109 @@
+name: s-cmp
+on: push
+jobs:
+  s:
+    name: s-${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        cmp000: ["${{ toJSON('0x10' == 16) }}"]
+        cmp001: ["${{ toJSON(' 16 ' == 16) }}"]
+        cmp002: ["${{ toJSON('1e1' == 10) }}"]
+        cmp003: ["${{ toJSON('.5' == 0.5) }}"]
+        cmp004: ["${{ toJSON('1_0' == 10) }}"]
+        cmp005: ["${{ toJSON('+5' == 5) }}"]
+        cmp006: ["${{ toJSON('0o10' == 8) }}"]
+        cmp007: ["${{ toJSON('1,000' == 1000) }}"]
+        cmp008: ["${{ toJSON('' == 0) }}"]
+        cmp009: ["${{ toJSON(null == 0) }}"]
+        cmp010: ["${{ toJSON(null == '') }}"]
+        cmp011: ["${{ toJSON(null == false) }}"]
+        cmp012: ["${{ toJSON(true == 1) }}"]
+        cmp013: ["${{ toJSON(true == '1') }}"]
+        cmp014: ["${{ toJSON('true' == true) }}"]
+        cmp015: ["${{ toJSON('abc' < 'ABD') }}"]
+        cmp016: ["${{ toJSON('a' < 'B') }}"]
+        cmp017: ["${{ toJSON(1 < '2') }}"]
+        cmp018: ["${{ toJSON('10' < '9') }}"]
+        cmp019: ["${{ toJSON('10' < 9) }}"]
+        cmp020: ["${{ toJSON(fromJSON('[1]') == fromJSON('[1]')) }}"]
+        cmp021: ["${{ toJSON(fromJSON('{}') == fromJSON('{}')) }}"]
+        cmp022: ["${{ toJSON(1 == 1.0) }}"]
+        cmp023: ["${{ toJSON(-0 == 0) }}"]
+        cmp024: ["${{ toJSON(0.1 == '0.1') }}"]
+        cmp025: ["${{ toJSON('0.10' == 0.1) }}"]
+        cmp026: ["${{ toJSON(' ' == 0) }}"]
+        cmp027: ["${{ toJSON('\u00091' == 1) }}"]
+        cmp028: ["${{ toJSON('1e400' == 1) }}"]
+        cmp029: ["${{ toJSON('-0x10' == -16) }}"]
+        cmp030: ["${{ toJSON('0X10' == 16) }}"]
+        cmp031: ["${{ toJSON('0b1' == 1) }}"]
+        cmp032: ["${{ toJSON(!'0') }}"]
+        cmp033: ["${{ toJSON(!0.0) }}"]
+        cmp034: ["${{ toJSON(!-0) }}"]
+        cmp035: ["${{ toJSON(!'false') }}"]
+        cmp036: ["${{ toJSON(!fromJSON('[]')) }}"]
+        cmp037: ["${{ toJSON('a' && 'b') }}"]
+        cmp038: ["${{ toJSON('' || 'x') }}"]
+        cmp039: ["${{ toJSON(null || 0 || 'z') }}"]
+        cmp040: ["${{ toJSON(1 && 0) }}"]
+        cmp041: ["${{ toJSON('5.' == 5) }}"]
+        cmp042: ["${{ toJSON('1e+1' == 10) }}"]
+        cmp043: ["${{ toJSON('Infinity' == 'infinity') }}"]
+        cmp044: ["${{ toJSON('0x1p4' == 16) }}"]
+        cmp045: ["${{ toJSON('1.0e1' == 10) }}"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          S_cmp000: ${{ matrix.cmp000 }}
+          S_cmp001: ${{ matrix.cmp001 }}
+          S_cmp002: ${{ matrix.cmp002 }}
+          S_cmp003: ${{ matrix.cmp003 }}
+          S_cmp004: ${{ matrix.cmp004 }}
+          S_cmp005: ${{ matrix.cmp005 }}
+          S_cmp006: ${{ matrix.cmp006 }}
+          S_cmp007: ${{ matrix.cmp007 }}
+          S_cmp008: ${{ matrix.cmp008 }}
+          S_cmp009: ${{ matrix.cmp009 }}
+          S_cmp010: ${{ matrix.cmp010 }}
+          S_cmp011: ${{ matrix.cmp011 }}
+          S_cmp012: ${{ matrix.cmp012 }}
+          S_cmp013: ${{ matrix.cmp013 }}
+          S_cmp014: ${{ matrix.cmp014 }}
+          S_cmp015: ${{ matrix.cmp015 }}
+          S_cmp016: ${{ matrix.cmp016 }}
+          S_cmp017: ${{ matrix.cmp017 }}
+          S_cmp018: ${{ matrix.cmp018 }}
+          S_cmp019: ${{ matrix.cmp019 }}
+          S_cmp020: ${{ matrix.cmp020 }}
+          S_cmp021: ${{ matrix.cmp021 }}
+          S_cmp022: ${{ matrix.cmp022 }}
+          S_cmp023: ${{ matrix.cmp023 }}
+          S_cmp024: ${{ matrix.cmp024 }}
+          S_cmp025: ${{ matrix.cmp025 }}
+          S_cmp026: ${{ matrix.cmp026 }}
+          S_cmp027: ${{ matrix.cmp027 }}
+          S_cmp028: ${{ matrix.cmp028 }}
+          S_cmp029: ${{ matrix.cmp029 }}
+          S_cmp030: ${{ matrix.cmp030 }}
+          S_cmp031: ${{ matrix.cmp031 }}
+          S_cmp032: ${{ matrix.cmp032 }}
+          S_cmp033: ${{ matrix.cmp033 }}
+          S_cmp034: ${{ matrix.cmp034 }}
+          S_cmp035: ${{ matrix.cmp035 }}
+          S_cmp036: ${{ matrix.cmp036 }}
+          S_cmp037: ${{ matrix.cmp037 }}
+          S_cmp038: ${{ matrix.cmp038 }}
+          S_cmp039: ${{ matrix.cmp039 }}
+          S_cmp040: ${{ matrix.cmp040 }}
+          S_cmp041: ${{ matrix.cmp041 }}
+          S_cmp042: ${{ matrix.cmp042 }}
+          S_cmp043: ${{ matrix.cmp043 }}
+          S_cmp044: ${{ matrix.cmp044 }}
+          S_cmp045: ${{ matrix.cmp045 }}
+        run: |
+          for k in cmp000 cmp001 cmp002 cmp003 cmp004 cmp005 cmp006 cmp007 cmp008 cmp009 cmp010 cmp011 cmp012 cmp013 cmp014 cmp015 cmp016 cmp017 cmp018 cmp019 cmp020 cmp021 cmp022 cmp023 cmp024 cmp025 cmp026 cmp027 cmp028 cmp029 cmp030 cmp031 cmp032 cmp033 cmp034 cmp035 cmp036 cmp037 cmp038 cmp039 cmp040 cmp041 cmp042 cmp043 cmp044 cmp045; do
+            n=S_$k; v=${!n}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}
+            printf 'DIFF::s_%s=%s\n' "$k" "$v"
+          done
