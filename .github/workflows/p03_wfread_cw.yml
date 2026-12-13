@@ -1,0 +1,13 @@
+name: perm-p03_wfread_cw
+on: push
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/ce_cw.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p03_wfread_cw=${{ needs.call.result }}"

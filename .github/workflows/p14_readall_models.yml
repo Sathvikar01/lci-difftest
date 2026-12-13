@@ -1,0 +1,12 @@
+name: perm-p14_readall_models
+on: push
+permissions: read-all
+jobs:
+  call:
+    uses: ./.github/workflows/ce_models.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p14_readall_models=${{ needs.call.result }}"

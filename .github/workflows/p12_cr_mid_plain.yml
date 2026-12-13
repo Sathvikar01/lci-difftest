@@ -1,0 +1,13 @@
+name: perm-p12_cr_mid_plain
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/mid_plain.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p12_cr_mid_plain=${{ needs.call.result }}"

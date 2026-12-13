@@ -1,0 +1,13 @@
+name: perm-p07_cw_cr
+on: push
+jobs:
+  call:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/ce_cr.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p07_cw_cr=${{ needs.call.result }}"
