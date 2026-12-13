@@ -1,0 +1,27 @@
+name: dyn2-w
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  gen:
+    runs-on: windows-latest
+    outputs:
+      mat: ${{ steps.s.outputs.mat }}
+    steps:
+      - id: s
+        run: echo 'mat={"include":[{"k":"a","n":1},{"k":"b","n":2}],"exclude":[{"n":2}]}' >> "$GITHUB_OUTPUT"
+  dm:
+    needs: gen
+    runs-on: windows-latest
+    name: dm-${{ matrix.k }}-${{ matrix.n }}
+    strategy:
+      matrix: ${{ fromJSON(needs.gen.outputs.mat) }}
+    steps:
+      - run: echo "DIFF::dm.${{ matrix.k }}=${{ matrix.n }}:${{ strategy.job-total }}:${{ strategy.job-index }}:${{ toJSON(matrix) }}"
+  report:
+    needs: dm
+    if: always()
+    runs-on: windows-latest
+    steps:
+      - run: echo "DIFF::report=${{ needs.dm.result }}"

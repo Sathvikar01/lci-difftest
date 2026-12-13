@@ -1,0 +1,27 @@
+name: dyn3-u
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    outputs:
+      mat: ${{ steps.s.outputs.mat }}
+    steps:
+      - id: s
+        run: echo 'mat={"k":["a","b"],"include":[{"k":"a","n":5},{"k":"z","n":9}],"exclude":[{"k":"b"}]}' >> "$GITHUB_OUTPUT"
+  dm:
+    needs: gen
+    runs-on: ubuntu-latest
+    name: dm-${{ matrix.k }}-${{ matrix.n }}
+    strategy:
+      matrix: ${{ fromJSON(needs.gen.outputs.mat) }}
+    steps:
+      - run: echo "DIFF::dm.${{ matrix.k }}=${{ matrix.n }}:${{ strategy.job-total }}:${{ strategy.job-index }}:${{ toJSON(matrix) }}"
+  report:
+    needs: dm
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::report=${{ needs.dm.result }}"
