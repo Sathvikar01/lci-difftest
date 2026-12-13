@@ -14,8 +14,10 @@ the orchestrator dedupes and files. You write findings.
 - Run `all` with several fixtures at once, in the background (run_in_background), it takes 3-15 min.
 - Local runs check out the branch `fx/<name>` (not a detached HEAD) as an UNPUSHED branch (no upstream, no
   origin/fx/<name>), as before a real `lci push`. The repo default branch is `main` (harness only).
-- WSL has: python3 3.14, uv, gcc, cargo/rustc, Temurin 21, dotnet 8, git. No node/go: lci downloads
-  them for setup-node/setup-go (ADR 0073). Windows has python, go, node, java, dotnet, bun, cargo (msvc,
+- WSL was RESET on 2026-12-10 (fresh Ubuntu-26.04). It now has only: python3 (= python, venv), git, gcc/make
+  (build-essential), unzip, zip, jq, curl, uv (~/.local/bin; lci needs it for setup-python). No cargo, Java, dotnet, pwsh, bun, node, go. lci downloads
+  node/go/python/java for setup-* (ADR 0073). Other tools: install user-local (~/.local, ~/.cargo) only if
+  your area needs them, or apt as root (`wsl -d Ubuntu-26.04 -u root apt-get install -y <pkg>`); note what you added. Windows has python, go, node, java, dotnet, bun, cargo (msvc,
   added to PATH by the harness).
 - lci source: `D:\Coding\lci` (read only; do not switch branches there). ADR index: `docs/DECISIONS.md`.
 
@@ -59,9 +61,10 @@ Final message: the number of fixtures run, matches, and the finding titles. Shor
   (filed as #45) and change later results for everybody.
 
 ## Environment notes (after wave 1)
-- WSL now also has pwsh 7.7, `python` (= python3), bun. Windows has no MSVC linker: Rust Windows legs
+- (Before the 2026-12-10 WSL reset, WSL also had pwsh 7.7 and bun; gone now.) Windows has no MSVC linker: Rust Windows legs
   cannot build (not an lci bug). The Windows `dotnet` has no SDK.
-- lci builds: Windows and WSL `lci` = 5b2d0a9 (main after PR #139 perf/lean, ADR 0124).
+- lci builds (2026-12-13 restart): Windows `lci` = abdb238b, WSL `~/.local/bin/lci` = 6a2dd183 (same tree, current
+  main; ~790 commits after 5b2d0a9, most of them fixes of the issues below). Earlier rounds used 5b2d0a9.
 - PR #139 changed (good places to hunt): Windows downloads run System32 curl.exe (internal/fetch; redirect/header/proxy
   rules in Go); internal/sha256 + internal/osrand replace crypto/* (hashFiles, cache keys, ids); act's model,
   exprparser and schema copied into internal/act (go-git, logrus gone); Git for Windows bash starts WITHOUT its
