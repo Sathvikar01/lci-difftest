@@ -1,0 +1,49 @@
+published sd-javaold 73bd3d6978
+free commit MB before win sd-javaold: 23903
+win sd-javaold done
+free commit MB before linux sd-javaold: 22895
+linux sd-javaold done
+gh sd-javaold 8 jobs
+# sd-javaold
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134585672
+
+## windows (lci exit 0, 2.8s, 3 GitHub jobs)
+
+- `ci.yml/t (windows-latest, j144)` marker `j144_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (windows-latest, j144)` marker `j144_ver`: GitHub='25' lci=''
+- `ci.yml/t (windows-latest, j220cache)` marker `j220cache_outcome`: GitHub='success' lci='failure'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 5 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, j144)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, j144)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v1.4.4', 'success'], ['Run actions/setup-java@v2.2.0', 'skipped'], ['Run actions/setup-java@v2.3.0', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v1.4.4', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v2.2.0', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v2.3.0', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, j144)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, j144)` marker `j144_dist`: GitHub='' lci=None
+- `ci.yml/t (ubuntu-latest, j144)` marker `j144_is25`: GitHub='y' lci=None
+- `ci.yml/t (ubuntu-latest, j144)` marker `j144_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, j144)` marker `j144_ver`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, j220cache)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, j220cache)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v1.4.4', 'skipped'], ['Run actions/setup-java@v2.2.0', 'success'], ['Run actions/setup-java@v2.3.0', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v1.4.4', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v2.2.0', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v2.3.0', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, j220cache)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, j220cache)` marker `j220cache_dist`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, j220cache)` marker `j220cache_is25`: GitHub='y' lci=None
+- `ci.yml/t (ubuntu-latest, j220cache)` marker `j220cache_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, j220cache)` marker `j220cache_ver`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, j230cache)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, j230cache)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v1.4.4', 'skipped'], ['Run actions/setup-java@v2.2.0', 'skipped'], ['Run actions/setup-java@v2.3.0', 'success'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v1.4.4', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v2.2.0', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v2.3.0', 'success', 'failure:continue-on-error'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, j230cache)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, j230cache)` marker `j230cache_dist`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, j230cache)` marker `j230cache_is25`: GitHub='y' lci=None
+- `ci.yml/t (ubuntu-latest, j230cache)` marker `j230cache_ver`: GitHub='25' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+

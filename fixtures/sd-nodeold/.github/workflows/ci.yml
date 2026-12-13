@@ -1,0 +1,131 @@
+name: sd-nodeold
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [n215cache, n240hit, n250hit, n240file, n252file, n252ver, n146ver, n341tv, n350tv, n341pkg, n400none, n401none, n401ext, n402ext]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n215cache
+        if: matrix.case == 'n215cache'
+        continue-on-error: true
+        uses: actions/setup-node@v2.1.5
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - id: n240hit
+        if: matrix.case == 'n240hit'
+        continue-on-error: true
+        uses: actions/setup-node@v2.4.0
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: 'app/package-lock.json'
+      - id: n250hit
+        if: matrix.case == 'n250hit'
+        continue-on-error: true
+        uses: actions/setup-node@v2.5.0
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: 'app/package-lock.json'
+      - id: n240file
+        if: matrix.case == 'n240file'
+        continue-on-error: true
+        uses: actions/setup-node@v2.4.0
+        with:
+          node-version-file: 'vf/.nvmrc'
+      - id: n252file
+        if: matrix.case == 'n252file'
+        continue-on-error: true
+        uses: actions/setup-node@v2.5.2
+        with:
+          node-version-file: 'vf/.nvmrc'
+      - id: n252ver
+        if: matrix.case == 'n252ver'
+        continue-on-error: true
+        uses: actions/setup-node@v2.5.2
+        with:
+          version: '18'
+      - id: n146ver
+        if: matrix.case == 'n146ver'
+        continue-on-error: true
+        uses: actions/setup-node@v1.4.6
+        with:
+          version: '18'
+      - id: n341tv
+        if: matrix.case == 'n341tv'
+        continue-on-error: true
+        uses: actions/setup-node@v3.4.1
+        with:
+          node-version-file: 'vf/tv/.tool-versions'
+      - id: n350tv
+        if: matrix.case == 'n350tv'
+        continue-on-error: true
+        uses: actions/setup-node@v3.5.0
+        with:
+          node-version-file: 'vf/tv/.tool-versions'
+      - id: n341pkg
+        if: matrix.case == 'n341pkg'
+        continue-on-error: true
+        uses: actions/setup-node@v3.4.1
+        with:
+          node-version-file: 'vf/eng/package.json'
+      - id: n400none
+        if: matrix.case == 'n400none'
+        continue-on-error: true
+        uses: actions/setup-node@v4.0.0
+        with:
+          node-version-file: 'vf/none/package.json'
+      - id: n401none
+        if: matrix.case == 'n401none'
+        continue-on-error: true
+        uses: actions/setup-node@v4.0.1
+        with:
+          node-version-file: 'vf/none/package.json'
+      - id: n401ext
+        if: matrix.case == 'n401ext'
+        continue-on-error: true
+        uses: actions/setup-node@v4.0.1
+        with:
+          node-version-file: 'vf/ext/package.json'
+      - id: n402ext
+        if: matrix.case == 'n402ext'
+        continue-on-error: true
+        uses: actions/setup-node@v4.0.2
+        with:
+          node-version-file: 'vf/ext/package.json'
+      - name: report
+        if: always()
+        shell: bash
+        env:
+          C: '${{ matrix.case }}'
+          O: '${{ steps[matrix.case].outcome }}'
+          X_cache_hit: '${{ steps[matrix.case].outputs.cache-hit }}'
+          X_node_version: '${{ steps[matrix.case].outputs.node-version }}'
+          X_python_version: '${{ steps[matrix.case].outputs.python-version }}'
+          X_python_path: '${{ steps[matrix.case].outputs.python-path }}'
+          X_go_version: '${{ steps[matrix.case].outputs.go-version }}'
+        run: |
+          echo "DIFF::${C}_outcome=$O"
+          echo "DIFF::${C}_hit=$X_cache_hit"
+          echo "DIFF::${C}_nv=${X_node_version%%.*}"
+          echo "DIFF::${C}_pv=$(echo "$X_python_version" | cut -d. -f1,2)"
+          echo "DIFF::${C}_pp=${X_python_path:+set}"
+          echo "DIFF::${C}_gv=${X_go_version:+set}"
+          v=$(node --version 2>/dev/null || echo none); a=$(node -p process.arch 2>/dev/null || echo none)
+          case "$v" in v18.*) is18=y;; *) is18=n;; esac
+          echo "DIFF::${C}_is18=$is18"
+          echo "DIFF::${C}_arch=$a"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3

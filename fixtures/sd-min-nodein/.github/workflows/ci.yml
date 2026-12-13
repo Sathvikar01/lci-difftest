@@ -1,0 +1,57 @@
+name: sd-min-nodein
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [cache215, file240]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache215
+        if: matrix.case == 'cache215'
+        continue-on-error: true
+        uses: actions/setup-node@v2.1.5
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - id: file240
+        if: matrix.case == 'file240'
+        continue-on-error: true
+        uses: actions/setup-node@v2.4.0
+        with:
+          node-version-file: 'vf/.nvmrc'
+      - name: report
+        if: always()
+        shell: bash
+        env:
+          C: '${{ matrix.case }}'
+          O: '${{ steps[matrix.case].outcome }}'
+          X_distribution: '${{ steps[matrix.case].outputs.distribution }}'
+          X_version: '${{ steps[matrix.case].outputs.version }}'
+          X_cache_hit: '${{ steps[matrix.case].outputs.cache-hit }}'
+          X_node_version: '${{ steps[matrix.case].outputs.node-version }}'
+          X_python_version: '${{ steps[matrix.case].outputs.python-version }}'
+          X_python_path: '${{ steps[matrix.case].outputs.python-path }}'
+          X_go_version: '${{ steps[matrix.case].outputs.go-version }}'
+        run: |
+          echo "DIFF::${C}_outcome=$O"
+          echo "DIFF::${C}_hit=$X_cache_hit"
+          echo "DIFF::${C}_nv=${X_node_version%%.*}"
+          echo "DIFF::${C}_pv=$(echo "$X_python_version" | cut -d. -f1,2)"
+          echo "DIFF::${C}_pp=${X_python_path:+set}"
+          echo "DIFF::${C}_gv=${X_go_version:+set}"
+          v=$(node --version 2>/dev/null || echo none); a=$(node -p process.arch 2>/dev/null || echo none)
+          case "$v" in v18.*) is18=y;; *) is18=n;; esac
+          echo "DIFF::${C}_is18=$is18"
+          echo "DIFF::${C}_arch=$a"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3

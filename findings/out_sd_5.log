@@ -1,0 +1,28 @@
+published sd-min-pydef c4d6a3cca2
+free commit MB before win sd-min-pydef: 21977
+win sd-min-pydef done
+free commit MB before linux sd-min-pydef: 21879
+linux sd-min-pydef done
+gh sd-min-pydef 8 jobs
+# sd-min-pydef
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135715310
+
+## windows (lci exit 0, 2.1s, 3 GitHub jobs)
+
+- `ci.yml/t (windows-latest, def222)` marker `def222_loc`: GitHub='set' lci=''
+- `ci.yml/t (windows-latest, def222)` marker `def222_pv`: GitHub='3.15' lci=''
+- `ci.yml/t (windows-latest, def310)` marker `def310_loc`: GitHub='set' lci=''
+- `ci.yml/t (windows-latest, def310)` marker `def310_pv`: GitHub='3.15' lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.4s, 5 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, def222)` marker `def222_loc`: GitHub='set' lci=''
+- `ci.yml/t (ubuntu-latest, def222)` marker `def222_pv`: GitHub='3.15' lci=''
+- `ci.yml/t (ubuntu-latest, def310)` marker `def310_loc`: GitHub='set' lci=''
+- `ci.yml/t (ubuntu-latest, def310)` marker `def310_pv`: GitHub='3.15' lci=''
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+

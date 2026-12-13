@@ -1,0 +1,226 @@
+published sd-min-nodever 7f247f639e
+published sd-min-nodefile 9ab5f04cb1
+published sd-min-nodein f2a26f8703
+published sd-min-pyold 0d45f5d6c1
+published sd-min-pytoml 2911d88f01
+published sd-min-goarch 169cae3c71
+published sd-min-javaold 02165360e2
+free commit MB before win sd-min-nodever: 24059
+win sd-min-nodever done
+free commit MB before win sd-min-nodefile: 23900
+win sd-min-nodefile done
+free commit MB before win sd-min-nodein: 23807
+win sd-min-nodein done
+free commit MB before win sd-min-pyold: 23653
+win sd-min-pyold done
+free commit MB before win sd-min-pytoml: 23860
+win sd-min-pytoml done
+free commit MB before win sd-min-goarch: 23910
+win sd-min-goarch done
+free commit MB before win sd-min-javaold: 23953
+win sd-min-javaold done
+free commit MB before linux sd-min-nodever: 22968
+linux sd-min-nodever done
+free commit MB before linux sd-min-nodefile: 22825
+linux sd-min-nodefile done
+free commit MB before linux sd-min-nodein: 23890
+linux sd-min-nodein done
+free commit MB before linux sd-min-pyold: 23962
+linux sd-min-pyold done
+free commit MB before linux sd-min-pytoml: 23990
+linux sd-min-pytoml done
+free commit MB before linux sd-min-goarch: 23945
+linux sd-min-goarch done
+free commit MB before linux sd-min-javaold: 23849
+linux sd-min-javaold done
+gh sd-min-nodever 6 jobs
+gh sd-min-nodefile 8 jobs
+gh sd-min-nodein 6 jobs
+gh sd-min-pyold 12 jobs
+gh sd-min-pytoml 6 jobs
+gh sd-min-goarch 4 jobs
+gh sd-min-javaold 6 jobs
+# sd-min-nodever
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134922335
+
+## windows (lci exit 0, 1.6s, 2 GitHub jobs)
+
+- `ci.yml/t (windows-latest, ver146)` marker `ver146_is18`: GitHub='y' lci='n'
+- `ci.yml/t (windows-latest, ver252)` marker `ver252_is18`: GitHub='y' lci='n'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 4 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, ver146)` marker `ver146_arch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, ver146)` marker `ver146_is18`: GitHub='y' lci='n'
+- `ci.yml/t (ubuntu-latest, ver146)` marker `ver146_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, ver252)` marker `ver252_arch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, ver252)` marker `ver252_is18`: GitHub='y' lci='n'
+- `ci.yml/t (ubuntu-latest, ver252)` marker `ver252_outcome`: GitHub='success' lci='failure'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sd-min-nodefile
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134927871
+
+## windows (lci exit 0, 2.2s, 3 GitHub jobs)
+
+- `ci.yml/t (windows-latest, ext401)` marker `ext401_is18`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, ext401)` marker `ext401_nv`: GitHub='v22' lci='v18'
+- `ci.yml/t (windows-latest, none400)` marker `none400_nv`: GitHub='' lci='v24'
+- `ci.yml/t (windows-latest, none400)` marker `none400_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, pkg341)` marker `pkg341_is18`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, pkg341)` marker `pkg341_nv`: GitHub='' lci='v18'
+- `ci.yml/t (windows-latest, pkg341)` marker `pkg341_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.4s, 5 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, ext401)` marker `ext401_is18`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, ext401)` marker `ext401_nv`: GitHub='v24' lci='v18'
+- `ci.yml/t (ubuntu-latest, none400)` marker `none400_arch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, pkg341)` marker `pkg341_is18`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, pkg341)` marker `pkg341_nv`: GitHub='' lci='v18'
+- `ci.yml/t (ubuntu-latest, pkg341)` marker `pkg341_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sd-min-nodein
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134932825
+
+## windows (lci exit 0, 1.9s, 2 GitHub jobs)
+
+- `ci.yml/t (windows-latest, cache215)` marker `cache215_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (windows-latest, file240)` marker `file240_is18`: GitHub='n' lci='y'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.3s, 4 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, cache215)` marker `cache215_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, file240)` marker `file240_is18`: GitHub='n' lci='y'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sd-min-pyold
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134938359
+
+## windows (lci exit 0, 4.2s, 5 GitHub jobs)
+
+- `ci.yml/t (windows-latest, env310)` marker `env310_pkgcfg`: GitHub='' lci='set'
+- `ci.yml/t (windows-latest, env310)` marker `env310_pp`: GitHub='' lci='set'
+- `ci.yml/t (windows-latest, env310)` marker `env310_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (windows-latest, env400)` marker `env400_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (windows-latest, file310)` marker `file310_is313`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, file310)` marker `file310_pkgcfg`: GitHub='' lci='set'
+- `ci.yml/t (windows-latest, file310)` marker `file310_pp`: GitHub='' lci='set'
+- `ci.yml/t (windows-latest, file310)` marker `file310_pv`: GitHub='3.15' lci='3.13'
+- `ci.yml/t (windows-latest, file310)` marker `file310_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (windows-latest, none400)` marker `none400_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, pre450)` marker `pre450_is313`: GitHub='y' lci='n'
+- `ci.yml/t (windows-latest, pre450)` marker `pre450_loc`: GitHub='set' lci=''
+- `ci.yml/t (windows-latest, pre450)` marker `pre450_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (windows-latest, pre450)` marker `pre450_pkgcfg`: GitHub='set' lci=''
+- `ci.yml/t (windows-latest, pre450)` marker `pre450_pp`: GitHub='set' lci=''
+- `ci.yml/t (windows-latest, pre450)` marker `pre450_pv`: GitHub='3.13' lci=''
+- `ci.yml/t (windows-latest, pre450)` marker `pre450_rootdir`: GitHub='set3' lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 1.8s, 7 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, env310)` marker `env310_pkgcfg`: GitHub='' lci='set'
+- `ci.yml/t (ubuntu-latest, env310)` marker `env310_pp`: GitHub='' lci='set'
+- `ci.yml/t (ubuntu-latest, env310)` marker `env310_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (ubuntu-latest, env400)` marker `env400_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (ubuntu-latest, file310)` marker `file310_is313`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, file310)` marker `file310_pkgcfg`: GitHub='' lci='set'
+- `ci.yml/t (ubuntu-latest, file310)` marker `file310_pp`: GitHub='' lci='set'
+- `ci.yml/t (ubuntu-latest, file310)` marker `file310_pv`: GitHub='3.15' lci='3.13'
+- `ci.yml/t (ubuntu-latest, file310)` marker `file310_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (ubuntu-latest, none400)` marker `none400_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, pre450)` marker `pre450_is313`: GitHub='y' lci='n'
+- `ci.yml/t (ubuntu-latest, pre450)` marker `pre450_loc`: GitHub='set' lci=''
+- `ci.yml/t (ubuntu-latest, pre450)` marker `pre450_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, pre450)` marker `pre450_pkgcfg`: GitHub='set' lci=''
+- `ci.yml/t (ubuntu-latest, pre450)` marker `pre450_pp`: GitHub='set' lci=''
+- `ci.yml/t (ubuntu-latest, pre450)` marker `pre450_pv`: GitHub='3.13' lci=''
+- `ci.yml/t (ubuntu-latest, pre450)` marker `pre450_rootdir`: GitHub='set3' lci=''
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sd-min-pytoml
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134943815
+
+## windows (lci exit 0, 1.2s, 2 GitHub jobs)
+
+- `ci.yml/t (windows-latest, num)` marker `num_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, tbl)` marker `tbl_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.3s, 4 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, num)` marker `num_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, tbl)` marker `tbl_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sd-min-goarch
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134949332
+
+## windows (lci exit 0, 1.8s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "version:actions/setup-go", "kind": "version", "job": "ci.yml/t", "reason": "failure:version-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 3 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, arch320)` marker `arch320_nodearch`: GitHub='x64' lci='none'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "version:actions/setup-go", "kind": "version", "job": "ci.yml/t", "reason": "failure:version-mismatch"}]
+
+# sd-min-javaold
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134954053
+
+## windows (lci exit 0, 1.8s, 2 GitHub jobs)
+
+- `ci.yml/t (windows-latest, cache220)` marker `cache220_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (windows-latest, v144)` marker `v144_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (windows-latest, v144)` marker `v144_ver`: GitHub='25' lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 4 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, cache220)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, cache220)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v1.4.4', 'skipped'], ['Run actions/setup-java@v2.2.0', 'success'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v1.4.4', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v2.2.0', 'success', 'failure:continue-on-error'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, cache220)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, cache220)` marker `cache220_dist`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, cache220)` marker `cache220_is25`: GitHub='y' lci=None
+- `ci.yml/t (ubuntu-latest, cache220)` marker `cache220_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, cache220)` marker `cache220_ver`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, v144)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, v144)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v1.4.4', 'success'], ['Run actions/setup-java@v2.2.0', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v1.4.4', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v2.2.0', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, v144)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, v144)` marker `v144_dist`: GitHub='' lci=None
+- `ci.yml/t (ubuntu-latest, v144)` marker `v144_is25`: GitHub='y' lci=None
+- `ci.yml/t (ubuntu-latest, v144)` marker `v144_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, v144)` marker `v144_ver`: GitHub='25' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+

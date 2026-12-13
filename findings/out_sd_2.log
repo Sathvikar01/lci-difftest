@@ -1,0 +1,35 @@
+published sd-pyenv 63391da00c
+free commit MB before win sd-pyenv: 23868
+win sd-pyenv done
+free commit MB before linux sd-pyenv: 23853
+linux sd-pyenv done
+gh sd-pyenv 18 jobs
+# sd-pyenv
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49134528368
+
+## windows (lci exit 0, 6.9s, 8 GitHub jobs)
+
+- `ci.yml/t (windows-latest, e310)` marker `e310_pkgcfg`: GitHub='' lci='set'
+- `ci.yml/t (windows-latest, e310)` marker `e310_pp`: GitHub='' lci='set'
+- `ci.yml/t (windows-latest, e310)` marker `e310_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (windows-latest, e400)` marker `e400_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (windows-latest, t_caret)` marker `t_caret_is313`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, t_caret)` marker `t_caret_pv`: GitHub='3.15' lci='3.13'
+- `ci.yml/t (windows-latest, t_num)` marker `t_num_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, t_tbl)` marker `t_tbl_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 3.1s, 10 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, e310)` marker `e310_pkgcfg`: GitHub='' lci='set'
+- `ci.yml/t (ubuntu-latest, e310)` marker `e310_pp`: GitHub='' lci='set'
+- `ci.yml/t (ubuntu-latest, e310)` marker `e310_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (ubuntu-latest, e400)` marker `e400_rootdir`: GitHub='' lci='set3'
+- `ci.yml/t (ubuntu-latest, t_caret)` marker `t_caret_pv`: GitHub='3.15' lci='3.14'
+- `ci.yml/t (ubuntu-latest, t_num)` marker `t_num_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, t_tbl)` marker `t_tbl_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
