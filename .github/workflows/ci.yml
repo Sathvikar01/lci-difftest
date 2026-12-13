@@ -1,0 +1,74 @@
+name: sd-min-pyold
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [file310, none400, pre450, env310, env400]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: file310
+        if: matrix.case == 'file310'
+        continue-on-error: true
+        uses: actions/setup-python@v3.1.0
+        with:
+          python-version-file: 'pyver.txt'
+      - id: none400
+        if: matrix.case == 'none400'
+        continue-on-error: true
+        uses: actions/setup-python@v4.0.0
+      - id: pre450
+        if: matrix.case == 'pre450'
+        continue-on-error: true
+        uses: actions/setup-python@v4.5.0
+        with:
+          python-version: '3.13'
+          allow-prereleases: 'maybe'
+      - id: env310
+        if: matrix.case == 'env310'
+        continue-on-error: true
+        uses: actions/setup-python@v3.1.0
+        with:
+          python-version: '3.13'
+      - id: env400
+        if: matrix.case == 'env400'
+        continue-on-error: true
+        uses: actions/setup-python@v4.0.0
+        with:
+          python-version: '3.13'
+      - name: report
+        if: always()
+        shell: bash
+        env:
+          C: '${{ matrix.case }}'
+          O: '${{ steps[matrix.case].outcome }}'
+          X_distribution: '${{ steps[matrix.case].outputs.distribution }}'
+          X_version: '${{ steps[matrix.case].outputs.version }}'
+          X_cache_hit: '${{ steps[matrix.case].outputs.cache-hit }}'
+          X_node_version: '${{ steps[matrix.case].outputs.node-version }}'
+          X_python_version: '${{ steps[matrix.case].outputs.python-version }}'
+          X_python_path: '${{ steps[matrix.case].outputs.python-path }}'
+          X_go_version: '${{ steps[matrix.case].outputs.go-version }}'
+        run: |
+          echo "DIFF::${C}_outcome=$O"
+          echo "DIFF::${C}_hit=$X_cache_hit"
+          echo "DIFF::${C}_nv=${X_node_version%%.*}"
+          echo "DIFF::${C}_pv=$(echo "$X_python_version" | cut -d. -f1,2)"
+          echo "DIFF::${C}_pp=${X_python_path:+set}"
+          echo "DIFF::${C}_gv=${X_go_version:+set}"
+          v=$(python -c "import sys;print('%d.%d'%sys.version_info[:2])" 2>/dev/null || echo none)
+          echo "DIFF::${C}_is313=$([ "$v" = 3.13 ] && echo y || echo n)"
+          echo "DIFF::${C}_pkgcfg=${PKG_CONFIG_PATH:+set}"
+          echo "DIFF::${C}_rootdir=${Python_ROOT_DIR:+set}${Python3_ROOT_DIR:+3}"
+          echo "DIFF::${C}_loc=${pythonLocation:+set}"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3
