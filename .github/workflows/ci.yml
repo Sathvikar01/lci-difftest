@@ -1,0 +1,62 @@
+name: sd-min-nodefile
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [pkg341, none400, ext401]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pkg341
+        if: matrix.case == 'pkg341'
+        continue-on-error: true
+        uses: actions/setup-node@v3.4.1
+        with:
+          node-version-file: 'vf/eng/package.json'
+      - id: none400
+        if: matrix.case == 'none400'
+        continue-on-error: true
+        uses: actions/setup-node@v4.0.0
+        with:
+          node-version-file: 'vf/none/package.json'
+      - id: ext401
+        if: matrix.case == 'ext401'
+        continue-on-error: true
+        uses: actions/setup-node@v4.0.1
+        with:
+          node-version-file: 'vf/ext/package.json'
+      - name: report
+        if: always()
+        shell: bash
+        env:
+          C: '${{ matrix.case }}'
+          O: '${{ steps[matrix.case].outcome }}'
+          X_distribution: '${{ steps[matrix.case].outputs.distribution }}'
+          X_version: '${{ steps[matrix.case].outputs.version }}'
+          X_cache_hit: '${{ steps[matrix.case].outputs.cache-hit }}'
+          X_node_version: '${{ steps[matrix.case].outputs.node-version }}'
+          X_python_version: '${{ steps[matrix.case].outputs.python-version }}'
+          X_python_path: '${{ steps[matrix.case].outputs.python-path }}'
+          X_go_version: '${{ steps[matrix.case].outputs.go-version }}'
+        run: |
+          echo "DIFF::${C}_outcome=$O"
+          echo "DIFF::${C}_hit=$X_cache_hit"
+          echo "DIFF::${C}_nv=${X_node_version%%.*}"
+          echo "DIFF::${C}_pv=$(echo "$X_python_version" | cut -d. -f1,2)"
+          echo "DIFF::${C}_pp=${X_python_path:+set}"
+          echo "DIFF::${C}_gv=${X_go_version:+set}"
+          v=$(node --version 2>/dev/null || echo none); a=$(node -p process.arch 2>/dev/null || echo none)
+          case "$v" in v18.*) is18=y;; *) is18=n;; esac
+          echo "DIFF::${C}_is18=$is18"
+          echo "DIFF::${C}_arch=$a"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3
