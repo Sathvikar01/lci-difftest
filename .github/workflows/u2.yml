@@ -1,0 +1,10 @@
+name: u2
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      X: ${{ -true }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"
