@@ -1,0 +1,10 @@
+name: e19
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env: {}
+    defaults: {}
+    permissions: {}
+    steps:
+      - run: echo ok

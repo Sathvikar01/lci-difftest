@@ -1,0 +1,8 @@
+name: e18
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+        shell: ${{ '' }}

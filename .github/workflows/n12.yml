@@ -1,0 +1,8 @@
+name: n12
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 0o12
+    steps:
+      - run: echo ok

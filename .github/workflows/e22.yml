@@ -1,0 +1,9 @@
+name: e22
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    environment:
+      name: ''
+    steps:
+      - run: echo ok

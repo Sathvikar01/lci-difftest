@@ -1,0 +1,8 @@
+name: n15
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ 5 }}
+    steps:
+      - run: echo ok

@@ -1,0 +1,8 @@
+name: e20
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    permissions: ~
+    steps:
+      - run: echo ok

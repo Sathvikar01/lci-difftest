@@ -1,0 +1,8 @@
+name: n14
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    cancel-timeout-minutes: 0x1p2
+    steps:
+      - run: echo ok

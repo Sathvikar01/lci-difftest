@@ -1,0 +1,8 @@
+name: e03
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    defaults: ~
+    steps:
+      - run: echo ok

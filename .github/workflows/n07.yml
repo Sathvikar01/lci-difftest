@@ -1,0 +1,8 @@
+name: n07
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: '10'
+    steps:
+      - run: echo ok

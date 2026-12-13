@@ -1,0 +1,7 @@
+name: e17
+on: push
+jobs:
+  j:
+    runs-on: ${{ '' }}
+    steps:
+      - run: echo ok

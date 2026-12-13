@@ -1,0 +1,8 @@
+name: e24
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: ${{ }}
+    steps:
+      - run: echo ok
