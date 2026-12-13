@@ -1,0 +1,213 @@
+name: graph-u
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  ok:
+    runs-on: ubuntu-latest
+    outputs:
+      o: ${{ steps.s.outputs.o }}
+    steps:
+      - id: s
+        run: echo "o=1" >> "$GITHUB_OUTPUT"
+  bad:
+    runs-on: ubuntu-latest
+    outputs:
+      b: ${{ steps.s.outputs.b }}
+      never: ${{ steps.n.outputs.n }}
+      st: ${{ job.status }}
+    steps:
+      - id: s
+        run: |
+          echo "b=x" >> "$GITHUB_OUTPUT"
+          exit 3
+      - id: n
+        run: echo "n=1" >> "$GITHUB_OUTPUT"
+  coe:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    outputs:
+      c: ${{ steps.s.outputs.c }}
+    steps:
+      - id: s
+        run: |
+          echo "c=y" >> "$GITHUB_OUTPUT"
+          exit 4
+  skipme:
+    if: false
+    runs-on: ubuntu-latest
+    outputs:
+      k: kv
+    steps:
+      - run: echo never
+  d01:
+    needs: bad
+    if: contains(needs.*.result, 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d01=ran"
+  d02:
+    needs: bad
+    if: ${{ always() && needs.bad.outputs.b == 'x' }}
+    runs-on: ubuntu-latest
+    outputs:
+      r: ${{ steps.s.outputs.r }}
+    steps:
+      - id: s
+        run: |
+          echo "DIFF::d02=ran:${{ needs.bad.result }}:[${{ needs.bad.outputs.never }}]:[${{ needs.bad.outputs.st }}]"
+          echo "r=d02" >> "$GITHUB_OUTPUT"
+  d03:
+    needs: coe
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d03=ran:${{ needs.coe.result }}:${{ needs.coe.outputs.c }}"
+  d04:
+    needs: skipme
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d04=ran:${{ needs.skipme.result }}:[${{ needs.skipme.outputs.k }}]"
+  d05:
+    needs: d01
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d05=ran:${{ needs.d01.result }}"
+  d06:
+    needs: d01
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d06=ran"
+  d07:
+    needs: [ok, skipme]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d07=ran"
+  d08:
+    needs: [ok, d04]
+    if: ${{ !failure() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d08=ran:${{ needs.ok.outputs.o }}"
+  d09:
+    needs: bad
+    if: ${{ cancelled() || failure() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d09=ran"
+  d10:
+    needs: coe
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d10=ran"
+  d11:
+    needs: d02
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d11=ran:${{ needs.d02.result }}:${{ needs.d02.outputs.r }}"
+  d12:
+    needs: bad
+    if: ${{ !success() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d12=ran"
+  d13:
+    needs: bad
+    if: ${{ success() == false }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d13=ran"
+  d14:
+    needs: bad
+    if: ${{ !(success() && true) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d14=ran"
+  d15:
+    needs: bad
+    if: ${{ (success() || failure()) && needs.bad.result == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d15=ran"
+  d16:
+    needs: bad
+    if: ${{ format('{0}', success()) == 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d16=ran"
+  d17:
+    needs: skipme
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d17=ran"
+  d18:
+    needs: d17
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d18=ran:${{ needs.d17.result }}"
+  d19:
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d19=ran"
+  d20:
+    needs: ok
+    if: ${{ github.event_name == 'push' && failure() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d20=ran"
+  d21:
+    needs: d01
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d21=ran:${{ needs.d01.result }}"
+  d22:
+    needs: [ok, coe]
+    if: ${{ success() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d22=ran"
+  d23:
+    needs: bad
+    if: ${{ toJSON(success()) == 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d23=ran"
+  d24:
+    needs: bad
+    if: ${{ success() != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d24=ran"
+  d25:
+    needs: bad
+    if: ${{ !success() && github.ref_name != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d25=ran"
+  d26:
+    needs: bad
+    if: ${{ success() < 1 }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d26=ran"
+  d27:
+    needs: bad
+    if: ${{ startsWith(success(), 'f') }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d27=ran"
+  d28:
+    needs: [d05, d06]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::d28=ran:${{ join(needs.*.result, ',') }}"
