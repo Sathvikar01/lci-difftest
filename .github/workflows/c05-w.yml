@@ -1,0 +1,33 @@
+name: c05-w
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  gen:
+    runs-on: windows-latest
+    outputs:
+      blank: ${{ steps.s.outputs.blank }}
+      sp: ${{ steps.s.outputs.sp }}
+      t: ${{ steps.s.outputs.t }}
+      long: ${{ steps.s.outputs.long }}
+    steps:
+      - id: s
+        run: |
+          echo "blank=" >> "$GITHUB_OUTPUT"
+          echo "sp=   " >> "$GITHUB_OUTPUT"
+          echo "t=true" >> "$GITHUB_OUTPUT"
+          echo "long=$(printf 'b%.0s' $(seq 1 401))" >> "$GITHUB_OUTPUT"
+  c:
+    runs-on: windows-latest
+    concurrency:
+      group: g05-w
+      cancel-in-progress: ${{ 1 }}
+    steps:
+      - run: echo "DIFF::c05=ran"
+  report:
+    needs: c
+    if: always()
+    runs-on: windows-latest
+    steps:
+      - run: echo "DIFF::c05.r=${{ needs.c.result }}"
