@@ -1,0 +1,65 @@
+name: callc-w
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  a:
+    runs-on: windows-latest
+    steps:
+      - run: exit 1
+  k:
+    needs: a
+    if: always()
+    uses: ./.github/workflows/statf.yml
+    with:
+      os: windows-latest
+      v: k
+  kk:
+    needs: a
+    if: always()
+    uses: ./.github/workflows/statf2.yml
+    with:
+      os: windows-latest
+  d:
+    needs: kk
+    if: failure()
+    runs-on: windows-latest
+    steps:
+      - run: echo "DIFF::d=ran:${{ needs.kk.result }}"
+  e:
+    needs: kk
+    runs-on: windows-latest
+    steps:
+      - run: echo "DIFF::e=ran"
+  f:
+    needs: k
+    if: ${{ !success() }}
+    runs-on: windows-latest
+    steps:
+      - run: echo "DIFF::f=ran:${{ needs.k.result }}:${{ needs.k.outputs.o }}"
+  prep:
+    runs-on: windows-latest
+    outputs:
+      list: ${{ steps.s.outputs.list }}
+    steps:
+      - id: s
+        run: echo 'list=["p","q","r"]' >> "$GITHUB_OUTPUT"
+  cm:
+    needs: prep
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        v: ${{ fromJSON(needs.prep.outputs.list) }}
+    uses: ./.github/workflows/statf.yml
+    with:
+      os: windows-latest
+      v: ${{ matrix.v }}
+      idx: ${{ strategy.job-index }}
+  rm:
+    needs: cm
+    if: always()
+    runs-on: windows-latest
+    steps:
+      - run: echo "DIFF::rm=${{ needs.cm.result }}:${{ needs.cm.outputs.o }}"

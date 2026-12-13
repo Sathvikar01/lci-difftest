@@ -1,0 +1,26 @@
+name: statf2
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+jobs:
+  in:
+    uses: ./.github/workflows/statf.yml
+    with:
+      os: ${{ inputs.os }}
+      v: kk
+  t:
+    needs: in
+    if: failure()
+    runs-on: ${{ inputs.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::t=ran:${{ needs.in.result }}"
+  t2:
+    if: failure()
+    runs-on: ${{ inputs.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::t2=ran"
