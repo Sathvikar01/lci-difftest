@@ -1,0 +1,11 @@
+name: wfempty-w
+on: push
+concurrency:
+  group: cip-wfempty-w
+  cancel-in-progress: ${{ github.event_name == 'nope' && 'true' || '' }}
+jobs:
+  j:
+    runs-on: windows-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::wfempty=ran"

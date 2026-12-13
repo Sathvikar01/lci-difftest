@@ -1,0 +1,11 @@
+name: wfnull-w
+on: push
+concurrency:
+  group: cip-wfnull-w
+  cancel-in-progress: ${{ github.event.nope }}
+jobs:
+  j:
+    runs-on: windows-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::wfnull=ran"
