@@ -1,0 +1,13 @@
+name: q04
+on: push
+env:
+  Q: 0xFFFFFFFFFFFFFFFFF
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::q04=${Q-UNSET}"

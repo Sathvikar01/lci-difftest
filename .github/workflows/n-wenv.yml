@@ -1,0 +1,17 @@
+name: n-wenv
+on: push
+env:
+  Z_z0: ~
+  Z_z1: Null
+  Z_z2: NULL
+  Z_z3: null
+  Z_z4: 
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: for k in z0 z1 z2 z3 z4; do n=Z_$k; v=${!n-UNSET}; printf 'DIFF::%s_%s=%s\n' wenv $k "$v"; done

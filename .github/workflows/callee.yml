@@ -1,0 +1,321 @@
+name: callee
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+      v00:
+        type: string
+        required: false
+        default: 0x10
+      v01:
+        type: string
+        required: false
+        default: 1.50
+      v02:
+        type: string
+        required: false
+        default: True
+      v03:
+        type: string
+        required: false
+        default: -0
+      v04:
+        type: string
+        required: false
+        default: 0o10
+      v05:
+        type: string
+        required: false
+        default: 1e3
+      v06:
+        type: string
+        required: false
+        default: .inf
+      v07:
+        type: string
+        required: false
+        default: -.Inf
+      v08:
+        type: string
+        required: false
+        default: .NaN
+      v09:
+        type: string
+        required: false
+        default: 0x1p4
+      v10:
+        type: string
+        required: false
+        default: 1_0
+      v11:
+        type: string
+        required: false
+        default: +1
+      v12:
+        type: string
+        required: false
+        default: 010
+      v13:
+        type: string
+        required: false
+        default: 1.0e+3
+      v14:
+        type: string
+        required: false
+        default: yes
+      v15:
+        type: string
+        required: false
+        default: TRUE
+      v16:
+        type: string
+        required: false
+        default: -0.0
+      v17:
+        type: string
+        required: false
+        default: 1e-7
+      v18:
+        type: string
+        required: false
+        default: 123456789012345678
+      v19:
+        type: string
+        required: false
+        default: 0.1e1
+      v20:
+        type: string
+        required: false
+        default: .5
+      v21:
+        type: string
+        required: false
+        default: 5.
+      v22:
+        type: string
+        required: false
+        default: +.5
+      v23:
+        type: string
+        required: false
+        default: 0o17
+      v24:
+        type: string
+        required: false
+        default: 1E+2
+      v25:
+        type: string
+        required: false
+        default: 00
+      v26:
+        type: string
+        required: false
+        default: 0.0
+      v27:
+        type: string
+        required: false
+        default: +0
+      v28:
+        type: string
+        required: false
+        default: False
+      v29:
+        type: string
+        required: false
+        default: FALSE
+      v30:
+        type: string
+        required: false
+        default: off
+      v31:
+        type: string
+        required: false
+        default: -.5
+      v32:
+        type: string
+        required: false
+        default: +.inf
+      v33:
+        type: string
+        required: false
+        default: .Inf
+      v34:
+        type: string
+        required: false
+        default: .INF
+      v35:
+        type: string
+        required: false
+        default: .NAN
+      v36:
+        type: string
+        required: false
+        default: .nan
+      v37:
+        type: string
+        required: false
+        default: 4294967296
+    outputs:
+      v00:
+        value: ${{ jobs.cj.outputs.v00 }}
+      v01:
+        value: ${{ jobs.cj.outputs.v01 }}
+      v02:
+        value: ${{ jobs.cj.outputs.v02 }}
+      v03:
+        value: ${{ jobs.cj.outputs.v03 }}
+      v04:
+        value: ${{ jobs.cj.outputs.v04 }}
+      v05:
+        value: ${{ jobs.cj.outputs.v05 }}
+      v06:
+        value: ${{ jobs.cj.outputs.v06 }}
+      v07:
+        value: ${{ jobs.cj.outputs.v07 }}
+      v08:
+        value: ${{ jobs.cj.outputs.v08 }}
+      v09:
+        value: ${{ jobs.cj.outputs.v09 }}
+      v10:
+        value: ${{ jobs.cj.outputs.v10 }}
+      v11:
+        value: ${{ jobs.cj.outputs.v11 }}
+      v12:
+        value: ${{ jobs.cj.outputs.v12 }}
+      v13:
+        value: ${{ jobs.cj.outputs.v13 }}
+      v14:
+        value: ${{ jobs.cj.outputs.v14 }}
+      v15:
+        value: ${{ jobs.cj.outputs.v15 }}
+      v16:
+        value: ${{ jobs.cj.outputs.v16 }}
+      v17:
+        value: ${{ jobs.cj.outputs.v17 }}
+      v18:
+        value: ${{ jobs.cj.outputs.v18 }}
+      v19:
+        value: ${{ jobs.cj.outputs.v19 }}
+      v20:
+        value: ${{ jobs.cj.outputs.v20 }}
+      v21:
+        value: ${{ jobs.cj.outputs.v21 }}
+      v22:
+        value: ${{ jobs.cj.outputs.v22 }}
+      v23:
+        value: ${{ jobs.cj.outputs.v23 }}
+      v24:
+        value: ${{ jobs.cj.outputs.v24 }}
+      v25:
+        value: ${{ jobs.cj.outputs.v25 }}
+      v26:
+        value: ${{ jobs.cj.outputs.v26 }}
+      v27:
+        value: ${{ jobs.cj.outputs.v27 }}
+      v28:
+        value: ${{ jobs.cj.outputs.v28 }}
+      v29:
+        value: ${{ jobs.cj.outputs.v29 }}
+      v30:
+        value: ${{ jobs.cj.outputs.v30 }}
+      v31:
+        value: ${{ jobs.cj.outputs.v31 }}
+      v32:
+        value: ${{ jobs.cj.outputs.v32 }}
+      v33:
+        value: ${{ jobs.cj.outputs.v33 }}
+      v34:
+        value: ${{ jobs.cj.outputs.v34 }}
+      v35:
+        value: ${{ jobs.cj.outputs.v35 }}
+      v36:
+        value: ${{ jobs.cj.outputs.v36 }}
+      v37:
+        value: ${{ jobs.cj.outputs.v37 }}
+jobs:
+  cj:
+    runs-on: ${{ inputs.os }}
+    outputs:
+      v00: 0x10
+      v01: 1.50
+      v02: True
+      v03: -0
+      v04: 0o10
+      v05: 1e3
+      v06: .inf
+      v07: -.Inf
+      v08: .NaN
+      v09: 0x1p4
+      v10: 1_0
+      v11: +1
+      v12: 010
+      v13: 1.0e+3
+      v14: yes
+      v15: TRUE
+      v16: -0.0
+      v17: 1e-7
+      v18: 123456789012345678
+      v19: 0.1e1
+      v20: .5
+      v21: 5.
+      v22: +.5
+      v23: 0o17
+      v24: 1E+2
+      v25: 00
+      v26: 0.0
+      v27: +0
+      v28: False
+      v29: FALSE
+      v30: off
+      v31: -.5
+      v32: +.inf
+      v33: .Inf
+      v34: .INF
+      v35: .NAN
+      v36: .nan
+      v37: 4294967296
+    steps:
+      - shell: bash
+        env:
+          C_v00: ${{ inputs.v00 }}
+          C_v01: ${{ inputs.v01 }}
+          C_v02: ${{ inputs.v02 }}
+          C_v03: ${{ inputs.v03 }}
+          C_v04: ${{ inputs.v04 }}
+          C_v05: ${{ inputs.v05 }}
+          C_v06: ${{ inputs.v06 }}
+          C_v07: ${{ inputs.v07 }}
+          C_v08: ${{ inputs.v08 }}
+          C_v09: ${{ inputs.v09 }}
+          C_v10: ${{ inputs.v10 }}
+          C_v11: ${{ inputs.v11 }}
+          C_v12: ${{ inputs.v12 }}
+          C_v13: ${{ inputs.v13 }}
+          C_v14: ${{ inputs.v14 }}
+          C_v15: ${{ inputs.v15 }}
+          C_v16: ${{ inputs.v16 }}
+          C_v17: ${{ inputs.v17 }}
+          C_v18: ${{ inputs.v18 }}
+          C_v19: ${{ inputs.v19 }}
+          C_v20: ${{ inputs.v20 }}
+          C_v21: ${{ inputs.v21 }}
+          C_v22: ${{ inputs.v22 }}
+          C_v23: ${{ inputs.v23 }}
+          C_v24: ${{ inputs.v24 }}
+          C_v25: ${{ inputs.v25 }}
+          C_v26: ${{ inputs.v26 }}
+          C_v27: ${{ inputs.v27 }}
+          C_v28: ${{ inputs.v28 }}
+          C_v29: ${{ inputs.v29 }}
+          C_v30: ${{ inputs.v30 }}
+          C_v31: ${{ inputs.v31 }}
+          C_v32: ${{ inputs.v32 }}
+          C_v33: ${{ inputs.v33 }}
+          C_v34: ${{ inputs.v34 }}
+          C_v35: ${{ inputs.v35 }}
+          C_v36: ${{ inputs.v36 }}
+          C_v37: ${{ inputs.v37 }}
+        run: |
+          for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=C_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' cdef "$k" "$v"; done

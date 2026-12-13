@@ -1,0 +1,23 @@
+name: n-mx
+on: push
+jobs:
+  j:
+    name: j-${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        z0: [~]
+        z1: [Null]
+        z2: [NULL]
+        z3: [null]
+        z4: []
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          Z_z0: ${{ toJSON(matrix.z0) }}
+          Z_z1: ${{ toJSON(matrix.z1) }}
+          Z_z2: ${{ toJSON(matrix.z2) }}
+          Z_z3: ${{ toJSON(matrix.z3) }}
+          Z_z4: ${{ toJSON(matrix.z4) }}
+        run: for k in z0 z1 z2 z3 z4; do n=Z_$k; v=${!n-UNSET}; printf 'DIFF::%s_%s=%s\n' mx $k "$v"; done
