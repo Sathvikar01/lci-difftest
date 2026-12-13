@@ -1,0 +1,88 @@
+name: mout-w
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  m:
+    runs-on: windows-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        x: [1, 2, 3]
+    outputs:
+      o1: ${{ steps.s.outputs.o1 }}
+      o2: ${{ steps.s.outputs.o2 }}
+      o3: ${{ steps.s.outputs.o3 }}
+      last: ${{ steps.s.outputs.last }}
+      e: ${{ steps.s.outputs.e }}
+      mx: ${{ matrix.x }}
+      lit: lit-${{ matrix.x }}
+    steps:
+      - id: s
+        run: |
+          echo "o${{ matrix.x }}=v${{ matrix.x }}" >> "$GITHUB_OUTPUT"
+          echo "last=${{ matrix.x }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ matrix.x }}" = 1 ]; then echo "e=first" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ matrix.x }}" = 3 ]; then echo "e=" >> "$GITHUB_OUTPUT"; fi
+  mf:
+    runs-on: windows-latest
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        x: [1, 2, 3]
+    outputs:
+      v: ${{ steps.s.outputs.v }}
+      w: ${{ steps.t.outputs.w }}
+    steps:
+      - id: s
+        run: |
+          echo "v=${{ matrix.x }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ matrix.x }}" = 3 ]; then exit 1; fi
+      - id: t
+        run: echo "w=${{ matrix.x }}" >> "$GITHUB_OUTPUT"
+  ff:
+    runs-on: windows-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        x: [1, 2, 3, 4]
+    continue-on-error: ${{ matrix.x == 2 }}
+    outputs:
+      v: ${{ steps.s.outputs.v }}
+    steps:
+      - id: s
+        run: |
+          echo "v=${{ matrix.x }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ matrix.x }}" = 2 ] || [ "${{ matrix.x }}" = 3 ]; then exit 1; fi
+  dyn:
+    runs-on: windows-latest
+    outputs:
+      mat: ${{ steps.s.outputs.mat }}
+    steps:
+      - id: s
+        run: echo 'mat={"include":[{"k":"a","n":1},{"k":"b","n":2},{"k":"c","n":3}],"exclude":[{"n":2}]}' >> "$GITHUB_OUTPUT"
+  dm:
+    needs: dyn
+    runs-on: windows-latest
+    name: dm-${{ matrix.k }}-${{ matrix.n }}
+    strategy:
+      matrix: ${{ fromJSON(needs.dyn.outputs.mat) }}
+    steps:
+      - run: echo "DIFF::dm.${{ matrix.k }}=${{ matrix.n }}:${{ strategy.job-total }}:${{ strategy.job-index }}"
+  report:
+    needs: [m, mf, ff, dm]
+    if: always()
+    runs-on: windows-latest
+    steps:
+      - run: |
+          echo "DIFF::m=${{ needs.m.result }}:${{ needs.m.outputs.o1 }}:${{ needs.m.outputs.o2 }}:${{ needs.m.outputs.o3 }}:${{ needs.m.outputs.last }}:[${{ needs.m.outputs.e }}]:${{ needs.m.outputs.mx }}:${{ needs.m.outputs.lit }}"
+          echo "DIFF::mf=${{ needs.mf.result }}:${{ needs.mf.outputs.v }}:${{ needs.mf.outputs.w }}"
+          echo "DIFF::ff=${{ needs.ff.result }}:${{ needs.ff.outputs.v }}"
+          echo "DIFF::dm=${{ needs.dm.result }}"
+  after_ff:
+    needs: ff
+    runs-on: windows-latest
+    steps:
+      - run: echo "DIFF::after_ff=ran"
