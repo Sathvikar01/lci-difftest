@@ -1,0 +1,10 @@
+name: ev2-paths_q
+on:
+  push:
+    branches: ['fx/**']
+    paths: ['a\q']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::paths_q=ran"

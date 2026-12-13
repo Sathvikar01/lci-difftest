@@ -1,0 +1,9 @@
+name: ev2-esc_G
+on:
+  push:
+    branches: ['\Gfx/se-ev2']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::esc_G=ran"

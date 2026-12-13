@@ -1,0 +1,9 @@
+name: ev2-esc_x32
+on:
+  push:
+    branches: ['fx/se-ev\x32']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::esc_x32=ran"

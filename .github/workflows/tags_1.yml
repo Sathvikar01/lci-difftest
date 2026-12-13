@@ -1,0 +1,10 @@
+name: ev2-tags_1
+on:
+  push:
+    branches: ['fx/**']
+    tags: ['v\1']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::tags_1=ran"

@@ -1,0 +1,9 @@
+name: ev2-ign_u
+on:
+  push:
+    branches-ignore: ['fx/se-ev\u0032']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ign_u=ran"
