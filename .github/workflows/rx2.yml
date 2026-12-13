@@ -1,0 +1,30 @@
+name: sb-rx2
+on: push
+jobs:
+  p:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o_pre: ${{ steps.s.outputs.o_pre }}
+      o_long: ${{ steps.s.outputs.o_long }}
+      o_emptyq: ${{ steps.s.outputs.o_emptyq }}
+      o_jwt: ${{ steps.s.outputs.o_jwt }}
+      o_xbearer: ${{ steps.s.outputs.o_xbearer }}
+      o_tab: ${{ steps.s.outputs.o_tab }}
+      o_dot: ${{ steps.s.outputs.o_dot }}
+      o_plain: ${{ steps.s.outputs.o_plain }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: s
+        shell: bash
+        run: python cases2.py
+  r:
+    needs: p
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          ALL: ${{ toJSON(needs.p.outputs) }}
+        run: |
+          printf '%s' "$ALL" | python -c "import json,sys; d=json.load(sys.stdin); [print('DIFF::r_'+k+'='+str(len(v))) for k,v in sorted(d.items())]"
