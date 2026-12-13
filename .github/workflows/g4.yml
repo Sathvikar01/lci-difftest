@@ -1,0 +1,7 @@
+name: g4
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/g4-callee.yml
+    secrets:
+      <<: x

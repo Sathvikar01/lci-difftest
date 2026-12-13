@@ -1,0 +1,17 @@
+name: g3
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      <<:
+        type: string
+        default: d
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::in=${{ inputs['<<'] }}"
