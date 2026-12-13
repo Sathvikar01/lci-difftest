@@ -1,0 +1,9 @@
+name: x48
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+        env:
+          X: ${{ 1e1000000 }}

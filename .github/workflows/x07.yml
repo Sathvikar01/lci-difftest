@@ -1,0 +1,8 @@
+name: x07
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: ${{ 1e309 }}
+    steps:
+      - run: echo ok
