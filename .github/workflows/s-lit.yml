@@ -1,0 +1,116 @@
+name: s-lit
+on: push
+jobs:
+  s:
+    name: s-${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        lit000: ["${{ toJSON(1e21) }}"]
+        lit001: ["${{ toJSON(1e15) }}"]
+        lit002: ["${{ toJSON(1e16) }}"]
+        lit003: ["${{ toJSON(123456789012345678) }}"]
+        lit004: ["${{ toJSON(0.1) }}"]
+        lit005: ["${{ toJSON(1e-7) }}"]
+        lit006: ["${{ toJSON(-0) }}"]
+        lit007: ["${{ toJSON(-0.0) }}"]
+        lit008: ["${{ toJSON(0x10) }}"]
+        lit009: ["${{ toJSON(0xff) }}"]
+        lit010: ["${{ toJSON(0x7FFFFFFF) }}"]
+        lit011: ["${{ toJSON(0x80000000) }}"]
+        lit012: ["${{ toJSON(0xFFFFFFFF) }}"]
+        lit013: ["${{ toJSON(0o17) }}"]
+        lit014: ["${{ toJSON(1.5e3) }}"]
+        lit015: ["${{ toJSON(1E2) }}"]
+        lit016: ["${{ toJSON(-1e-7) }}"]
+        lit017: ["${{ toJSON(0.000001) }}"]
+        lit018: ["${{ toJSON(1.0) }}"]
+        lit019: ["${{ toJSON(2147483648) }}"]
+        lit020: ["${{ toJSON(-2147483649) }}"]
+        lit021: ["${{ toJSON(4294967296) }}"]
+        lit022: ["${{ toJSON(1e308) }}"]
+        lit023: ["${{ toJSON(1.7976931348623157e308) }}"]
+        lit024: ["${{ toJSON(5e-324) }}"]
+        lit025: ["${{ toJSON(true) }}"]
+        lit026: ["${{ toJSON(null) }}"]
+        lit027: ["${{ toJSON('a''b') }}"]
+        lit028: ["${{ toJSON('') }}"]
+        lit029: ["${{ toJSON(-1) }}"]
+        lit033: ["${{ toJSON(0x10 == 16) }}"]
+        lit034: ["${{ toJSON(-0 == 0) }}"]
+        lit036: ["${{ toJSON(toJSON(-0)) }}"]
+        lit037: ["${{ toJSON(toJSON(-0.0)) }}"]
+        lit038: ["${{ toJSON(toJSON(0x80000000)) }}"]
+        lit039: ["${{ toJSON(toJSON(0xFFFFFFFF)) }}"]
+        lit040: ["${{ toJSON(toJSON(1e21)) }}"]
+        lit041: ["${{ toJSON(toJSON(1e-7)) }}"]
+        lit042: ["${{ toJSON(toJSON(123456789012345678)) }}"]
+        lit043: ["${{ toJSON(toJSON(0.1)) }}"]
+        lit044: ["${{ toJSON(toJSON(1.0)) }}"]
+        lit045: ["${{ toJSON(toJSON(2147483648)) }}"]
+        lit046: ["${{ toJSON(format('{0}', 0xFFFFFFFF)) }}"]
+        lit047: ["${{ toJSON(format('{0}', -0)) }}"]
+        lit048: ["${{ toJSON(format('{0}', 1e-7)) }}"]
+        lit049: ["${{ toJSON(format('{0}', 1e21)) }}"]
+        lit050: ["${{ toJSON(format('{0}', 0.30000000000000004)) }}"]
+        lit051: ["${{ toJSON(format('{0}', 1.23456789012345678)) }}"]
+        lit052: ["${{ toJSON(format('{0}', 100000000000000000000)) }}"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          S_lit000: ${{ matrix.lit000 }}
+          S_lit001: ${{ matrix.lit001 }}
+          S_lit002: ${{ matrix.lit002 }}
+          S_lit003: ${{ matrix.lit003 }}
+          S_lit004: ${{ matrix.lit004 }}
+          S_lit005: ${{ matrix.lit005 }}
+          S_lit006: ${{ matrix.lit006 }}
+          S_lit007: ${{ matrix.lit007 }}
+          S_lit008: ${{ matrix.lit008 }}
+          S_lit009: ${{ matrix.lit009 }}
+          S_lit010: ${{ matrix.lit010 }}
+          S_lit011: ${{ matrix.lit011 }}
+          S_lit012: ${{ matrix.lit012 }}
+          S_lit013: ${{ matrix.lit013 }}
+          S_lit014: ${{ matrix.lit014 }}
+          S_lit015: ${{ matrix.lit015 }}
+          S_lit016: ${{ matrix.lit016 }}
+          S_lit017: ${{ matrix.lit017 }}
+          S_lit018: ${{ matrix.lit018 }}
+          S_lit019: ${{ matrix.lit019 }}
+          S_lit020: ${{ matrix.lit020 }}
+          S_lit021: ${{ matrix.lit021 }}
+          S_lit022: ${{ matrix.lit022 }}
+          S_lit023: ${{ matrix.lit023 }}
+          S_lit024: ${{ matrix.lit024 }}
+          S_lit025: ${{ matrix.lit025 }}
+          S_lit026: ${{ matrix.lit026 }}
+          S_lit027: ${{ matrix.lit027 }}
+          S_lit028: ${{ matrix.lit028 }}
+          S_lit029: ${{ matrix.lit029 }}
+          S_lit033: ${{ matrix.lit033 }}
+          S_lit034: ${{ matrix.lit034 }}
+          S_lit036: ${{ matrix.lit036 }}
+          S_lit037: ${{ matrix.lit037 }}
+          S_lit038: ${{ matrix.lit038 }}
+          S_lit039: ${{ matrix.lit039 }}
+          S_lit040: ${{ matrix.lit040 }}
+          S_lit041: ${{ matrix.lit041 }}
+          S_lit042: ${{ matrix.lit042 }}
+          S_lit043: ${{ matrix.lit043 }}
+          S_lit044: ${{ matrix.lit044 }}
+          S_lit045: ${{ matrix.lit045 }}
+          S_lit046: ${{ matrix.lit046 }}
+          S_lit047: ${{ matrix.lit047 }}
+          S_lit048: ${{ matrix.lit048 }}
+          S_lit049: ${{ matrix.lit049 }}
+          S_lit050: ${{ matrix.lit050 }}
+          S_lit051: ${{ matrix.lit051 }}
+          S_lit052: ${{ matrix.lit052 }}
+        run: |
+          for k in lit000 lit001 lit002 lit003 lit004 lit005 lit006 lit007 lit008 lit009 lit010 lit011 lit012 lit013 lit014 lit015 lit016 lit017 lit018 lit019 lit020 lit021 lit022 lit023 lit024 lit025 lit026 lit027 lit028 lit029 lit033 lit034 lit036 lit037 lit038 lit039 lit040 lit041 lit042 lit043 lit044 lit045 lit046 lit047 lit048 lit049 lit050 lit051 lit052; do
+            n=S_$k; v=${!n}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}
+            printf 'DIFF::s_%s=%s\n' "$k" "$v"
+          done

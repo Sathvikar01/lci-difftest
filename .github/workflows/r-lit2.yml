@@ -1,0 +1,100 @@
+name: r-lit2
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: lit2000
+        id: lit2000
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2000
+          V: "${{ .5 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit2001
+        id: lit2001
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2001
+          V: "${{ 5. }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit2002
+        id: lit2002
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2002
+          V: "${{ 1e+3 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit2003
+        id: lit2003
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2003
+          V: "${{ 007 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit2004
+        id: lit2004
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2004
+          V: "${{ +1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit2010
+        id: lit2010
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2010
+          V: "${{ Infinity }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit2011
+        id: lit2011
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2011
+          V: "${{ -Infinity }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit2012
+        id: lit2012
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2012
+          V: "${{ NaN }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit2013
+        id: lit2013
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2013
+          V: "${{ toJSON(Infinity) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit2014
+        id: lit2014
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit2014
+          V: "${{ toJSON(NaN) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

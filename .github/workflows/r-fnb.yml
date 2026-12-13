@@ -1,0 +1,613 @@
+name: r-fnb
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: fnb000
+        id: fnb000
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb000
+          V: "${{ toJSON(true) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb001
+        id: fnb001
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb001
+          V: "${{ toJSON('') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb002
+        id: fnb002
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb002
+          V: "${{ toJSON('\"\\\\') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb003
+        id: fnb003
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb003
+          V: "${{ toJSON(fromJSON('{\"b\":1,\"a\":[]}')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb004
+        id: fnb004
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb004
+          V: "${{ toJSON(fromJSON('[{}]')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb005
+        id: fnb005
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb005
+          V: "${{ contains('abc', 'B') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb006
+        id: fnb006
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb006
+          V: "${{ contains(fromJSON('[1]'), '1') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb007
+        id: fnb007
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb007
+          V: "${{ contains(fromJSON('[1]'), '01') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb008
+        id: fnb008
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb008
+          V: "${{ contains(fromJSON('[\"1\"]'), 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb009
+        id: fnb009
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb009
+          V: "${{ contains(fromJSON('[null]'), '') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb010
+        id: fnb010
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb010
+          V: "${{ contains(fromJSON('[true]'), 'true') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb011
+        id: fnb011
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb011
+          V: "${{ contains(123, 2) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb012
+        id: fnb012
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb012
+          V: "${{ contains(true, 'ru') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb013
+        id: fnb013
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb013
+          V: "${{ contains(null, '') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb014
+        id: fnb014
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb014
+          V: "${{ contains(fromJSON('{\"a\":1}'), 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb015
+        id: fnb015
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb015
+          V: "${{ contains('', '') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb016
+        id: fnb016
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb016
+          V: "${{ contains(1e21, 'E') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb017
+        id: fnb017
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb017
+          V: "${{ contains(fromJSON('[1.0]'), 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb018
+        id: fnb018
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb018
+          V: "${{ contains(fromJSON('[[1]]'), fromJSON('[1]')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb019
+        id: fnb019
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb019
+          V: "${{ contains(fromJSON('[\"A\"]'), 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb020
+        id: fnb020
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb020
+          V: "${{ contains(fromJSON('[\" 1 \"]'), 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb021
+        id: fnb021
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb021
+          V: "${{ contains(fromJSON('[\"0x1\"]'), 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb022
+        id: fnb022
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb022
+          V: "${{ contains(-0, '-') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb023
+        id: fnb023
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb023
+          V: "${{ contains(fromJSON('[1]'), true) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb024
+        id: fnb024
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb024
+          V: "${{ contains(fromJSON('[0]'), '') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb025
+        id: fnb025
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb025
+          V: "${{ contains(fromJSON('[0]'), null) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb026
+        id: fnb026
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb026
+          V: "${{ startsWith('Abc', 'a') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb027
+        id: fnb027
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb027
+          V: "${{ startsWith(10, 1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb028
+        id: fnb028
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb028
+          V: "${{ endsWith(1.5, 5) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb029
+        id: fnb029
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb029
+          V: "${{ startsWith(null, '') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb030
+        id: fnb030
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb030
+          V: "${{ endsWith('a', null) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb031
+        id: fnb031
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb031
+          V: "${{ startsWith(true, 'T') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb032
+        id: fnb032
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb032
+          V: "${{ startsWith('abc', '') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb033
+        id: fnb033
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb033
+          V: "${{ endsWith(fromJSON('[1]'), '') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb034
+        id: fnb034
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb034
+          V: "${{ startsWith('ß', 'ss') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb035
+        id: fnb035
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb035
+          V: "${{ startsWith('İ', 'i') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb036
+        id: fnb036
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb036
+          V: "${{ endsWith(1e21, '21') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb037
+        id: fnb037
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb037
+          V: "${{ startsWith(-0, '-') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb038
+        id: fnb038
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb038
+          V: "${{ endsWith(0.1, '1') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb039
+        id: fnb039
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb039
+          V: "${{ startsWith(fromJSON('{}'), 'O') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb040
+        id: fnb040
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb040
+          V: "${{ join(fromJSON('[1,true,null,\"a\"]'), '-') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb041
+        id: fnb041
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb041
+          V: "${{ join('abc', '-') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb042
+        id: fnb042
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb042
+          V: "${{ join(fromJSON('[]'), '-') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb043
+        id: fnb043
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb043
+          V: "${{ join(fromJSON('[1,2]')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb044
+        id: fnb044
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb044
+          V: "${{ join(fromJSON('[[1],{}]'), ',') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb045
+        id: fnb045
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb045
+          V: "${{ join(fromJSON('[1.50,1e21]'), ',') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb046
+        id: fnb046
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb046
+          V: "${{ join(fromJSON('[1]'), 2) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb047
+        id: fnb047
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb047
+          V: "${{ join(null, ',') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb048
+        id: fnb048
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb048
+          V: "${{ join(fromJSON('{\"a\":1}'), ',') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb049
+        id: fnb049
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb049
+          V: "${{ join(1, ',') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb050
+        id: fnb050
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb050
+          V: "${{ join(fromJSON('[1,2]'), null) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb051
+        id: fnb051
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb051
+          V: "${{ join(fromJSON('[1,2]'), fromJSON('[0]')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb052
+        id: fnb052
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb052
+          V: "${{ join(true) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb053
+        id: fnb053
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb053
+          V: "${{ case(true, 'a', 'b') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb054
+        id: fnb054
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb054
+          V: "${{ case(false, 'a', 'b') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb055
+        id: fnb055
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb055
+          V: "${{ case(1, 'a', 'b') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb056
+        id: fnb056
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb056
+          V: "${{ case('true', 'a', 'b') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb057
+        id: fnb057
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb057
+          V: "${{ case(null, 'a', 'b') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb058
+        id: fnb058
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb058
+          V: "${{ case(false, 'a', true, 'b', 'c') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb059
+        id: fnb059
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb059
+          V: "${{ toJSON(case(true, fromJSON('[1]'), 'b')) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb060
+        id: fnb060
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb060
+          V: "${{ case(0, 'a', 'b') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb061
+        id: fnb061
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb061
+          V: "${{ case(1 == 1, 'a', 'b') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb062
+        id: fnb062
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb062
+          V: "${{ case(false, 'a', false, 'b', null) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb063
+        id: fnb063
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb063
+          V: "${{ toJSON(case(false, 1, 2)) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb064
+        id: fnb064
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb064
+          V: "${{ case(fromJSON('true'), 'a', 'b') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb065
+        id: fnb065
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb065
+          V: "${{ hashFiles('nomatch') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: fnb066
+        id: fnb066
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: fnb066
+          V: "${{ hashFiles('**/nomatch', 'nomatch2') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

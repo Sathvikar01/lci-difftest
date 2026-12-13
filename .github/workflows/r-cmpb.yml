@@ -1,0 +1,424 @@
+name: r-cmpb
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: cmpb000
+        id: cmpb000
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb000
+          V: "${{ '00010' == 10 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb001
+        id: cmpb001
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb001
+          V: "${{ '0x' == 0 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb002
+        id: cmpb002
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb002
+          V: "${{ '-' == 0 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb003
+        id: cmpb003
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb003
+          V: "${{ '.' == 0 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb004
+        id: cmpb004
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb004
+          V: "${{ 'e1' == 0 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb005
+        id: cmpb005
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb005
+          V: "${{ ' 16' == 16 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb006
+        id: cmpb006
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb006
+          V: "${{ '16\u000a' == 16 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb007
+        id: cmpb007
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb007
+          V: "${{ '​16' == 16 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb008
+        id: cmpb008
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb008
+          V: "${{ 1 == '1 ' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb009
+        id: cmpb009
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb009
+          V: "${{ 'a' == 'A' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb010
+        id: cmpb010
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb010
+          V: "${{ 'ß' == 'SS' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb011
+        id: cmpb011
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb011
+          V: "${{ 'ı' == 'I' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb012
+        id: cmpb012
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb012
+          V: "${{ 'K' == 'k' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb013
+        id: cmpb013
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb013
+          V: "${{ null < 1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb014
+        id: cmpb014
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb014
+          V: "${{ null > -1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb015
+        id: cmpb015
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb015
+          V: "${{ true > false }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb016
+        id: cmpb016
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb016
+          V: "${{ 'b' > 1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb017
+        id: cmpb017
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb017
+          V: "${{ 'b' < 1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb018
+        id: cmpb018
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb018
+          V: "${{ 'NaN' == 'NaN' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb019
+        id: cmpb019
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb019
+          V: "${{ fromJSON('[1]') != fromJSON('[1]') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb020
+        id: cmpb020
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb020
+          V: "${{ 1 < 2 < 3 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb021
+        id: cmpb021
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb021
+          V: "${{ 3 > 2 > 1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb022
+        id: cmpb022
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb022
+          V: "${{ 1 == 1 == 1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb023
+        id: cmpb023
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb023
+          V: "${{ (1 == 1) == true }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb024
+        id: cmpb024
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb024
+          V: "${{ !1 == 0 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb025
+        id: cmpb025
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb025
+          V: "${{ !!'0' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb026
+        id: cmpb026
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb026
+          V: "${{ 0x10 == '16' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb027
+        id: cmpb027
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb027
+          V: "${{ 1e21 == '1e21' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb028
+        id: cmpb028
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb028
+          V: "${{ 1e21 == '1E+21' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb029
+        id: cmpb029
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb029
+          V: "${{ -0 == '-0' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb030
+        id: cmpb030
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb030
+          V: "${{ true == 'true' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb031
+        id: cmpb031
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb031
+          V: "${{ false == '' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb032
+        id: cmpb032
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb032
+          V: "${{ false == '0' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb033
+        id: cmpb033
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb033
+          V: "${{ false == ' ' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb034
+        id: cmpb034
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb034
+          V: "${{ null == 'null' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb035
+        id: cmpb035
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb035
+          V: "${{ 2147483648 == '2147483648' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb036
+        id: cmpb036
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb036
+          V: "${{ 4294967295 == 0xFFFFFFFF }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb037
+        id: cmpb037
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb037
+          V: "${{ 0xFFFFFFFF == -1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb038
+        id: cmpb038
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb038
+          V: "${{ 'abc' >= 'ABC' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb039
+        id: cmpb039
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb039
+          V: "${{ 'abc' <= 'ABC' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb040
+        id: cmpb040
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb040
+          V: "${{ 1 > null }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb041
+        id: cmpb041
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb041
+          V: "${{ '' < 'a' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb042
+        id: cmpb042
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb042
+          V: "${{ fromJSON('null') == null }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb043
+        id: cmpb043
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb043
+          V: "${{ github.event_name == 'PUSH' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb044
+        id: cmpb044
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb044
+          V: "${{ github['EVENT_NAME'] == 'push' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: cmpb045
+        id: cmpb045
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: cmpb045
+          V: "${{ github.EVENT_NAME }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

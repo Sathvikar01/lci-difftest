@@ -1,0 +1,110 @@
+name: s-cmpb
+on: push
+jobs:
+  s:
+    name: s-${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        cmpb000: ["${{ toJSON('00010' == 10) }}"]
+        cmpb001: ["${{ toJSON('0x' == 0) }}"]
+        cmpb002: ["${{ toJSON('-' == 0) }}"]
+        cmpb003: ["${{ toJSON('.' == 0) }}"]
+        cmpb004: ["${{ toJSON('e1' == 0) }}"]
+        cmpb005: ["${{ toJSON(' 16' == 16) }}"]
+        cmpb006: ["${{ toJSON('16\u000a' == 16) }}"]
+        cmpb007: ["${{ toJSON('​16' == 16) }}"]
+        cmpb008: ["${{ toJSON(1 == '1 ') }}"]
+        cmpb009: ["${{ toJSON('a' == 'A') }}"]
+        cmpb010: ["${{ toJSON('ß' == 'SS') }}"]
+        cmpb011: ["${{ toJSON('ı' == 'I') }}"]
+        cmpb012: ["${{ toJSON('K' == 'k') }}"]
+        cmpb013: ["${{ toJSON(null < 1) }}"]
+        cmpb014: ["${{ toJSON(null > -1) }}"]
+        cmpb015: ["${{ toJSON(true > false) }}"]
+        cmpb016: ["${{ toJSON('b' > 1) }}"]
+        cmpb017: ["${{ toJSON('b' < 1) }}"]
+        cmpb018: ["${{ toJSON('NaN' == 'NaN') }}"]
+        cmpb019: ["${{ toJSON(fromJSON('[1]') != fromJSON('[1]')) }}"]
+        cmpb020: ["${{ toJSON(1 < 2 < 3) }}"]
+        cmpb021: ["${{ toJSON(3 > 2 > 1) }}"]
+        cmpb022: ["${{ toJSON(1 == 1 == 1) }}"]
+        cmpb023: ["${{ toJSON((1 == 1) == true) }}"]
+        cmpb024: ["${{ toJSON(!1 == 0) }}"]
+        cmpb025: ["${{ toJSON(!!'0') }}"]
+        cmpb026: ["${{ toJSON(0x10 == '16') }}"]
+        cmpb027: ["${{ toJSON(1e21 == '1e21') }}"]
+        cmpb028: ["${{ toJSON(1e21 == '1E+21') }}"]
+        cmpb029: ["${{ toJSON(-0 == '-0') }}"]
+        cmpb030: ["${{ toJSON(true == 'true') }}"]
+        cmpb031: ["${{ toJSON(false == '') }}"]
+        cmpb032: ["${{ toJSON(false == '0') }}"]
+        cmpb033: ["${{ toJSON(false == ' ') }}"]
+        cmpb034: ["${{ toJSON(null == 'null') }}"]
+        cmpb035: ["${{ toJSON(2147483648 == '2147483648') }}"]
+        cmpb036: ["${{ toJSON(4294967295 == 0xFFFFFFFF) }}"]
+        cmpb037: ["${{ toJSON(0xFFFFFFFF == -1) }}"]
+        cmpb038: ["${{ toJSON('abc' >= 'ABC') }}"]
+        cmpb039: ["${{ toJSON('abc' <= 'ABC') }}"]
+        cmpb040: ["${{ toJSON(1 > null) }}"]
+        cmpb041: ["${{ toJSON('' < 'a') }}"]
+        cmpb042: ["${{ toJSON(fromJSON('null') == null) }}"]
+        cmpb043: ["${{ toJSON(github.event_name == 'PUSH') }}"]
+        cmpb044: ["${{ toJSON(github['EVENT_NAME'] == 'push') }}"]
+        cmpb045: ["${{ toJSON(github.EVENT_NAME) }}"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          S_cmpb000: ${{ matrix.cmpb000 }}
+          S_cmpb001: ${{ matrix.cmpb001 }}
+          S_cmpb002: ${{ matrix.cmpb002 }}
+          S_cmpb003: ${{ matrix.cmpb003 }}
+          S_cmpb004: ${{ matrix.cmpb004 }}
+          S_cmpb005: ${{ matrix.cmpb005 }}
+          S_cmpb006: ${{ matrix.cmpb006 }}
+          S_cmpb007: ${{ matrix.cmpb007 }}
+          S_cmpb008: ${{ matrix.cmpb008 }}
+          S_cmpb009: ${{ matrix.cmpb009 }}
+          S_cmpb010: ${{ matrix.cmpb010 }}
+          S_cmpb011: ${{ matrix.cmpb011 }}
+          S_cmpb012: ${{ matrix.cmpb012 }}
+          S_cmpb013: ${{ matrix.cmpb013 }}
+          S_cmpb014: ${{ matrix.cmpb014 }}
+          S_cmpb015: ${{ matrix.cmpb015 }}
+          S_cmpb016: ${{ matrix.cmpb016 }}
+          S_cmpb017: ${{ matrix.cmpb017 }}
+          S_cmpb018: ${{ matrix.cmpb018 }}
+          S_cmpb019: ${{ matrix.cmpb019 }}
+          S_cmpb020: ${{ matrix.cmpb020 }}
+          S_cmpb021: ${{ matrix.cmpb021 }}
+          S_cmpb022: ${{ matrix.cmpb022 }}
+          S_cmpb023: ${{ matrix.cmpb023 }}
+          S_cmpb024: ${{ matrix.cmpb024 }}
+          S_cmpb025: ${{ matrix.cmpb025 }}
+          S_cmpb026: ${{ matrix.cmpb026 }}
+          S_cmpb027: ${{ matrix.cmpb027 }}
+          S_cmpb028: ${{ matrix.cmpb028 }}
+          S_cmpb029: ${{ matrix.cmpb029 }}
+          S_cmpb030: ${{ matrix.cmpb030 }}
+          S_cmpb031: ${{ matrix.cmpb031 }}
+          S_cmpb032: ${{ matrix.cmpb032 }}
+          S_cmpb033: ${{ matrix.cmpb033 }}
+          S_cmpb034: ${{ matrix.cmpb034 }}
+          S_cmpb035: ${{ matrix.cmpb035 }}
+          S_cmpb036: ${{ matrix.cmpb036 }}
+          S_cmpb037: ${{ matrix.cmpb037 }}
+          S_cmpb038: ${{ matrix.cmpb038 }}
+          S_cmpb039: ${{ matrix.cmpb039 }}
+          S_cmpb040: ${{ matrix.cmpb040 }}
+          S_cmpb041: ${{ matrix.cmpb041 }}
+          S_cmpb042: ${{ matrix.cmpb042 }}
+          S_cmpb043: ${{ matrix.cmpb043 }}
+          S_cmpb044: ${{ matrix.cmpb044 }}
+          S_cmpb045: ${{ matrix.cmpb045 }}
+        run: |
+          for k in cmpb000 cmpb001 cmpb002 cmpb003 cmpb004 cmpb005 cmpb006 cmpb007 cmpb008 cmpb009 cmpb010 cmpb011 cmpb012 cmpb013 cmpb014 cmpb015 cmpb016 cmpb017 cmpb018 cmpb019 cmpb020 cmpb021 cmpb022 cmpb023 cmpb024 cmpb025 cmpb026 cmpb027 cmpb028 cmpb029 cmpb030 cmpb031 cmpb032 cmpb033 cmpb034 cmpb035 cmpb036 cmpb037 cmpb038 cmpb039 cmpb040 cmpb041 cmpb042 cmpb043 cmpb044 cmpb045; do
+            n=S_$k; v=${!n}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}
+            printf 'DIFF::s_%s=%s\n' "$k" "$v"
+          done

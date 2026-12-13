@@ -1,0 +1,478 @@
+name: r-flt
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: flt000
+        id: flt000
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt000
+          V: "${{ toJSON(fromJSON('[{\"a\":1},{\"b\":2},{\"a\":3}]').*.a) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt001
+        id: flt001
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt001
+          V: "${{ toJSON(fromJSON('{\"x\":{\"a\":1},\"y\":{\"a\":2}}').*.a) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt002
+        id: flt002
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt002
+          V: "${{ toJSON(fromJSON('[[1,2],[3]]').*[0]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt003
+        id: flt003
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt003
+          V: "${{ toJSON(fromJSON('[1,2]').*) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt004
+        id: flt004
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt004
+          V: "${{ toJSON(fromJSON('\"abc\"').*) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt005
+        id: flt005
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt005
+          V: "${{ toJSON(fromJSON('null').*) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt006
+        id: flt006
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt006
+          V: "${{ toJSON(fromJSON('[{\"a\":{\"b\":1}}]').*.a.b) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt007
+        id: flt007
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt007
+          V: "${{ toJSON(fromJSON('[{\"a\":[1,2]},{\"a\":[3]}]').*.a.*) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt008
+        id: flt008
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt008
+          V: "${{ toJSON(fromJSON('[1,2]')[1.7]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt009
+        id: flt009
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt009
+          V: "${{ toJSON(fromJSON('[1,2]')['1']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt010
+        id: flt010
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt010
+          V: "${{ toJSON(fromJSON('[1,2]')[-1]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt011
+        id: flt011
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt011
+          V: "${{ toJSON(fromJSON('{\"1\":2}')[1]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt012
+        id: flt012
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt012
+          V: "${{ toJSON(fromJSON('{\"A\":1}').a) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt013
+        id: flt013
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt013
+          V: "${{ toJSON(fromJSON('{\"a\":1}')['A']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt015
+        id: flt015
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt015
+          V: "${{ toJSON(fromJSON('[1,2]')[true]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt016
+        id: flt016
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt016
+          V: "${{ toJSON(fromJSON('[1,2]')[null]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt017
+        id: flt017
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt017
+          V: "${{ toJSON(fromJSON('[1,2]')['0x1']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt018
+        id: flt018
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt018
+          V: "${{ toJSON(fromJSON('[1,2,3]')[1e0]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt019
+        id: flt019
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt019
+          V: "${{ toJSON(fromJSON('[1,2]')[0.5]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt020
+        id: flt020
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt020
+          V: "${{ toJSON(fromJSON('[1,2]')[2147483648]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt021
+        id: flt021
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt021
+          V: "${{ toJSON(fromJSON('[{\"a\":1}]')[*].a) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt022
+        id: flt022
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt022
+          V: "${{ toJSON(fromJSON('{\"a b\":1}')['a b']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt023
+        id: flt023
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt023
+          V: "${{ toJSON(fromJSON('{\"\":1}')['']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt024
+        id: flt024
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt024
+          V: "${{ toJSON(fromJSON('[1,2]')[' 1 ']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt025
+        id: flt025
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt025
+          V: "${{ toJSON(fromJSON('[1,2]')[-0]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt026
+        id: flt026
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt026
+          V: "${{ toJSON(fromJSON('[1,2]')[0xFFFFFFFF]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt027
+        id: flt027
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt027
+          V: "${{ toJSON(fromJSON('{\"1.0\":2}')[1.0]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt028
+        id: flt028
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt028
+          V: "${{ toJSON(fromJSON('{\"1\":2}')[1.0]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt029
+        id: flt029
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt029
+          V: "${{ toJSON(fromJSON('{\"true\":2}')[true]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt030
+        id: flt030
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt030
+          V: "${{ toJSON(fromJSON('{\"null\":2}')[null]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt031
+        id: flt031
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt031
+          V: "${{ toJSON(fromJSON('{\"a\":{\"b\":2}}').*.*) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt032
+        id: flt032
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt032
+          V: "${{ toJSON(fromJSON('[[{\"a\":1}],[{\"a\":2}]]').*.*.a) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt033
+        id: flt033
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt033
+          V: "${{ toJSON(fromJSON('[1,[2]]').*[0]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt034
+        id: flt034
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt034
+          V: "${{ toJSON(fromJSON('[{\"a\":null},{\"a\":false}]').*.a) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt035
+        id: flt035
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt035
+          V: "${{ toJSON(fromJSON('[{\"a\":1}]').*['a']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt036
+        id: flt036
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt036
+          V: "${{ toJSON(fromJSON('[{\"a\":1}]').*.A) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt037
+        id: flt037
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt037
+          V: "${{ toJSON(fromJSON('{\"a\":1}').*) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt038
+        id: flt038
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt038
+          V: "${{ toJSON(fromJSON('[]').*.a) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt039
+        id: flt039
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt039
+          V: "${{ toJSON((fromJSON('[{\"a\":1}]').*.a)[0]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt040
+        id: flt040
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt040
+          V: "${{ toJSON(fromJSON('[{\"a\":1}]').*.a[0]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt041
+        id: flt041
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt041
+          V: "${{ contains(fromJSON('[{\"a\":\"x\"}]').*.a, 'X') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt042
+        id: flt042
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt042
+          V: "${{ join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '+') }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt043
+        id: flt043
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt043
+          V: "${{ toJSON(fromJSON('[{\"a\":1}]').*.a.*) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt044
+        id: flt044
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt044
+          V: "${{ toJSON(fromJSON('1').*) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt045
+        id: flt045
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt045
+          V: "${{ toJSON(fromJSON('[\"ab\"]').*[0]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt046
+        id: flt046
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt046
+          V: "${{ toJSON(fromJSON('[1,2]')['*']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt047
+        id: flt047
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt047
+          V: "${{ toJSON(fromJSON('{\"*\":1}')['*']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt048
+        id: flt048
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt048
+          V: "${{ toJSON(fromJSON('{\"*\":1}').*) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt049
+        id: flt049
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt049
+          V: "${{ toJSON(fromJSON('[1,2]')[1e21]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt050
+        id: flt050
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt050
+          V: "${{ toJSON(fromJSON('[1,2]')[fromJSON('NaN')]) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt051
+        id: flt051
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt051
+          V: "${{ toJSON(fromJSON('[1,2]')['1.5']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: flt052
+        id: flt052
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: flt052
+          V: "${{ toJSON(fromJSON('[1,2]')['1e0']) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

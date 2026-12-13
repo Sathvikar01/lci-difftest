@@ -1,0 +1,38 @@
+name: s-lit2
+on: push
+jobs:
+  s:
+    name: s-${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        lit2000: ["${{ toJSON(.5) }}"]
+        lit2001: ["${{ toJSON(5.) }}"]
+        lit2002: ["${{ toJSON(1e+3) }}"]
+        lit2003: ["${{ toJSON(007) }}"]
+        lit2004: ["${{ toJSON(+1) }}"]
+        lit2010: ["${{ toJSON(Infinity) }}"]
+        lit2011: ["${{ toJSON(-Infinity) }}"]
+        lit2012: ["${{ toJSON(NaN) }}"]
+        lit2013: ["${{ toJSON(toJSON(Infinity)) }}"]
+        lit2014: ["${{ toJSON(toJSON(NaN)) }}"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          S_lit2000: ${{ matrix.lit2000 }}
+          S_lit2001: ${{ matrix.lit2001 }}
+          S_lit2002: ${{ matrix.lit2002 }}
+          S_lit2003: ${{ matrix.lit2003 }}
+          S_lit2004: ${{ matrix.lit2004 }}
+          S_lit2010: ${{ matrix.lit2010 }}
+          S_lit2011: ${{ matrix.lit2011 }}
+          S_lit2012: ${{ matrix.lit2012 }}
+          S_lit2013: ${{ matrix.lit2013 }}
+          S_lit2014: ${{ matrix.lit2014 }}
+        run: |
+          for k in lit2000 lit2001 lit2002 lit2003 lit2004 lit2010 lit2011 lit2012 lit2013 lit2014; do
+            n=S_$k; v=${!n}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}
+            printf 'DIFF::s_%s=%s\n' "$k" "$v"
+          done
