@@ -1,0 +1,58 @@
+name: sd-min-javaold
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [v144, cache220]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v144
+        if: matrix.case == 'v144'
+        continue-on-error: true
+        uses: actions/setup-java@v1.4.4
+        with:
+          java-version: '25'
+      - id: cache220
+        if: matrix.case == 'cache220'
+        continue-on-error: true
+        uses: actions/setup-java@v2.2.0
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+      - name: report
+        if: always()
+        shell: bash
+        env:
+          C: '${{ matrix.case }}'
+          O: '${{ steps[matrix.case].outcome }}'
+          X_distribution: '${{ steps[matrix.case].outputs.distribution }}'
+          X_version: '${{ steps[matrix.case].outputs.version }}'
+          X_cache_hit: '${{ steps[matrix.case].outputs.cache-hit }}'
+          X_node_version: '${{ steps[matrix.case].outputs.node-version }}'
+          X_python_version: '${{ steps[matrix.case].outputs.python-version }}'
+          X_python_path: '${{ steps[matrix.case].outputs.python-path }}'
+          X_go_version: '${{ steps[matrix.case].outputs.go-version }}'
+        run: |
+          echo "DIFF::${C}_outcome=$O"
+          echo "DIFF::${C}_hit=$X_cache_hit"
+          echo "DIFF::${C}_nv=${X_node_version%%.*}"
+          echo "DIFF::${C}_pv=$(echo "$X_python_version" | cut -d. -f1,2)"
+          echo "DIFF::${C}_pp=${X_python_path:+set}"
+          echo "DIFF::${C}_gv=${X_go_version:+set}"
+          v=$(java -version 2>&1 | head -1 | sed -E 's/.*version "([0-9]+).*/\1/')
+          echo "DIFF::${C}_is25=$([ "$v" = 25 ] && echo y || echo n)"
+          echo "DIFF::${C}_dist=$X_distribution"
+          echo "DIFF::${C}_ver=${X_version%%.*}"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3
