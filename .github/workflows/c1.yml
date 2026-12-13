@@ -1,0 +1,5 @@
+name: c1
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/c1-callee.yml
