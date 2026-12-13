@@ -1,0 +1,11 @@
+name: sb-jout-comp
+outputs:
+  o: {value: "${{ steps.i.outputs.v }}"}
+runs:
+  using: composite
+  steps:
+    - id: i
+      shell: bash
+      run: |
+        echo "::add-mask::sbComp5"
+        echo "v=pre-sbComp5-post" >> "$GITHUB_OUTPUT"

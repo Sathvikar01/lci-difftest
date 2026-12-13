@@ -1,0 +1,80 @@
+name: sb-jout
+on: push
+jobs:
+  p:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o_plain: ${{ steps.s.outputs.plain }}
+      o_b64: ${{ steps.s.outputs.b64 }}
+      o_b64s1: ${{ steps.s.outputs.b64s1 }}
+      o_b64s2: ${{ steps.s.outputs.b64s2 }}
+      o_b64mid: ${{ steps.s.outputs.b64mid }}
+      o_json: ${{ steps.s.outputs.json }}
+      o_url: ${{ steps.s.outputs.url }}
+      o_xml: ${{ steps.s.outputs.xml }}
+      o_case: ${{ steps.s.outputs.case }}
+      o_late: ${{ steps.s.outputs.late }}
+      o_post: ${{ steps.s.outputs.post }}
+      o_comp: ${{ steps.c.outputs.o }}
+      o_other: ${{ steps.s.outputs.other }}
+      o_trim: ${{ steps.s.outputs.trim }}
+      o_line: ${{ steps.s.outputs.line }}
+      o_amp: ${{ steps.s.outputs.amp }}
+      o_rx: ${{ steps.s.outputs.rx }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: s
+        shell: bash
+        run: |
+          S=sbJ0secretZ
+          echo "::add-mask::$S"
+          echo "::add-mask::sb\"J1q"
+          echo "::add-mask::sb J2/x"
+          echo "::add-mask::sb<J3>&"
+          echo "::add-mask::   sbTrim4   "
+          echo "::add-mask::sbL1a%0AsbL2b"
+          echo "::add-mask::sbAmpPre&sbAmpPost"
+          b64() { printf '%s' "$1" | base64 | tr -d '\n'; }
+          {
+            echo "plain=ok"
+            echo "b64=$(b64 "$S")"
+            echo "b64s1=$(b64 "x$S")"
+            echo "b64s2=$(b64 "xy$S")"
+            echo "b64mid=$(b64 "xy${S}tail")"
+            echo 'json=sb\"J1q'
+            echo "url=sb%20J2%2Fx"
+            echo "xml=sb&lt;J3&gt;&amp;"
+            echo "case=SBJ0SECRETZ"
+            echo "late=sbLate9"
+            echo "post=sbPost7"
+            echo "other=sbOther3"
+            echo "trim=sbTrim4"
+            echo "line=sbL2b"
+            echo "amp=sbAmpPost"
+            echo "rx=$(printf 'Bea')rer zz"
+          } >> "$GITHUB_OUTPUT"
+      - id: c
+        uses: ./.github/actions/comp
+      - uses: ./.github/actions/pm
+      - shell: bash
+        run: echo "::add-mask::sbLate9"
+  q:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "::add-mask::sbOther3"
+          echo "DIFF::q_other=sbOther3"
+  r:
+    needs: [p, q]
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          ALL: ${{ toJSON(needs.p.outputs) }}
+        run: |
+          printf '%s' "$ALL" | python -c "import json,sys; d=json.load(sys.stdin); [print('DIFF::r_'+k+'='+str(len(v))) for k,v in sorted(d.items())]"
+          echo "DIFF::r_other_val=${{ needs.p.outputs.o_other }}"
