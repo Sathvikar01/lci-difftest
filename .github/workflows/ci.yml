@@ -1,0 +1,72 @@
+name: sd-archold
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [g320arch, g330arch, n200arch, n215arch]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g320arch
+        if: matrix.case == 'g320arch'
+        continue-on-error: true
+        uses: actions/setup-go@v3.2.0
+        with:
+          go-version: '1.21'
+          architecture: 'x86'
+          cache: 'false'
+      - id: g330arch
+        if: matrix.case == 'g330arch'
+        continue-on-error: true
+        uses: actions/setup-go@v3.3.0
+        with:
+          go-version: '1.21'
+          architecture: 'x86'
+          cache: 'false'
+      - id: n200arch
+        if: matrix.case == 'n200arch'
+        continue-on-error: true
+        uses: actions/setup-node@v2.0.0
+        with:
+          node-version: '18'
+          architecture: 'x86'
+      - id: n215arch
+        if: matrix.case == 'n215arch'
+        continue-on-error: true
+        uses: actions/setup-node@v2.1.5
+        with:
+          node-version: '18'
+          architecture: 'x86'
+      - name: report
+        if: always()
+        shell: bash
+        env:
+          C: '${{ matrix.case }}'
+          O: '${{ steps[matrix.case].outcome }}'
+          X_cache_hit: '${{ steps[matrix.case].outputs.cache-hit }}'
+          X_node_version: '${{ steps[matrix.case].outputs.node-version }}'
+          X_python_version: '${{ steps[matrix.case].outputs.python-version }}'
+          X_python_path: '${{ steps[matrix.case].outputs.python-path }}'
+          X_go_version: '${{ steps[matrix.case].outputs.go-version }}'
+        run: |
+          echo "DIFF::${C}_outcome=$O"
+          echo "DIFF::${C}_hit=$X_cache_hit"
+          echo "DIFF::${C}_nv=${X_node_version%%.*}"
+          echo "DIFF::${C}_pv=$(echo "$X_python_version" | cut -d. -f1,2)"
+          echo "DIFF::${C}_pp=${X_python_path:+set}"
+          echo "DIFF::${C}_gv=${X_go_version:+set}"
+          a=$(go env GOARCH 2>/dev/null || echo none); v=$(go env GOVERSION 2>/dev/null || echo none)
+          echo "DIFF::${C}_goarch=$a"
+          echo "DIFF::${C}_is121=$(case $v in go1.21*) echo y;; *) echo n;; esac)"
+          n=$(node -p process.arch 2>/dev/null || echo none); echo "DIFF::${C}_nodearch=$n"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3
