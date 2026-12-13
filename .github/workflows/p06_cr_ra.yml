@@ -1,0 +1,13 @@
+name: perm-p06_cr_ra
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ce_ra.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p06_cr_ra=${{ needs.call.result }}"

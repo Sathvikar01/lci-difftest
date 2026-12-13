@@ -1,0 +1,8 @@
+name: mid_grant
+on:
+  workflow_call:
+jobs:
+  in:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/ce_cr.yml

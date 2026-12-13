@@ -1,0 +1,10 @@
+name: ce_idw
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - run: echo "DIFF::ce_idw=ran"

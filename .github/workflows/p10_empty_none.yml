@@ -1,0 +1,12 @@
+name: perm-p10_empty_none
+on: push
+jobs:
+  call:
+    permissions: {}
+    uses: ./.github/workflows/ce_none.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p10_empty_none=${{ needs.call.result }}"
