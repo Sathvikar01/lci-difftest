@@ -1,0 +1,12 @@
+name: f2
+on: push
+jobs:
+  j:
+    name: f2 ${{ -Infinity }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"
