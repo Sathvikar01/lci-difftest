@@ -1,0 +1,76 @@
+name: caller-u
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  pre:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
+  c1:
+    uses: ./.github/workflows/called.yml
+    with:
+      os: ubuntu-latest
+      b: true
+      n: 7
+  c2:
+    uses: ./.github/workflows/called.yml
+    with:
+      os: ubuntu-latest
+      fail: true
+  c3:
+    needs: pre
+    if: always()
+    uses: ./.github/workflows/called.yml
+    with:
+      os: ubuntu-latest
+      s: ${{ needs.pre.result }}
+  c4:
+    needs: pre
+    uses: ./.github/workflows/called.yml
+    with:
+      os: ubuntu-latest
+  c5:
+    uses: ./.github/workflows/called2.yml
+    with:
+      os: ubuntu-latest
+      fail: true
+  c6:
+    strategy:
+      max-parallel: 1
+      matrix:
+        s: [m1, m2]
+    uses: ./.github/workflows/called.yml
+    with:
+      os: ubuntu-latest
+      s: ${{ matrix.s }}
+  r:
+    needs: [c1, c2, c3, c4, c5, c6]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::c1=${{ needs.c1.result }}:${{ needs.c1.outputs.x }}:${{ needs.c1.outputs.y }}:${{ needs.c1.outputs.typ }}"
+          echo "DIFF::c2=${{ needs.c2.result }}:${{ needs.c2.outputs.x }}:${{ needs.c2.outputs.y }}"
+          echo "DIFF::c3=${{ needs.c3.result }}:${{ needs.c3.outputs.x }}:${{ needs.c3.outputs.y }}"
+          echo "DIFF::c4=${{ needs.c4.result }}:[${{ needs.c4.outputs.x }}]"
+          echo "DIFF::c5=${{ needs.c5.result }}:${{ needs.c5.outputs.z }}"
+          echo "DIFF::c6=${{ needs.c6.result }}:${{ needs.c6.outputs.y }}"
+  r2:
+    needs: c2
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::r2=ran"
+  r3:
+    needs: c2
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::r3=ran"
+  r4:
+    needs: c5
+    if: ${{ !success() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::r4=ran"
