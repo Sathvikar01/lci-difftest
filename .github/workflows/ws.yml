@@ -1,0 +1,143 @@
+name: sb-ws
+on: push
+jobs:
+  ws:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: out1f
+        continue-on-error: true
+        shell: bash
+        run: python ws.py out1f
+      - id: out85
+        continue-on-error: true
+        shell: bash
+        run: python ws.py out85
+      - id: outa0
+        continue-on-error: true
+        shell: bash
+        run: python ws.py outa0
+      - id: out3000
+        continue-on-error: true
+        shell: bash
+        run: python ws.py out3000
+      - id: outfeff
+        continue-on-error: true
+        shell: bash
+        run: python ws.py outfeff
+      - id: out0b
+        continue-on-error: true
+        shell: bash
+        run: python ws.py out0b
+      - id: mask1f
+        continue-on-error: true
+        shell: bash
+        run: python ws.py mask1f
+      - id: maska0
+        continue-on-error: true
+        shell: bash
+        run: python ws.py maska0
+      - id: maskonly1f
+        continue-on-error: true
+        shell: bash
+        run: python ws.py maskonly1f
+      - id: maskonly85
+        continue-on-error: true
+        shell: bash
+        run: python ws.py maskonly85
+      - id: err1c
+        continue-on-error: true
+        shell: bash
+        run: python ws.py err1c
+      - id: erra0
+        continue-on-error: true
+        shell: bash
+        run: python ws.py erra0
+      - id: echo1f
+        continue-on-error: true
+        shell: bash
+        run: python ws.py echo1f
+      - id: echoa0
+        continue-on-error: true
+        shell: bash
+        run: python ws.py echoa0
+      - id: echo0b
+        continue-on-error: true
+        shell: bash
+        run: python ws.py echo0b
+      - id: linea0
+        continue-on-error: true
+        shell: bash
+        run: python ws.py linea0
+      - id: line1f
+        continue-on-error: true
+        shell: bash
+        run: python ws.py line1f
+      - id: line0b
+        continue-on-error: true
+        shell: bash
+        run: python ws.py line0b
+      - id: lineplus
+        continue-on-error: true
+        shell: bash
+        run: python ws.py lineplus
+      - id: linear
+        continue-on-error: true
+        shell: bash
+        run: python ws.py linear
+      - id: propa0
+        continue-on-error: true
+        shell: bash
+        run: python ws.py propa0
+      - id: prop1f
+        continue-on-error: true
+        shell: bash
+        run: python ws.py prop1f
+      - shell: bash
+        env:
+          R_out1f: "${{ steps.out1f.outcome }}|${{ toJSON(steps.out1f.outputs) }}"
+          R_out85: "${{ steps.out85.outcome }}|${{ toJSON(steps.out85.outputs) }}"
+          R_outa0: "${{ steps.outa0.outcome }}|${{ toJSON(steps.outa0.outputs) }}"
+          R_out3000: "${{ steps.out3000.outcome }}|${{ toJSON(steps.out3000.outputs) }}"
+          R_outfeff: "${{ steps.outfeff.outcome }}|${{ toJSON(steps.outfeff.outputs) }}"
+          R_out0b: "${{ steps.out0b.outcome }}|${{ toJSON(steps.out0b.outputs) }}"
+          R_mask1f: "${{ steps.mask1f.outcome }}|${{ toJSON(steps.mask1f.outputs) }}"
+          R_maska0: "${{ steps.maska0.outcome }}|${{ toJSON(steps.maska0.outputs) }}"
+          R_maskonly1f: "${{ steps.maskonly1f.outcome }}|${{ toJSON(steps.maskonly1f.outputs) }}"
+          R_maskonly85: "${{ steps.maskonly85.outcome }}|${{ toJSON(steps.maskonly85.outputs) }}"
+          R_err1c: "${{ steps.err1c.outcome }}|${{ toJSON(steps.err1c.outputs) }}"
+          R_erra0: "${{ steps.erra0.outcome }}|${{ toJSON(steps.erra0.outputs) }}"
+          R_echo1f: "${{ steps.echo1f.outcome }}|${{ toJSON(steps.echo1f.outputs) }}"
+          R_echoa0: "${{ steps.echoa0.outcome }}|${{ toJSON(steps.echoa0.outputs) }}"
+          R_echo0b: "${{ steps.echo0b.outcome }}|${{ toJSON(steps.echo0b.outputs) }}"
+          R_linea0: "${{ steps.linea0.outcome }}|${{ toJSON(steps.linea0.outputs) }}"
+          R_line1f: "${{ steps.line1f.outcome }}|${{ toJSON(steps.line1f.outputs) }}"
+          R_line0b: "${{ steps.line0b.outcome }}|${{ toJSON(steps.line0b.outputs) }}"
+          R_lineplus: "${{ steps.lineplus.outcome }}|${{ toJSON(steps.lineplus.outputs) }}"
+          R_linear: "${{ steps.linear.outcome }}|${{ toJSON(steps.linear.outputs) }}"
+          R_propa0: "${{ steps.propa0.outcome }}|${{ toJSON(steps.propa0.outputs) }}"
+          R_prop1f: "${{ steps.prop1f.outcome }}|${{ toJSON(steps.prop1f.outputs) }}"
+        run: |
+          echo "DIFF::r_out1f=$(printf %s "$R_out1f" | tr -d "\n ")"
+          echo "DIFF::r_out85=$(printf %s "$R_out85" | tr -d "\n ")"
+          echo "DIFF::r_outa0=$(printf %s "$R_outa0" | tr -d "\n ")"
+          echo "DIFF::r_out3000=$(printf %s "$R_out3000" | tr -d "\n ")"
+          echo "DIFF::r_outfeff=$(printf %s "$R_outfeff" | tr -d "\n ")"
+          echo "DIFF::r_out0b=$(printf %s "$R_out0b" | tr -d "\n ")"
+          echo "DIFF::r_mask1f=$(printf %s "$R_mask1f" | tr -d "\n ")"
+          echo "DIFF::r_maska0=$(printf %s "$R_maska0" | tr -d "\n ")"
+          echo "DIFF::r_maskonly1f=$(printf %s "$R_maskonly1f" | tr -d "\n ")"
+          echo "DIFF::r_maskonly85=$(printf %s "$R_maskonly85" | tr -d "\n ")"
+          echo "DIFF::r_err1c=$(printf %s "$R_err1c" | tr -d "\n ")"
+          echo "DIFF::r_erra0=$(printf %s "$R_erra0" | tr -d "\n ")"
+          echo "DIFF::r_echo1f=$(printf %s "$R_echo1f" | tr -d "\n ")"
+          echo "DIFF::r_echoa0=$(printf %s "$R_echoa0" | tr -d "\n ")"
+          echo "DIFF::r_echo0b=$(printf %s "$R_echo0b" | tr -d "\n ")"
+          echo "DIFF::r_linea0=$(printf %s "$R_linea0" | tr -d "\n ")"
+          echo "DIFF::r_line1f=$(printf %s "$R_line1f" | tr -d "\n ")"
+          echo "DIFF::r_line0b=$(printf %s "$R_line0b" | tr -d "\n ")"
+          echo "DIFF::r_lineplus=$(printf %s "$R_lineplus" | tr -d "\n ")"
+          echo "DIFF::r_linear=$(printf %s "$R_linear" | tr -d "\n ")"
+          echo "DIFF::r_propa0=$(printf %s "$R_propa0" | tr -d "\n ")"
+          echo "DIFF::r_prop1f=$(printf %s "$R_prop1f" | tr -d "\n ")"
