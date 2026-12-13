@@ -1,0 +1,42 @@
+name: called3
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+      v:
+        type: string
+        required: true
+      idx:
+        type: number
+        required: true
+    outputs:
+      k:
+        value: ${{ jobs.k.outputs.k }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  k:
+    name: k-${{ matrix.z }}-${{ inputs.v }}
+    runs-on: ${{ inputs.os }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        z: ${{ fromJSON('[1, 2]') }}
+    outputs:
+      k: ${{ steps.s.outputs.k }}
+    steps:
+      - id: s
+        run: |
+          echo "DIFF::k=${{ inputs.v }}:${{ inputs.idx }}:${{ matrix.z }}:${{ strategy.job-index }}:${{ strategy.job-total }}:${{ strategy.max-parallel }}:${{ strategy.fail-fast }}"
+          echo "k=${{ inputs.v }}${{ matrix.z }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.v }}${{ matrix.z }}" = p2 ]; then exit 1; fi
+  k2:
+    needs: k
+    if: failure()
+    runs-on: ${{ inputs.os }}
+    steps:
+      - run: echo "DIFF::k2=${{ inputs.v }}:${{ needs.k.result }}"
