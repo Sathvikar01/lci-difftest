@@ -1,0 +1,9 @@
+name: ev-ign_star
+on:
+  push:
+    branches-ignore: ['fx/*']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ign_star=ran"

@@ -1,0 +1,9 @@
+name: ev-neg
+on:
+  push:
+    branches: ['fx/**', '!fx/se-ev?']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::neg=ran"

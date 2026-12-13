@@ -1,0 +1,9 @@
+name: ev-fullref
+on:
+  push:
+    branches: ['refs/heads/fx/se-ev1']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::fullref=ran"

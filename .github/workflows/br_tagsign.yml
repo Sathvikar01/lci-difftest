@@ -1,0 +1,10 @@
+name: ev-br_tagsign
+on:
+  push:
+    branches: ['fx/se-ev1']
+    tags-ignore: ['**']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::br_tagsign=ran"

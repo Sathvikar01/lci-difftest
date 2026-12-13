@@ -1,0 +1,9 @@
+name: ev-reinc
+on:
+  push:
+    branches: ['fx/**', '!fx/se-*', 'fx/se-ev1']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::reinc=ran"

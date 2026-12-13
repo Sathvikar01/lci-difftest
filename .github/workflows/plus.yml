@@ -1,0 +1,9 @@
+name: ev-plus
+on:
+  push:
+    branches: ['fx/se-ev+1']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::plus=ran"

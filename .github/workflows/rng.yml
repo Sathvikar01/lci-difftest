@@ -1,0 +1,9 @@
+name: ev-rng
+on:
+  push:
+    branches: ['fx/se-ev[0-9]']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rng=ran"

@@ -1,0 +1,10 @@
+name: ev-tags_bign
+on:
+  push:
+    tags: ['*']
+    branches-ignore: ['nomatch']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::tags_bign=ran"

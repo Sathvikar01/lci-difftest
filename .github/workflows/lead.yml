@@ -1,0 +1,9 @@
+name: ev-lead
+on:
+  push:
+    branches: ['**/se-ev1']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::lead=ran"

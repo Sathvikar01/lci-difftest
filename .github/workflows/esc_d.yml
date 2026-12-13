@@ -1,0 +1,9 @@
+name: ev-esc_d
+on:
+  push:
+    branches: ['fx/se-ev\d']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::esc_d=ran"

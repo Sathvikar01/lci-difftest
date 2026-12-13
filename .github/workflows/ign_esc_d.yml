@@ -1,0 +1,9 @@
+name: ev-ign_esc_d
+on:
+  push:
+    branches-ignore: ['fx/se-ev\d']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ign_esc_d=ran"

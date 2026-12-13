@@ -1,0 +1,9 @@
+name: ev-qmark
+on:
+  push:
+    branches: ['fx/se-evv?1']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::qmark=ran"
