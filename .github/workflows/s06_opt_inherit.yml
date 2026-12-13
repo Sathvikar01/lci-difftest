@@ -1,0 +1,12 @@
+name: sec-s06_opt_inherit
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/sc_opt.yml
+    secrets: inherit
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s06_opt_inherit=${{ needs.call.result }}"

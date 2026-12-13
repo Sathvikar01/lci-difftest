@@ -1,0 +1,11 @@
+name: sec-s05_opt_absent
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/sc_opt.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s05_opt_absent=${{ needs.call.result }}"

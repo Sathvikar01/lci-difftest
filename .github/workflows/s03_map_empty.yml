@@ -1,0 +1,13 @@
+name: sec-s03_map_empty
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/sc_req.yml
+    secrets:
+      REQ: ${{ secrets.NOPE }}
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s03_map_empty=${{ needs.call.result }}"

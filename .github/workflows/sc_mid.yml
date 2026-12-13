@@ -1,0 +1,7 @@
+name: sc_mid
+on:
+  workflow_call:
+jobs:
+  in:
+    uses: ./.github/workflows/sc_req.yml
+    secrets: inherit

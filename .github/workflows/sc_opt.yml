@@ -1,0 +1,11 @@
+name: sc_opt
+on:
+  workflow_call:
+    secrets:
+      OPT:
+        required: false
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::inner=${{ secrets.OPT == '' }}:${{ secrets.UNDECL == '' }}"

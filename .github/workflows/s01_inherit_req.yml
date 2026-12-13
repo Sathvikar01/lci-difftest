@@ -1,0 +1,12 @@
+name: sec-s01_inherit_req
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/sc_req.yml
+    secrets: inherit
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s01_inherit_req=${{ needs.call.result }}"
