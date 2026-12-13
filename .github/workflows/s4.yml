@@ -1,0 +1,11 @@
+name: s4
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        v: ["${{ fromJSON('undefined') }}"]
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

@@ -1,0 +1,9 @@
+name: s3
+on: push
+jobs:
+  j:
+    name: n-${{ fromJSON('0x10') }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"
