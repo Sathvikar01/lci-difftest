@@ -1,0 +1,319 @@
+name: wrap
+on: push
+jobs:
+  wrap:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: prep
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\slv" | Out-Null
+          Write-Output "control pwsh=$($PSVersionTable.PSVersion) os=$([Environment]::OSVersion.Version)"
+      # ---------- cmd ----------
+      - id: c1
+        continue-on-error: true
+        shell: cmd
+        run: |
+          >>"%RUNNER_TEMP%\slv\c1.txt" echo cmdline=%CMDCMDLINE%
+          >>"%RUNNER_TEMP%\slv\c1.txt" echo f0=%~f0
+          >>"%RUNNER_TEMP%\slv\c1.txt" echo x0=%~x0
+          >>"%RUNNER_TEMP%\slv\c1.txt" echo zero=%0
+          >>"%RUNNER_TEMP%\slv\c1.txt" echo args=[%*]
+          >>"%RUNNER_TEMP%\slv\c1.txt" echo pct=100%%
+          >>"%RUNNER_TEMP%\slv\c1.txt" echo bang=a!b
+          >>"%RUNNER_TEMP%\slv\c1.txt" echo cd=%CD%
+          if /i "%~dp0"=="%RUNNER_TEMP%\" (>>"%RUNNER_TEMP%\slv\c1.txt" echo dp=eq) else (>>"%RUNNER_TEMP%\slv\c1.txt" echo dp=ne)
+          for /f "tokens=2 delims=:." %%a in ('chcp') do >>"%RUNNER_TEMP%\slv\c1.txt" echo cp=%%a
+          echo>"%RUNNER_TEMP%\slv\c1echo.txt"
+          >>"%RUNNER_TEMP%\slv\c1.txt" echo u=é€ü
+      - id: c2
+        continue-on-error: true
+        shell: cmd
+        run: |
+          setlocal enabledelayedexpansion
+          set X=1
+          >>"%RUNNER_TEMP%\slv\c2.txt" echo d=!X!
+          set Y=a^^b
+          >>"%RUNNER_TEMP%\slv\c2.txt" echo caret=%Y%
+      - id: c3
+        continue-on-error: true
+        shell: cmd
+        run: exit /b 3
+      - id: c4
+        continue-on-error: true
+        shell: cmd
+        run: |
+          call :sub
+          call :fail
+          goto :eof
+          :sub
+          >>"%RUNNER_TEMP%\slv\c4.txt" echo sub=ok
+          exit /b 0
+          :fail
+          exit /b 5
+      - id: c5
+        continue-on-error: true
+        shell: cmd
+        run: "echo c5\nexit 7"
+      - id: c6
+        continue-on-error: true
+        shell: cmd
+        run: |
+          cmd /c exit 2
+          if errorlevel 2 >>"%RUNNER_TEMP%\slv\c6.txt" echo el=2
+          ver >nul
+      # ---------- pwsh ----------
+      - id: p1
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $f = "$env:RUNNER_TEMP\slv\p1.txt"
+          "cmdline=$([Environment]::CommandLine)" >> $f
+          "pscp=$PSCommandPath" >> $f
+          "inv=$($MyInvocation.InvocationName)" >> $f
+          "outcp=$([Console]::OutputEncoding.CodePage)" >> $f
+          "incp=$([Console]::InputEncoding.CodePage)" >> $f
+          "oenc=$($OutputEncoding.CodePage)" >> $f
+          "pwd=$($PWD.Path)" >> $f
+          "envcd=$([Environment]::CurrentDirectory)" >> $f
+          "eap=$ErrorActionPreference" >> $f
+          "pncu=$PSNativeCommandUseErrorActionPreference" >> $f
+          "host=$($Host.Name)" >> $f
+          "outredir=$([Console]::IsOutputRedirected)" >> $f
+          "inredir=$([Console]::IsInputRedirected)" >> $f
+          "errredir=$([Console]::IsErrorRedirected)" >> $f
+          "interactive=$([Environment]::UserInteractive)" >> $f
+          "lang=$($ExecutionContext.SessionState.LanguageMode)" >> $f
+          "u=é€ü" >> $f
+          $x = cmd /c "echo é€"
+          "nat=$x" >> $f
+          "natlen=$($x.Length)" >> $f
+      - id: p2
+        continue-on-error: true
+        shell: pwsh
+        run: exit 3
+      - id: p3
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          cmd /c exit 4
+          "after=1" >> "$env:RUNNER_TEMP\slv\p3.txt"
+      - id: p4
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          "before=1" >> "$env:RUNNER_TEMP\slv\p4.txt"
+          cmd /c exit 6
+      - id: p5
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Write-Error "p5 error"
+          "after=1" >> "$env:RUNNER_TEMP\slv\p5.txt"
+      # ---------- powershell 5.1 ----------
+      - id: w1
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $f = "$env:RUNNER_TEMP\slv\w1.txt"
+          $s = "é€"
+          $lines = @(
+            "cmdline=$([Environment]::CommandLine)",
+            "major=$($PSVersionTable.PSVersion.Major)",
+            "outcp=$([Console]::OutputEncoding.CodePage)",
+            "incp=$([Console]::InputEncoding.CodePage)",
+            "oenc=$($OutputEncoding.CodePage)",
+            "lit=$([int][char]$s[0]),$([int][char]$s[1]),$($s.Length)",
+            "pscp=$PSCommandPath",
+            "pwd=$($PWD.Path)",
+            "eap=$ErrorActionPreference"
+          )
+          $x = cmd /c "echo é€"
+          $lines += "nat=$(($x.ToCharArray() | ForEach-Object { [int]$_ }) -join '.')"
+          [IO.File]::WriteAllLines($f, $lines)
+      - id: w2
+        continue-on-error: true
+        shell: powershell
+        run: exit 3
+      # ---------- python ----------
+      - id: y1
+        continue-on-error: true
+        shell: python
+        run: |
+          import os, sys, locale
+          f = open(os.path.join(os.environ["RUNNER_TEMP"], "slv", "y1.txt"), "w", encoding="utf-8")
+          f.write("argv=%s\n" % "|".join(sys.argv))
+          f.write("exe=%s\n" % os.path.basename(sys.executable).lower())
+          f.write("outenc=%s\n" % sys.stdout.encoding)
+          f.write("errenc=%s\n" % sys.stderr.encoding)
+          f.write("inenc=%s\n" % (sys.stdin.encoding if sys.stdin else None))
+          f.write("utf8mode=%s\n" % sys.flags.utf8_mode)
+          f.write("pref=%s\n" % locale.getpreferredencoding(False))
+          f.write("cwd=%s\n" % os.getcwd())
+          f.write("file=%s\n" % __file__)
+          f.write("isatty=%s\n" % sys.stdout.isatty())
+          f.close()
+      - id: y2
+        continue-on-error: true
+        shell: python
+        run: print("✓ check")
+      - id: y3
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          sys.exit(3)
+      # ---------- bash / sh ----------
+      - id: b1
+        continue-on-error: true
+        shell: bash
+        run: |
+          f="$RUNNER_TEMP/slv/b1.txt"
+          {
+          echo "zero=$0"
+          echo "flags=$-"
+          echo "pipefail=$(shopt -qo pipefail && echo on || echo off)"
+          echo "pwd=$PWD"
+          echo "pwdw=$(cygpath -w "$PWD")"
+          echo "tmpw=$(cygpath -w /tmp)"
+          echo "tmpeq=$([ "$(cygpath -w /tmp)" = "$TEMP" ] && echo y || echo n)"
+          echo "rt=$RUNNER_TEMP"
+          echo "ws=$GITHUB_WORKSPACE"
+          echo "home=${HOME:+set}"
+          echo "u=é€ü"
+          } >> "$f"
+      - id: b2
+        continue-on-error: true
+        shell: bash
+        run: |
+          false | true
+          echo "after=1" >> "$RUNNER_TEMP/slv/b2.txt"
+      - id: s1
+        continue-on-error: true
+        shell: sh
+        run: |
+          echo "zero=$0" >> "$RUNNER_TEMP/slv/s1.txt"
+          echo "flags=$-" >> "$RUNNER_TEMP/slv/s1.txt"
+          exit 4
+      # ---------- custom templates ----------
+      - id: k1
+        continue-on-error: true
+        shell: cmd /c {0}
+        run: |
+          echo>"%RUNNER_TEMP%\slv\k1echo.txt"
+          >>"%RUNNER_TEMP%\slv\k1.txt" echo x0=%~x0
+          >>"%RUNNER_TEMP%\slv\k1.txt" echo cmdline=%CMDCMDLINE%
+      - id: k2
+        continue-on-error: true
+        shell: cmd /v:on /c "{0}"
+        run: |
+          set X=1
+          >>"%RUNNER_TEMP%\slv\k2.txt" echo d=!X!
+          >>"%RUNNER_TEMP%\slv\k2.txt" echo cmdline=%CMDCMDLINE%
+      - id: k3
+        continue-on-error: true
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          "pscp=$PSCommandPath" >> "$env:RUNNER_TEMP\slv\k3.txt"
+          "eap=$ErrorActionPreference" >> "$env:RUNNER_TEMP\slv\k3.txt"
+          "cmdline=$([Environment]::CommandLine)" >> "$env:RUNNER_TEMP\slv\k3.txt"
+          exit 3
+      - id: k4
+        continue-on-error: true
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -File {0}
+        run: |
+          "pscp=$PSCommandPath" | Out-File -Append -Encoding ascii "$env:RUNNER_TEMP\slv\k4.txt"
+          "eap=$ErrorActionPreference" | Out-File -Append -Encoding ascii "$env:RUNNER_TEMP\slv\k4.txt"
+          exit 4
+      - id: k5
+        continue-on-error: true
+        shell: pwsh -command "& '{0}'"
+        run: |
+          "eap=$ErrorActionPreference" >> "$env:RUNNER_TEMP\slv\k5.txt"
+          exit 5
+      - id: k6
+        continue-on-error: true
+        shell: python -u {0} a "b c"
+        run: |
+          import os, sys
+          open(os.path.join(os.environ["RUNNER_TEMP"], "slv", "k6.txt"), "w").write("argv=%s\n" % "|".join(sys.argv))
+      - id: k7
+        continue-on-error: true
+        shell: bash --noprofile --norc {0}
+        run: |
+          echo "zero=$0" >> "$RUNNER_TEMP/slv/k7.txt"
+          echo "flags=$-" >> "$RUNNER_TEMP/slv/k7.txt"
+          false
+          exit 3
+      - id: k8
+        continue-on-error: true
+        shell: node {0}
+        run: |
+          const fs = require('fs'), path = require('path');
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP, 'slv', 'k8.txt'), 'argc=' + process.argv.length + '\next=' + path.extname(process.argv[1]) + '\nargv1=' + process.argv[1] + '\n');
+      - id: k9
+        continue-on-error: true
+        shell: python {0} {0}
+        run: |
+          import os, sys
+          open(os.path.join(os.environ["RUNNER_TEMP"], "slv", "k9.txt"), "w").write("argv=%s\n" % "|".join(sys.argv))
+      - id: k10
+        continue-on-error: true
+        shell: CMD /D /C {0}
+        run: |
+          echo>"%RUNNER_TEMP%\slv\k10echo.txt"
+          >>"%RUNNER_TEMP%\slv\k10.txt" echo x0=%~x0
+      - id: k11
+        continue-on-error: true
+        shell: cmd.exe /c {0}
+        run: |
+          >>"%RUNNER_TEMP%\slv\k11.txt" echo ran=1
+      - id: k12
+        continue-on-error: true
+        shell: cmd /c {0} arg1 "a b"
+        run: |
+          >>"%RUNNER_TEMP%\slv\k12.txt" echo args=[%*]
+          >>"%RUNNER_TEMP%\slv\k12.txt" echo one=%1
+      - id: k13
+        continue-on-error: true
+        shell: pwsh -NoProfile -Command {0}
+        run: |
+          "ran=1" >> "$env:RUNNER_TEMP\slv\k13.txt"
+          exit 9
+      - id: k14
+        continue-on-error: true
+        shell: pwsh -File {0} -x "y z"
+        run: |
+          "args=$($args -join '|')" >> "$env:RUNNER_TEMP\slv\k14.txt"
+      - name: report
+        if: always()
+        shell: python
+        env:
+          PYTHONIOENCODING: utf-8
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          import runpy
+          runpy.run_path("tools/norm.py", run_name="__main__")
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p "$RUNNER_TEMP/slv"
+      - id: b1
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "flags=$-" >> "$RUNNER_TEMP/slv/b1.txt"
+          echo "zero=$0" >> "$RUNNER_TEMP/slv/b1.txt"
+          exit 3
+      - name: report
+        if: always()
+        shell: python
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          import runpy
+          runpy.run_path("tools/norm.py", run_name="__main__")

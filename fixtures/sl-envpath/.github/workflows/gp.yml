@@ -1,0 +1,193 @@
+name: gp
+on: push
+jobs:
+  gp:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: make tools
+        shell: pwsh
+        run: |
+          $g = "$env:RUNNER_TEMP\gp"
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\slv" | Out-Null
+          $rtf = $env:RUNNER_TEMP -replace '\\','/'
+          $lc = $rtf.Substring(0,1).ToLower() + $rtf.Substring(1)
+          function Tool($dir, $name) {
+            New-Item -ItemType Directory -Force $dir | Out-Null
+            Set-Content -Encoding ascii -Path (Join-Path $dir "$name.cmd") -Value "@echo DIFF::hit_%~1_$name=1"
+          }
+          Tool "$g\fsA" sltA
+          Tool "$g\tsB" sltB
+          Tool "$g\q C" sltC
+          Tool "$g\d2" sltD
+          New-Item -ItemType Directory -Force "$g\d1" | Out-Null
+          Tool "$env:TEMP\slgpE" sltE
+          Tool "$g\lcF" sltF
+          Tool "$g\lpG" sltG
+          Tool "$g\dotH" sltH
+          New-Item -ItemType Directory -Force "$g\x" | Out-Null
+          Tool "$g\spI" sltI
+          Tool "$g\dotJ" sltJ
+          Tool "$g\kk" sltK
+          Tool "$g\semiM" sltM
+          $lines = @(
+            "$rtf/gp/fsA",
+            "$g\tsB\",
+            "`"$g\q C`"",
+            "$g\d1;$g\d2",
+            "%TEMP%\slgpE",
+            "$lc/gp/lcF",
+            "\\?\$g\lpG",
+            "$g\x\..\dotH",
+            "$g\spI  ",
+            "$g\dotJ.",
+            "%RUNNER_TEMP%\gp\kk",
+            "$g\semiM;"
+          )
+          $lines | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - id: look
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          foreach ($t in 'A','B','C','D','E','F','G','H','I','J','K','M') {
+            $n = "slt$t"
+            $c = Get-Command $n -ErrorAction SilentlyContinue
+            Write-Output "DIFF::pwgc_$t=$([bool]$c)"
+            try { & $n pw } catch { Write-Output "DIFF::pwrun_$t=err" }
+          }
+          $i = 0
+          foreach ($e in ($env:PATH -split ';' | Select-Object -First 16)) {
+            "path$('{0:d2}' -f $i)=$e" >> "$env:RUNNER_TEMP\slv\pathpw.txt"; $i++
+          }
+      - id: lookcmd
+        continue-on-error: true
+        shell: cmd
+        run: |
+          for %%t in (A B C D E F G H I J K M) do (
+            call slt%%t cmd 2>nul
+          )
+          ver >nul
+      - id: lookbash
+        continue-on-error: true
+        shell: bash
+        run: |
+          for t in A B C D E F G H I J K M; do
+            if command -v "slt$t.cmd" >/dev/null 2>&1; then echo "DIFF::bash_$t=y"; else echo "DIFF::bash_$t=n"; fi
+          done
+          i=0
+          IFS=: read -ra P <<< "$PATH"
+          for e in "${P[@]:0:16}"; do echo "path$(printf %02d $i)=$e" >> "$RUNNER_TEMP/slv/pathbash.txt"; i=$((i+1)); done
+      - id: lookpy
+        continue-on-error: true
+        shell: python
+        run: |
+          import shutil
+          for t in "ABCDEFGHIJKM":
+              print("DIFF::py_%s=%s" % (t, bool(shutil.which("slt" + t))))
+      - {id: shA, continue-on-error: true, shell: "sltA {0}", run: echo x}
+      - {id: shB, continue-on-error: true, shell: "sltB {0}", run: echo x}
+      - {id: shC, continue-on-error: true, shell: "sltC {0}", run: echo x}
+      - {id: shD, continue-on-error: true, shell: "sltD {0}", run: echo x}
+      - {id: shE, continue-on-error: true, shell: "sltE {0}", run: echo x}
+      - {id: shF, continue-on-error: true, shell: "sltF {0}", run: echo x}
+      - {id: shG, continue-on-error: true, shell: "sltG {0}", run: echo x}
+      - {id: shH, continue-on-error: true, shell: "sltH {0}", run: echo x}
+      - {id: shI, continue-on-error: true, shell: "sltI {0}", run: echo x}
+      - {id: shJ, continue-on-error: true, shell: "sltJ {0}", run: echo x}
+      - {id: shK, continue-on-error: true, shell: "sltK {0}", run: echo x}
+      - {id: shM, continue-on-error: true, shell: "sltM {0}", run: echo x}
+      - id: shPE
+        continue-on-error: true
+        shell: sltA {0}
+        env:
+          PATHEXT: .EXE
+        run: echo x
+      # ---------- env name case ----------
+      - id: ec1
+        continue-on-error: true
+        shell: bash
+        env:
+          temp: steptemp
+          Tmp: steptmp
+          SLCASE_A: up
+        run: |
+          echo "DIFF::ec1_temp_names=$(printenv | cut -d= -f1 | grep -ix temp | sort | tr '\n' '+')"
+          echo "DIFF::ec1_tmp_names=$(printenv | cut -d= -f1 | grep -ix tmp | sort | tr '\n' '+')"
+          printf 'TEMP=%s\ntemp=%s\nTMP=%s\nTmp=%s\n' "${TEMP:-unset}" "${temp:-unset}" "${TMP:-unset}" "${Tmp:-unset}" >> "$RUNNER_TEMP/slv/ec1v.txt"
+          echo "tmp=TmpFromEnvFile" >> "$GITHUB_ENV"
+          echo "path_names=$(printenv | cut -d= -f1 | grep -ix path | sort | tr '\n' '+')" >> "$RUNNER_TEMP/slv/ec1.txt"
+      - id: ec2
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::ec2_tmp_names=$(printenv | cut -d= -f1 | grep -ix tmp | sort | tr '\n' '+')"
+          printf 'TMP=%s\ntmp=%s\n' "${TMP:-unset}" "${tmp:-unset}" >> "$RUNNER_TEMP/slv/ec2v.txt"
+      - id: ec3
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          "TMP=$env:TMP" >> "$env:RUNNER_TEMP\slv\ec3v.txt"
+          Write-Output "DIFF::ec3_tmppath=$([IO.Path]::GetTempPath() -eq ($env:TMP + '\'))"
+          $n = [Environment]::GetEnvironmentVariables().Keys | Where-Object { $_ -ieq 'tmp' -or $_ -ieq 'temp' } | Sort-Object
+          Write-Output "DIFF::ec3_names=$($n -join '+')"
+      - id: ec4
+        continue-on-error: true
+        shell: cmd
+        run: |
+          >>"%RUNNER_TEMP%\slv\ec4v.txt" echo TMP=%TMP%
+          >>"%RUNNER_TEMP%\slv\ec4v.txt" echo TEMP=%TEMP%
+      # ---------- console code page across steps ----------
+      - id: cp1
+        continue-on-error: true
+        shell: cmd
+        run: |
+          chcp 437 >nul
+          for /f "tokens=2 delims=:." %%a in ('chcp') do echo DIFF::cp1_cp=%%a
+      - id: cp2
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::cp2_out=$([Console]::OutputEncoding.CodePage)"
+          Write-Output "DIFF::cp2_in=$([Console]::InputEncoding.CodePage)"
+          $c = (cmd /c chcp) -replace '\D',''
+          Write-Output "DIFF::cp2_chcp=$c"
+      - id: cp3
+        continue-on-error: true
+        shell: powershell
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::GetEncoding(1252)
+          Write-Output "DIFF::cp3_set=$([Console]::OutputEncoding.CodePage)"
+      - id: cp4
+        continue-on-error: true
+        shell: cmd
+        run: |
+          for /f "tokens=2 delims=:." %%a in ('chcp') do echo DIFF::cp4_cp=%%a
+      - name: restore code page
+        if: always()
+        shell: cmd
+        run: chcp 65001 >nul
+      - name: report
+        if: always()
+        shell: python
+        env:
+          PYTHONIOENCODING: utf-8
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          import runpy
+          runpy.run_path("tools/norm.py", run_name="__main__")
+      - name: cleanup
+        if: always()
+        shell: pwsh
+        run: Remove-Item -Recurse -Force "$env:TEMP\slgpE" -ErrorAction SilentlyContinue
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p "$RUNNER_TEMP/gpu" && printf '#!/bin/sh\necho DIFF::hit_u=1\n' > "$RUNNER_TEMP/gpu/sltU" && chmod +x "$RUNNER_TEMP/gpu/sltU"
+          echo "$RUNNER_TEMP/gpu/" >> "$GITHUB_PATH"
+      - id: shU
+        continue-on-error: true
+        shell: sltU {0}
+        run: echo x
+      - run: echo "DIFF::u_out=${{ steps.shU.outcome }}"

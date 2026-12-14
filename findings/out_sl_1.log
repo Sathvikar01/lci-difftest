@@ -1,0 +1,118 @@
+published sl-wrap d3c8348cbd
+published sl-envpath fdec337a7e
+published sl-enc aee04b80e9
+published sl-names 771e2c1573
+linux sl-wrap done
+linux sl-envpath done
+win sl-envpath done
+win sl-wrap done
+gh sl-envpath 2 jobs
+linux sl-enc done
+gh sl-enc 2 jobs
+gh sl-wrap 2 jobs
+win sl-enc done
+gh sl-names 2 jobs
+linux sl-names done
+win sl-names done
+# sl-wrap
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49197732875
+
+## windows (lci exit 0, 15.3s, 1 GitHub jobs)
+
+- `wrap.yml/wrap`: failing exit codes GitHub=[3, 5, 7, 1, 1, 1, 1, 1, 3, 1, 4, 3, 4, 1, 3, 1, 1] lci=[3, 5, 7, 1, 1, 1, 1, 3, 1, 4, 3, 4, 1, 3, 1, 1]
+- `wrap.yml/wrap` marker `b1_pwd`: GitHub='<WS>' lci='/tmp/lci-difftest-work/fx_sl-wrap-d3c8348c'
+- `wrap.yml/wrap` marker `b1_tmpw`: GitHub='<TMP>' lci='<UP>\\AppData\\Local\\Temp'
+- `wrap.yml/wrap` marker `c1_cmdline`: GitHub='"C<c>\\Windows\\system32\\cmd.EXE" /D /E<c>ON /V<c>OFF /S /C "CALL "<RT>\\S.cmd""' lci='"cmd.exe" /D /E<c>ON /V<c>OFF /S /C "CALL "<RT>\\S.cmd""'
+- `wrap.yml/wrap` marker `c1_cp`: GitHub='65001' lci='437'
+- `wrap.yml/wrap` marker `k1_cmdline`: GitHub='"C<c>\\Windows\\system32\\cmd.EXE" /c <RT>\\S.cmd' lci='"cmd.exe" /c <RT>\\S.cmd'
+- `wrap.yml/wrap` marker `k2_cmdline`: GitHub='"C<c>\\Windows\\system32\\cmd.EXE" /v<c>on /c "<RT>\\S.cmd"' lci='"cmd.exe" /v<c>on /c "<RT>\\S.cmd"'
+- `wrap.yml/wrap` marker `k9_argv`: GitHub='<RT>\\cf5419b5-0005-440e-bac4-1b858d64ba5b.py|<RT>\\S.py' lci='<RT>\\e89ca94a-2780-4f91-99f3-5d5fa334f4e3.py|<RT>\\S.py'
+- `wrap.yml/wrap` marker `o_y2`: GitHub='failure' lci='success'
+- `wrap.yml/wrap` marker `p1_incp`: GitHub='65001' lci='437'
+- `wrap.yml/wrap` marker `p1_nat`: GitHub='é€' lci='é?'
+- `wrap.yml/wrap` marker `p1_outcp`: GitHub='65001' lci='437'
+- `wrap.yml/wrap` marker `w1_cmdline`: GitHub='"C<c>\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE" -command ". \'<RT>\\S.ps1\'"' lci='"powershell.exe" -command ". \'<RT>\\S.ps1\'"'
+- `wrap.yml/wrap` marker `w1_incp`: GitHub='65001' lci='437'
+- `wrap.yml/wrap` marker `w1_nat`: GitHub='195.169.226.8218.172' lci='65.99.226.44.172'
+- `wrap.yml/wrap` marker `w1_outcp`: GitHub='65001' lci='437'
+- `wrap.yml/wrap` marker `y1_errenc`: GitHub='cp1252' lci='utf-8'
+- `wrap.yml/wrap` marker `y1_inenc`: GitHub='cp1252' lci='utf-8'
+- `wrap.yml/wrap` marker `y1_outenc`: GitHub='cp1252' lci='utf-8'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wrap.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wrap.yml/wrap", "reason": "skip:os-mismatch"}]
+
+# sl-envpath
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49197738244
+
+## windows (lci exit 0, 12.9s, 1 GitHub jobs)
+
+- `gp.yml/gp` marker `cp2_chcp`: GitHub='65001' lci='437'
+- `gp.yml/gp` marker `cp2_in`: GitHub='65001' lci='437'
+- `gp.yml/gp` marker `cp2_out`: GitHub='65001' lci='437'
+- `gp.yml/gp` marker `ec1v_TEMP`: GitHub='<WS>/steptemp' lci='/tmp/lci-difftest-work/fx_sl-envpath-fdec337a/steptemp'
+- `gp.yml/gp` marker `ec1v_TMP`: GitHub='/tmp' lci='/tmp/lci-difftest-work/fx_sl-envpath-fdec337a/steptmp'
+- `gp.yml/gp` marker `ec2v_TMP`: GitHub='/tmp' lci='/tmp/lci-difftest-work/fx_sl-envpath-fdec337a/TmpFromEnvFile'
+- `gp.yml/gp` marker `o_shE`: GitHub='success' lci='failure'
+- `gp.yml/gp` marker `o_shI`: GitHub='failure' lci='success'
+- `gp.yml/gp` marker `pathbash_path00`: GitHub='/ucrt64/bin' lci='/mingw64/bin'
+- `gp.yml/gp` marker `pathbash_path03`: GitHub='<RT>/gp/semiM' lci='/tmp/lci-1649241420/gp/semiM'
+- `gp.yml/gp` marker `pathbash_path05`: GitHub='<RT>/gp/dotJ.' lci='/tmp/lci-1649241420/gp/dotJ.'
+- `gp.yml/gp` marker `pathbash_path06`: GitHub='<RT>/gp/spI' lci='/tmp/lci-1649241420/gp/spI'
+- `gp.yml/gp` marker `pathbash_path07`: GitHub='<RT>/gp/dotH' lci='/tmp/lci-1649241420/gp/dotH'
+- `gp.yml/gp` marker `pathbash_path08`: GitHub='<RT>/gp/lpG' lci='/tmp/lci-1649241420/gp/lpG'
+- `gp.yml/gp` marker `pathbash_path09`: GitHub='<RT>/gp/lcF' lci='/tmp/lci-1649241420/gp/lcF'
+- `gp.yml/gp` marker `pathbash_path11`: GitHub='<RT>/gp/d1' lci='/tmp/lci-1649241420/gp/d1'
+- `gp.yml/gp` marker `pathbash_path12`: GitHub='<RT>/gp/d2' lci='/tmp/lci-1649241420/gp/d2'
+- `gp.yml/gp` marker `pathbash_path13`: GitHub='<RT>/gp/q C' lci='/tmp/lci-1649241420/gp/q C'
+- `gp.yml/gp` marker `pathbash_path14`: GitHub='<RT>/gp/tsB' lci='/tmp/lci-1649241420/gp/tsB'
+- `gp.yml/gp` marker `pathbash_path15`: GitHub='<RT>/gp/fsA' lci='/tmp/lci-1649241420/gp/fsA'
+- `gp.yml/gp` marker `pathpw_path15`: GitHub='C<c>\\Program Files\\MongoDB\\Server\\7.0\\bin' lci='<UP>/.cargo/bin'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "gp.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "gp.yml/gp", "reason": "skip:os-mismatch"}]
+
+# sl-enc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49197745054
+
+## windows (lci exit 0, 13.0s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "enc.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "enc.yml/enc", "reason": "skip:os-mismatch"}]
+
+# sl-names
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49197751753
+
+## windows (lci exit 0, 12.7s, 1 GitHub jobs)
+
+- `names.yml/names` marker `o_L8`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "names.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "names.yml/names", "reason": "skip:os-mismatch"}]
+

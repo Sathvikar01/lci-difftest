@@ -1,0 +1,16 @@
+name: shellprog
+on: push
+jobs:
+  t:
+    runs-on: windows-latest
+    steps:
+      - {id: x1, continue-on-error: true, shell: "%ComSpec% /c type {0}", run: echo DIFF::x1=ran}
+      - {id: x4, continue-on-error: true, shell: "C:\\Windows\\System32\\cmd /c type {0}", run: echo DIFF::x4=ran}
+      - {id: x5, continue-on-error: true, shell: "C:\\Windows\\System32\\cmd.exe /c type {0}", run: echo DIFF::x5=ran}
+      - if: always()
+        shell: pwsh
+        run: Write-Output "DIFF::o=${{ steps.x1.outcome }}-${{ steps.x4.outcome }}-${{ steps.x5.outcome }}"
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::u=1"

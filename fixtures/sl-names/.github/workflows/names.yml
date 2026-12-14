@@ -1,0 +1,137 @@
+name: names
+on: push
+jobs:
+  names:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: make deep
+        shell: pwsh
+        run: |
+          $d = Join-Path $env:GITHUB_WORKSPACE "deep\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij"
+          New-Item -ItemType Directory -Force $d | Out-Null
+          Set-Content -Path (Join-Path $d "f.txt") -Value "deep"
+          New-Item -ItemType Directory -Force (Join-Path $d "bin") | Out-Null
+          Set-Content -Encoding ascii -Path (Join-Path $d "bin\sltL.cmd") -Value "@echo DIFF::hit_%~1_L=1"
+          (Join-Path $d "bin") | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          Write-Output "DIFF::deeplen_gt260=$($d.Length -gt 260)"
+      - id: w1
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "dir with space"
+        run: Write-Output "DIFF::w1_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w2
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "ünï"
+        run: Write-Output "DIFF::w2_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w3
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "trail."
+        run: Write-Output "DIFF::w3_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w4
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "${{ format('trail{0}', ' ') }}"
+        run: Write-Output "DIFF::w4_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w5
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "sub\\"
+        run: Write-Output "DIFF::w5_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w6
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "sub/"
+        run: Write-Output "DIFF::w6_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w7
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "SUB"
+        run: Write-Output "DIFF::w7_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w8
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "./sub/../ünï"
+        run: Write-Output "DIFF::w8_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w9
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "aux"
+        run: Write-Output "DIFF::w9_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w10
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "nul"
+        run: Write-Output "DIFF::w10_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w11
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "trail.."
+        run: Write-Output "DIFF::w11_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: w12
+        continue-on-error: true
+        shell: pwsh
+        working-directory: "${{ format('sub{0}', '.') }}"
+        run: Write-Output "DIFF::w12_leaf=$(Split-Path -Leaf (Get-Location).Path)"
+      - id: L1
+        continue-on-error: true
+        shell: pwsh
+        working-directory: deep/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij
+        run: 'Write-Output "DIFF::L1_f=$(Test-Path f.txt)"'
+      - id: L2
+        continue-on-error: true
+        shell: cmd
+        working-directory: deep/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij
+        run: 'if exist f.txt (echo DIFF::L2_f=y) else (echo DIFF::L2_f=n)'
+      - id: L3
+        continue-on-error: true
+        shell: bash
+        working-directory: deep/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij
+        run: 'if [ -f f.txt ]; then echo DIFF::L3_f=y; else echo DIFF::L3_f=n; fi'
+      - id: L4
+        continue-on-error: true
+        shell: python
+        working-directory: deep/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij/abcdefghijabcdefghijabcdefghij
+        run: 'import os; print("DIFF::L4_f=%s" % os.path.isfile("f.txt"))'
+      - id: L5
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::L5_hash=${{ hashFiles('deep/**') }}"
+          Write-Output "DIFF::L5_hashsp=${{ hashFiles('dir with space/**') }}"
+          Write-Output "DIFF::L5_hashuni=${{ hashFiles('ünï/**') }}"
+          Write-Output "DIFF::L5_hashall=${{ hashFiles('**/*.txt') }}"
+      - id: L6
+        continue-on-error: true
+        shell: cmd
+        run: call sltL cmd
+      - id: L7
+        continue-on-error: true
+        shell: pwsh
+        run: '& sltL pw'
+      - id: L8
+        continue-on-error: true
+        shell: sltL {0}
+        run: echo x
+      - name: report
+        if: always()
+        shell: python
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          import json, os
+          for k, v in sorted(json.loads(os.environ["STEPS_JSON"]).items()):
+              print("DIFF::o_%s=%s" % (k, v["outcome"]))
+      - name: cleanup
+        if: always()
+        shell: pwsh
+        run: Remove-Item -Recurse -Force deep -ErrorAction SilentlyContinue
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: dir with space
+        run: echo "DIFF::u_leaf=$(basename "$PWD")"
+      - run: echo "DIFF::u_hash=${{ hashFiles('ünï/**') }}"

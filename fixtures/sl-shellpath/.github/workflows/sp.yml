@@ -1,0 +1,42 @@
+name: shellpath
+on: push
+jobs:
+  sp:
+    runs-on: windows-latest
+    steps:
+      - {id: a1, continue-on-error: true, shell: "%ComSpec% /c {0}", run: echo DIFF::a1=ran}
+      - {id: a2, continue-on-error: true, shell: "%SystemRoot%\\System32\\cmd.exe /c {0}", run: echo DIFF::a2=ran}
+      - {id: a3, continue-on-error: true, shell: "C:\\Windows\\System32\\cmd.exe /c {0}", run: echo DIFF::a3=ran}
+      - {id: a4, continue-on-error: true, shell: "C:/Windows/System32/cmd.exe /c {0}", run: echo DIFF::a4=ran}
+      - {id: a5, continue-on-error: true, shell: "c:\\windows\\system32\\CMD.EXE /c {0}", run: echo DIFF::a5=ran}
+      - {id: a6, continue-on-error: true, shell: "C:\\Windows\\System32\\cmd /c {0}", run: echo DIFF::a6=ran}
+      - {id: a7, continue-on-error: true, shell: "cmd.EXE /c {0}", run: echo DIFF::a7=ran}
+      - {id: a8, continue-on-error: true, shell: "bash.exe {0}", run: echo DIFF::a8=ran}
+      - {id: a9, continue-on-error: true, shell: "powershell.exe -command \"& '{0}'\"", run: 'Write-Output "DIFF::a9=ran"'}
+      - {id: a10, continue-on-error: true, shell: "%windir%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -command \". '{0}'\"", run: 'Write-Output "DIFF::a10=ran"'}
+      - {id: a11, continue-on-error: true, shell: "%NOSUCHVAR_SL%\\cmd.exe /c {0}", run: echo DIFF::a11=ran}
+      - {id: a12, continue-on-error: true, shell: "\\Windows\\System32\\cmd.exe /c {0}", run: echo DIFF::a12=ran}
+      - {id: a13, continue-on-error: true, shell: "%ComSpec%", run: echo DIFF::a13=ran}
+      - {id: a14, continue-on-error: true, shell: "cmd /c {0} & echo DIFF::a14after=1", run: echo DIFF::a14=ran}
+      - name: shim dirs
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:TEMP\slshim", "$env:RUNNER_TEMP\slshim2" | Out-Null
+          Set-Content -Encoding ascii -Path "$env:TEMP\slshim\python.cmd" -Value "@echo DIFF::shim_python=1"
+          Set-Content -Encoding ascii -Path "$env:RUNNER_TEMP\slshim2\sh.cmd" -Value "@echo DIFF::shim_sh=1"
+          '%TEMP%\slshim' >> $env:GITHUB_PATH
+          "$env:RUNNER_TEMP\slshim2  " >> $env:GITHUB_PATH
+      - {id: b1, continue-on-error: true, shell: python, run: 'print("DIFF::b1=real")'}
+      - {id: b2, continue-on-error: true, shell: sh, run: 'echo "DIFF::b2=real"'}
+      - name: report
+        if: always()
+        shell: pwsh
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          ($env:STEPS_JSON | ConvertFrom-Json).PSObject.Properties | Sort-Object Name | ForEach-Object { Write-Output "DIFF::o_$($_.Name)=$($_.Value.outcome)" }
+          Remove-Item -Recurse -Force "$env:TEMP\slshim" -ErrorAction SilentlyContinue
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::u=1"

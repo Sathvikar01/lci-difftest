@@ -1,0 +1,24 @@
+name: tempexp
+on: push
+jobs:
+  t:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:TEMP\sltempexp" | Out-Null
+          Set-Content -Encoding ascii -Path "$env:TEMP\sltempexp\sltE.cmd" -Value "@echo DIFF::ran_sltE=1"
+          '%TEMP%\sltempexp' >> $env:GITHUB_PATH
+      - id: e
+        continue-on-error: true
+        shell: sltE {0}
+        run: echo x
+      - if: always()
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::outcome=${{ steps.e.outcome }}"
+          Remove-Item -Recurse -Force "$env:TEMP\sltempexp"
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::u=1"

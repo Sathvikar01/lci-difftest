@@ -1,0 +1,23 @@
+name: cp
+on: push
+jobs:
+  cp:
+    runs-on: windows-latest
+    steps:
+      - shell: cmd
+        run: for /f "tokens=2 delims=:." %%a in ('chcp') do echo DIFF::cmd_chcp=%%a
+      - shell: pwsh
+        run: |
+          Write-Output "DIFF::pwsh_out=$([Console]::OutputEncoding.CodePage)"
+          Write-Output "DIFF::pwsh_in=$([Console]::InputEncoding.CodePage)"
+          $x = cmd /c "echo é€"
+          Write-Output "DIFF::pwsh_native=$x"
+      - shell: python
+        run: |
+          import ctypes
+          k = ctypes.windll.kernel32
+          print("DIFF::py_cp=%d_%d" % (k.GetConsoleCP(), k.GetConsoleOutputCP()))
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::u=1"

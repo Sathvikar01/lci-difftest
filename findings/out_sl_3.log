@@ -1,0 +1,47 @@
+published sl-shellpath 3331718c5f
+published sl-min-cpstep d43b1c7a65
+linux sl-shellpath done
+win sl-shellpath done
+win sl-min-cpstep done
+linux sl-min-cpstep done
+gh sl-shellpath 2 jobs
+gh sl-min-cpstep 2 jobs
+# sl-shellpath
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49198806619
+
+## windows (lci exit 0, 5.0s, 1 GitHub jobs)
+
+- `sp.yml/sp`: failing exit codes GitHub=[1, 1, 1, 1] lci=[1, 1, 1, 1, 1, 1, 1]
+- `sp.yml/sp` marker `b1`: GitHub=None lci='real'
+- `sp.yml/sp` marker `o_b2`: GitHub='failure' lci='success'
+- `sp.yml/sp` marker `shim_python`: GitHub='1' lci=None
+- `sp.yml/sp` marker `shim_sh`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sp.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sp.yml/sp", "reason": "skip:os-mismatch"}]
+
+# sl-min-cpstep
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49198812352
+
+## windows (lci exit 0, 2.6s, 1 GitHub jobs)
+
+- `cps.yml/cps` marker `s3_chcp`: GitHub=' 65001' lci=' 437'
+- `cps.yml/cps` marker `s4_native`: GitHub='é€' lci='�?'
+- `cps.yml/cps` marker `s4_out`: GitHub='65001' lci='437'
+- `cps.yml/cps` marker `s5_cp`: GitHub='65001_65001' lci='437_437'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cps.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cps.yml/cps", "reason": "skip:os-mismatch"}]
+

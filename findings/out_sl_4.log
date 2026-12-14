@@ -1,0 +1,40 @@
+published sl-min-shellprog 4799c6fe43
+published sl-envnames b31b2ebc81
+linux sl-min-shellprog done
+win sl-min-shellprog done
+linux sl-envnames done
+win sl-envnames done
+gh sl-min-shellprog 2 jobs
+gh sl-envnames 2 jobs
+# sl-min-shellprog
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49199171195
+
+## windows (lci exit 0, 1.8s, 1 GitHub jobs)
+
+- `sp.yml/t` marker `o`: GitHub='failure-failure-success' lci='success-success-success'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sp.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sp.yml/t", "reason": "skip:os-mismatch"}]
+
+# sl-envnames
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49199178462
+
+## windows (lci exit 0, 13.6s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "en.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "en.yml/en", "reason": "skip:os-mismatch"}]
+

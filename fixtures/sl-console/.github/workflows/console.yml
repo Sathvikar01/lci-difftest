@@ -1,0 +1,135 @@
+name: con
+on: push
+jobs:
+  con:
+    runs-on: windows-latest
+    steps:
+      - id: k1
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $n = [Environment]::GetEnvironmentVariables().Keys | Where-Object { $_ -in @('path','temp','tmp','comspec','systemroot','windir','pathext','userprofile','homedrive','homepath','home','psmodulepath','programfiles','appdata','localappdata','ci','github_actions','runner_temp','github_workspace','runner_os') } | Sort-Object
+          Write-Output "DIFF::k1_names=$($n -join '+')"
+      - id: k2
+        continue-on-error: true
+        shell: cmd
+        run: |
+          for /f "delims==" %%a in ('set') do (
+            if /i "%%a"=="path" echo DIFF::k2_cmd_path=%%a
+            if /i "%%a"=="temp" echo DIFF::k2_cmd_temp=%%a
+          )
+      - id: k3
+        continue-on-error: true
+        shell: node {0}
+        run: |
+          const ks = Object.keys(process.env).filter(k => ['path', 'temp', 'tmp', 'comspec', 'systemroot'].includes(k.toLowerCase())).sort();
+          console.log('DIFF::k3_names=' + ks.join('+'));
+          const copy = { ...process.env };
+          console.log('DIFF::k3_spread_PATH=' + (copy.PATH !== undefined) + '_Path=' + (copy.Path !== undefined));
+      - name: add path
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\conbin" | Out-Null
+          "$env:RUNNER_TEMP\conbin" >> $env:GITHUB_PATH
+      - id: k4
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $n = [Environment]::GetEnvironmentVariables().Keys | Where-Object { $_ -ieq 'path' } | Sort-Object
+          Write-Output "DIFF::k4_names=$($n -join '+')"
+      - id: k5
+        continue-on-error: true
+        shell: node {0}
+        run: |
+          const ks = Object.keys(process.env).filter(k => k.toLowerCase() === 'path').sort();
+          console.log('DIFF::k5_names=' + ks.join('+'));
+      - id: k6
+        continue-on-error: true
+        shell: pwsh
+        env:
+          Path: ${{ github.workspace }};C:\Windows\System32
+        run: |
+          $n = [Environment]::GetEnvironmentVariables().Keys | Where-Object { $_ -ieq 'path' } | Sort-Object
+          Write-Output "DIFF::k6_names=$($n -join '+')"
+          $first = ($env:PATH -split ';')[0] -eq $env:GITHUB_WORKSPACE
+          Write-Output "DIFF::k6_first_ws=$first"
+      # ---------- console ----------
+      - id: c1
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          function T($b) { try { & $b } catch { 'err' } }
+          Write-Output "DIFF::c1_ww=$(T { [Console]::WindowWidth })"
+          Write-Output "DIFF::c1_bw=$(T { [Console]::BufferWidth })"
+          Write-Output "DIFF::c1_raw=$(T { $Host.UI.RawUI.BufferSize.Width })"
+          Write-Output "DIFF::c1_title=$(T { [bool]([Console]::Title -ne $null) })"
+          Write-Output "DIFF::c1_key=$(T { [Console]::KeyAvailable })"
+          $o = [pscustomobject]@{ a = 'x' * 150; b = 'END' } | Format-Table | Out-String
+          Write-Output "DIFF::c1_ft_end=$($o -match 'END')"
+          $w = ([pscustomobject]@{ a = 'y' * 300 } | Format-List | Out-String) -split "`n" | ForEach-Object { $_.TrimEnd().Length } | Measure-Object -Maximum
+          Write-Output "DIFF::c1_fl_max=$($w.Maximum)"
+      - id: c2
+        continue-on-error: true
+        shell: powershell
+        run: |
+          function T($b) { try { & $b } catch { 'err' } }
+          Write-Output "DIFF::c2_ww=$(T { [Console]::WindowWidth })"
+          Write-Output "DIFF::c2_bw=$(T { [Console]::BufferWidth })"
+          $o = [pscustomobject]@{ a = 'x' * 150; b = 'END' } | Format-Table | Out-String
+          Write-Output "DIFF::c2_ft_end=$($o -match 'END')"
+          $w = ([pscustomobject]@{ a = 'y' * 300 } | Format-List | Out-String) -split "`n" | ForEach-Object { $_.TrimEnd().Length } | Measure-Object -Maximum
+          Write-Output "DIFF::c2_fl_max=$($w.Maximum)"
+      - id: c3
+        continue-on-error: true
+        shell: python
+        run: |
+          import os, shutil, ctypes
+          print("DIFF::c3_gts=%s" % (tuple(shutil.get_terminal_size()),))
+          for fd in (0, 1, 2):
+              try:
+                  print("DIFF::c3_ots%d=%s" % (fd, tuple(os.get_terminal_size(fd))))
+              except OSError as e:
+                  print("DIFF::c3_ots%d=err%s" % (fd, e.errno))
+          k = ctypes.windll.kernel32
+          print("DIFF::c3_conwin=%s" % (k.GetConsoleWindow() != 0))
+          print("DIFF::c3_cp=%d_%d" % (k.GetConsoleCP(), k.GetConsoleOutputCP()))
+          arr = (ctypes.c_uint32 * 64)()
+          n = k.GetConsoleProcessList(arr, 64)
+          print("DIFF::c3_conprocs_gt0=%s" % (n > 0))
+          print("DIFF::c3_columns_env=%s" % os.environ.get("COLUMNS"))
+      - id: c4
+        continue-on-error: true
+        shell: cmd
+        run: |
+          mode con >nul 2>&1
+          echo DIFF::c4_mode_el=%ERRORLEVEL%
+          for /f "tokens=2 delims=:" %%a in ('mode con ^| find "Columns"') do echo DIFF::c4_cols=%%a
+          ver >nul
+      - id: c5
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::c5_cols=$(tput cols 2>/dev/null || echo err)"
+          echo "DIFF::c5_tty0=$([ -t 0 ] && echo y || echo n)$([ -t 1 ] && echo y || echo n)$([ -t 2 ] && echo y || echo n)"
+          echo "DIFF::c5_term=${TERM:-unset}"
+      - id: c6
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath cmd.exe -ArgumentList '/c','exit 7' -NoNewWindow -Wait -PassThru
+          Write-Output "DIFF::c6_sp=$($p.ExitCode)"
+          $q = Start-Process -FilePath cmd.exe -ArgumentList '/c','exit 8' -WindowStyle Hidden -Wait -PassThru
+          Write-Output "DIFF::c6_sph=$($q.ExitCode)"
+      - name: report
+        if: always()
+        shell: python
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          import json, os
+          for k, v in sorted(json.loads(os.environ["STEPS_JSON"]).items()):
+              print("DIFF::o_%s=%s" % (k, v["outcome"]))
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::u_tty=$([ -t 1 ] && echo y || echo n)"

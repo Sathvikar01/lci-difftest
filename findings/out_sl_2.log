@@ -1,0 +1,110 @@
+published sl-console 81d87d75cd
+published sl-min-cp 5572a3ba88
+published sl-min-tempexp 4d9c04552e
+published sl-min-trailsp 114445bdce
+published sl-min-longshell e967e89fda
+linux sl-console done
+win sl-min-cp done
+win sl-console done
+linux sl-min-cp done
+gh sl-console 2 jobs
+win sl-min-tempexp done
+gh sl-min-cp 2 jobs
+gh sl-min-tempexp 2 jobs
+linux sl-min-tempexp done
+gh sl-min-trailsp 2 jobs
+linux sl-min-trailsp done
+win sl-min-trailsp done
+gh sl-min-longshell 2 jobs
+linux sl-min-longshell done
+win sl-min-longshell done
+# sl-console
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49198454700
+
+## windows (lci exit 0, 10.6s, 1 GitHub jobs)
+
+- `console.yml/con` marker `c4_cols`: GitHub='        120' lci=None
+- `console.yml/con` marker `k1_names`: GitHub='APPDATA+CI+ComSpec+GITHUB_ACTIONS+GITHUB_WORKSPACE+HOMEDRIVE+HOMEPATH+LOCALAPPDATA+Path+PATHEXT+ProgramFiles+PSModulePath+RUNNER_OS+RUNNER_TEMP+SystemRoot+TEMP+TMP+USERPROFILE+windir' lci='APPDATA+CI+COMSPEC+GITHUB_ACTIONS+GITHUB_WORKSPACE+HOME+HOMEDRIVE+HOMEPATH+LOCALAPPDATA+PATH+PATHEXT+PROGRAMFILES+PSMODULEPATH+RUNNER_OS+RUNNER_TEMP+SYSTEMROOT+TEMP+TMP+USERPROFILE+WINDIR'
+- `console.yml/con` marker `k2_cmd_path`: GitHub='Path' lci='PATH'
+- `console.yml/con` marker `k3_names`: GitHub='ComSpec+Path+SystemRoot+TEMP+TMP' lci='COMSPEC+PATH+SYSTEMROOT+TEMP+TMP'
+- `console.yml/con` marker `k3_spread_PATH`: GitHub='false_Path=true' lci='true_Path=false'
+- `console.yml/con` marker `k4_names`: GitHub='Path' lci='PATH'
+- `console.yml/con` marker `k5_names`: GitHub='Path' lci='PATH'
+- `console.yml/con` marker `k6_names`: GitHub='Path' lci='PATH'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "console.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "console.yml/con", "reason": "skip:os-mismatch"}]
+
+# sl-min-cp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49198462194
+
+## windows (lci exit 0, 2.0s, 1 GitHub jobs)
+
+- `cp.yml/cp` marker `py_cp`: GitHub='65001_65001' lci='437_437'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cp.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cp.yml/cp", "reason": "skip:os-mismatch"}]
+
+# sl-min-tempexp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49198468938
+
+## windows (lci exit 0, 2.8s, 1 GitHub jobs)
+
+- `t.yml/t` marker `outcome`: GitHub='success' lci='failure'
+- `t.yml/t` marker `ran_sltE`: GitHub='1' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "t.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "t.yml/t", "reason": "skip:os-mismatch"}]
+
+# sl-min-trailsp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49198475363
+
+## windows (lci exit 0, 5.7s, 1 GitHub jobs)
+
+- `t.yml/t` marker `ran_sltI`: GitHub=None lci='1'
+- `t.yml/t` marker `shell_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "t.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "t.yml/t", "reason": "skip:os-mismatch"}]
+
+# sl-min-longshell
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49198482274
+
+## windows (lci exit 0, 2.8s, 1 GitHub jobs)
+
+- `t.yml/t` marker `outcome`: GitHub='failure' lci='success'
+- `t.yml/t` marker `ran_sltL`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "t.yml/ctl", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "t.yml/t", "reason": "skip:os-mismatch"}]
+
