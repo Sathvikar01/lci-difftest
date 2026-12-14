@@ -1,0 +1,57 @@
+name: jo50
+on: push
+jobs:
+  prod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        i: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+            21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+            41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]
+    outputs:
+      o: ${{ steps.s.outputs.v }}
+    steps:
+      - id: s
+        shell: python
+        run: |
+          import os
+          i = int('${{ matrix.i }}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8', newline='\n') as f:
+              f.write('v=' + chr(64 + (i % 26) + 1) * 510000 + 'L%dZ\n' % i)
+          print('DIFF::prod=ok')
+  side:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      s: small
+    steps:
+      - run: echo "DIFF::side=ok"
+  cons:
+    needs: [prod, side]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "DIFF::prod_res=${{ needs.prod.result }}"
+          echo "DIFF::side_res=${{ needs.side.result }}"
+          echo "DIFF::o_end=${{ endsWith(needs.prod.outputs.o, 'Z') }}"
+          echo "DIFF::o_nonempty=${{ needs.prod.outputs.o != '' }}"
+          echo "DIFF::s=${{ needs.side.outputs.s }}"
+  after:
+    needs: cons
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      a: after-out
+    steps:
+      - run: echo "DIFF::after=${{ needs.cons.result }}"
+  last:
+    needs: after
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "DIFF::last_a=${{ needs.after.outputs.a }}"
