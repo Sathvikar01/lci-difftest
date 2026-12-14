@@ -1,0 +1,33 @@
+name: jtm
+on: push
+jobs:
+  deploy:
+    timeout-minutes: ${{ matrix.t }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            t: 5
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::deploy_${{ matrix.v }}=ran"
+  ctm:
+    cancel-timeout-minutes: ${{ matrix.t }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            t: 5
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ctm_${{ matrix.v }}=ran"
+  report:
+    needs: [deploy, ctm]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::report=${{ needs.deploy.result }}|${{ needs.ctm.result }}"
