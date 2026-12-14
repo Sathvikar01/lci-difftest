@@ -1,0 +1,21 @@
+name: symws
+on: push
+jobs:
+  ws:
+    runs-on: ubuntu-latest
+    steps:
+      - name: workspace path forms
+        run: |
+          echo "DIFF::ws_phys=$([ "$(cd "$GITHUB_WORKSPACE" && pwd -P)" = "$GITHUB_WORKSPACE" ] && echo y || echo n)"
+          echo "DIFF::pwd_eq_ws=$([ "$PWD" = "$GITHUB_WORKSPACE" ] && echo y || echo n)"
+          echo "DIFF::pwdP_eq_ws=$([ "$(pwd -P)" = "$GITHUB_WORKSPACE" ] && echo y || echo n)"
+          echo "DIFF::rtw_parent=$([ "$RUNNER_WORKSPACE" = "$(dirname "$GITHUB_WORKSPACE")" ] && echo y || echo n)"
+          echo "DIFF::ctx_eq_env=$([ '${{ github.workspace }}' = "$GITHUB_WORKSPACE" ] && echo y || echo n)"
+          echo "DIFF::hash_nonempty=$([ -n '${{ hashFiles('**/symws.yml') }}' ] && echo y || echo n)"
+          echo "DIFF::toplevel_eq_ws=$([ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$GITHUB_WORKSPACE" ] && echo y || echo n)"
+      - name: python cwd
+        shell: python
+        run: |
+          import os
+          print("DIFF::py_cwd_eq_ws=" + ("y" if os.getcwd() == os.environ["GITHUB_WORKSPACE"] else "n"))
+          print("DIFF::py_pwd_env=" + ("unset" if "PWD" not in os.environ else ("ws" if os.environ["PWD"] == os.environ["GITHUB_WORKSPACE"] else "other")))
