@@ -1,0 +1,13 @@
+on: create
+jobs:
+  show:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::event=${{ github.event_name }}"
+          echo "DIFF::description=${{ toJSON(github.event.description) }}"
+          echo "DIFF::has_description=${{ github.event.description != null }}"
