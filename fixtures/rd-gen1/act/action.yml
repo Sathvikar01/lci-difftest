@@ -1,0 +1,23 @@
+name: act
+description: hashFiles inside a composite action
+inputs:
+  h:
+    description: default reads hashFiles
+    default: ${{ hashFiles('t/a.txt') }}
+outputs:
+  o:
+    description: output reads hashFiles
+    value: ${{ hashFiles('act/in.txt') }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        echo "DIFF::comp_in=${{ inputs.h }}"
+        echo "DIFF::comp_rel=${{ hashFiles('in.txt') }}"
+        echo "DIFF::comp_ws=${{ hashFiles('act/in.txt') }}"
+        echo "DIFF::comp_ayml=${{ hashFiles('action.yml') }}"
+        echo "DIFF::comp_path=${{ hashFiles(format('{0}/in.txt', github.action_path)) }}"
+    - shell: bash
+      working-directory: act
+      run: echo "DIFF::comp_wd=${{ hashFiles('in.txt') }}"

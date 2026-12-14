@@ -1,0 +1,242 @@
+name: up-hash
+on: push
+jobs:
+  c:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        include:
+          - os: ubuntu-latest
+            os-name: lin
+          - os: windows-latest
+            os-name: win
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: o
+        run: |
+          echo "a-b=dash" >> "$GITHUB_OUTPUT"
+          echo "x=1" >> "$GITHUB_OUTPUT"
+      - id: sk
+        if: false
+        run: echo skipped
+      - id: cK029r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''nomatch-*'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K029r=[%s]\n' "$V"
+      - id: cK029j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''nomatch-*'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K029j=[%s]\n' "$V"
+      - id: cK030r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''a.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K030r=[%s]\n' "$V"
+      - id: cK030j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''a.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K030j=[%s]\n' "$V"
+      - id: cK031r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''a.txt'', ''b.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K031r=[%s]\n' "$V"
+      - id: cK031j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''a.txt'', ''b.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K031j=[%s]\n' "$V"
+      - id: cK032r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''a.txt'', ''b.txt'', ''c.txt'', ''d.txt'', ''e.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K032r=[%s]\n' "$V"
+      - id: cK032j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''a.txt'', ''b.txt'', ''c.txt'', ''d.txt'', ''e.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K032j=[%s]\n' "$V"
+      - id: cK033r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''*.txt'', ''!b.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K033r=[%s]\n' "$V"
+      - id: cK033j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''*.txt'', ''!b.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K033j=[%s]\n' "$V"
+      - id: cK034r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''b.txt'', ''a.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K034r=[%s]\n' "$V"
+      - id: cK034j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''b.txt'', ''a.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K034j=[%s]\n' "$V"
+      - id: cK035r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''a.txt'', ''a.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K035r=[%s]\n' "$V"
+      - id: cK035j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''a.txt'', ''a.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K035j=[%s]\n' "$V"
+      - id: cK036r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''*.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K036r=[%s]\n' "$V"
+      - id: cK036j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''*.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K036j=[%s]\n' "$V"
+      - id: cK037r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''**/*.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K037r=[%s]\n' "$V"
+      - id: cK037j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''**/*.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K037j=[%s]\n' "$V"
+      - id: cK038r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''A.TXT'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K038r=[%s]\n' "$V"
+      - id: cK038j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''A.TXT'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K038j=[%s]\n' "$V"
+      - id: cK039r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''nomatch'', ''a.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K039r=[%s]\n' "$V"
+      - id: cK039j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''nomatch'', ''a.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K039j=[%s]\n' "$V"
+      - id: cK040r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles('''') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K040r=[%s]\n' "$V"
+      - id: cK040j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles('''')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K040j=[%s]\n' "$V"
+      - id: cK041r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''a.txt'', '''') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K041r=[%s]\n' "$V"
+      - id: cK041j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''a.txt'', '''')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K041j=[%s]\n' "$V"
+      - id: cK042r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''!a.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K042r=[%s]\n' "$V"
+      - id: cK042j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''!a.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K042j=[%s]\n' "$V"
+      - id: cK043r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(format(''{0}/a.txt'', github.workspace)) }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K043r=[%s]\n' "$V"
+      - id: cK043j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(format(''{0}/a.txt'', github.workspace))) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K043j=[%s]\n' "$V"
+      - id: cK044r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''./a.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K044r=[%s]\n' "$V"
+      - id: cK044j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''./a.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K044j=[%s]\n' "$V"
+      - id: cK045r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''sub/../a.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K045r=[%s]\n' "$V"
+      - id: cK045j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''sub/../a.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K045j=[%s]\n' "$V"
+      - id: cK046r
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ hashFiles(''/a.txt'') }}|'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K046r=[%s]\n' "$V"
+      - id: cK046j
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(hashFiles(''/a.txt'')) }}'
+        run: V="${V//$'\n'/}"; printf 'DIFF::K046j=[%s]\n' "$V"

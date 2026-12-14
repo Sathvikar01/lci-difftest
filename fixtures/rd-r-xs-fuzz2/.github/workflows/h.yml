@@ -1,0 +1,775 @@
+on: push
+jobs:
+  hash:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PATS: |
+        t/b.txt
+        # comment
+        t/a.txt
+        !t/x.txt
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: mk
+        run: python mk.py
+      - name: home
+        id: home
+        shell: python
+        run: |
+          import os
+          h = os.path.realpath(os.path.expanduser('~'))
+          ws = os.path.realpath(os.environ['GITHUB_WORKSPACE'])
+          try:
+              rel = os.path.relpath(ws, h).replace(os.sep, '/')
+          except ValueError:
+              rel = '..'
+          under = not rel.startswith('..') and not os.path.isabs(rel)
+          print('DIFF::home.under=' + str(under and os.name != 'nt'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('rel=' + (rel if under and os.name != 'nt' else 'NOTUNDER') + '\n')
+      - name: chunk b01..b08
+        id: k00
+        if: always()
+        continue-on-error: true
+        env:
+          XS_B01: "${{ hashFiles('t/a.txt') }}"
+          XS_B02: "${{ hashFiles('t/*') }}"
+          XS_B03: "${{ hashFiles('t/**') }}"
+          XS_B04: "${{ hashFiles('t/**/*.txt') }}"
+          XS_B05: "${{ hashFiles('t/?.txt') }}"
+          XS_B06: "${{ hashFiles('t/[ab].txt') }}"
+          XS_B07: "${{ hashFiles('t/[!a].txt') }}"
+          XS_B08: "${{ hashFiles('t/[^a].txt') }}"
+        run: python pr.py
+      - name: chunk b09..b16
+        id: k01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_B09: "${{ hashFiles('t/a[b.txt') }}"
+          XS_B10: "${{ hashFiles('t/sub/') }}"
+          XS_B11: "${{ hashFiles('t/*/') }}"
+          XS_B12: "${{ hashFiles('t/**/') }}"
+          XS_B13: "${{ hashFiles('./t/a.txt') }}"
+          XS_B14: "${{ hashFiles('t//a.txt') }}"
+          XS_B15: "${{ hashFiles('t/sub') }}"
+          XS_B16: "${{ hashFiles('t/a.txt/**') }}"
+        run: python pr.py
+      - name: chunk b17..b24
+        id: k02
+        if: always()
+        continue-on-error: true
+        env:
+          XS_B17: "${{ hashFiles('t/*.txt/**') }}"
+          XS_B18: "${{ hashFiles('t/**.txt') }}"
+          XS_B19: "${{ hashFiles('t/a**') }}"
+          XS_B20: "${{ hashFiles('t/**a.txt') }}"
+          XS_B21: "${{ hashFiles('t/***') }}"
+          XS_B22: "${{ hashFiles('t/.hid.txt') }}"
+          XS_B23: "${{ hashFiles('t/*hid*') }}"
+          XS_B24: "${{ hashFiles('t/?hid.txt') }}"
+        run: python pr.py
+      - name: chunk b25..b32
+        id: k03
+        if: always()
+        continue-on-error: true
+        env:
+          XS_B25: "${{ hashFiles('t/.hd') }}"
+          XS_B26: "${{ hashFiles('t/sub/.git/**') }}"
+          XS_B27: "${{ hashFiles('t/empty.txt') }}"
+          XS_B28: "${{ hashFiles('t/emptydir') }}"
+          XS_B29: "${{ hashFiles('t/emptydir/**') }}"
+          XS_B30: "${{ hashFiles('t/A2.TXT') }}"
+          XS_B31: "${{ hashFiles('t/a2.txt') }}"
+          XS_B32: "${{ hashFiles('T/A.TXT') }}"
+        run: python pr.py
+      - name: chunk b33..b40
+        id: k04
+        if: always()
+        continue-on-error: true
+        env:
+          XS_B33: "${{ hashFiles('t/*.TXT') }}"
+          XS_B34: "${{ hashFiles('t/sub/d/e.txt/') }}"
+          XS_B35: "${{ hashFiles('t/**/*') }}"
+          XS_B36: "${{ hashFiles('t/*/**') }}"
+          XS_B37: "${{ hashFiles('t/**/**/e.txt') }}"
+          XS_B38: "${{ hashFiles('t/sub/**/') }}"
+          XS_B39: "${{ hashFiles('t/*/*/') }}"
+          XS_B40: "${{ hashFiles('t/.*') }}"
+        run: python pr.py
+      - name: chunk b41..g04
+        id: k05
+        if: always()
+        continue-on-error: true
+        env:
+          XS_B41: "${{ hashFiles('t/**/.*') }}"
+          XS_B42: "${{ hashFiles('t/[.]hid.txt') }}"
+          XS_B43: "${{ hashFiles('t/sub/d/') }}"
+          XS_B44: "${{ hashFiles('t/ a.txt') }}"
+          XS_G01: "${{ hashFiles('t/*.txt', '!t/a.txt') }}"
+          XS_G02: "${{ hashFiles('!t/a.txt', 't/*.txt') }}"
+          XS_G03: "${{ hashFiles('t/*.txt', '!t/a.txt', 't/a.txt') }}"
+          XS_G04: "${{ hashFiles('!!t/a.txt') }}"
+        run: python pr.py
+      - name: chunk g05..g12
+        id: k06
+        if: always()
+        continue-on-error: true
+        env:
+          XS_G05: "${{ hashFiles('t/a.txt', '! t/a.txt') }}"
+          XS_G06: "${{ hashFiles('t/**', '!t/sub/') }}"
+          XS_G07: "${{ hashFiles('t/**', '!t/sub') }}"
+          XS_G08: "${{ hashFiles('t/**', '!t/sub/**', 't/sub/d/e.txt') }}"
+          XS_G09: "${{ hashFiles('t/*.txt', '!t/a.txt/') }}"
+          XS_G10: "${{ hashFiles('t/sub/**', '!**/.git') }}"
+          XS_G11: "${{ hashFiles('!t/a.txt') }}"
+          XS_G12: "${{ hashFiles('t/a.txt', '!t/*', 't/b.txt') }}"
+        run: python pr.py
+      - name: chunk g13..g20
+        id: k07
+        if: always()
+        continue-on-error: true
+        env:
+          XS_G13: "${{ hashFiles('t/**/', '!t/sub/') }}"
+          XS_G14: "${{ hashFiles('t/*.txt', '!T/A.TXT') }}"
+          XS_G15: "${{ hashFiles('t/**', '!t/**/') }}"
+          XS_G16: "${{ hashFiles('t/**', '!t/*/') }}"
+          XS_G17: "${{ hashFiles('t/**', '!**') }}"
+          XS_G18: "${{ hashFiles('t/**', '!*') }}"
+          XS_G19: "${{ hashFiles('t/**', '!t/sub/**', 't/sub/') }}"
+          XS_G20: "${{ hashFiles('t/sub/', '!t/sub/d/', 't/sub/d/e.txt') }}"
+        run: python pr.py
+      - name: chunk g21..s03
+        id: k08
+        if: always()
+        continue-on-error: true
+        env:
+          XS_G21: "${{ hashFiles('*/', '!.git', '!.github', '!p') }}"
+          XS_G22: "${{ hashFiles('**/', '!.git/**', '!.github/**', '!p/**') }}"
+          XS_G23: "${{ hashFiles('*', '!.git', '!.github', '!p', '!*.py', '!*.json', '!.gitattributes') }}"
+          XS_G24: "${{ hashFiles('!.git', '**/*.txt') }}"
+          XS_G25: "${{ hashFiles('**/*.txt', '!p') }}"
+          XS_S01: "${{ hashFiles('t/b.txt', 't/a.txt') }}"
+          XS_S02: "${{ hashFiles('t/a.txt', 't/b.txt') }}"
+          XS_S03: "${{ hashFiles('t/sub/c.txt', 't/*.txt') }}"
+        run: python pr.py
+      - name: chunk s04..s11
+        id: k09
+        if: always()
+        continue-on-error: true
+        env:
+          XS_S04: "${{ hashFiles('t/*.txt', 't/sub/c.txt') }}"
+          XS_S05: "${{ hashFiles('t/b.txt', 't/a.txt', 't/b.txt') }}"
+          XS_S06: "${{ hashFiles('t/sub/d/e.txt', 't/sub/**') }}"
+          XS_S07: "${{ hashFiles('t/sub/**', 't/**') }}"
+          XS_S08: "${{ hashFiles('n/x.txt', 'n/[x].txt') }}"
+          XS_S09: "${{ hashFiles('t/sub/c.txt', 't/[s]ub/d/e.txt') }}"
+          XS_S10: "${{ hashFiles('t/a.txt', 't/b.txt', 't/c.log', 't/sub/c.txt', 't/sub/d/e.txt', 't/.hid.txt', 'n/x.txt', 'n/z.txt', 't/empty.txt', 't/A2.TXT', 'r/q.txt', 'o/z.txt') }}"
+          XS_S11: "${{ hashFiles('t/b.txt', 't/a.txt', 't/b.txt', 't/a.txt', 't/b.txt', 't/a.txt', 't/b.txt', 't/a.txt', 't/b.txt', 't/a.txt', 't/b.txt', 't/a.txt', '!t/a.txt', 't/sub/**', '!t/sub/d', 'n/_.txt', 'r/_.txt', 'o/B.txt', 't/.hd/f.txt', 'real/c.txt') }}"
+        run: python pr.py
+      - name: chunk s12..m06
+        id: k10
+        if: always()
+        continue-on-error: true
+        env:
+          XS_S12: "${{ hashFiles('t/s*/c.txt', 't/sub/d/e.txt') }}"
+          XS_S13: "${{ hashFiles('T/SUB/c.txt', 't/sub/d/e.txt') }}"
+          XS_M01: "${{ hashFiles(fromJSON('\"t/a.txt\\nt/b.txt\"')) }}"
+          XS_M02: "${{ hashFiles(fromJSON('\"t/a.txt\\r\\nt/b.txt\"')) }}"
+          XS_M03: "${{ hashFiles(fromJSON('\"#t/a.txt\\nt/b.txt\"')) }}"
+          XS_M04: "${{ hashFiles(fromJSON('\"  \\n t/a.txt \\n\"')) }}"
+          XS_M05: "${{ hashFiles(fromJSON('\"t/*.txt\\n!t/a.txt\"')) }}"
+          XS_M06: "${{ hashFiles(env.PATS) }}"
+        run: python pr.py
+      - name: chunk m07..m14
+        id: k11
+        if: always()
+        continue-on-error: true
+        env:
+          XS_M07: "${{ hashFiles(fromJSON('\"t/a.txt\\rt/b.txt\"')) }}"
+          XS_M08: "${{ hashFiles('') }}"
+          XS_M09: "${{ hashFiles(' ') }}"
+          XS_M10: "${{ hashFiles('#t/a.txt') }}"
+          XS_M11: "${{ hashFiles(fromJSON('\"\\tt/a.txt\"')) }}"
+          XS_M12: "${{ hashFiles(fromJSON('\"t/b.txt\\n\\n\\nt/a.txt\\n\"')) }}"
+          XS_M13: "${{ hashFiles(fromJSON('\"t/a.txt\\n#!t/a.txt\"')) }}"
+          XS_M14: "${{ hashFiles(fromJSON('\"t/a.txt\\n !t/a.txt\"')) }}"
+        run: python pr.py
+      - name: chunk m15..u06
+        id: k12
+        if: always()
+        continue-on-error: true
+        env:
+          XS_M15: "${{ hashFiles(fromJSON('\"t/a.txt\\u000b\"')) }}"
+          XS_M16: "${{ hashFiles(fromJSON('\"t/a.txt\\f\"')) }}"
+          XS_U01: "${{ hashFiles(fromJSON('\"\\ufefft/a.txt\"')) }}"
+          XS_U02: "${{ hashFiles(fromJSON('\"t/a.txt\\u0085\"')) }}"
+          XS_U03: "${{ hashFiles(fromJSON('\"\\u00a0t/a.txt\"')) }}"
+          XS_U04: "${{ hashFiles(fromJSON('\"t/a.txt\\u3000\"')) }}"
+          XS_U05: "${{ hashFiles(fromJSON('\"t/a.txt\\u2028\"')) }}"
+          XS_U06: "${{ hashFiles(fromJSON('\"\\u180et/a.txt\"')) }}"
+        run: python pr.py
+      - name: chunk u07..a05
+        id: k13
+        if: always()
+        continue-on-error: true
+        env:
+          XS_U07: "${{ hashFiles(fromJSON('\"\\u200bt/a.txt\"')) }}"
+          XS_U08: "${{ hashFiles(fromJSON('\"t/a.txt\\u202f\"')) }}"
+          XS_U09: "${{ hashFiles(fromJSON('\"!\\ufefft/a.txt\"')) }}"
+          XS_A01: "${{ hashFiles('u/?.txt') }}"
+          XS_A02: "${{ hashFiles('u/??.txt') }}"
+          XS_A03: "${{ hashFiles('u/[😀].txt') }}"
+          XS_A04: "${{ hashFiles('u/[!a].txt') }}"
+          XS_A05: "${{ hashFiles('u/*') }}"
+        run: python pr.py
+      - name: chunk a06..f02
+        id: k14
+        if: always()
+        continue-on-error: true
+        env:
+          XS_A06: "${{ hashFiles('u/😀.txt') }}"
+          XS_A07: "${{ hashFiles('u/[😀]*') }}"
+          XS_A08: "${{ hashFiles('u/????.txt') }}"
+          XS_A09: "${{ hashFiles('u/[!😀].txt') }}"
+          XS_A10: "${{ hashFiles('u/*😀*') }}"
+          XS_A11: "${{ hashFiles('u/?😀.txt') }}"
+          XS_F01: "${{ hashFiles('f/k.txt') }}"
+          XS_F02: "${{ hashFiles('f/i.txt') }}"
+        run: python pr.py
+      - name: chunk f03..f10
+        id: k15
+        if: always()
+        continue-on-error: true
+        env:
+          XS_F03: "${{ hashFiles('f/σ.txt') }}"
+          XS_F04: "${{ hashFiles('f/μ.txt') }}"
+          XS_F05: "${{ hashFiles('f/ß.txt') }}"
+          XS_F06: "${{ hashFiles('f/*') }}"
+          XS_F07: "${{ hashFiles('f/[kz].txt') }}"
+          XS_F08: "${{ hashFiles('f/[σz].txt') }}"
+          XS_F09: "${{ hashFiles('g/ß.txt', 'g/ss.txt') }}"
+          XS_F10: "${{ hashFiles('g/ss.txt', 'g/ß.txt') }}"
+        run: python pr.py
+      - name: chunk f11..o03
+        id: k16
+        if: always()
+        continue-on-error: true
+        env:
+          XS_F11: "${{ hashFiles('g/*') }}"
+          XS_F12: "${{ hashFiles('f/K.TXT') }}"
+          XS_F13: "${{ hashFiles('f/*k*') }}"
+          XS_F14: "${{ hashFiles('f/[σ]*') }}"
+          XS_F15: "${{ hashFiles('g/SS.txt', 'g/ß.txt') }}"
+          XS_O01: "${{ hashFiles('o/*') }}"
+          XS_O02: "${{ hashFiles('o/**') }}"
+          XS_O03: "${{ hashFiles('o/*.txt', '!o/[a-z]*') }}"
+        run: python pr.py
+      - name: chunk o04..r17
+        id: k17
+        if: always()
+        continue-on-error: true
+        env:
+          XS_O04: "${{ hashFiles('o/[!a-zA-Z]*') }}"
+          XS_R01: "${{ hashFiles('r/[A-z].txt') }}"
+          XS_R02: "${{ hashFiles('r/[Z-a].txt') }}"
+          XS_R05: "${{ hashFiles('r/[-a].txt') }}"
+          XS_R09: "${{ hashFiles('r/[]x].txt') }}"
+          XS_R13: "${{ hashFiles('r/[!]]x.txt') }}"
+          XS_R14: "${{ hashFiles('r/[q-q].txt') }}"
+          XS_R17: "${{ hashFiles('r/[_-_].txt') }}"
+        run: python pr.py
+      - name: chunk r18..n05
+        id: k18
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R18: "${{ hashFiles('r/[]].txt') }}"
+          XS_R19: "${{ hashFiles('n/[]') }}"
+          XS_R20: "${{ hashFiles('n/[[]]') }}"
+          XS_N01: "${{ hashFiles('n/sp ace.txt') }}"
+          XS_N02: "${{ hashFiles('n/ünï.txt') }}"
+          XS_N03: "${{ hashFiles('n/#h.txt') }}"
+          XS_N04: "${{ hashFiles('n/{a,b}.txt') }}"
+          XS_N05: "${{ hashFiles('n/a,b.txt') }}"
+        run: python pr.py
+      - name: chunk n06..n13
+        id: k19
+        if: always()
+        continue-on-error: true
+        env:
+          XS_N06: "${{ hashFiles('n/[x].txt') }}"
+          XS_N07: "${{ hashFiles('n/[[]x].txt') }}"
+          XS_N08: "${{ hashFiles('n/a[b.txt') }}"
+          XS_N09: "${{ hashFiles('n/!b.txt') }}"
+          XS_N10: "${{ hashFiles('n/@(x).txt') }}"
+          XS_N11: "${{ hashFiles('n/(p).txt') }}"
+          XS_N12: "${{ hashFiles('n/~t.txt') }}"
+          XS_N13: "${{ hashFiles('n/$d.txt') }}"
+        run: python pr.py
+      - name: chunk n14..n21
+        id: k20
+        if: always()
+        continue-on-error: true
+        env:
+          XS_N14: "${{ hashFiles('n/*') }}"
+          XS_N15: "${{ hashFiles('n/[[]*') }}"
+          XS_N16: "${{ hashFiles('n/*[*') }}"
+          XS_N17: "${{ hashFiles('n/a]b.txt') }}"
+          XS_N18: "${{ hashFiles('n/[a]]b.txt') }}"
+          XS_N19: "${{ hashFiles('n/!(b).txt') }}"
+          XS_N20: "${{ hashFiles('n/+(x).txt') }}"
+          XS_N21: "${{ hashFiles('n/*(x).txt') }}"
+        run: python pr.py
+      - name: chunk n22..e06
+        id: k21
+        if: always()
+        continue-on-error: true
+        env:
+          XS_N22: "${{ hashFiles('n/[[]z-a].txt') }}"
+          XS_N23: "${{ hashFiles('n/[!x].txt') }}"
+          XS_E01: "${{ hashFiles('n/\\[x\\].txt') }}"
+          XS_E02: "${{ hashFiles('t/\\a.txt') }}"
+          XS_E03: "${{ hashFiles('t\\a.txt') }}"
+          XS_E04: "${{ hashFiles('w/bs\\\\n.txt') }}"
+          XS_E05: "${{ hashFiles('w/*') }}"
+          XS_E06: "${{ hashFiles('w/st\\*r.txt') }}"
+        run: python pr.py
+      - name: chunk e07..d06
+        id: k22
+        if: always()
+        continue-on-error: true
+        env:
+          XS_E07: "${{ hashFiles('w/tr\\\\') }}"
+          XS_E10: "${{ hashFiles('n/a\\[b.txt') }}"
+          XS_E11: "${{ hashFiles('t\\sub\\c.txt') }}"
+          XS_E13: "${{ hashFiles('w/q\\?.txt') }}"
+          XS_E15: "${{ hashFiles('\\t/a.txt') }}"
+          XS_E16: "${{ hashFiles('n/\\!b.txt') }}"
+          XS_E17: "${{ hashFiles('\\!t/a.txt') }}"
+          XS_D06: "${{ hashFiles('./t') }}"
+        run: python pr.py
+      - name: chunk d09..x04
+        id: k23
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D09: "${{ hashFiles('.\\t\\a.txt') }}"
+          XS_D10: "${{ hashFiles('t/[.]hd/f.txt') }}"
+          XS_D12: "${{ hashFiles('t/.?/a.txt') }}"
+          XS_D14: "${{ hashFiles('t/...') }}"
+          XS_X01: "${{ hashFiles(format('{0}/t/a.txt', github.workspace)) }}"
+          XS_X02: "${{ hashFiles(format('{0}\\t\\a.txt', github.workspace)) }}"
+          XS_X03: "${{ hashFiles(format('{0}/t/*.txt', github.workspace)) }}"
+          XS_X04: "${{ hashFiles(format('{0}/t', github.workspace)) }}"
+        run: python pr.py
+      - name: chunk x05..h03
+        id: k24
+        if: always()
+        continue-on-error: true
+        env:
+          XS_X05: "${{ hashFiles('/t/a.txt') }}"
+          XS_X06: "${{ hashFiles(format('{0}/t/a.txt', runner.temp)) }}"
+          XS_X07: "${{ hashFiles('t/*.txt', format('!{0}/t/a.txt', github.workspace)) }}"
+          XS_X08: "${{ hashFiles(format('{0}//t//a.txt', github.workspace)) }}"
+          XS_X09: "${{ hashFiles(format('{0}/t/', github.workspace)) }}"
+          XS_H01: "${{ hashFiles('~/a.txt') }}"
+          XS_H02: "${{ hashFiles('!~/a.txt', '~/a.txt') }}"
+          XS_H03: "${{ hashFiles(format('~/{0}/t/a.txt', steps.home.outputs.rel)) }}"
+        run: python pr.py
+      - name: chunk h04..l05
+        id: k25
+        if: always()
+        continue-on-error: true
+        env:
+          XS_H04: "${{ hashFiles('x~/a.txt') }}"
+          XS_H05: "${{ hashFiles('~a.txt') }}"
+          XS_H06: "${{ hashFiles(format('~/{0}/~/a.txt', steps.home.outputs.rel)) }}"
+          XS_L01: "${{ hashFiles('l/ld/c.txt') }}"
+          XS_L02: "${{ hashFiles('l/ld/*.txt') }}"
+          XS_L03: "${{ hashFiles('l/ld/**') }}"
+          XS_L04: "${{ hashFiles('l/*') }}"
+          XS_L05: "${{ hashFiles('l/**') }}"
+        run: python pr.py
+      - name: chunk l06..l13
+        id: k26
+        if: always()
+        continue-on-error: true
+        env:
+          XS_L06: "${{ hashFiles('--follow-symbolic-links', 'l/**') }}"
+          XS_L07: "${{ hashFiles('--follow-symbolic-links', 'l/ld/c.txt') }}"
+          XS_L08: "${{ hashFiles('l/ld/sub/d.txt') }}"
+          XS_L09: "${{ hashFiles('l/lf') }}"
+          XS_L10: "${{ hashFiles('l/ld') }}"
+          XS_L11: "${{ hashFiles('l/ld/') }}"
+          XS_L12: "${{ hashFiles('l/ld/sub') }}"
+          XS_L13: "${{ hashFiles('l/l[d]/c.txt') }}"
+        run: python pr.py
+      - name: chunk l14..p06
+        id: k27
+        if: always()
+        continue-on-error: true
+        env:
+          XS_L14: "${{ hashFiles('l/*/c.txt') }}"
+          XS_L15: "${{ hashFiles('l/ld/s*/d.txt') }}"
+          XS_L16: "${{ hashFiles('l/ld/c.txt', 'l/plain.txt') }}"
+          XS_P01: "${{ hashFiles('--follow-symbolic-links') }}"
+          XS_P02: "${{ hashFiles('t/a.txt', '--follow-symbolic-links') }}"
+          XS_P03: "${{ hashFiles('--FOLLOW-SYMBOLIC-LINKS', 't/a.txt') }}"
+          XS_P05: "${{ hashFiles('-', 't/a.txt') }}"
+          XS_P06: "${{ hashFiles('t/a.txt', '') }}"
+        run: python pr.py
+      - name: chunk p07..w06
+        id: k28
+        if: always()
+        continue-on-error: true
+        env:
+          XS_P07: "${{ hashFiles(null, 't/a.txt') }}"
+          XS_P08: "${{ hashFiles(' --follow-symbolic-links', 't/a.txt') }}"
+          XS_P11: "${{ hashFiles('--follow-symbolic-links', '--follow-symbolic-links', 't/a.txt') }}"
+          XS_W01: "${{ hashFiles('t/a.txt.') }}"
+          XS_W02: "${{ hashFiles('t./a.txt') }}"
+          XS_W04: "${{ hashFiles('T/A.TXT ') }}"
+          XS_W05: "${{ hashFiles('t/A.TXT', 't/a.txt') }}"
+          XS_W06: "${{ hashFiles('t/sub/C.TXT', 't/SUB/D/E.TXT') }}"
+        run: python pr.py
+      - name: chunk w07..c05
+        id: k29
+        if: always()
+        continue-on-error: true
+        env:
+          XS_W07: "${{ hashFiles('T/*', '!t/A.TXT') }}"
+          XS_C01: "${{ hashFiles('c/x.txt') }}"
+          XS_C02: "${{ hashFiles('c/*') }}"
+          XS_C03: "${{ hashFiles('c/[xX].txt') }}"
+          XS_C04: "${{ hashFiles('c/X.txt') }}"
+          XS_C05: "${{ hashFiles('c/X.txt', 'c/x.txt') }}"
+        run: python pr.py
+      - name: risky r03
+        id: r03
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R03: "${{ hashFiles('n/[z-a].txt') }}"
+        run: python pr.py
+      - name: risky r04
+        id: r04
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R04: "${{ hashFiles('r/[a-].txt') }}"
+        run: python pr.py
+      - name: risky r06
+        id: r06
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R06: "${{ hashFiles('r/[!].txt') }}"
+        run: python pr.py
+      - name: risky r07
+        id: r07
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R07: "${{ hashFiles('r/[^].txt') }}"
+        run: python pr.py
+      - name: risky r08
+        id: r08
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R08: "${{ hashFiles('r/[[:punct:]].txt') }}"
+        run: python pr.py
+      - name: risky r10
+        id: r10
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R10: "${{ hashFiles('r/[!-].txt') }}"
+        run: python pr.py
+      - name: risky r11
+        id: r11
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R11: "${{ hashFiles('r/[]-a].txt') }}"
+        run: python pr.py
+      - name: risky r12
+        id: r12
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R12: "${{ hashFiles('r/[\\]]x.txt') }}"
+        run: python pr.py
+      - name: risky r15
+        id: r15
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R15: "${{ hashFiles('r/[^-^].txt') }}"
+        run: python pr.py
+      - name: risky r16
+        id: r16
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R16: "${{ hashFiles('r/[a-c-e].txt') }}"
+        run: python pr.py
+      - name: risky e08
+        id: e08
+        if: always()
+        continue-on-error: true
+        env:
+          XS_E08: "${{ hashFiles('t/a.txt\\') }}"
+        run: python pr.py
+      - name: risky e09
+        id: e09
+        if: always()
+        continue-on-error: true
+        env:
+          XS_E09: "${{ hashFiles('w/tr\\') }}"
+        run: python pr.py
+      - name: risky e12
+        id: e12
+        if: always()
+        continue-on-error: true
+        env:
+          XS_E12: "${{ hashFiles('t/[\\a].txt') }}"
+        run: python pr.py
+      - name: risky e14
+        id: e14
+        if: always()
+        continue-on-error: true
+        env:
+          XS_E14: "${{ hashFiles('t/sub\\') }}"
+        run: python pr.py
+      - name: risky d01
+        id: d01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D01: "${{ hashFiles('t/[.][.]/a.txt') }}"
+        run: python pr.py
+      - name: risky d02
+        id: d02
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D02: "${{ hashFiles('t/[.]/a.txt') }}"
+        run: python pr.py
+      - name: risky d03
+        id: d03
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D03: "${{ hashFiles('t/\\.\\./a.txt') }}"
+        run: python pr.py
+      - name: risky d04
+        id: d04
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D04: "${{ hashFiles('t/sub/../a.txt') }}"
+        run: python pr.py
+      - name: risky d05
+        id: d05
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D05: "${{ hashFiles('t/./a.txt') }}"
+        run: python pr.py
+      - name: risky d07
+        id: d07
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D07: "${{ hashFiles('t/.') }}"
+        run: python pr.py
+      - name: risky d08
+        id: d08
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D08: "${{ hashFiles('../x/a.txt') }}"
+        run: python pr.py
+      - name: risky d11
+        id: d11
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D11: "${{ hashFiles('!t/../x', 't/a.txt') }}"
+        run: python pr.py
+      - name: risky d13
+        id: d13
+        if: always()
+        continue-on-error: true
+        env:
+          XS_D13: "${{ hashFiles('..') }}"
+        run: python pr.py
+      - name: risky p04
+        id: p04
+        if: always()
+        continue-on-error: true
+        env:
+          XS_P04: "${{ hashFiles('--x', 't/a.txt') }}"
+        run: python pr.py
+      - name: risky p09
+        id: p09
+        if: always()
+        continue-on-error: true
+        env:
+          XS_P09: "${{ hashFiles('--follow-symbolic-links ', 't/a.txt') }}"
+        run: python pr.py
+      - name: risky p10
+        id: p10
+        if: always()
+        continue-on-error: true
+        env:
+          XS_P10: "${{ hashFiles(fromJSON('\"t/a.txt\\u0000\"')) }}"
+        run: python pr.py
+      - name: risky w03
+        id: w03
+        if: always()
+        continue-on-error: true
+        env:
+          XS_W03: "${{ hashFiles('t/a.txt::$DATA') }}"
+        run: python pr.py
+      - name: perm make
+        if: always() && runner.os == 'Linux'
+        run: |
+          mkdir -p p/perm && echo p/ok.txt > p/ok.txt && echo p/perm/x.txt > p/perm/x.txt && chmod 000 p/perm
+      - name: chunk q01..q01
+        id: kq00
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_Q01: "${{ hashFiles('p/ok.txt') }}"
+        run: python pr.py
+      - name: risky q02
+        id: q02
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_Q02: "${{ hashFiles('p/**') }}"
+        run: python pr.py
+      - name: risky q03
+        id: q03
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_Q03: "${{ hashFiles('p/perm/x.txt') }}"
+        run: python pr.py
+      - name: risky q04
+        id: q04
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_Q04: "${{ hashFiles('p/*.txt') }}"
+        run: python pr.py
+      - name: risky q05
+        id: q05
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_Q05: "${{ hashFiles('p/*/') }}"
+        run: python pr.py
+      - name: risky q06
+        id: q06
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_Q06: "${{ hashFiles('p/perm') }}"
+        run: python pr.py
+      - name: risky q07
+        id: q07
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_Q07: "${{ hashFiles('p/**/ok.txt') }}"
+        run: python pr.py
+      - name: perm restore
+        if: always() && runner.os == 'Linux'
+        run: chmod -R 755 p || true
+      - name: outcomes all
+        if: always()
+        env:
+          XS_O_K00: ${{ steps.k00.outcome }}
+          XS_O_K01: ${{ steps.k01.outcome }}
+          XS_O_K02: ${{ steps.k02.outcome }}
+          XS_O_K03: ${{ steps.k03.outcome }}
+          XS_O_K04: ${{ steps.k04.outcome }}
+          XS_O_K05: ${{ steps.k05.outcome }}
+          XS_O_K06: ${{ steps.k06.outcome }}
+          XS_O_K07: ${{ steps.k07.outcome }}
+          XS_O_K08: ${{ steps.k08.outcome }}
+          XS_O_K09: ${{ steps.k09.outcome }}
+          XS_O_K10: ${{ steps.k10.outcome }}
+          XS_O_K11: ${{ steps.k11.outcome }}
+          XS_O_K12: ${{ steps.k12.outcome }}
+          XS_O_K13: ${{ steps.k13.outcome }}
+          XS_O_K14: ${{ steps.k14.outcome }}
+          XS_O_K15: ${{ steps.k15.outcome }}
+          XS_O_K16: ${{ steps.k16.outcome }}
+          XS_O_K17: ${{ steps.k17.outcome }}
+          XS_O_K18: ${{ steps.k18.outcome }}
+          XS_O_K19: ${{ steps.k19.outcome }}
+          XS_O_K20: ${{ steps.k20.outcome }}
+          XS_O_K21: ${{ steps.k21.outcome }}
+          XS_O_K22: ${{ steps.k22.outcome }}
+          XS_O_K23: ${{ steps.k23.outcome }}
+          XS_O_K24: ${{ steps.k24.outcome }}
+          XS_O_K25: ${{ steps.k25.outcome }}
+          XS_O_K26: ${{ steps.k26.outcome }}
+          XS_O_K27: ${{ steps.k27.outcome }}
+          XS_O_K28: ${{ steps.k28.outcome }}
+          XS_O_K29: ${{ steps.k29.outcome }}
+          XS_O_R03: ${{ steps.r03.outcome }}
+          XS_O_R04: ${{ steps.r04.outcome }}
+          XS_O_R06: ${{ steps.r06.outcome }}
+          XS_O_R07: ${{ steps.r07.outcome }}
+          XS_O_R08: ${{ steps.r08.outcome }}
+          XS_O_R10: ${{ steps.r10.outcome }}
+          XS_O_R11: ${{ steps.r11.outcome }}
+          XS_O_R12: ${{ steps.r12.outcome }}
+          XS_O_R15: ${{ steps.r15.outcome }}
+          XS_O_R16: ${{ steps.r16.outcome }}
+          XS_O_E08: ${{ steps.e08.outcome }}
+          XS_O_E09: ${{ steps.e09.outcome }}
+          XS_O_E12: ${{ steps.e12.outcome }}
+          XS_O_E14: ${{ steps.e14.outcome }}
+          XS_O_D01: ${{ steps.d01.outcome }}
+          XS_O_D02: ${{ steps.d02.outcome }}
+          XS_O_D03: ${{ steps.d03.outcome }}
+          XS_O_D04: ${{ steps.d04.outcome }}
+          XS_O_D05: ${{ steps.d05.outcome }}
+          XS_O_D07: ${{ steps.d07.outcome }}
+          XS_O_D08: ${{ steps.d08.outcome }}
+          XS_O_D11: ${{ steps.d11.outcome }}
+          XS_O_D13: ${{ steps.d13.outcome }}
+          XS_O_P04: ${{ steps.p04.outcome }}
+          XS_O_P09: ${{ steps.p09.outcome }}
+          XS_O_P10: ${{ steps.p10.outcome }}
+          XS_O_W03: ${{ steps.w03.outcome }}
+          XS_O_KQ00: ${{ steps.kq00.outcome }}
+          XS_O_Q02: ${{ steps.q02.outcome }}
+          XS_O_Q03: ${{ steps.q03.outcome }}
+          XS_O_Q04: ${{ steps.q04.outcome }}
+          XS_O_Q05: ${{ steps.q05.outcome }}
+          XS_O_Q06: ${{ steps.q06.outcome }}
+          XS_O_Q07: ${{ steps.q07.outcome }}
+        run: python pr.py
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3

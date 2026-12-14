@@ -1,0 +1,62 @@
+published rd-gen1 a223fab2f2
+published rd-jobctx bbf559a8d5
+win rd-jobctx done
+linux rd-gen1 done
+win rd-gen1 done
+linux rd-jobctx done
+gh rd-gen1 2 jobs
+gh rd-jobctx 2 jobs
+# rd-gen1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49232522399
+
+## windows (lci exit 0, 10.4s, 1 GitHub jobs)
+
+- `h.yml/hash (windows-latest)` marker `abs_up_dstar`: GitHub='26964d47ded5ab2e093eff5249299623ae84d7622aa12d8752b5edbac913ceb7' lci=''
+- `h.yml/hash (windows-latest)` marker `abs_up_neg`: GitHub='ed895d67acdbf0e3c7b081ed0ca205345d4a83664b2cb63cd4b0136a39d4c662' lci='78f166df010da5fbaa96df83bd04fb8c69608833e2df7db03cfa6605093e1467'
+- `h.yml/hash (windows-latest)` marker `abs_up_star`: GitHub='51aa4e61ccaa0239a117d405f84a4d11ffabd12c7d934bf324441b4afbb72543' lci=''
+- `h.yml/hash (windows-latest)` marker `abs_ws_glob`: GitHub='51aa4e61ccaa0239a117d405f84a4d11ffabd12c7d934bf324441b4afbb72543' lci=''
+- `h.yml/hash (windows-latest)` marker `cls_Az`: GitHub='cdf4ad1acc93842342232337e6b5b9838347de701236fa6adb6edf0cf7839fec' lci='4f19ae3f2d696f2ddfda1fe72169f60b91fc6a8f76b890c6b8bb674d2d1c5153'
+- `h.yml/hash (windows-latest)` marker `cls_inv`: GitHub='c07ecc50ad3331e59c3a4039c718932255c4aedd6cdcf35af2c3935f8a11ecdf' lci='60b9728f6ec1f85a41d10368c2dd2dec5e774e59297fafecc86957671efe9d1c'
+- `h.yml/hash (windows-latest)` marker `cls_invAZ`: GitHub='5345fa6b6c8e65b6fe607d66094d416681aed54021d9eeae6d61e201e320e9ca' lci='ae4574455c7e2a931e507aadc6b0cb4a128797cf0bb9a32b16cbb84008be7ade'
+- `h.yml/hash (windows-latest)` marker `dot_root`: GitHub='1d99582b53075252993460ffc1a6e33038b1000592c72f610afa8837bf5f839a' lci='25f0dc8ddd7239287fb9609d13188dc01b74a0ee7196672ec1da7c671519d511'
+- `h.yml/hash (windows-latest)` marker `drv_only`: GitHub='true' lci='false'
+- `h.yml/hash (windows-latest)` marker `drv_rel`: GitHub='ed895d67acdbf0e3c7b081ed0ca205345d4a83664b2cb63cd4b0136a39d4c662' lci=''
+- `h.yml/hash (windows-latest)` marker `o.unc_glob`: GitHub='failure' lci='success'
+- `h.yml/hash (windows-latest)` marker `unc_glob`: GitHub=None lci=''
+- `h.yml/hash (windows-latest)` marker `wads`: GitHub='ed895d67acdbf0e3c7b081ed0ca205345d4a83664b2cb63cd4b0136a39d4c662' lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "h.yml/hash", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.3s, 1 GitHub jobs)
+
+- `h.yml/hash (ubuntu-latest)` marker `abs_up_dstar`: GitHub='26964d47ded5ab2e093eff5249299623ae84d7622aa12d8752b5edbac913ceb7' lci=''
+- `h.yml/hash (ubuntu-latest)` marker `abs_up_neg`: GitHub='ed895d67acdbf0e3c7b081ed0ca205345d4a83664b2cb63cd4b0136a39d4c662' lci='78f166df010da5fbaa96df83bd04fb8c69608833e2df7db03cfa6605093e1467'
+- `h.yml/hash (ubuntu-latest)` marker `abs_up_star`: GitHub='51aa4e61ccaa0239a117d405f84a4d11ffabd12c7d934bf324441b4afbb72543' lci=''
+- `h.yml/hash (ubuntu-latest)` marker `abs_ws_glob`: GitHub='51aa4e61ccaa0239a117d405f84a4d11ffabd12c7d934bf324441b4afbb72543' lci=''
+- `h.yml/hash (ubuntu-latest)` marker `cls_inv`: GitHub='c07ecc50ad3331e59c3a4039c718932255c4aedd6cdcf35af2c3935f8a11ecdf' lci=''
+- `h.yml/hash (ubuntu-latest)` marker `cls_invAZ`: GitHub='5345fa6b6c8e65b6fe607d66094d416681aed54021d9eeae6d61e201e320e9ca' lci=''
+- `h.yml/hash (ubuntu-latest)` marker `dot_root`: GitHub='a3ede3ffcf0971a4692f01bc0fbe9684cf74ae115691dcd621af6a2a33b12b2e' lci='112e16259424fc065f98bc05e239de3db3c04d7fd1dcfc73f22a55f0199fd972'
+- `h.yml/hash (ubuntu-latest)` marker `o.perm_out`: GitHub='failure' lci='success'
+- `h.yml/hash (ubuntu-latest)` marker `o.perm_out2`: GitHub='failure' lci='success'
+- `h.yml/hash (ubuntu-latest)` marker `perm_out`: GitHub=None lci=''
+- `h.yml/hash (ubuntu-latest)` marker `perm_out2`: GitHub=None lci='ed895d67acdbf0e3c7b081ed0ca205345d4a83664b2cb63cd4b0136a39d4c662'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "h.yml/hash", "reason": "skip:os-mismatch"}]
+
+# rd-jobctx
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49232542307, https://github.com/sankalphs/lci-difftest/actions/runs/49232540652, https://github.com/sankalphs/lci-difftest/actions/runs/49232538998, https://github.com/sankalphs/lci-difftest/actions/runs/49232537486, https://github.com/sankalphs/lci-difftest/actions/runs/49232536044, https://github.com/sankalphs/lci-difftest/actions/runs/49232534429, https://github.com/sankalphs/lci-difftest/actions/runs/49232531183, https://github.com/sankalphs/lci-difftest/actions/runs/49232532794, https://github.com/sankalphs/lci-difftest/actions/runs/49232529627
+
+## windows (lci exit 1, 0.6s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ok.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ok.yml/j", "reason": "skip:os-mismatch"}]
+

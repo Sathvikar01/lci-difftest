@@ -1,0 +1,131 @@
+name: za-hash
+on: push
+jobs:
+  h:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python gen.py all
+      - name: sizes
+        run: |
+          echo "DIFF::h_s0=[${{ hashFiles('sizes/s0000000.bin') }}]"
+          echo "DIFF::h_s1=${{ hashFiles('sizes/s0000001.bin') }}"
+          echo "DIFF::h_s55=${{ hashFiles('sizes/s0000055.bin') }}"
+          echo "DIFF::h_s56=${{ hashFiles('sizes/s0000056.bin') }}"
+          echo "DIFF::h_s57=${{ hashFiles('sizes/s0000057.bin') }}"
+          echo "DIFF::h_s63=${{ hashFiles('sizes/s0000063.bin') }}"
+          echo "DIFF::h_s64=${{ hashFiles('sizes/s0000064.bin') }}"
+          echo "DIFF::h_s65=${{ hashFiles('sizes/s0000065.bin') }}"
+          echo "DIFF::h_s119=${{ hashFiles('sizes/s0000119.bin') }}"
+          echo "DIFF::h_s120=${{ hashFiles('sizes/s0000120.bin') }}"
+          echo "DIFF::h_s127=${{ hashFiles('sizes/s0000127.bin') }}"
+          echo "DIFF::h_s128=${{ hashFiles('sizes/s0000128.bin') }}"
+          echo "DIFF::h_s4095=${{ hashFiles('sizes/s0004095.bin') }}"
+          echo "DIFF::h_s65535=${{ hashFiles('sizes/s0065535.bin') }}"
+          echo "DIFF::h_s65536=${{ hashFiles('sizes/s0065536.bin') }}"
+          echo "DIFF::h_s65537=${{ hashFiles('sizes/s0065537.bin') }}"
+          echo "DIFF::h_s65600=${{ hashFiles('sizes/s0065600.bin') }}"
+          echo "DIFF::h_s1m=${{ hashFiles('sizes/s1048589.bin') }}"
+          echo "DIFF::h_sizes_all=${{ hashFiles('sizes/**') }}"
+      - name: big and many
+        run: |
+          echo "DIFF::h_big=${{ hashFiles('big/b.bin') }}"
+          echo "DIFF::h_many=${{ hashFiles('many/**') }}"
+          echo "DIFF::h_many_txt=${{ hashFiles('many/**/*.txt') }}"
+          echo "DIFF::h_many_excl=${{ hashFiles('many/**', '!many/d1/**', '!**/f7.txt') }}"
+          echo "DIFF::h_many_multi=${{ hashFiles('many/d2/**', 'many/d9/s9/*', 'sizes/s0000064.bin') }}"
+          echo "DIFF::h_many_reinc=${{ hashFiles('many/**/*.txt', '!many/d4/**', 'many/d4/s4/f4.txt') }}"
+          echo "DIFF::h_many_star=${{ hashFiles('many/*/s5/f?.txt') }}"
+          echo "DIFF::h_many_class=${{ hashFiles('many/d[0-2]/s[!0-7]/*') }}"
+          echo "DIFF::h_empty=[${{ hashFiles('nothing/**', 'nope.txt') }}]"
+          echo "DIFF::h_empty_excl=[${{ hashFiles('many/d1/**', '!many/**') }}]"
+      - name: odd files
+        run: |
+          echo "DIFF::h_crlf=${{ hashFiles('odd/crlf.txt') }}"
+          echo "DIFF::h_mixed=${{ hashFiles('odd/mixed.txt') }}"
+          echo "DIFF::h_allbytes=${{ hashFiles('odd/allbytes.bin') }}"
+          echo "DIFF::h_unicode=${{ hashFiles('odd/dir with space/*') }}"
+          echo "DIFF::h_unicode_lit=${{ hashFiles('odd/dir with space/ü 文件.txt') }}"
+          echo "DIFF::h_hidden=${{ hashFiles('odd/.hidden/**') }}"
+          echo "DIFF::h_dotfile=${{ hashFiles('odd/.dotfile') }}"
+          echo "DIFF::h_odd_all=${{ hashFiles('odd/**') }}"
+          echo "DIFF::h_emptyfile=${{ hashFiles('odd/emptydir/.keep') }}"
+          echo "DIFF::h_committed_bin=${{ hashFiles('committed/allbytes.bin') }}"
+          echo "DIFF::h_committed_crlf=${{ hashFiles('committed/crlf.txt') }}"
+          echo "DIFF::h_committed_all=${{ hashFiles('committed/**') }}"
+          echo "DIFF::h_link_follow=${{ hashFiles('--follow-symbolic-links', 'committed/**') }}"
+  cache-save:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python gen.py big && python gen.py many
+      - id: c
+        uses: actions/cache@v4
+        with:
+          path: |
+            big
+            many
+          key: za-hash-${{ runner.os }}-${{ github.sha }}-${{ hashFiles('big/**', 'many/**') }}
+      - run: |
+          echo "DIFF::save_hit=${{ steps.c.outputs.cache-hit }}"
+          echo "DIFF::save_key_len=$(printf %s '${{ hashFiles('big/**', 'many/**') }}' | wc -c)"
+  cache-restore:
+    needs: cache-save
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python gen.py big && python gen.py many
+      - id: c
+        uses: actions/cache@v4
+        with:
+          path: |
+            big
+            many
+          key: za-hash-${{ runner.os }}-${{ github.sha }}-${{ hashFiles('big/**', 'many/**') }}
+      - id: p
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            big
+            many
+          key: za-hash-${{ runner.os }}-${{ github.sha }}-nomatch
+          restore-keys: |
+            za-hash-${{ runner.os }}-${{ github.sha }}-
+      - run: |
+          echo "DIFF::restore_hit=${{ steps.c.outputs.cache-hit }}"
+          echo "DIFF::prefix_hit=${{ steps.p.outputs.cache-hit }}"
+          echo "DIFF::prefix_matched=${{ steps.p.outputs.cache-matched-key == format('za-hash-{0}-{1}-{2}', runner.os, github.sha, hashFiles('big/**', 'many/**')) }}"
+          echo "DIFF::restored_big=${{ hashFiles('big/**') }}"
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: planted failing test
+        shell: bash
+        run: |
+          python -c "import hashlib,sys; d=hashlib.sha256(b'abc').hexdigest(); print('DIFF::abc='+d); sys.exit(0 if d.startswith('00') else 4)"

@@ -1,0 +1,46 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python mk.py
+      - name: h01
+        id: h01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_H01: "${{ hashFiles('~/a.txt') }}"
+        run: python pr.py
+      - name: h02
+        id: h02
+        if: always()
+        continue-on-error: true
+        env:
+          XS_H02: "${{ hashFiles('~/a.txt', 't/a.txt') }}"
+        run: python pr.py
+      - name: h03
+        id: h03
+        if: always()
+        continue-on-error: true
+        env:
+          XS_H03: "${{ hashFiles('**/a.txt') }}"
+        run: python pr.py
+      - name: outcomes all
+        if: always()
+        env:
+          XS_O_H01: ${{ steps.h01.outcome }}
+          XS_O_H02: ${{ steps.h02.outcome }}
+          XS_O_H03: ${{ steps.h03.outcome }}
+        run: python pr.py
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 6

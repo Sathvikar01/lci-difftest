@@ -1,0 +1,70 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python mk.py
+      - name: f01
+        id: f01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_F01: "${{ hashFiles('f/k.txt') }}"
+        run: python pr.py
+      - name: f02
+        id: f02
+        if: always()
+        continue-on-error: true
+        env:
+          XS_F02: "${{ hashFiles('f/i.txt') }}"
+        run: python pr.py
+      - name: f03
+        id: f03
+        if: always()
+        continue-on-error: true
+        env:
+          XS_F03: "${{ hashFiles('f/ß.txt') }}"
+        run: python pr.py
+      - name: f04
+        id: f04
+        if: always()
+        continue-on-error: true
+        env:
+          XS_F04: "${{ hashFiles('g/ß.txt', 'g/ss.txt') }}"
+        run: python pr.py
+      - name: o01
+        id: o01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_O01: "${{ hashFiles('o/*') }}"
+        run: python pr.py
+      - name: w01
+        id: w01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_W01: "${{ hashFiles('t/a.txt::$DATA') }}"
+        run: python pr.py
+      - name: outcomes all
+        if: always()
+        env:
+          XS_O_F01: ${{ steps.f01.outcome }}
+          XS_O_F02: ${{ steps.f02.outcome }}
+          XS_O_F03: ${{ steps.f03.outcome }}
+          XS_O_F04: ${{ steps.f04.outcome }}
+          XS_O_O01: ${{ steps.o01.outcome }}
+          XS_O_W01: ${{ steps.w01.outcome }}
+        run: python pr.py
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 6

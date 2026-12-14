@@ -1,0 +1,38 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: make an unreadable directory beside the matched files
+        run: |
+          mkdir -p p/locked locked
+          echo ok > p/ok.txt; echo x > p/locked/x.txt; echo r > root.txt; echo y > locked/y.txt
+          chmod 000 p/locked locked
+      - id: s1
+        continue-on-error: true
+        run: echo "DIFF::s1=${{ hashFiles('p/*.txt') }}"
+      - id: s2
+        continue-on-error: true
+        run: echo "DIFF::s2=${{ hashFiles('*.txt') }}"
+      - id: s3
+        continue-on-error: true
+        run: echo "DIFF::s3=${{ hashFiles('p/o?.txt') }}"
+      - id: s4
+        continue-on-error: true
+        run: echo "DIFF::s4=${{ hashFiles('**/ok.txt') }}"
+      - id: s5
+        continue-on-error: true
+        run: echo "DIFF::s5=${{ hashFiles('p/ok.txt') }}"
+      - name: outcomes
+        if: always()
+        run: |
+          echo "DIFF::o=${{ steps.s1.outcome }} ${{ steps.s2.outcome }} ${{ steps.s3.outcome }} ${{ steps.s4.outcome }} ${{ steps.s5.outcome }}"
+          chmod 755 p/locked locked

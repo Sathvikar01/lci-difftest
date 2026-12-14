@@ -1,0 +1,35 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: make files
+        run: |
+          mkdir -p r; for n in '[z-a].txt' z.txt a.txt m.txt -.txt '[.txt' 'x[z-a]y'; do printf '%s\n' "$n" > "r/$n"; done
+      - id: v1
+        continue-on-error: true
+        run: echo "DIFF::v1=${{ hashFiles('r/[z-a].txt') }}"
+      - id: v2
+        continue-on-error: true
+        run: echo "DIFF::v2=${{ hashFiles('r/x[z-a]y') }}"
+      - id: v3
+        continue-on-error: true
+        run: echo "DIFF::v3=${{ hashFiles('r/[z-a]*') }}"
+      - id: v4
+        continue-on-error: true
+        run: echo "DIFF::v4=${{ hashFiles('r/[m-a].txt', 'r/[b-a].txt') }}"
+      - name: single-file hashes (to read what matched)
+        run: |
+          echo "DIFF::f.lit=${{ hashFiles('r/[[]z-a].txt') }}"
+          echo "DIFF::f.z=${{ hashFiles('r/z.txt') }} f.a=${{ hashFiles('r/a.txt') }} f.m=${{ hashFiles('r/m.txt') }} f.dash=${{ hashFiles('r/-.txt') }}"
+      - name: outcomes
+        if: always()
+        run: echo "DIFF::o=${{ steps.v1.outcome }} ${{ steps.v2.outcome }} ${{ steps.v3.outcome }} ${{ steps.v4.outcome }}"

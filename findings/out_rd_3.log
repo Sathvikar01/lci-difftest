@@ -1,0 +1,98 @@
+published rd-min-permsib 5a1c188472
+published rd-min-absup 18a3a976e5
+published rd-min-winroot 07a39442a8
+published rd-min-revrange 64380601bf
+win rd-min-permsib done
+win rd-min-absup done
+linux rd-min-permsib done
+linux rd-min-absup done
+win rd-min-winroot done
+linux rd-min-winroot done
+win rd-min-revrange done
+gh rd-min-permsib 2 jobs
+gh rd-min-absup 2 jobs
+gh rd-min-winroot 2 jobs
+linux rd-min-revrange done
+gh rd-min-revrange 2 jobs
+# rd-min-permsib
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49232843535
+
+## windows (lci exit 0, 1.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/m", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `m.yml/m (ubuntu-latest)` marker `o`: GitHub='success success success failure success' lci='failure failure failure failure success'
+- `m.yml/m (ubuntu-latest)` marker `s1`: GitHub='5ea5055a4a60fe445dcdc75232d47f28d0ec8724458ef86d6214d8d913deb4e7' lci=None
+- `m.yml/m (ubuntu-latest)` marker `s2`: GitHub='d5e3b3f9c218de41afb5e516be72da7511859f481073baac5fb4ca0091c97554' lci=None
+- `m.yml/m (ubuntu-latest)` marker `s3`: GitHub='5ea5055a4a60fe445dcdc75232d47f28d0ec8724458ef86d6214d8d913deb4e7' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/m", "reason": "skip:os-mismatch"}]
+
+# rd-min-absup
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49232851442
+
+## windows (lci exit 0, 0.9s, 1 GitHub jobs)
+
+- `m.yml/m (windows-latest)` marker `u1`: GitHub='a435696fcf5c5fb89faaf2ad0857054328968f8ebdfac071a8d5cffcc2ee9583' lci=''
+- `m.yml/m (windows-latest)` marker `u2`: GitHub='a435696fcf5c5fb89faaf2ad0857054328968f8ebdfac071a8d5cffcc2ee9583' lci=''
+- `m.yml/m (windows-latest)` marker `u3`: GitHub='225f1bbbc4b1a3d97c622a492d91ea8d6858d7e1164bbbb5953f74311d6d222e' lci='ab461f7d7fdede5c1299ed678928caffb49415fcaf381cd40501196df202279f'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/m", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `m.yml/m (ubuntu-latest)` marker `u1`: GitHub='a435696fcf5c5fb89faaf2ad0857054328968f8ebdfac071a8d5cffcc2ee9583' lci=''
+- `m.yml/m (ubuntu-latest)` marker `u2`: GitHub='a435696fcf5c5fb89faaf2ad0857054328968f8ebdfac071a8d5cffcc2ee9583' lci=''
+- `m.yml/m (ubuntu-latest)` marker `u3`: GitHub='225f1bbbc4b1a3d97c622a492d91ea8d6858d7e1164bbbb5953f74311d6d222e' lci='ab461f7d7fdede5c1299ed678928caffb49415fcaf381cd40501196df202279f'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/m", "reason": "skip:os-mismatch"}]
+
+# rd-min-winroot
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49232858464
+
+## windows (lci exit 0, 1.3s, 1 GitHub jobs)
+
+- `m.yml/m (windows-latest)` marker `d1`: GitHub='225f1bbbc4b1a3d97c622a492d91ea8d6858d7e1164bbbb5953f74311d6d222e' lci=''
+- `m.yml/m (windows-latest)` marker `d2`: GitHub='6ec7b73f58839768f5eb006d96b02ebaa7bf3d30c5daaccc832663c8266e0931' lci=''
+- `m.yml/m (windows-latest)` marker `d3`: GitHub='true' lci='false'
+- `m.yml/m (windows-latest)` marker `o`: GitHub='success success success failure' lci='success success success success'
+- `m.yml/m (windows-latest)` marker `unc`: GitHub=None lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/m", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/m", "reason": "skip:os-mismatch"}]
+
+# rd-min-revrange
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49232866685
+
+## windows (lci exit 0, 0.9s, 1 GitHub jobs)
+
+- `m.yml/m (windows-latest)` marker `v1`: GitHub='75793ed85d6bc63e43b2997601d0a4ebc4aa060e330c78eb884af61841a1e0f0' lci='6f5134dfeaf623b35149eb345e166bec49de818f807dc465cd1a31ca1b1a937e'
+- `m.yml/m (windows-latest)` marker `v2`: GitHub='c6fe435de57533a35aa621ef73640fac5e0c56ec527bf84691b8564023c4f435' lci=''
+- `m.yml/m (windows-latest)` marker `v3`: GitHub='75793ed85d6bc63e43b2997601d0a4ebc4aa060e330c78eb884af61841a1e0f0' lci='6f5134dfeaf623b35149eb345e166bec49de818f807dc465cd1a31ca1b1a937e'
+- `m.yml/m (windows-latest)` marker `v4`: GitHub='' lci='7665128522873dc0e24e22372e011df2398a5bfcd0dc851bd2425445155c9612'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/m", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `m.yml/m (ubuntu-latest)` marker `v1`: GitHub='75793ed85d6bc63e43b2997601d0a4ebc4aa060e330c78eb884af61841a1e0f0' lci='6f5134dfeaf623b35149eb345e166bec49de818f807dc465cd1a31ca1b1a937e'
+- `m.yml/m (ubuntu-latest)` marker `v2`: GitHub='c6fe435de57533a35aa621ef73640fac5e0c56ec527bf84691b8564023c4f435' lci=''
+- `m.yml/m (ubuntu-latest)` marker `v3`: GitHub='75793ed85d6bc63e43b2997601d0a4ebc4aa060e330c78eb884af61841a1e0f0' lci='6f5134dfeaf623b35149eb345e166bec49de818f807dc465cd1a31ca1b1a937e'
+- `m.yml/m (ubuntu-latest)` marker `v4`: GitHub='' lci='7665128522873dc0e24e22372e011df2398a5bfcd0dc851bd2425445155c9612'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/m", "reason": "skip:os-mismatch"}]
+
+exit 0

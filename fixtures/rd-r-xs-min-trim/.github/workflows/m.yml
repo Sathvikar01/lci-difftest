@@ -1,0 +1,62 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python mk.py
+      - name: u01
+        id: u01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_U01: "${{ hashFiles(fromJSON('\"\\ufefft/a.txt\"')) }}"
+        run: python pr.py
+      - name: u02
+        id: u02
+        if: always()
+        continue-on-error: true
+        env:
+          XS_U02: "${{ hashFiles(fromJSON('\"t/a.txt\\u0085\"')) }}"
+        run: python pr.py
+      - name: m01
+        id: m01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_M01: "${{ hashFiles(fromJSON('\"t/a.txt\\rt/b.txt\"')) }}"
+        run: python pr.py
+      - name: p01
+        id: p01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_P01: "${{ hashFiles(fromJSON('\"t/a.txt\\u0000\"')) }}"
+        run: python pr.py
+      - name: p02
+        id: p02
+        if: always()
+        continue-on-error: true
+        env:
+          XS_P02: "${{ hashFiles(fromJSON('\"t/a.txt\\u0000t/b.txt\"')) }}"
+        run: python pr.py
+      - name: outcomes all
+        if: always()
+        env:
+          XS_O_U01: ${{ steps.u01.outcome }}
+          XS_O_U02: ${{ steps.u02.outcome }}
+          XS_O_M01: ${{ steps.m01.outcome }}
+          XS_O_P01: ${{ steps.p01.outcome }}
+          XS_O_P02: ${{ steps.p02.outcome }}
+        run: python pr.py
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 6

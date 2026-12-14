@@ -1,0 +1,29 @@
+on: push
+jobs:
+  g:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: make files
+        run: |
+          mkdir -p t; echo a > t/a.txt; echo in > act2/in.txt; echo r > root.txt
+      - id: comp
+        continue-on-error: true
+        uses: ./act2
+        with:
+          h: ${{ hashFiles('t/a.txt', 'root.txt') }}
+      - id: comp2
+        continue-on-error: true
+        uses: ./act2
+      - name: outcomes
+        if: always()
+        run: |
+          echo "DIFF::o=${{ steps.comp.outcome }} ${{ steps.comp2.outcome }}"
+          chmod 755 "$RUNNER_TEMP/rdlk" 2>/dev/null || true

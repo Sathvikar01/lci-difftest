@@ -1,0 +1,57 @@
+published rd-gen2 628e04af1b
+win rd-gen2 done
+linux rd-gen2 done
+gh rd-gen2 2 jobs
+# rd-gen2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49233335117
+
+## windows (lci exit 0, 1.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "g.yml/g", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `g.yml/g (ubuntu-latest)` marker `f1`: GitHub='d5e3b3f9c218de41afb5e516be72da7511859f481073baac5fb4ca0091c97554' lci=None
+- `g.yml/g (ubuntu-latest)` marker `o`: GitHub='failure failure success success success success' lci='failure failure failure success success success'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "g.yml/g", "reason": "skip:os-mismatch"}]
+
+win rd-r-tc-min-hashsp done
+# rd-r-tc-min-hashsp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231809762
+
+## windows (lci exit 0, 1.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "hashsp.yml/hash", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "hashsp.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "hashsp.yml/hash", "reason": "skip:os-mismatch"}]
+
+# rd-r-tc-min-hashsp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231809762
+
+## windows (lci exit 0, 0.7s, 1 GitHub jobs)
+
+- `hashsp.yml/hash (windows-latest)` marker `h_star`: GitHub='e9b13fa893a0712888b981c525831b2a700efad1ced964ef391cdd712cd12d36' lci=None
+- `hashsp.yml/hash (windows-latest)` marker `h_tree`: GitHub='e9b13fa893a0712888b981c525831b2a700efad1ced964ef391cdd712cd12d36' lci=None
+- `hashsp.yml/hash (windows-latest)` marker `o`: GitHub='success success' lci='failure failure'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "hashsp.yml/hash", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "hashsp.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "hashsp.yml/hash", "reason": "skip:os-mismatch"}]
+
+exit 0

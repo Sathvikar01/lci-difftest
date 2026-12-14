@@ -1,0 +1,95 @@
+name: hash
+on: push
+jobs:
+  hash:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        include:
+          - pat: 'src/*.js'
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: name-${{ hashFiles('src/index.js') }}
+        run: echo "DIFF::named=yes"
+      - name: env and patterns
+        env:
+          X_SRC: "<${{ hashFiles('src/*.js') }}>"
+          X_SRC_DIR: "<${{ hashFiles('src') }}>"
+          X_SRC_NODOT: "<${{ hashFiles('src/*.js', '!src/.*') }}>"
+          X_NL: "<${{ hashFiles('src/*.js\n!src/util.js') }}>"
+          X_NL_ONLY_INDEX: "<${{ hashFiles('src/index.js') }}>"
+          X_MULTI: "<${{ hashFiles('**/*.js', '**/package.json', '!test/**') }}>"
+          X_LF: "<${{ hashFiles('data/lf.txt') }}>"
+          X_CRLF: "<${{ hashFiles('data/crlf.txt') }}>"
+          X_AUTO: "<${{ hashFiles('data/auto.txt') }}>"
+          X_DATA: "<${{ hashFiles('data/*') }}>"
+          X_DOTROOT: "<${{ hashFiles('*.cfg') }}>"
+          X_NONE: "<${{ hashFiles('nope/**') }}>"
+          X_NONE_EQ: "<${{ hashFiles('nope/**') == '' }}>"
+          X_NONE_JSON: "<${{ toJSON(hashFiles('nope/**')) }}>"
+          X_MATRIX: "<${{ hashFiles(matrix.pat) }}>"
+          X_CASE_FMT: "<${{ hashFiles(format('{0}/{1}', 'src', '*.js')) }}>"
+          X_ROOT_A: "<${{ hashFiles('a.txt') }}>"
+          X_SUB_A: "<${{ hashFiles('sub/a.txt') }}>"
+          X_DOT_SLASH: "<${{ hashFiles('./a.txt') }}>"
+          X_STAR_A: "<${{ hashFiles('*/a.txt') }}>"
+          X_DSTAR_A: "<${{ hashFiles('**/a.txt') }}>"
+          X_GO_NONE: "<${{ hashFiles('**/go.sum') }}>"
+          X_LEN: "<${{ hashFiles('a.txt') != '' && 'nonempty' || 'empty' }}>"
+        run: for k in $(compgen -e | grep '^X_' | sort); do printf 'DIFF::%s=%s\n' "${k#X_}" "$(printenv "$k" | tr '\r\n' '~|')"; done
+      - name: in sub working dir
+        working-directory: sub
+        run: |
+          echo "DIFF::wd_a=${{ hashFiles('a.txt') }}"
+          echo "DIFF::wd_sub_a=${{ hashFiles('sub/a.txt') }}"
+      - name: working-directory from hashFiles
+        working-directory: ${{ hashFiles('nope') == '' && 'sub' || '.' }}
+        run: echo "DIFF::wd_from_hash=$(basename "$PWD")"
+      - name: continue-on-error from hashFiles
+        id: coe
+        continue-on-error: ${{ hashFiles('src/index.js') != '' }}
+        run: exit 2
+      - name: timeout from hashFiles
+        timeout-minutes: ${{ hashFiles('nope') == '' && 5 || 6 }}
+        run: echo "DIFF::coe_outcome=${{ steps.coe.outcome }}/${{ steps.coe.conclusion }}"
+      - name: if hashFiles nonempty
+        if: hashFiles('package.json') != ''
+        run: echo "DIFF::if_pkg=ran"
+      - name: if hashFiles bare empty
+        if: hashFiles('nope')
+        run: echo "DIFF::if_bare_empty=ran"
+      - name: if hashFiles bare nonempty
+        if: hashFiles('package.json')
+        run: echo "DIFF::if_bare_nonempty=ran"
+      - name: write new file
+        run: |
+          mkdir -p gen && printf 'generated\n' > gen/new.py
+          echo "PAT=gen/*.py" >> "$GITHUB_ENV"
+      - name: hash of env pattern and new file
+        env:
+          X2_ENV_PAT: "<${{ hashFiles(env.PAT) }}>"
+          X2_GEN: "<${{ hashFiles('gen/**') }}>"
+        run: for k in $(compgen -e | grep '^X2_' | sort); do printf 'DIFF::%s=%s\n' "${k#X2_}" "$(printenv "$k" | tr '\r\n' '~|')"; done
+      - name: composite
+        uses: ./.github/actions/h
+        with:
+          given: ${{ hashFiles('src/util.js') }}
+  nodetest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: planted test failure
+        run: npm test
+      - if: always() && hashFiles('test/*.js') != ''
+        run: echo "DIFF::after_fail_hash=ran"
