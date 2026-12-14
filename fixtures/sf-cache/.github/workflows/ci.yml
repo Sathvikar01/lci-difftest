@@ -1,0 +1,492 @@
+name: sf-cache
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [c_prefix, c_order, c_lookup, c_lookmiss, c_failmiss, c_failmisc, c_failpart, c_pathord, c_dotslash, c_comma, c_rkcomma, c_dupsave, c_case, c_hitcomb, c_partcomb, c_rkblank]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s1_c_prefix
+        if: matrix.case == 'c_prefix'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_prefix
+        if: matrix.case == 'c_prefix'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_prefix-full"
+      - id: s3_c_prefix
+        if: matrix.case == 'c_prefix'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_prefix"
+      - id: s1_c_order
+        if: matrix.case == 'c_order'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo x > c/f.txt
+      - id: s2_c_order
+        if: matrix.case == 'c_order'
+        continue-on-error: true
+        uses: actions/cache/save@v5
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_order-x"
+      - id: s3_c_order
+        if: matrix.case == 'c_order'
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo y > c/f.txt
+      - id: s4_c_order
+        if: matrix.case == 'c_order'
+        continue-on-error: true
+        uses: actions/cache/save@v5
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_order-y"
+      - id: s5_c_order
+        if: matrix.case == 'c_order'
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_order-none"
+          restore-keys: "sfc-${{ github.run_id }}-${{ runner.os }}-c_order-"
+      - id: s6_c_order
+        if: matrix.case == 'c_order'
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_order-none"
+          restore-keys: "sfc-${{ github.run_id }}-${{ runner.os }}-c_order-x\nsfc-${{ github.run_id }}-${{ runner.os }}-c_order-"
+      - id: s1_c_lookup
+        if: matrix.case == 'c_lookup'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_lookup
+        if: matrix.case == 'c_lookup'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_lookup-1"
+      - id: s3_c_lookup
+        if: matrix.case == 'c_lookup'
+        continue-on-error: true
+        shell: bash
+        run: |
+          rm -rf c
+      - id: s4_c_lookup
+        if: matrix.case == 'c_lookup'
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_lookup-1"
+          lookup-only: "true"
+      - id: s5_c_lookup
+        if: matrix.case == 'c_lookup'
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::c_lookup_exists=$([ -e c/a.txt ] && echo y || echo n)"
+      - id: s1_c_lookmiss
+        if: matrix.case == 'c_lookmiss'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_lookmiss-none"
+          lookup-only: "true"
+      - id: s1_c_failmiss
+        if: matrix.case == 'c_failmiss'
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_failmiss-none"
+          fail-on-cache-miss: "true"
+      - id: s1_c_failmisc
+        if: matrix.case == 'c_failmisc'
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_failmisc-none"
+          fail-on-cache-miss: "true"
+      - id: s1_c_failpart
+        if: matrix.case == 'c_failpart'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_failpart
+        if: matrix.case == 'c_failpart'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_failpart-a"
+      - id: s3_c_failpart
+        if: matrix.case == 'c_failpart'
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_failpart-b"
+          restore-keys: "sfc-${{ github.run_id }}-${{ runner.os }}-c_failpart-"
+          fail-on-cache-miss: "true"
+      - id: s1_c_pathord
+        if: matrix.case == 'c_pathord'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_pathord
+        if: matrix.case == 'c_pathord'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: "c/a.txt\nc/b.txt"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_pathord"
+      - id: s3_c_pathord
+        if: matrix.case == 'c_pathord'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: "c/b.txt\nc/a.txt"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_pathord"
+      - id: s1_c_dotslash
+        if: matrix.case == 'c_dotslash'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_dotslash
+        if: matrix.case == 'c_dotslash'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_dotslash"
+      - id: s3_c_dotslash
+        if: matrix.case == 'c_dotslash'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: "./c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_dotslash"
+      - id: s1_c_comma
+        if: matrix.case == 'c_comma'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_comma,x"
+      - id: s1_c_rkcomma
+        if: matrix.case == 'c_rkcomma'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_rkcomma-n"
+          restore-keys: "sfc-${{ github.run_id }}-${{ runner.os }}-c_rkcomma,x"
+      - id: s1_c_dupsave
+        if: matrix.case == 'c_dupsave'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_dupsave
+        if: matrix.case == 'c_dupsave'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_dupsave"
+      - id: s3_c_dupsave
+        if: matrix.case == 'c_dupsave'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_dupsave"
+      - id: s1_c_case
+        if: matrix.case == 'c_case'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_case
+        if: matrix.case == 'c_case'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_case-Up"
+      - id: s3_c_case
+        if: matrix.case == 'c_case'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_case-up"
+      - id: s1_c_hitcomb
+        if: matrix.case == 'c_hitcomb'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_hitcomb
+        if: matrix.case == 'c_hitcomb'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_hitcomb-h"
+      - id: s3_c_hitcomb
+        if: matrix.case == 'c_hitcomb'
+        continue-on-error: true
+        shell: bash
+        run: |
+          rm -rf c
+      - id: s4_c_hitcomb
+        if: matrix.case == 'c_hitcomb'
+        continue-on-error: true
+        uses: actions/cache@v6
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_hitcomb-h"
+      - id: s5_c_hitcomb
+        if: matrix.case == 'c_hitcomb'
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::c_hitcomb_exists=$([ -e c/a.txt ] && echo y || echo n)"
+      - id: s1_c_partcomb
+        if: matrix.case == 'c_partcomb'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_partcomb
+        if: matrix.case == 'c_partcomb'
+        continue-on-error: true
+        uses: actions/cache/save@v5
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_partcomb-h"
+      - id: s3_c_partcomb
+        if: matrix.case == 'c_partcomb'
+        continue-on-error: true
+        uses: actions/cache@v5
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_partcomb-other"
+          restore-keys: "sfc-${{ github.run_id }}-${{ runner.os }}-c_partcomb-h"
+      - id: s1_c_rkblank
+        if: matrix.case == 'c_rkblank'
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p c && echo "$RANDOM" > c/a.txt && echo b > c/b.txt
+      - id: s2_c_rkblank
+        if: matrix.case == 'c_rkblank'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_rkblank-a"
+      - id: s3_c_rkblank
+        if: matrix.case == 'c_rkblank'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: "c"
+          key: "sfc-${{ github.run_id }}-${{ runner.os }}-c_rkblank-b"
+          restore-keys: "\n   \nsfc-${{ github.run_id }}-${{ runner.os }}-c_rkblank-a  \n"
+      - name: report
+        if: always()
+        shell: bash
+        env:
+          C: "${{ matrix.case }}"
+          O1: "${{ steps[format('s1_{0}', matrix.case)].outcome }}"
+          X1_node_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['node-version'] }}"
+          X1_python_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['python-version'] }}"
+          X1_python_path: "${{ steps[format('s1_{0}', matrix.case)].outputs['python-path'] }}"
+          X1_go_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['go-version'] }}"
+          X1_cache_hit: "${{ steps[format('s1_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X1_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['version'] }}"
+          X1_distribution: "${{ steps[format('s1_{0}', matrix.case)].outputs['distribution'] }}"
+          X1_path: "${{ steps[format('s1_{0}', matrix.case)].outputs['path'] }}"
+          X1_cache_primary_key: "${{ steps[format('s1_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X1_cache_matched_key: "${{ steps[format('s1_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X1_ref: "${{ steps[format('s1_{0}', matrix.case)].outputs['ref'] }}"
+          X1_commit: "${{ steps[format('s1_{0}', matrix.case)].outputs['commit'] }}"
+          X1_artifact_id: "${{ steps[format('s1_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X1_artifact_digest: "${{ steps[format('s1_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X1_artifact_url: "${{ steps[format('s1_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X1_download_path: "${{ steps[format('s1_{0}', matrix.case)].outputs['download-path'] }}"
+          X1_result: "${{ steps[format('s1_{0}', matrix.case)].outputs['result'] }}"
+          O2: "${{ steps[format('s2_{0}', matrix.case)].outcome }}"
+          X2_node_version: "${{ steps[format('s2_{0}', matrix.case)].outputs['node-version'] }}"
+          X2_python_version: "${{ steps[format('s2_{0}', matrix.case)].outputs['python-version'] }}"
+          X2_python_path: "${{ steps[format('s2_{0}', matrix.case)].outputs['python-path'] }}"
+          X2_go_version: "${{ steps[format('s2_{0}', matrix.case)].outputs['go-version'] }}"
+          X2_cache_hit: "${{ steps[format('s2_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X2_version: "${{ steps[format('s2_{0}', matrix.case)].outputs['version'] }}"
+          X2_distribution: "${{ steps[format('s2_{0}', matrix.case)].outputs['distribution'] }}"
+          X2_path: "${{ steps[format('s2_{0}', matrix.case)].outputs['path'] }}"
+          X2_cache_primary_key: "${{ steps[format('s2_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X2_cache_matched_key: "${{ steps[format('s2_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X2_ref: "${{ steps[format('s2_{0}', matrix.case)].outputs['ref'] }}"
+          X2_commit: "${{ steps[format('s2_{0}', matrix.case)].outputs['commit'] }}"
+          X2_artifact_id: "${{ steps[format('s2_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X2_artifact_digest: "${{ steps[format('s2_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X2_artifact_url: "${{ steps[format('s2_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X2_download_path: "${{ steps[format('s2_{0}', matrix.case)].outputs['download-path'] }}"
+          X2_result: "${{ steps[format('s2_{0}', matrix.case)].outputs['result'] }}"
+          O3: "${{ steps[format('s3_{0}', matrix.case)].outcome }}"
+          X3_node_version: "${{ steps[format('s3_{0}', matrix.case)].outputs['node-version'] }}"
+          X3_python_version: "${{ steps[format('s3_{0}', matrix.case)].outputs['python-version'] }}"
+          X3_python_path: "${{ steps[format('s3_{0}', matrix.case)].outputs['python-path'] }}"
+          X3_go_version: "${{ steps[format('s3_{0}', matrix.case)].outputs['go-version'] }}"
+          X3_cache_hit: "${{ steps[format('s3_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X3_version: "${{ steps[format('s3_{0}', matrix.case)].outputs['version'] }}"
+          X3_distribution: "${{ steps[format('s3_{0}', matrix.case)].outputs['distribution'] }}"
+          X3_path: "${{ steps[format('s3_{0}', matrix.case)].outputs['path'] }}"
+          X3_cache_primary_key: "${{ steps[format('s3_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X3_cache_matched_key: "${{ steps[format('s3_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X3_ref: "${{ steps[format('s3_{0}', matrix.case)].outputs['ref'] }}"
+          X3_commit: "${{ steps[format('s3_{0}', matrix.case)].outputs['commit'] }}"
+          X3_artifact_id: "${{ steps[format('s3_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X3_artifact_digest: "${{ steps[format('s3_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X3_artifact_url: "${{ steps[format('s3_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X3_download_path: "${{ steps[format('s3_{0}', matrix.case)].outputs['download-path'] }}"
+          X3_result: "${{ steps[format('s3_{0}', matrix.case)].outputs['result'] }}"
+          O4: "${{ steps[format('s4_{0}', matrix.case)].outcome }}"
+          X4_node_version: "${{ steps[format('s4_{0}', matrix.case)].outputs['node-version'] }}"
+          X4_python_version: "${{ steps[format('s4_{0}', matrix.case)].outputs['python-version'] }}"
+          X4_python_path: "${{ steps[format('s4_{0}', matrix.case)].outputs['python-path'] }}"
+          X4_go_version: "${{ steps[format('s4_{0}', matrix.case)].outputs['go-version'] }}"
+          X4_cache_hit: "${{ steps[format('s4_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X4_version: "${{ steps[format('s4_{0}', matrix.case)].outputs['version'] }}"
+          X4_distribution: "${{ steps[format('s4_{0}', matrix.case)].outputs['distribution'] }}"
+          X4_path: "${{ steps[format('s4_{0}', matrix.case)].outputs['path'] }}"
+          X4_cache_primary_key: "${{ steps[format('s4_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X4_cache_matched_key: "${{ steps[format('s4_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X4_ref: "${{ steps[format('s4_{0}', matrix.case)].outputs['ref'] }}"
+          X4_commit: "${{ steps[format('s4_{0}', matrix.case)].outputs['commit'] }}"
+          X4_artifact_id: "${{ steps[format('s4_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X4_artifact_digest: "${{ steps[format('s4_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X4_artifact_url: "${{ steps[format('s4_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X4_download_path: "${{ steps[format('s4_{0}', matrix.case)].outputs['download-path'] }}"
+          X4_result: "${{ steps[format('s4_{0}', matrix.case)].outputs['result'] }}"
+          O5: "${{ steps[format('s5_{0}', matrix.case)].outcome }}"
+          X5_node_version: "${{ steps[format('s5_{0}', matrix.case)].outputs['node-version'] }}"
+          X5_python_version: "${{ steps[format('s5_{0}', matrix.case)].outputs['python-version'] }}"
+          X5_python_path: "${{ steps[format('s5_{0}', matrix.case)].outputs['python-path'] }}"
+          X5_go_version: "${{ steps[format('s5_{0}', matrix.case)].outputs['go-version'] }}"
+          X5_cache_hit: "${{ steps[format('s5_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X5_version: "${{ steps[format('s5_{0}', matrix.case)].outputs['version'] }}"
+          X5_distribution: "${{ steps[format('s5_{0}', matrix.case)].outputs['distribution'] }}"
+          X5_path: "${{ steps[format('s5_{0}', matrix.case)].outputs['path'] }}"
+          X5_cache_primary_key: "${{ steps[format('s5_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X5_cache_matched_key: "${{ steps[format('s5_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X5_ref: "${{ steps[format('s5_{0}', matrix.case)].outputs['ref'] }}"
+          X5_commit: "${{ steps[format('s5_{0}', matrix.case)].outputs['commit'] }}"
+          X5_artifact_id: "${{ steps[format('s5_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X5_artifact_digest: "${{ steps[format('s5_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X5_artifact_url: "${{ steps[format('s5_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X5_download_path: "${{ steps[format('s5_{0}', matrix.case)].outputs['download-path'] }}"
+          X5_result: "${{ steps[format('s5_{0}', matrix.case)].outputs['result'] }}"
+          O6: "${{ steps[format('s6_{0}', matrix.case)].outcome }}"
+          X6_node_version: "${{ steps[format('s6_{0}', matrix.case)].outputs['node-version'] }}"
+          X6_python_version: "${{ steps[format('s6_{0}', matrix.case)].outputs['python-version'] }}"
+          X6_python_path: "${{ steps[format('s6_{0}', matrix.case)].outputs['python-path'] }}"
+          X6_go_version: "${{ steps[format('s6_{0}', matrix.case)].outputs['go-version'] }}"
+          X6_cache_hit: "${{ steps[format('s6_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X6_version: "${{ steps[format('s6_{0}', matrix.case)].outputs['version'] }}"
+          X6_distribution: "${{ steps[format('s6_{0}', matrix.case)].outputs['distribution'] }}"
+          X6_path: "${{ steps[format('s6_{0}', matrix.case)].outputs['path'] }}"
+          X6_cache_primary_key: "${{ steps[format('s6_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X6_cache_matched_key: "${{ steps[format('s6_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X6_ref: "${{ steps[format('s6_{0}', matrix.case)].outputs['ref'] }}"
+          X6_commit: "${{ steps[format('s6_{0}', matrix.case)].outputs['commit'] }}"
+          X6_artifact_id: "${{ steps[format('s6_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X6_artifact_digest: "${{ steps[format('s6_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X6_artifact_url: "${{ steps[format('s6_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X6_download_path: "${{ steps[format('s6_{0}', matrix.case)].outputs['download-path'] }}"
+          X6_result: "${{ steps[format('s6_{0}', matrix.case)].outputs['result'] }}"
+        run: |
+          [ -n "$O1" ] && echo "DIFF::${C}_s1_outcome=$O1"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X1_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s1_$o=$v"
+          done
+          [ -n "$O2" ] && echo "DIFF::${C}_s2_outcome=$O2"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X2_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s2_$o=$v"
+          done
+          [ -n "$O3" ] && echo "DIFF::${C}_s3_outcome=$O3"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X3_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s3_$o=$v"
+          done
+          [ -n "$O4" ] && echo "DIFF::${C}_s4_outcome=$O4"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X4_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s4_$o=$v"
+          done
+          [ -n "$O5" ] && echo "DIFF::${C}_s5_outcome=$O5"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X5_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s5_$o=$v"
+          done
+          [ -n "$O6" ] && echo "DIFF::${C}_s6_outcome=$O6"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X6_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s6_$o=$v"
+          done
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3

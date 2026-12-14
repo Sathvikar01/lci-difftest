@@ -1,0 +1,298 @@
+published sf-co-min-shared 5ab2cec85e
+published sf-co-min-iso f96f14f880
+published sf-min-arthex ddb9ebbd00
+published sf-java 48e2621473
+free commit MB before win sf-co-min-shared: 22500
+win sf-co-min-shared done
+free commit MB before win sf-co-min-iso: 24141
+win sf-co-min-iso done
+free commit MB before win sf-min-arthex: 23840
+win sf-min-arthex done
+free commit MB before win sf-java: 24765
+win sf-java done
+free commit MB before linux sf-co-min-shared: 24816
+linux sf-co-min-shared done
+free commit MB before linux sf-co-min-iso: 23848
+linux sf-co-min-iso done
+free commit MB before linux sf-min-arthex: 23527
+linux sf-min-arthex done
+free commit MB before linux sf-java: 23304
+linux sf-java done
+gh sf-co-min-shared 12 jobs
+gh sf-co-min-iso 12 jobs
+gh sf-min-arthex 6 jobs
+gh sf-java 12 jobs
+# sf-co-min-shared
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49190176464
+
+## windows (lci exit 1, 7.0s, 5 GitHub jobs)
+
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_branch`: GitHub='master' lci='fx/sf-co-min-shared'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_head`: GitHub='HEAD' lci='5ab2cec85e74'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_s1_commit`: GitHub=None lci='5ab2cec85e74f3485bd46e2ce797b2ca6ce5a9d3'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_s1_ref`: GitHub=None lci='refs/heads/fx/sf-co-min-shared'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_tags`: GitHub='none' lci='some'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_branch`: GitHub='master' lci='fx/sf-co-min-shared'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_head`: GitHub='HEAD' lci='5ab2cec85e74'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_s1_commit`: GitHub=None lci='5ab2cec85e74f3485bd46e2ce797b2ca6ce5a9d3'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_tags`: GitHub='none' lci='some'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_branch`: GitHub='master' lci='fx/sf-co-min-shared'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_head`: GitHub='HEAD' lci='5ab2cec85e74'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_s1_commit`: GitHub=None lci='5ab2cec85e74f3485bd46e2ce797b2ca6ce5a9d3'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_tags`: GitHub='none' lci='some'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_branch`: GitHub='master' lci='fx/sf-co-min-shared'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_head`: GitHub='HEAD' lci='5ab2cec85e74'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_s1_commit`: GitHub=None lci='5ab2cec85e74f3485bd46e2ce797b2ca6ce5a9d3'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_tags`: GitHub='none' lci='some'
+- `ci.yml/t (windows-latest, repobad)`: steps differ
+  - GitHub: [['Run actions/checkout@v7', 'skipped'], ['Run c=nbsp7', 'skipped'], ['Run actions/checkout@v6', 'skipped'], ['Run c=nbsp6', 'skipped'], ['Run actions/checkout@v4', 'skipped'], ['Run c=nbsp4', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=filterbad', 'skipped'], ['Run actions/checkout@v7', 'success'], ['Run c=repobad', 'success'], ['report', 'failure']]
+  - lci:    [['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=nbsp7', 'skipped', 'skip:if-false'], ['Run actions/checkout@v6', 'skipped', 'skip:if-false'], ['Run c=nbsp6', 'skipped', 'skip:if-false'], ['Run actions/checkout@v4', 'skipped', 'skip:if-false'], ['Run c=nbsp4', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=filterbad', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'unsupported:checkout-other-repo'], ['Run c=repobad', 'success', ''], ['report', 'failure', '']]
+- `ci.yml/t (windows-latest, repobad)` marker `repobad_branch`: GitHub='' lci='fx/sf-co-min-shared'
+- `ci.yml/t (windows-latest, repobad)` marker `repobad_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, repobad)` marker `repobad_head`: GitHub='none' lci='5ab2cec85e74'
+- `ci.yml/t (windows-latest, repobad)` marker `repobad_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, repobad)` marker `repobad_s1_outcome`: GitHub='failure' lci='skipped'
+- `ci.yml/t (windows-latest, repobad)` marker `repobad_shallow`: GitHub='' lci='false'
+- `ci.yml/t (windows-latest, repobad)` marker `repobad_tags`: GitHub='none' lci='some'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/t", "reason": "unsupported:checkout-other-repo"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.7s, 7 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_branch`: GitHub='master' lci='fx/sf-co-min-shared'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_head`: GitHub='HEAD' lci='5ab2cec85e74'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_s1_commit`: GitHub=None lci='5ab2cec85e74f3485bd46e2ce797b2ca6ce5a9d3'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_s1_ref`: GitHub=None lci='refs/heads/fx/sf-co-min-shared'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_tags`: GitHub='none' lci='some'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_branch`: GitHub='master' lci='fx/sf-co-min-shared'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_head`: GitHub='HEAD' lci='5ab2cec85e74'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_s1_commit`: GitHub=None lci='5ab2cec85e74f3485bd46e2ce797b2ca6ce5a9d3'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_tags`: GitHub='none' lci='some'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_branch`: GitHub='master' lci='fx/sf-co-min-shared'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_head`: GitHub='HEAD' lci='5ab2cec85e74'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_s1_commit`: GitHub=None lci='5ab2cec85e74f3485bd46e2ce797b2ca6ce5a9d3'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_tags`: GitHub='none' lci='some'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_branch`: GitHub='master' lci='fx/sf-co-min-shared'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_head`: GitHub='HEAD' lci='5ab2cec85e74'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_s1_commit`: GitHub=None lci='5ab2cec85e74f3485bd46e2ce797b2ca6ce5a9d3'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_tags`: GitHub='none' lci='some'
+- `ci.yml/t (ubuntu-latest, repobad)`: steps differ
+  - GitHub: [['Run actions/checkout@v7', 'skipped'], ['Run c=nbsp7', 'skipped'], ['Run actions/checkout@v6', 'skipped'], ['Run c=nbsp6', 'skipped'], ['Run actions/checkout@v4', 'skipped'], ['Run c=nbsp4', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=filterbad', 'skipped'], ['Run actions/checkout@v7', 'success'], ['Run c=repobad', 'success'], ['report', 'failure']]
+  - lci:    [['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=nbsp7', 'skipped', 'skip:if-false'], ['Run actions/checkout@v6', 'skipped', 'skip:if-false'], ['Run c=nbsp6', 'skipped', 'skip:if-false'], ['Run actions/checkout@v4', 'skipped', 'skip:if-false'], ['Run c=nbsp4', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=filterbad', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'unsupported:checkout-other-repo'], ['Run c=repobad', 'success', ''], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, repobad)` marker `repobad_branch`: GitHub='' lci='fx/sf-co-min-shared'
+- `ci.yml/t (ubuntu-latest, repobad)` marker `repobad_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, repobad)` marker `repobad_head`: GitHub='none' lci='5ab2cec85e74'
+- `ci.yml/t (ubuntu-latest, repobad)` marker `repobad_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, repobad)` marker `repobad_s1_outcome`: GitHub='failure' lci='skipped'
+- `ci.yml/t (ubuntu-latest, repobad)` marker `repobad_shallow`: GitHub='' lci='false'
+- `ci.yml/t (ubuntu-latest, repobad)` marker `repobad_tags`: GitHub='none' lci='some'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/t", "reason": "unsupported:checkout-other-repo"}]
+
+# sf-co-min-iso
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49190183771
+
+## windows (lci exit 1, 12.4s, 5 GitHub jobs)
+
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_branch`: GitHub='master' lci='fx/sf-co-min-iso'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_filter`: GitHub='' lci='nope:1'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_head`: GitHub='HEAD' lci='f96f14f8807d'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_s1_commit`: GitHub=None lci='f96f14f8807d125e3aa8a0cd8f831769f7832c1d'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_s1_ref`: GitHub=None lci='refs/heads/fx/sf-co-min-iso'
+- `ci.yml/t (windows-latest, filterbad)` marker `filterbad_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_branch`: GitHub='master' lci=''
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_head`: GitHub='HEAD' lci='f96f14f8807d'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_s1_commit`: GitHub=None lci='f96f14f8807d125e3aa8a0cd8f831769f7832c1d'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, nbsp4)` marker `nbsp4_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_branch`: GitHub='master' lci=''
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_head`: GitHub='HEAD' lci='f96f14f8807d'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_s1_commit`: GitHub=None lci='f96f14f8807d125e3aa8a0cd8f831769f7832c1d'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, nbsp6)` marker `nbsp6_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_branch`: GitHub='master' lci=''
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_head`: GitHub='HEAD' lci='f96f14f8807d'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_s1_commit`: GitHub=None lci='f96f14f8807d125e3aa8a0cd8f831769f7832c1d'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, nbsp7)` marker `nbsp7_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (windows-latest, repobad)`: steps differ
+  - GitHub: [['Run actions/checkout@v7', 'skipped'], ['Run c=nbsp7', 'skipped'], ['Run actions/checkout@v6', 'skipped'], ['Run c=nbsp6', 'skipped'], ['Run actions/checkout@v4', 'skipped'], ['Run c=nbsp4', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=filterbad', 'skipped'], ['Run actions/checkout@v7', 'success'], ['Run c=repobad', 'success'], ['report', 'failure']]
+  - lci:    [['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=nbsp7', 'skipped', 'skip:if-false'], ['Run actions/checkout@v6', 'skipped', 'skip:if-false'], ['Run c=nbsp6', 'skipped', 'skip:if-false'], ['Run actions/checkout@v4', 'skipped', 'skip:if-false'], ['Run c=nbsp4', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=filterbad', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'unsupported:checkout-other-repo'], ['Run c=repobad', 'success', ''], ['report', 'failure', '']]
+- `ci.yml/t (windows-latest, repobad)` marker `repobad_s1_outcome`: GitHub='failure' lci='skipped'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/t", "reason": "unsupported:checkout-other-repo"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.8s, 7 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_branch`: GitHub='master' lci='fx/sf-co-min-iso'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_filter`: GitHub='' lci='nope:1'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_head`: GitHub='HEAD' lci='f96f14f8807d'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_s1_commit`: GitHub=None lci='f96f14f8807d125e3aa8a0cd8f831769f7832c1d'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_s1_ref`: GitHub=None lci='refs/heads/fx/sf-co-min-iso'
+- `ci.yml/t (ubuntu-latest, filterbad)` marker `filterbad_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_branch`: GitHub='master' lci=''
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_head`: GitHub='HEAD' lci='f96f14f8807d'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_s1_commit`: GitHub=None lci='f96f14f8807d125e3aa8a0cd8f831769f7832c1d'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, nbsp4)` marker `nbsp4_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_branch`: GitHub='master' lci=''
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_head`: GitHub='HEAD' lci='f96f14f8807d'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_s1_commit`: GitHub=None lci='f96f14f8807d125e3aa8a0cd8f831769f7832c1d'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, nbsp6)` marker `nbsp6_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_branch`: GitHub='master' lci=''
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_head`: GitHub='HEAD' lci='f96f14f8807d'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_s1_commit`: GitHub=None lci='f96f14f8807d125e3aa8a0cd8f831769f7832c1d'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, nbsp7)` marker `nbsp7_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (ubuntu-latest, repobad)`: steps differ
+  - GitHub: [['Run actions/checkout@v7', 'skipped'], ['Run c=nbsp7', 'skipped'], ['Run actions/checkout@v6', 'skipped'], ['Run c=nbsp6', 'skipped'], ['Run actions/checkout@v4', 'skipped'], ['Run c=nbsp4', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=filterbad', 'skipped'], ['Run actions/checkout@v7', 'success'], ['Run c=repobad', 'success'], ['report', 'failure']]
+  - lci:    [['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=nbsp7', 'skipped', 'skip:if-false'], ['Run actions/checkout@v6', 'skipped', 'skip:if-false'], ['Run c=nbsp6', 'skipped', 'skip:if-false'], ['Run actions/checkout@v4', 'skipped', 'skip:if-false'], ['Run c=nbsp4', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=filterbad', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'unsupported:checkout-other-repo'], ['Run c=repobad', 'success', ''], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, repobad)` marker `repobad_s1_outcome`: GitHub='failure' lci='skipped'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/t", "reason": "unsupported:checkout-other-repo"}]
+
+# sf-min-arthex
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49190190749
+
+## windows (lci exit 1, 1.4s, 2 GitHub jobs)
+
+- `ci.yml/t (windows-latest, hex4)` marker `hex4_s2_artifact_digest`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, hex4)` marker `hex4_s2_artifact_id`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, hex4)` marker `hex4_s2_artifact_url`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, hex4)` marker `hex4_s2_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, hex7)` marker `hex7_s2_artifact_digest`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, hex7)` marker `hex7_s2_artifact_id`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, hex7)` marker `hex7_s2_artifact_url`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, hex7)` marker `hex7_s2_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 4 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, hex4)` marker `hex4_s2_artifact_digest`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, hex4)` marker `hex4_s2_artifact_id`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, hex4)` marker `hex4_s2_artifact_url`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, hex4)` marker `hex4_s2_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, hex7)` marker `hex7_s2_artifact_digest`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, hex7)` marker `hex7_s2_artifact_id`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, hex7)` marker `hex7_s2_artifact_url`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, hex7)` marker `hex7_s2_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sf-java
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49190197822
+
+## windows (lci exit 0, 7.3s, 5 GitHub jobs)
+
+- `ci.yml/t (windows-latest, j_cmt)` marker `j_cmt_java`: GitHub='21' lci='25'
+- `ci.yml/t (windows-latest, j_cmt)` marker `j_cmt_s1_version`: GitHub='21' lci='25'
+- `ci.yml/t (windows-latest, j_tvup)` marker `j_tvup_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (windows-latest, j_tvup)` marker `j_tvup_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (windows-latest, j_tvup)` marker `j_tvup_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (windows-latest, j_tvup)` marker `j_tvup_s1_version`: GitHub='25' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.4s, 7 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, j_clyes)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, j_clyes)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'success'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'success', 'failure:continue-on-error'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, j_clyes)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, j_clyes)` marker `j_clyes_java`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, j_clyes)` marker `j_clyes_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, j_clyes)` marker `j_clyes_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, j_clyes)` marker `j_clyes_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (ubuntu-latest, j_clyes)` marker `j_clyes_s1_version`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, j_cmt)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, j_cmt)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v5', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v5', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, j_cmt)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, j_cmt)` marker `j_cmt_java`: GitHub='21' lci=None
+- `ci.yml/t (ubuntu-latest, j_cmt)` marker `j_cmt_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, j_cmt)` marker `j_cmt_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, j_cmt)` marker `j_cmt_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (ubuntu-latest, j_cmt)` marker `j_cmt_s1_version`: GitHub='21' lci=None
+- `ci.yml/t (ubuntu-latest, j_sdkind)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, j_sdkind)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, j_sdkind)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, j_sdkind)` marker `j_sdkind_java`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, j_sdkind)` marker `j_sdkind_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, j_sdkind)` marker `j_sdkind_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, j_sdkind)` marker `j_sdkind_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (ubuntu-latest, j_sdkind)` marker `j_sdkind_s1_version`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, j_sdkok)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, j_sdkok)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, j_sdkok)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, j_sdkok)` marker `j_sdkok_java`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, j_sdkok)` marker `j_sdkok_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, j_sdkok)` marker `j_sdkok_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, j_sdkok)` marker `j_sdkok_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (ubuntu-latest, j_sdkok)` marker `j_sdkok_s1_version`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, j_tvup)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, j_tvup)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, j_tvup)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, j_tvup)` marker `j_tvup_java`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, j_tvup)` marker `j_tvup_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, j_tvup)` marker `j_tvup_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, j_tvup)` marker `j_tvup_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (ubuntu-latest, j_tvup)` marker `j_tvup_s1_version`: GitHub='25' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+

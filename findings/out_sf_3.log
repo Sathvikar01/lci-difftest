@@ -1,0 +1,280 @@
+published sf-min-gomodle 3f06ce9958
+published sf-min-vfcase 8d210c919b
+published sf-min-pipfile c816f14203
+published sf-min-pyplain 44afb16137
+published sf-min-archcase 7d72b8089b
+published sf-min-gotcexp 68d3c0aa3c
+free commit MB before win sf-min-gomodle: 22732
+win sf-min-gomodle done
+free commit MB before win sf-min-vfcase: 21988
+win sf-min-vfcase done
+free commit MB before win sf-min-pipfile: 21976
+win sf-min-pipfile done
+free commit MB before win sf-min-pyplain: 24056
+win sf-min-pyplain done
+free commit MB before win sf-min-archcase: 24174
+win sf-min-archcase done
+free commit MB before win sf-min-gotcexp: 23785
+win sf-min-gotcexp done
+free commit MB before linux sf-min-gomodle: 23973
+linux sf-min-gomodle done
+free commit MB before linux sf-min-vfcase: 24020
+linux sf-min-vfcase done
+free commit MB before linux sf-min-pipfile: 23553
+linux sf-min-pipfile done
+free commit MB before linux sf-min-pyplain: 22222
+linux sf-min-pyplain done
+free commit MB before linux sf-min-archcase: 22952
+linux sf-min-archcase done
+free commit MB before linux sf-min-gotcexp: 22849
+linux sf-min-gotcexp done
+gh sf-min-gomodle 8 jobs
+gh sf-min-vfcase 8 jobs
+gh sf-min-pipfile 6 jobs
+gh sf-min-pyplain 6 jobs
+gh sf-min-archcase 10 jobs
+gh sf-min-gotcexp 6 jobs
+# sf-min-gomodle
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189710745
+
+## windows (lci exit 0, 6.9s, 3 GitHub jobs)
+
+- `ci.yml/t (windows-latest, cr6)` marker `cr6_go`: GitHub='go1.21.13' lci='go1.27.4'
+- `ci.yml/t (windows-latest, cr6)` marker `cr6_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, cr6)` marker `cr6_py`: GitHub='3.12' lci='3.11'
+- `ci.yml/t (windows-latest, cr6)` marker `cr6_s1_go_version`: GitHub='1.21.13' lci='1.27.4'
+- `ci.yml/t (windows-latest, cr7)` marker `cr7_go`: GitHub='go1.21.13' lci='go1.27.4'
+- `ci.yml/t (windows-latest, cr7)` marker `cr7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, cr7)` marker `cr7_py`: GitHub='3.12' lci='3.11'
+- `ci.yml/t (windows-latest, cr7)` marker `cr7_s1_go_version`: GitHub='1.21.13' lci='1.27.4'
+- `ci.yml/t (windows-latest, ls7)` marker `ls7_go`: GitHub='go1.21.13' lci='go1.27.4'
+- `ci.yml/t (windows-latest, ls7)` marker `ls7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, ls7)` marker `ls7_py`: GitHub='3.12' lci='3.11'
+- `ci.yml/t (windows-latest, ls7)` marker `ls7_s1_go_version`: GitHub='1.21.13' lci='1.27.4'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.4s, 5 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, cr6)` marker `cr6_GOTOOLCHAIN`: GitHub='local' lci='unset'
+- `ci.yml/t (ubuntu-latest, cr6)` marker `cr6_go`: GitHub='go1.21.13' lci='none'
+- `ci.yml/t (ubuntu-latest, cr6)` marker `cr6_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, cr6)` marker `cr6_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, cr6)` marker `cr6_s1_go_version`: GitHub='1.21.13' lci=None
+- `ci.yml/t (ubuntu-latest, cr6)` marker `cr6_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, cr7)` marker `cr7_GOTOOLCHAIN`: GitHub='local' lci='unset'
+- `ci.yml/t (ubuntu-latest, cr7)` marker `cr7_go`: GitHub='go1.21.13' lci='none'
+- `ci.yml/t (ubuntu-latest, cr7)` marker `cr7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, cr7)` marker `cr7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, cr7)` marker `cr7_s1_go_version`: GitHub='1.21.13' lci=None
+- `ci.yml/t (ubuntu-latest, cr7)` marker `cr7_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, ls7)` marker `ls7_GOTOOLCHAIN`: GitHub='local' lci='unset'
+- `ci.yml/t (ubuntu-latest, ls7)` marker `ls7_go`: GitHub='go1.21.13' lci='none'
+- `ci.yml/t (ubuntu-latest, ls7)` marker `ls7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, ls7)` marker `ls7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, ls7)` marker `ls7_s1_go_version`: GitHub='1.21.13' lci=None
+- `ci.yml/t (ubuntu-latest, ls7)` marker `ls7_s1_outcome`: GitHub='success' lci='failure'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sf-min-vfcase
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189717447
+
+## windows (lci exit 0, 9.8s, 3 GitHub jobs)
+
+- `ci.yml/t (windows-latest, gomod7)` marker `gomod7_go`: GitHub='go1.26.11' lci='go1.21.13'
+- `ci.yml/t (windows-latest, gomod7)` marker `gomod7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, gomod7)` marker `gomod7_py`: GitHub='3.12' lci='3.11'
+- `ci.yml/t (windows-latest, gomod7)` marker `gomod7_s1_go_version`: GitHub=None lci='1.21.13'
+- `ci.yml/t (windows-latest, gomod7)` marker `gomod7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, gotv7)` marker `gotv7_go`: GitHub='go1.26.11' lci='go1.21.13'
+- `ci.yml/t (windows-latest, gotv7)` marker `gotv7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, gotv7)` marker `gotv7_py`: GitHub='3.12' lci='3.11'
+- `ci.yml/t (windows-latest, gotv7)` marker `gotv7_s1_go_version`: GitHub=None lci='1.21.13'
+- `ci.yml/t (windows-latest, gotv7)` marker `gotv7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, piplow7)` marker `piplow7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, piplow7)` marker `piplow7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, piplow7)` marker `piplow7_py`: GitHub='3.12' lci='3.13'
+- `ci.yml/t (windows-latest, piplow7)` marker `piplow7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, piplow7)` marker `piplow7_s1_python_path`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, piplow7)` marker `piplow7_s1_python_version`: GitHub=None lci='3.13'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 1.5s, 5 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, gomod7)` marker `gomod7_go`: GitHub='go1.26.11' lci='go1.21.13'
+- `ci.yml/t (ubuntu-latest, gomod7)` marker `gomod7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, gomod7)` marker `gomod7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, gomod7)` marker `gomod7_s1_go_version`: GitHub=None lci='1.21.13'
+- `ci.yml/t (ubuntu-latest, gomod7)` marker `gomod7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, gotv7)` marker `gotv7_go`: GitHub='go1.26.11' lci='go1.21.13'
+- `ci.yml/t (ubuntu-latest, gotv7)` marker `gotv7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, gotv7)` marker `gotv7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, gotv7)` marker `gotv7_s1_go_version`: GitHub=None lci='1.21.13'
+- `ci.yml/t (ubuntu-latest, gotv7)` marker `gotv7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, piplow7)` marker `piplow7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, piplow7)` marker `piplow7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, piplow7)` marker `piplow7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, piplow7)` marker `piplow7_py`: GitHub='3.14' lci='3.13'
+- `ci.yml/t (ubuntu-latest, piplow7)` marker `piplow7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, piplow7)` marker `piplow7_s1_python_path`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, piplow7)` marker `piplow7_s1_python_version`: GitHub=None lci='3.13'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sf-min-pipfile
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189723081
+
+## windows (lci exit 0, 5.2s, 2 GitHub jobs)
+
+- `ci.yml/t (windows-latest, pipci7)` marker `pipci7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, pipci7)` marker `pipci7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, pipci7)` marker `pipci7_py`: GitHub='3.13' lci='3.11'
+- `ci.yml/t (windows-latest, pipci7)` marker `pipci7_s1_python_version`: GitHub='3.13' lci='3.11'
+- `ci.yml/t (windows-latest, pipdir7)` marker `pipdir7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, pipdir7)` marker `pipdir7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, pipdir7)` marker `pipdir7_py`: GitHub='3.12' lci='3.13'
+- `ci.yml/t (windows-latest, pipdir7)` marker `pipdir7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, pipdir7)` marker `pipdir7_s1_python_path`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, pipdir7)` marker `pipdir7_s1_python_version`: GitHub=None lci='3.13'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "version:actions/setup-python", "kind": "version", "job": "ci.yml/t", "reason": "failure:version-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 2.2s, 4 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, pipci7)` marker `pipci7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, pipci7)` marker `pipci7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, pipci7)` marker `pipci7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, pipci7)` marker `pipci7_py`: GitHub='3.13' lci='3.14'
+- `ci.yml/t (ubuntu-latest, pipci7)` marker `pipci7_s1_python_version`: GitHub='3.13' lci='3.14'
+- `ci.yml/t (ubuntu-latest, pipdir7)` marker `pipdir7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, pipdir7)` marker `pipdir7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, pipdir7)` marker `pipdir7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, pipdir7)` marker `pipdir7_py`: GitHub='3.14' lci='3.13'
+- `ci.yml/t (ubuntu-latest, pipdir7)` marker `pipdir7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, pipdir7)` marker `pipdir7_s1_python_path`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, pipdir7)` marker `pipdir7_s1_python_version`: GitHub=None lci='3.13'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "version:actions/setup-python", "kind": "version", "job": "ci.yml/t", "reason": "failure:version-mismatch"}]
+
+# sf-min-pyplain
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189728919
+
+## windows (lci exit 0, 4.5s, 2 GitHub jobs)
+
+- `ci.yml/t (windows-latest, hashsp7)` marker `hashsp7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, hashsp7)` marker `hashsp7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, hashsp7)` marker `hashsp7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, inblank7)` marker `inblank7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, inblank7)` marker `inblank7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, inblank7)` marker `inblank7_py`: GitHub='3.13' lci='3.12'
+- `ci.yml/t (windows-latest, inblank7)` marker `inblank7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, inblank7)` marker `inblank7_s1_python_version`: GitHub='3.13' lci='3.12'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "version:actions/setup-python", "kind": "version", "job": "ci.yml/t", "reason": "failure:version-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 1.6s, 4 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, hashsp7)` marker `hashsp7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, hashsp7)` marker `hashsp7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, hashsp7)` marker `hashsp7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, hashsp7)` marker `hashsp7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, inblank7)` marker `inblank7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, inblank7)` marker `inblank7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, inblank7)` marker `inblank7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, inblank7)` marker `inblank7_py`: GitHub='3.13' lci='3.12'
+- `ci.yml/t (ubuntu-latest, inblank7)` marker `inblank7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, inblank7)` marker `inblank7_s1_python_version`: GitHub='3.13' lci='3.12'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "version:actions/setup-python", "kind": "version", "job": "ci.yml/t", "reason": "failure:version-mismatch"}]
+
+# sf-min-archcase
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189735066
+
+## windows (lci exit 0, 6.3s, 4 GitHub jobs)
+
+- `ci.yml/t (windows-latest, go7)` marker `go7_go`: GitHub='go1.26.11' lci='go1.21.13'
+- `ci.yml/t (windows-latest, go7)` marker `go7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, go7)` marker `go7_py`: GitHub='3.12' lci='3.11'
+- `ci.yml/t (windows-latest, go7)` marker `go7_s1_go_version`: GitHub=None lci='1.21.13'
+- `ci.yml/t (windows-latest, go7)` marker `go7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, node7)` marker `node7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, node7)` marker `node7_node`: GitHub='v22' lci='v20'
+- `ci.yml/t (windows-latest, node7)` marker `node7_py`: GitHub='3.12' lci='3.11'
+- `ci.yml/t (windows-latest, node7)` marker `node7_s1_node_version`: GitHub=None lci='v20'
+- `ci.yml/t (windows-latest, node7)` marker `node7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, py7)` marker `py7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, py7)` marker `py7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, pyfoo7)` marker `pyfoo7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, pyfoo7)` marker `pyfoo7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, pyfoo7)` marker `pyfoo7_py`: GitHub='3.12' lci='3.13'
+- `ci.yml/t (windows-latest, pyfoo7)` marker `pyfoo7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, pyfoo7)` marker `pyfoo7_s1_python_path`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, pyfoo7)` marker `pyfoo7_s1_python_version`: GitHub=None lci='3.13'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "version:actions/setup-python", "kind": "version", "job": "ci.yml/t", "reason": "failure:version-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 1.8s, 6 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, go7)` marker `go7_go`: GitHub='go1.26.11' lci='go1.21.13'
+- `ci.yml/t (ubuntu-latest, go7)` marker `go7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, go7)` marker `go7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, go7)` marker `go7_s1_go_version`: GitHub=None lci='1.21.13'
+- `ci.yml/t (ubuntu-latest, go7)` marker `go7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, node7)` marker `node7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, node7)` marker `node7_node`: GitHub='v24' lci='v20'
+- `ci.yml/t (ubuntu-latest, node7)` marker `node7_s1_node_version`: GitHub=None lci='v20'
+- `ci.yml/t (ubuntu-latest, node7)` marker `node7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, py7)` marker `py7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, py7)` marker `py7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, py7)` marker `py7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, py7)` marker `py7_py`: GitHub='3.14' lci='3.13'
+- `ci.yml/t (ubuntu-latest, py7)` marker `py7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, py7)` marker `py7_s1_python_path`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, py7)` marker `py7_s1_python_version`: GitHub=None lci='3.13'
+- `ci.yml/t (ubuntu-latest, pyfoo7)` marker `pyfoo7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, pyfoo7)` marker `pyfoo7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, pyfoo7)` marker `pyfoo7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, pyfoo7)` marker `pyfoo7_py`: GitHub='3.14' lci='3.13'
+- `ci.yml/t (ubuntu-latest, pyfoo7)` marker `pyfoo7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, pyfoo7)` marker `pyfoo7_s1_python_path`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, pyfoo7)` marker `pyfoo7_s1_python_version`: GitHub=None lci='3.13'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "version:actions/setup-python", "kind": "version", "job": "ci.yml/t", "reason": "failure:version-mismatch"}]
+
+# sf-min-gotcexp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189742514
+
+## windows (lci exit 0, 2.6s, 2 GitHub jobs)
+
+- `ci.yml/t (windows-latest, cache7)` marker `cache7_GOTOOLCHAIN`: GitHub='local' lci='unset'
+- `ci.yml/t (windows-latest, cache7)` marker `cache7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, cache7)` marker `cache7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, cache7)` marker `cache7_py`: GitHub='3.12' lci='3.11'
+- `ci.yml/t (windows-latest, cl7)` marker `cl7_GOTOOLCHAIN`: GitHub='local' lci='unset'
+- `ci.yml/t (windows-latest, cl7)` marker `cl7_go`: GitHub='go1.26.11' lci='go1.27.4'
+- `ci.yml/t (windows-latest, cl7)` marker `cl7_node`: GitHub='v22' lci='v24'
+- `ci.yml/t (windows-latest, cl7)` marker `cl7_py`: GitHub='3.12' lci='3.11'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.4s, 4 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, cache7)` marker `cache7_GOTOOLCHAIN`: GitHub='local' lci='unset'
+- `ci.yml/t (ubuntu-latest, cache7)` marker `cache7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, cache7)` marker `cache7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, cache7)` marker `cache7_nodearch`: GitHub='x64' lci='none'
+- `ci.yml/t (ubuntu-latest, cl7)` marker `cl7_GOTOOLCHAIN`: GitHub='local' lci='unset'
+- `ci.yml/t (ubuntu-latest, cl7)` marker `cl7_go`: GitHub='go1.26.11' lci='none'
+- `ci.yml/t (ubuntu-latest, cl7)` marker `cl7_node`: GitHub='v24' lci='none'
+- `ci.yml/t (ubuntu-latest, cl7)` marker `cl7_nodearch`: GitHub='x64' lci='none'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+

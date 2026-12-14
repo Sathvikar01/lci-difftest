@@ -1,0 +1,116 @@
+published sf-cache c4b1d2afc7
+published sf-art 6c04f1b1a3
+published sf-co 6583447504
+free commit MB before win sf-cache: 24367
+win sf-cache done
+free commit MB before win sf-art: 22330
+win sf-art done
+free commit MB before win sf-co: 23910
+win sf-co done
+free commit MB before linux sf-cache: 23486
+linux sf-cache done
+free commit MB before linux sf-art: 21613
+linux sf-art done
+free commit MB before linux sf-co: 22444
+linux sf-co done
+gh sf-cache 34 jobs
+gh sf-art 14 jobs
+gh sf-co 34 jobs
+# sf-cache
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189110760
+
+## windows (lci exit 1, 14.8s, 16 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 2.7s, 18 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sf-art
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189117888
+
+## windows (lci exit 1, 4.6s, 6 GitHub jobs)
+
+- `ci.yml/t (windows-latest, a_hexcl)` marker `a_hexcl_s2_artifact_digest`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, a_hexcl)` marker `a_hexcl_s2_artifact_id`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, a_hexcl)` marker `a_hexcl_s2_artifact_url`: GitHub=None lci='set'
+- `ci.yml/t (windows-latest, a_hexcl)` marker `a_hexcl_s2_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.8s, 8 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, a_hexcl)` marker `a_hexcl_s2_artifact_digest`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, a_hexcl)` marker `a_hexcl_s2_artifact_id`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, a_hexcl)` marker `a_hexcl_s2_artifact_url`: GitHub=None lci='set'
+- `ci.yml/t (ubuntu-latest, a_hexcl)` marker `a_hexcl_s2_outcome`: GitHub='failure' lci='success'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
+# sf-co
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189123317
+
+## windows (lci exit 1, 64.1s, 16 GitHub jobs)
+
+- `ci.yml/t (windows-latest, k_filterbad)` marker `k_filterbad_branch`: GitHub='master' lci='fx/sf-co'
+- `ci.yml/t (windows-latest, k_filterbad)` marker `k_filterbad_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, k_filterbad)` marker `k_filterbad_filter`: GitHub='' lci='nope:1'
+- `ci.yml/t (windows-latest, k_filterbad)` marker `k_filterbad_head`: GitHub='HEAD' lci='65834475040d'
+- `ci.yml/t (windows-latest, k_filterbad)` marker `k_filterbad_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, k_filterbad)` marker `k_filterbad_s1_commit`: GitHub=None lci='65834475040d7975af6d2a2d6ddb5b7e41bd51aa'
+- `ci.yml/t (windows-latest, k_filterbad)` marker `k_filterbad_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, k_filterbad)` marker `k_filterbad_s1_ref`: GitHub=None lci='refs/heads/fx/sf-co'
+- `ci.yml/t (windows-latest, k_filterbad)` marker `k_filterbad_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (windows-latest, k_nbsp7)` marker `k_nbsp7_branch`: GitHub='master' lci=''
+- `ci.yml/t (windows-latest, k_nbsp7)` marker `k_nbsp7_file`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, k_nbsp7)` marker `k_nbsp7_head`: GitHub='HEAD' lci='65834475040d'
+- `ci.yml/t (windows-latest, k_nbsp7)` marker `k_nbsp7_headok`: GitHub='n' lci='y'
+- `ci.yml/t (windows-latest, k_nbsp7)` marker `k_nbsp7_s1_commit`: GitHub=None lci='65834475040d7975af6d2a2d6ddb5b7e41bd51aa'
+- `ci.yml/t (windows-latest, k_nbsp7)` marker `k_nbsp7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (windows-latest, k_nbsp7)` marker `k_nbsp7_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (windows-latest, k_repobad)`: steps differ
+  - GitHub: [['Run actions/checkout@v7', 'skipped'], ['Run c=k_ftags', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_filter', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_filterbad', 'skipped'], ['Run echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_short', 'skipped'], ['Run echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_upper', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_heads', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_branch', 'skipped'], ['Run actions/checkout@v7', 'success'], ['Run c=k_repobad', 'success'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_repocase', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_pathout', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_fdneg', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_nbsp7', 'skipped'], ['Run actions/checkout@v4.3.1', 'skipped'], ['Run c=k_nbsp4', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_tabsha7', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_unsafe', 'skipped'], ['Run actions/checkout@v6', 'skipped'], ['Run c=k_v6ftag', 'skipped'], ['report', 'failure']]
+  - lci:    [['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_ftags', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_filter', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_filterbad', 'skipped', 'skip:if-false'], ['Run echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_short', 'skipped', 'skip:if-false'], ['Run echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_upper', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_heads', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_branch', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'unsupported:checkout-other-repo'], ['Run c=k_repobad', 'success', ''], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_repocase', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_pathout', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_fdneg', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_nbsp7', 'skipped', 'skip:if-false'], ['Run actions/checkout@v4.3.1', 'skipped', 'skip:if-false'], ['Run c=k_nbsp4', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_tabsha7', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_unsafe', 'skipped', 'skip:if-false'], ['Run actions/checkout@v6', 'skipped', 'skip:if-false'], ['Run c=k_v6ftag', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (windows-latest, k_repobad)` marker `k_repobad_s1_outcome`: GitHub='failure' lci='skipped'
+- `ci.yml/t (windows-latest, k_short)` marker `k_short_branch`: GitHub='master' lci=''
+- `ci.yml/t (windows-latest, k_short)` marker `k_short_head`: GitHub='HEAD' lci='none'
+- `ci.yml/t (windows-latest, k_short)` marker `k_short_shallow`: GitHub='false' lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/t", "reason": "unsupported:checkout-other-repo"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 6.8s, 18 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, k_filterbad)` marker `k_filterbad_branch`: GitHub='master' lci='fx/sf-co'
+- `ci.yml/t (ubuntu-latest, k_filterbad)` marker `k_filterbad_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, k_filterbad)` marker `k_filterbad_filter`: GitHub='' lci='nope:1'
+- `ci.yml/t (ubuntu-latest, k_filterbad)` marker `k_filterbad_head`: GitHub='HEAD' lci='65834475040d'
+- `ci.yml/t (ubuntu-latest, k_filterbad)` marker `k_filterbad_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, k_filterbad)` marker `k_filterbad_s1_commit`: GitHub=None lci='65834475040d7975af6d2a2d6ddb5b7e41bd51aa'
+- `ci.yml/t (ubuntu-latest, k_filterbad)` marker `k_filterbad_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, k_filterbad)` marker `k_filterbad_s1_ref`: GitHub=None lci='refs/heads/fx/sf-co'
+- `ci.yml/t (ubuntu-latest, k_filterbad)` marker `k_filterbad_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (ubuntu-latest, k_nbsp7)` marker `k_nbsp7_branch`: GitHub='master' lci=''
+- `ci.yml/t (ubuntu-latest, k_nbsp7)` marker `k_nbsp7_file`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, k_nbsp7)` marker `k_nbsp7_head`: GitHub='HEAD' lci='65834475040d'
+- `ci.yml/t (ubuntu-latest, k_nbsp7)` marker `k_nbsp7_headok`: GitHub='n' lci='y'
+- `ci.yml/t (ubuntu-latest, k_nbsp7)` marker `k_nbsp7_s1_commit`: GitHub=None lci='65834475040d7975af6d2a2d6ddb5b7e41bd51aa'
+- `ci.yml/t (ubuntu-latest, k_nbsp7)` marker `k_nbsp7_s1_outcome`: GitHub='failure' lci='success'
+- `ci.yml/t (ubuntu-latest, k_nbsp7)` marker `k_nbsp7_shallow`: GitHub='false' lci='true'
+- `ci.yml/t (ubuntu-latest, k_repobad)`: steps differ
+  - GitHub: [['Run actions/checkout@v7', 'skipped'], ['Run c=k_ftags', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_filter', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_filterbad', 'skipped'], ['Run echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_short', 'skipped'], ['Run echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_upper', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_heads', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_branch', 'skipped'], ['Run actions/checkout@v7', 'success'], ['Run c=k_repobad', 'success'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_repocase', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_pathout', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_fdneg', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_nbsp7', 'skipped'], ['Run actions/checkout@v4.3.1', 'skipped'], ['Run c=k_nbsp4', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_tabsha7', 'skipped'], ['Run actions/checkout@v7', 'skipped'], ['Run c=k_unsafe', 'skipped'], ['Run actions/checkout@v6', 'skipped'], ['Run c=k_v6ftag', 'skipped'], ['report', 'failure']]
+  - lci:    [['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_ftags', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_filter', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_filterbad', 'skipped', 'skip:if-false'], ['Run echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_short', 'skipped', 'skip:if-false'], ['Run echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_upper', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_heads', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_branch', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'unsupported:checkout-other-repo'], ['Run c=k_repobad', 'success', ''], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_repocase', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_pathout', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_fdneg', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_nbsp7', 'skipped', 'skip:if-false'], ['Run actions/checkout@v4.3.1', 'skipped', 'skip:if-false'], ['Run c=k_nbsp4', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_tabsha7', 'skipped', 'skip:if-false'], ['Run actions/checkout@v7', 'skipped', 'skip:if-false'], ['Run c=k_unsafe', 'skipped', 'skip:if-false'], ['Run actions/checkout@v6', 'skipped', 'skip:if-false'], ['Run c=k_v6ftag', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, k_repobad)` marker `k_repobad_s1_outcome`: GitHub='failure' lci='skipped'
+- `ci.yml/t (ubuntu-latest, k_short)` marker `k_short_branch`: GitHub='master' lci=''
+- `ci.yml/t (ubuntu-latest, k_short)` marker `k_short_head`: GitHub='HEAD' lci='none'
+- `ci.yml/t (ubuntu-latest, k_short)` marker `k_short_shallow`: GitHub='false' lci=''
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/t", "reason": "unsupported:checkout-other-repo"}]
+

@@ -1,0 +1,420 @@
+name: sf-co
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [k_ftags, k_filter, k_filterbad, k_short, k_upper, k_heads, k_branch, k_repobad, k_repocase, k_pathout, k_fdneg, k_nbsp7, k_nbsp4, k_tabsha7, k_unsafe, k_v6ftag]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: s1_k_ftags
+        if: matrix.case == 'k_ftags'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          fetch-tags: "true"
+      - id: s2_k_ftags
+        if: matrix.case == 'k_ftags'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_ftags
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_filter
+        if: matrix.case == 'k_filter'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          filter: "blob:none"
+      - id: s2_k_filter
+        if: matrix.case == 'k_filter'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_filter
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_filterbad
+        if: matrix.case == 'k_filterbad'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          filter: "nope:1"
+      - id: s2_k_filterbad
+        if: matrix.case == 'k_filterbad'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_filterbad
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_short
+        if: matrix.case == 'k_short'
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"
+      - id: s2_k_short
+        if: matrix.case == 'k_short'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          ref: "${{ steps.s1_k_short.outputs.short }}"
+      - id: s3_k_short
+        if: matrix.case == 'k_short'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_short
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_upper
+        if: matrix.case == 'k_upper'
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"; echo "upper=${GITHUB_SHA^^}" >> "$GITHUB_OUTPUT"
+      - id: s2_k_upper
+        if: matrix.case == 'k_upper'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          ref: "${{ steps.s1_k_upper.outputs.upper }}"
+      - id: s3_k_upper
+        if: matrix.case == 'k_upper'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_upper
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_heads
+        if: matrix.case == 'k_heads'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          ref: "refs/heads/${{ github.ref_name }}"
+      - id: s2_k_heads
+        if: matrix.case == 'k_heads'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_heads
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_branch
+        if: matrix.case == 'k_branch'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          ref: "${{ github.ref_name }}"
+      - id: s2_k_branch
+        if: matrix.case == 'k_branch'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_branch
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_repobad
+        if: matrix.case == 'k_repobad'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          repository: "${{ github.repository }}/x"
+      - id: s2_k_repobad
+        if: matrix.case == 'k_repobad'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_repobad
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_repocase
+        if: matrix.case == 'k_repocase'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          repository: "SANKALPHS/LCI-DIFFTEST"
+      - id: s2_k_repocase
+        if: matrix.case == 'k_repocase'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_repocase
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_pathout
+        if: matrix.case == 'k_pathout'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          path: "../sfout"
+      - id: s2_k_pathout
+        if: matrix.case == 'k_pathout'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_pathout
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_fdneg
+        if: matrix.case == 'k_fdneg'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: "-1"
+      - id: s2_k_fdneg
+        if: matrix.case == 'k_fdneg'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_fdneg
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_nbsp7
+        if: matrix.case == 'k_nbsp7'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          ref: "\u00a0${{ github.sha }}"
+      - id: s2_k_nbsp7
+        if: matrix.case == 'k_nbsp7'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_nbsp7
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_nbsp4
+        if: matrix.case == 'k_nbsp4'
+        continue-on-error: true
+        uses: actions/checkout@v4.3.1
+        with:
+          ref: "\u00a0${{ github.sha }}"
+      - id: s2_k_nbsp4
+        if: matrix.case == 'k_nbsp4'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_nbsp4
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_tabsha7
+        if: matrix.case == 'k_tabsha7'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          ref: "\t${{ github.sha }}"
+      - id: s2_k_tabsha7
+        if: matrix.case == 'k_tabsha7'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_tabsha7
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_unsafe
+        if: matrix.case == 'k_unsafe'
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          allow-unsafe-pr-checkout: "maybe"
+      - id: s2_k_unsafe
+        if: matrix.case == 'k_unsafe'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_unsafe
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - id: s1_k_v6ftag
+        if: matrix.case == 'k_v6ftag'
+        continue-on-error: true
+        uses: actions/checkout@v6
+        with:
+          fetch-tags: "true"
+          fetch-depth: "0"
+      - id: s2_k_v6ftag
+        if: matrix.case == 'k_v6ftag'
+        continue-on-error: true
+        shell: bash
+        run: |
+          c=k_v6ftag
+          echo "DIFF::${c}_head=$(git rev-parse HEAD 2>/dev/null | cut -c1-12 || echo none)"
+          echo "DIFF::${c}_headok=$([ "$(git rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "DIFF::${c}_branch=$(git branch --show-current 2>/dev/null)"
+          echo "DIFF::${c}_filter=$(git config --get remote.origin.partialclonefilter)"
+          echo "DIFF::${c}_shallow=$(git rev-parse --is-shallow-repository 2>/dev/null)"
+          echo "DIFF::${c}_tags=$([ -n "$(git tag 2>/dev/null)" ] && echo some || echo none)"
+          echo "DIFF::${c}_file=$([ -e README.md ] && echo y || echo n)"
+      - name: report
+        if: always()
+        shell: bash
+        env:
+          C: "${{ matrix.case }}"
+          O1: "${{ steps[format('s1_{0}', matrix.case)].outcome }}"
+          X1_node_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['node-version'] }}"
+          X1_python_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['python-version'] }}"
+          X1_python_path: "${{ steps[format('s1_{0}', matrix.case)].outputs['python-path'] }}"
+          X1_go_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['go-version'] }}"
+          X1_cache_hit: "${{ steps[format('s1_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X1_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['version'] }}"
+          X1_distribution: "${{ steps[format('s1_{0}', matrix.case)].outputs['distribution'] }}"
+          X1_path: "${{ steps[format('s1_{0}', matrix.case)].outputs['path'] }}"
+          X1_cache_primary_key: "${{ steps[format('s1_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X1_cache_matched_key: "${{ steps[format('s1_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X1_ref: "${{ steps[format('s1_{0}', matrix.case)].outputs['ref'] }}"
+          X1_commit: "${{ steps[format('s1_{0}', matrix.case)].outputs['commit'] }}"
+          X1_artifact_id: "${{ steps[format('s1_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X1_artifact_digest: "${{ steps[format('s1_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X1_artifact_url: "${{ steps[format('s1_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X1_download_path: "${{ steps[format('s1_{0}', matrix.case)].outputs['download-path'] }}"
+          X1_result: "${{ steps[format('s1_{0}', matrix.case)].outputs['result'] }}"
+          O2: "${{ steps[format('s2_{0}', matrix.case)].outcome }}"
+          X2_node_version: "${{ steps[format('s2_{0}', matrix.case)].outputs['node-version'] }}"
+          X2_python_version: "${{ steps[format('s2_{0}', matrix.case)].outputs['python-version'] }}"
+          X2_python_path: "${{ steps[format('s2_{0}', matrix.case)].outputs['python-path'] }}"
+          X2_go_version: "${{ steps[format('s2_{0}', matrix.case)].outputs['go-version'] }}"
+          X2_cache_hit: "${{ steps[format('s2_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X2_version: "${{ steps[format('s2_{0}', matrix.case)].outputs['version'] }}"
+          X2_distribution: "${{ steps[format('s2_{0}', matrix.case)].outputs['distribution'] }}"
+          X2_path: "${{ steps[format('s2_{0}', matrix.case)].outputs['path'] }}"
+          X2_cache_primary_key: "${{ steps[format('s2_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X2_cache_matched_key: "${{ steps[format('s2_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X2_ref: "${{ steps[format('s2_{0}', matrix.case)].outputs['ref'] }}"
+          X2_commit: "${{ steps[format('s2_{0}', matrix.case)].outputs['commit'] }}"
+          X2_artifact_id: "${{ steps[format('s2_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X2_artifact_digest: "${{ steps[format('s2_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X2_artifact_url: "${{ steps[format('s2_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X2_download_path: "${{ steps[format('s2_{0}', matrix.case)].outputs['download-path'] }}"
+          X2_result: "${{ steps[format('s2_{0}', matrix.case)].outputs['result'] }}"
+          O3: "${{ steps[format('s3_{0}', matrix.case)].outcome }}"
+          X3_node_version: "${{ steps[format('s3_{0}', matrix.case)].outputs['node-version'] }}"
+          X3_python_version: "${{ steps[format('s3_{0}', matrix.case)].outputs['python-version'] }}"
+          X3_python_path: "${{ steps[format('s3_{0}', matrix.case)].outputs['python-path'] }}"
+          X3_go_version: "${{ steps[format('s3_{0}', matrix.case)].outputs['go-version'] }}"
+          X3_cache_hit: "${{ steps[format('s3_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X3_version: "${{ steps[format('s3_{0}', matrix.case)].outputs['version'] }}"
+          X3_distribution: "${{ steps[format('s3_{0}', matrix.case)].outputs['distribution'] }}"
+          X3_path: "${{ steps[format('s3_{0}', matrix.case)].outputs['path'] }}"
+          X3_cache_primary_key: "${{ steps[format('s3_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X3_cache_matched_key: "${{ steps[format('s3_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X3_ref: "${{ steps[format('s3_{0}', matrix.case)].outputs['ref'] }}"
+          X3_commit: "${{ steps[format('s3_{0}', matrix.case)].outputs['commit'] }}"
+          X3_artifact_id: "${{ steps[format('s3_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X3_artifact_digest: "${{ steps[format('s3_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X3_artifact_url: "${{ steps[format('s3_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X3_download_path: "${{ steps[format('s3_{0}', matrix.case)].outputs['download-path'] }}"
+          X3_result: "${{ steps[format('s3_{0}', matrix.case)].outputs['result'] }}"
+        run: |
+          [ -n "$O1" ] && echo "DIFF::${C}_s1_outcome=$O1"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X1_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s1_$o=$v"
+          done
+          [ -n "$O2" ] && echo "DIFF::${C}_s2_outcome=$O2"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X2_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s2_$o=$v"
+          done
+          [ -n "$O3" ] && echo "DIFF::${C}_s3_outcome=$O3"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X3_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s3_$o=$v"
+          done
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3

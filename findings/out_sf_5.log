@@ -1,0 +1,72 @@
+published sf-min-java 92723fe18a
+free commit MB before win sf-min-java: 22176
+win sf-min-java done
+free commit MB before linux sf-min-java: 22328
+linux sf-min-java done
+gh sf-min-java 10 jobs
+# sf-min-java
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49191744132
+
+## windows (lci exit 0, 3.9s, 4 GitHub jobs)
+
+- `ci.yml/t (windows-latest, cmt5)` marker `cmt5_java`: GitHub='21' lci='25'
+- `ci.yml/t (windows-latest, cmt5)` marker `cmt5_s1_version`: GitHub='21' lci='25'
+- `ci.yml/t (windows-latest, cmt6)` marker `cmt6_java`: GitHub='21' lci='25'
+- `ci.yml/t (windows-latest, cmt6)` marker `cmt6_s1_version`: GitHub='21' lci='25'
+- `ci.yml/t (windows-latest, tvup5)` marker `tvup5_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (windows-latest, tvup5)` marker `tvup5_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (windows-latest, tvup5)` marker `tvup5_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (windows-latest, tvup5)` marker `tvup5_s1_version`: GitHub='25' lci=None
+- `ci.yml/t (windows-latest, tvup6)` marker `tvup6_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (windows-latest, tvup6)` marker `tvup6_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (windows-latest, tvup6)` marker `tvup6_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (windows-latest, tvup6)` marker `tvup6_s1_version`: GitHub='25' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.3s, 6 GitHub jobs)
+
+- `ci.yml/t (ubuntu-latest, cmt5)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, cmt5)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v5', 'success'], ['Run actions/setup-java@v6', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v6', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v5', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v6', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v6', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, cmt5)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, cmt5)` marker `cmt5_java`: GitHub='21' lci=None
+- `ci.yml/t (ubuntu-latest, cmt5)` marker `cmt5_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, cmt5)` marker `cmt5_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, cmt5)` marker `cmt5_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (ubuntu-latest, cmt5)` marker `cmt5_s1_version`: GitHub='21' lci=None
+- `ci.yml/t (ubuntu-latest, cmt6)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, cmt6)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v6', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v6', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v6', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v6', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, cmt6)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, cmt6)` marker `cmt6_java`: GitHub='21' lci=None
+- `ci.yml/t (ubuntu-latest, cmt6)` marker `cmt6_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, cmt6)` marker `cmt6_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, cmt6)` marker `cmt6_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (ubuntu-latest, cmt6)` marker `cmt6_s1_version`: GitHub='21' lci=None
+- `ci.yml/t (ubuntu-latest, tvup5)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, tvup5)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v6', 'skipped'], ['Run actions/setup-java@v5', 'success'], ['Run actions/setup-java@v6', 'skipped'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v6', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'success', 'failure:continue-on-error'], ['Run actions/setup-java@v6', 'skipped', 'skip:if-false'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, tvup5)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, tvup5)` marker `tvup5_java`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, tvup5)` marker `tvup5_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, tvup5)` marker `tvup5_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, tvup5)` marker `tvup5_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (ubuntu-latest, tvup5)` marker `tvup5_s1_version`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, tvup6)`: conclusion GitHub=success lci=failure
+- `ci.yml/t (ubuntu-latest, tvup6)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v6', 'skipped'], ['Run actions/setup-java@v5', 'skipped'], ['Run actions/setup-java@v6', 'success'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v6', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v5', 'skipped', 'skip:if-false'], ['Run actions/setup-java@v6', 'success', 'failure:continue-on-error'], ['report', 'failure', '']]
+- `ci.yml/t (ubuntu-latest, tvup6)`: failing exit codes GitHub=[] lci=[127]
+- `ci.yml/t (ubuntu-latest, tvup6)` marker `tvup6_java`: GitHub='25' lci=None
+- `ci.yml/t (ubuntu-latest, tvup6)` marker `tvup6_s1_distribution`: GitHub='Temurin-Hotspot' lci=None
+- `ci.yml/t (ubuntu-latest, tvup6)` marker `tvup6_s1_outcome`: GitHub='success' lci='failure'
+- `ci.yml/t (ubuntu-latest, tvup6)` marker `tvup6_s1_path`: GitHub='set' lci=None
+- `ci.yml/t (ubuntu-latest, tvup6)` marker `tvup6_s1_version`: GitHub='25' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/t", "reason": "skip:os-mismatch"}]
+
