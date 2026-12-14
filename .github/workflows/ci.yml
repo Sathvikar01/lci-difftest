@@ -1,0 +1,107 @@
+name: lj-envs
+on: push
+jobs:
+  envs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: before
+        shell: bash
+        run: |
+          echo "DIFF::before_home_set=$([ -n "$JAVA_HOME" ] && echo y || echo n)"
+      - name: first
+        id: a
+        uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', java-package: jre, architecture: x64, check-latest: false}
+      - name: second zulu
+        id: b
+        uses: actions/setup-java@v4
+        with: {distribution: zulu, java-version: '21.0.x'}
+      - name: third corretto number
+        id: c
+        uses: actions/setup-java@v4
+        with: {distribution: corretto, java-version: 21}
+      - name: fourth file
+        id: d
+        uses: actions/setup-java@v4
+        with: {distribution: microsoft, java-version-file: .java-version}
+      - name: facts
+        shell: bash
+        run: |
+          for s in a b c d; do :; done
+          norm() { echo "$1" | tr '\\' '/' | tr 'A-Z' 'a-z' | sed -E 's#^/([a-z])/#\1:/#'; }
+          echo "DIFF::a_path_eq_home=$([ "$(norm '${{ steps.a.outputs.path }}')" = "$(norm "$JAVA_HOME")" ] && echo y || echo n)"
+          echo "DIFF::a_path_set=$([ -n '${{ steps.a.outputs.path }}' ] && echo y || echo n)"
+          echo "DIFF::b_path_set=$([ -n '${{ steps.b.outputs.path }}' ] && echo y || echo n)"
+          echo "DIFF::c_path_set=$([ -n '${{ steps.c.outputs.path }}' ] && echo y || echo n)"
+          echo "DIFF::d_path_set=$([ -n '${{ steps.d.outputs.path }}' ] && echo y || echo n)"
+          echo "DIFF::a_ver_major=$(echo '${{ steps.a.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::b_ver_major=$(echo '${{ steps.b.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::c_ver_major=$(echo '${{ steps.c.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::d_ver_major=$(echo '${{ steps.d.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::a_dist=${{ steps.a.outputs.distribution }}"
+          echo "DIFF::java_home_x64_set=$([ -n "$JAVA_HOME_21_X64" ] && echo y || echo n)"
+          echo "DIFF::home_x64_eq_home=$([ "$(norm "$JAVA_HOME_21_X64")" = "$(norm "$JAVA_HOME")" ] && echo y || echo n)"
+          echo "DIFF::home_x64_eq_d=$([ "$(norm "$JAVA_HOME_21_X64")" = "$(norm '${{ steps.d.outputs.path }}')" ] && echo y || echo n)"
+          echo "DIFF::cache_hit_a=[${{ steps.a.outputs.cache-hit }}]"
+      - name: path order
+        shell: bash
+        run: |
+          norm() { echo "$1" | tr '\\' '/' | tr 'A-Z' 'a-z' | sed -E 's#^/([a-z])/#\1:/#'; }
+          first=$(echo "$PATH" | tr ':' '\n' | head -1)
+          echo "DIFF::first_path_is_java_bin=$(case "$(norm "$first")" in *"$(norm "$JAVA_HOME" | sed 's#^[a-z]:##')"/bin) echo y;; *) echo n;; esac)"
+          echo "DIFF::java_resolves_in_home=$(norm "$(command -v java)" | sed -E 's#^/([a-z])/#\1:/#; s#\.exe$##' | grep -c "$(norm "$JAVA_HOME" | sed 's#^[a-z]:##')")"
+      - name: java in pwsh
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::pw_home_matches_java=$((java -XshowSettings:properties -version 2>&1 | Select-String 'java.home').ToString().Split('=')[1].Trim().ToLower().Replace('\','/') -eq $env:JAVA_HOME.ToLower().Replace('\','/'))"
+      - name: cmd
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          for /f "delims=" %%i in ('java -version 2^>^&1') do echo DIFF::cmd_javaver_has_21=yes & goto :done
+          :done
+      - name: unexpected input (planted)
+        id: unex
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', bogus-input: x}
+      - name: bad arch (planted)
+        id: arch
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', architecture: sparc}
+      - name: both version and file
+        id: both
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17', java-version-file: .java-version}
+      - name: uppercase distribution
+        id: upper
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with: {distribution: Temurin, java-version: '21'}
+      - name: outcomes
+        shell: bash
+        run: |
+          echo "DIFF::unex=${{ steps.unex.outcome }}"
+          echo "DIFF::arch=${{ steps.arch.outcome }}"
+          echo "DIFF::both=${{ steps.both.outcome }}/${{ steps.both.outputs.version != '' }}"
+          echo "DIFF::upper=${{ steps.upper.outcome }}"
+          java src/Show.java 2>/dev/null | tr -d '\r' | sed 's/^/DIFF::vendor_spec=/'
+
+  planted:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', java-package: jdk+fx}
