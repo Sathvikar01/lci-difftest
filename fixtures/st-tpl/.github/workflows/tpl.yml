@@ -1,0 +1,202 @@
+name: tpl
+on: push
+jobs:
+  tpl:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # {0} inside the program word
+      - id: progfmt
+        continue-on-error: true
+        shell: 'bash{0} {0}'
+        run: echo "DIFF::progfmt_ran=1"
+      - id: progmid
+        continue-on-error: true
+        shell: 'ba{0}sh {0}'
+        run: echo "DIFF::progmid_ran=1"
+      - id: progonly
+        continue-on-error: true
+        shell: '{0}'
+        run: echo "DIFF::progonly_ran=1"
+      - id: progpy
+        continue-on-error: true
+        shell: 'python{0} {0}'
+        run: print("DIFF::progpy_ran=1")
+      # {0} twice
+      - id: twice
+        continue-on-error: true
+        shell: 'bash {0} {0}'
+        run: |
+          if [ "$1" = "$0" ]; then echo "DIFF::twice_same=1"; else echo "DIFF::twice_same=0"; fi
+          echo "DIFF::twice_argc=$#"
+      # script bytes by program spelling
+      - id: b_builtin
+        continue-on-error: true
+        shell: bash
+        run: |
+          x=1
+          echo "DIFF::b_builtin_cr=$(tr -cd '\r' < "$0" | wc -c | tr -d ' ')"
+          echo "DIFF::b_builtin_x=$(printf %s "$x" | od -An -tx1 | tr -d ' \n')"
+          case "$0" in *.sh) echo "DIFF::b_builtin_ext=sh";; *) echo "DIFF::b_builtin_ext=none";; esac
+      - id: b_custom
+        continue-on-error: true
+        shell: 'bash -e {0}'
+        run: |
+          x=1
+          echo "DIFF::b_custom_cr=$(tr -cd '\r' < "$0" | wc -c | tr -d ' ')"
+          echo "DIFF::b_custom_x=$(printf %s "$x" | od -An -tx1 | tr -d ' \n')"
+          case "$0" in *.sh) echo "DIFF::b_custom_ext=sh";; *) echo "DIFF::b_custom_ext=none";; esac
+      - id: b_exe
+        continue-on-error: true
+        shell: 'bash.exe {0}'
+        run: |
+          x=1
+          echo "DIFF::b_exe_cr=$(tr -cd '\r' < "$0" | wc -c | tr -d ' ')"
+          echo "DIFF::b_exe_x=$(printf %s "$x" | od -An -tx1 | tr -d ' \n')"
+          case "$0" in *.sh) echo "DIFF::b_exe_ext=sh";; *) echo "DIFF::b_exe_ext=none";; esac
+      - id: b_upper
+        continue-on-error: true
+        shell: 'BASH {0}'
+        run: |
+          x=1
+          echo "DIFF::b_upper_cr=$(tr -cd '\r' < "$0" | wc -c | tr -d ' ')"
+          echo "DIFF::b_upper_x=$(printf %s "$x" | od -An -tx1 | tr -d ' \n')"
+          case "$0" in *.sh) echo "DIFF::b_upper_ext=sh";; *) echo "DIFF::b_upper_ext=none";; esac
+      - id: s_builtin
+        continue-on-error: true
+        shell: sh
+        run: |
+          x=1
+          echo "DIFF::s_builtin_cr=$(tr -cd '\r' < "$0" | wc -c | tr -d ' ')"
+          echo "DIFF::s_builtin_x=$(printf %s "$x" | od -An -tx1 | tr -d ' \n')"
+      - id: s_exe
+        continue-on-error: true
+        shell: 'sh.exe -e {0}'
+        run: |
+          x=1
+          echo "DIFF::s_exe_cr=$(tr -cd '\r' < "$0" | wc -c | tr -d ' ')"
+          echo "DIFF::s_exe_x=$(printf %s "$x" | od -An -tx1 | tr -d ' \n')"
+      # python custom vs builtin
+      - id: py_custom
+        continue-on-error: true
+        shell: 'python {0}'
+        run: |
+          import sys, os
+          print("DIFF::py_custom_ext=" + (os.path.splitext(sys.argv[0])[1] or "none"))
+          print("DIFF::py_custom_cr=%d" % open(sys.argv[0], "rb").read().count(b"\r"))
+      - id: py_upper
+        continue-on-error: true
+        shell: 'PYTHON {0}'
+        run: |
+          import sys, os
+          print("DIFF::py_upper_ext=" + (os.path.splitext(sys.argv[0])[1] or "none"))
+      # exit codes through custom templates
+      - id: bash_exit
+        continue-on-error: true
+        shell: 'bash {0}'
+        run: exit 3
+      - id: bash_exit256
+        continue-on-error: true
+        shell: bash
+        run: exit 257
+      # double space and trailing space in the template
+      - id: dblspace
+        continue-on-error: true
+        shell: 'bash   -e   {0}'
+        run: echo "DIFF::dblspace_ran=1"
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_progfmt=${{ steps.progfmt.outcome }}"
+          echo "DIFF::o_progmid=${{ steps.progmid.outcome }}"
+          echo "DIFF::o_progonly=${{ steps.progonly.outcome }}"
+          echo "DIFF::o_progpy=${{ steps.progpy.outcome }}"
+          echo "DIFF::o_twice=${{ steps.twice.outcome }}"
+          echo "DIFF::o_b_builtin=${{ steps.b_builtin.outcome }}"
+          echo "DIFF::o_b_custom=${{ steps.b_custom.outcome }}"
+          echo "DIFF::o_b_exe=${{ steps.b_exe.outcome }}"
+          echo "DIFF::o_b_upper=${{ steps.b_upper.outcome }}"
+          echo "DIFF::o_s_builtin=${{ steps.s_builtin.outcome }}"
+          echo "DIFF::o_s_exe=${{ steps.s_exe.outcome }}"
+          echo "DIFF::o_py_custom=${{ steps.py_custom.outcome }}"
+          echo "DIFF::o_py_upper=${{ steps.py_upper.outcome }}"
+          echo "DIFF::o_bash_exit=${{ steps.bash_exit.outcome }}"
+          echo "DIFF::o_bash_exit256=${{ steps.bash_exit256.outcome }}"
+          echo "DIFF::o_dblspace=${{ steps.dblspace.outcome }}"
+  win:
+    runs-on: windows-latest
+    steps:
+      - id: pf_exit
+        continue-on-error: true
+        shell: 'pwsh -File {0}'
+        run: |
+          Write-Output "DIFF::pf_ext=$([IO.Path]::GetExtension($PSCommandPath))"
+          exit 3
+      - id: pc_exit
+        continue-on-error: true
+        shell: 'pwsh -NoProfile -Command "& ''{0}''"'
+        run: exit 4
+      - id: pf_err
+        continue-on-error: true
+        shell: 'pwsh -File {0}'
+        run: |
+          Write-Error "boom"
+          Write-Output "DIFF::pf_err_after=1"
+      - id: pexe
+        continue-on-error: true
+        shell: 'pwsh.exe -File {0}'
+        run: |
+          Write-Output "DIFF::pexe_eap=$ErrorActionPreference"
+          exit 6
+      - id: ps5_file
+        continue-on-error: true
+        shell: 'powershell -NoProfile -File {0}'
+        run: |
+          Write-Output "DIFF::ps5_ext=$([IO.Path]::GetExtension($PSCommandPath))"
+          Write-Output "DIFF::ps5_eap=$ErrorActionPreference"
+          cmd /c exit 9
+      - id: cmd_custom
+        continue-on-error: true
+        shell: 'cmd /D /E:ON /V:OFF /S /C "CALL "{0}""'
+        run: |
+          echo DIFF::cmd_custom_ext=%~x0
+          exit /b 7
+      - id: cmd_c
+        continue-on-error: true
+        shell: 'cmd /c {0}'
+        run: |
+          echo DIFF::cmd_c_ext=%~x0
+          cmd /c exit 5
+      - id: cmd_upper
+        continue-on-error: true
+        shell: 'CMD /D /S /C "CALL "{0}""'
+        run: |
+          echo DIFF::cmd_upper_echo_line
+          exit /b 2
+      - id: cmd_errlvl
+        continue-on-error: true
+        shell: cmd
+        run: |
+          dir C:\no\such\dir\st >NUL 2>NUL
+          echo DIFF::cmd_errlvl=%ERRORLEVEL%
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_pf_exit=${{ steps.pf_exit.outcome }}"
+          echo "DIFF::o_pc_exit=${{ steps.pc_exit.outcome }}"
+          echo "DIFF::o_pf_err=${{ steps.pf_err.outcome }}"
+          echo "DIFF::o_pexe=${{ steps.pexe.outcome }}"
+          echo "DIFF::o_ps5_file=${{ steps.ps5_file.outcome }}"
+          echo "DIFF::o_cmd_custom=${{ steps.cmd_custom.outcome }}"
+          echo "DIFF::o_cmd_c=${{ steps.cmd_c.outcome }}"
+          echo "DIFF::o_cmd_upper=${{ steps.cmd_upper.outcome }}"
+          echo "DIFF::o_cmd_errlvl=${{ steps.cmd_errlvl.outcome }}"
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::pass=1"

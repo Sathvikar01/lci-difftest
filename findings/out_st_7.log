@@ -1,0 +1,28 @@
+published st-fc2 6200f91b9a
+== publish st-fc2 rc=0
+free commit MB 21191
+win st-fc2 done
+== win st-fc2 rc=0
+free commit MB 20157
+linux st-fc2 done
+== linux st-fc2 rc=0
+gh st-fc2 4 jobs
+== gh st-fc2 rc=0
+# st-fc2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213035476
+
+## windows (lci exit 1, 4.1s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "fc2.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "fc2.yml/ps5", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "fc2.yml/pw7", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "fc2.yml/cm", "reason": "skip:os-mismatch"}]
+
+== compare st-fc2 rc=0
+ALLDONE

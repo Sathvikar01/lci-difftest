@@ -1,0 +1,195 @@
+name: zg-cmd
+on: push
+jobs:
+  cm:
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c_errlast
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          cmd /c exit 3
+          echo DIFF::c_errlast_after=%ERRORLEVEL%
+      - id: c_errok
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          cmd /c exit 3
+          ver >nul
+          echo DIFF::c_errok_after=%ERRORLEVEL%
+      - id: c_exitb4
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          echo DIFF::c_exitb4_before=1
+          exit /b 4
+          echo DIFF::c_exitb4_after=1
+      - id: c_exit4
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          echo DIFF::c_exit4_before=1
+          exit 4
+          echo DIFF::c_exit4_after=1
+      - id: c_exitb_noarg
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          cmd /c exit 6
+          exit /b
+      - id: c_mid
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          dir nosuch_zg_dir >nul 2>&1
+          echo DIFF::c_mid_after=%ERRORLEVEL%
+      - id: c_bang
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          set V=1
+          echo DIFF::c_bang=!V!
+          setlocal EnableDelayedExpansion
+          echo DIFF::c_bang2=!V!
+          endlocal
+      - id: c_pct
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          echo DIFF::c_pct2=100%%
+          echo DIFF::c_pct1=50%
+          for %%i in (a b) do echo DIFF::c_for_%%i=1
+          echo DIFF::c_substr=%COMSPEC:~-7%
+          echo DIFF::c_undef=[%ZG_UNDEFINED%]
+      - id: c_ext
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          set /a N=2+3
+          echo.
+          echo DIFF::c_seta=%N%
+          if defined COMSPEC echo DIFF::c_ifdef=1
+          if /i "A"=="a" echo DIFF::c_ifi=1
+          echo DIFF::c_cmdext=%CMDEXTVERSION%
+      - id: c_echo
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          prompt DIFF::c_echoed$Q
+          rem off_line
+          echo on
+          rem on_line
+          @echo off
+          rem after_line
+          echo DIFF::c_echo_end=1
+      - id: c_call
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          call :sub a "b c"
+          echo DIFF::c_call_el=%ERRORLEVEL%
+          goto :eof
+          :sub
+          echo DIFF::c_sub_args=[%*] n1=%~1 n2=%~2
+          exit /b 6
+      - id: c_goto_eof_top
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          echo DIFF::c_goto_before=1
+          goto :eof
+          echo DIFF::c_goto_after=1
+      - id: c_caret
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          echo DIFF::c_caret=a ^
+          b
+      - id: c_setlocal
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          setlocal
+          set ZGL=1
+          endlocal
+          echo DIFF::c_setlocal=[%ZGL%]
+      - id: c_paren
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          (
+            echo DIFF::c_paren=1
+            exit /b 5
+          )
+          echo DIFF::c_paren_after=1
+      - id: c_args
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          echo DIFF::c_args=[%*]
+          echo DIFF::c_x0=%~x0
+      - id: c_info
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          for /f "tokens=2 delims=:" %%c in ('chcp') do echo DIFF::c_chcp=%%c
+          set "ZG_CL=%CMDCMDLINE%"
+          pwsh -NoProfile -File "%GITHUB_WORKSPACE%\tools\h.ps1" "%~f0" c_self
+      - id: c_uni
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          echo DIFF::c_uni_raw=é中😀
+          set "S=é中😀"
+          pwsh -NoProfile -File "%GITHUB_WORKSPACE%\tools\cp.ps1" c_uni_arg "%S%"
+          echo %S%| pwsh -NoProfile -File "%GITHUB_WORKSPACE%\tools\cp.ps1" c_uni_pipe
+      - id: c_errlvl_var
+        continue-on-error: true
+        shell: 'cmd'
+        run: |
+          set ERRORLEVEL=9
+          cmd /c exit 2
+          echo DIFF::c_errlvl_var=%ERRORLEVEL%
+          set ERRORLEVEL=
+          ver >nul
+      - name: outcomes
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_c_errlast=${{ steps.c_errlast.outcome }}"
+          echo "DIFF::o_c_errok=${{ steps.c_errok.outcome }}"
+          echo "DIFF::o_c_exitb4=${{ steps.c_exitb4.outcome }}"
+          echo "DIFF::o_c_exit4=${{ steps.c_exit4.outcome }}"
+          echo "DIFF::o_c_exitb_noarg=${{ steps.c_exitb_noarg.outcome }}"
+          echo "DIFF::o_c_mid=${{ steps.c_mid.outcome }}"
+          echo "DIFF::o_c_bang=${{ steps.c_bang.outcome }}"
+          echo "DIFF::o_c_pct=${{ steps.c_pct.outcome }}"
+          echo "DIFF::o_c_ext=${{ steps.c_ext.outcome }}"
+          echo "DIFF::o_c_echo=${{ steps.c_echo.outcome }}"
+          echo "DIFF::o_c_call=${{ steps.c_call.outcome }}"
+          echo "DIFF::o_c_goto_eof_top=${{ steps.c_goto_eof_top.outcome }}"
+          echo "DIFF::o_c_caret=${{ steps.c_caret.outcome }}"
+          echo "DIFF::o_c_setlocal=${{ steps.c_setlocal.outcome }}"
+          echo "DIFF::o_c_paren=${{ steps.c_paren.outcome }}"
+          echo "DIFF::o_c_args=${{ steps.c_args.outcome }}"
+          echo "DIFF::o_c_info=${{ steps.c_info.outcome }}"
+          echo "DIFF::o_c_uni=${{ steps.c_uni.outcome }}"
+          echo "DIFF::o_c_errlvl_var=${{ steps.c_errlvl_var.outcome }}"
+  ok:
+    runs-on: windows-latest
+    steps:
+      - shell: cmd
+        run: echo DIFF::ok=1
+  bad:
+    runs-on: windows-latest
+    steps:
+      - shell: cmd
+        run: |
+          echo DIFF::bad_before=1
+          cmd /c exit 9

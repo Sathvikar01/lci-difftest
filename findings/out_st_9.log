@@ -1,0 +1,261 @@
+published st-min-bashcr a7d7f69cc0
+== publish st-min-bashcr rc=0
+published st-envpath 96d0972c8b
+== publish st-envpath rc=0
+published st-r-th-fc1 01433ff31f
+== publish st-r-th-fc1 rc=0
+published st-r-th-min-held c12949738d
+== publish st-r-th-min-held rc=0
+published st-r-th-min-flock d5b8f15d4b
+== publish st-r-th-min-flock rc=0
+published st-r-yc-summary aba270fca9
+== publish st-r-yc-summary rc=0
+published st-r-o-summary 559646350d
+== publish st-r-o-summary rc=0
+published st-r-ww-cmds2 0651c9ac8e
+== publish st-r-ww-cmds2 rc=0
+published st-r-ww-cmds3 7821c4d28a
+== publish st-r-ww-cmds3 rc=0
+free commit MB 20977
+win st-min-bashcr done
+== win st-min-bashcr rc=0
+free commit MB 18170
+linux st-min-bashcr done
+== linux st-min-bashcr rc=0
+free commit MB 21138
+win st-envpath done
+== win st-envpath rc=0
+free commit MB 20681
+linux st-envpath done
+== linux st-envpath rc=0
+free commit MB 20704
+win st-r-th-fc1 done
+== win st-r-th-fc1 rc=0
+free commit MB 20836
+linux st-r-th-fc1 done
+== linux st-r-th-fc1 rc=0
+free commit MB 20810
+win st-r-th-min-held done
+== win st-r-th-min-held rc=0
+free commit MB 20889
+linux st-r-th-min-held done
+== linux st-r-th-min-held rc=0
+free commit MB 20986
+win st-r-th-min-flock done
+== win st-r-th-min-flock rc=0
+free commit MB 21024
+linux st-r-th-min-flock done
+== linux st-r-th-min-flock rc=0
+free commit MB 21263
+win st-r-yc-summary done
+== win st-r-yc-summary rc=0
+free commit MB 21247
+linux st-r-yc-summary done
+== linux st-r-yc-summary rc=0
+free commit MB 20251
+win st-r-o-summary done
+== win st-r-o-summary rc=0
+free commit MB 21164
+linux st-r-o-summary done
+== linux st-r-o-summary rc=0
+free commit MB 21281
+win st-r-ww-cmds2 done
+== win st-r-ww-cmds2 rc=0
+free commit MB 21139
+linux st-r-ww-cmds2 done
+== linux st-r-ww-cmds2 rc=0
+free commit MB 21308
+win st-r-ww-cmds3 done
+== win st-r-ww-cmds3 rc=0
+free commit MB 21173
+linux st-r-ww-cmds3 done
+== linux st-r-ww-cmds3 rc=0
+gh st-min-bashcr 2 jobs
+== gh st-min-bashcr rc=0
+gh st-envpath 2 jobs
+== gh st-envpath rc=0
+gh st-r-th-fc1 10 jobs
+== gh st-r-th-fc1 rc=0
+gh st-r-th-min-held 2 jobs
+== gh st-r-th-min-held rc=0
+gh st-r-th-min-flock 2 jobs
+== gh st-r-th-min-flock rc=0
+gh st-r-yc-summary 4 jobs
+== gh st-r-yc-summary rc=0
+gh st-r-o-summary 2 jobs
+== gh st-r-o-summary rc=0
+gh st-r-ww-cmds2 22 jobs
+== gh st-r-ww-cmds2 rc=0
+gh st-r-ww-cmds3 10 jobs
+== gh st-r-ww-cmds3 rc=0
+# st-min-bashcr
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213841830
+
+## windows (lci exit 0, 0.7s, 1 GitHub jobs)
+
+- `bashcr.yml/cr` marker `bash_bytes`: GitHub='117' lci='115'
+- `bashcr.yml/cr` marker `bash_cr`: GitHub='2' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bashcr.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "bashcr.yml/cr", "reason": "skip:os-mismatch"}]
+
+== compare st-min-bashcr rc=0
+# st-envpath
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213847749
+
+## windows (lci exit 0, 3.6s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "envpath.yml/envpath", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "envpath.yml/envpath", "reason": "skip:os-mismatch"}]
+
+== compare st-envpath rc=0
+# st-r-th-fc1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213855058, https://github.com/sankalphs/lci-difftest/actions/runs/49213855110, https://github.com/sankalphs/lci-difftest/actions/runs/49213855113, https://github.com/sankalphs/lci-difftest/actions/runs/49213855049
+
+## windows (lci exit 0, 19.5s, 5 GitHub jobs)
+
+- `hold.yml/hold (windows-latest)` marker `held_env`: GitHub='unset' lci='1'
+- `hold.yml/hold (windows-latest)` marker `held_out`: GitHub='' lci='1'
+- `hold.yml/hold (windows-latest)` marker `held_path`: GitHub='no' lci='yes'
+- `hold.yml/hold (windows-latest)` marker `outcomes`: GitHub='success-success-failure-failure-failure' lci='success-success-success-success-success'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "hd.yml/hd", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "hold.yml/hold", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "life.yml/life", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "unit.yml/unit", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "unit.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 12.8s, 5 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "hd.yml/hd", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "hold.yml/hold", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "life.yml/life", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "unit.yml/unit", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "unit.yml/ok", "reason": "skip:os-mismatch"}]
+
+== compare st-r-th-fc1 rc=0
+# st-r-th-min-held
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213862043
+
+## windows (lci exit 0, 12.4s, 1 GitHub jobs)
+
+- `held.yml/held (windows-latest)` marker `outcomes`: GitHub='failure-success' lci='success-success'
+- `held.yml/held (windows-latest)` marker `th_py`: GitHub='unset' lci='1'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "held.yml/held", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 11.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "held.yml/held", "reason": "skip:os-mismatch"}]
+
+== compare st-r-th-min-held rc=0
+# st-r-th-min-flock
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213868814
+
+## windows (lci exit 0, 0.4s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "flock.yml/flock", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `flock.yml/flock (ubuntu-latest)` marker `outcomes`: GitHub='failure-success' lci='success-success'
+- `flock.yml/flock (ubuntu-latest)` marker `th_fl`: GitHub='unset' lci='1'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "flock.yml/flock", "reason": "skip:os-mismatch"}]
+
+== compare st-r-th-min-flock rc=0
+# st-r-yc-summary
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213875788
+
+## windows (lci exit 0, 3.2s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "summary.yml/sum", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "summary.yml/override", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.0s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "summary.yml/sum", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "summary.yml/override", "reason": "skip:os-mismatch"}]
+
+== compare st-r-yc-summary rc=0
+# st-r-o-summary
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213883037
+
+## windows (lci exit 0, 1.3s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "summary.yml/sum", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "summary.yml/sum", "reason": "skip:os-mismatch"}]
+
+== compare st-r-o-summary rc=0
+# st-r-ww-cmds2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213891464
+
+## windows (lci exit 1, 7.3s, 11 GitHub jobs)
+
+- `ci.yml/build (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `ci.yml/nodeno (windows-latest)`: failing exit codes GitHub=[] lci=[1, 1]
+- `ci.yml/samestep (windows-latest)`: failing exit codes GitHub=[] lci=[1, 1]
+- `ci.yml/stoptok (windows-latest)`: failing exit codes GitHub=[] lci=[1, 1, 1, 1, 1]
+- `ci.yml/stoptokjob (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/lint", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/stoptok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/stoptokjob", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/stope
+
+## linux (lci exit 1, 1.7s, 11 GitHub jobs)
+
+- `ci.yml/build (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `ci.yml/nodeno (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1, 1]
+- `ci.yml/samestep (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1, 1]
+- `ci.yml/stoptok (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1, 1, 1, 1, 1]
+- `ci.yml/stoptokjob (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/lint", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/stoptok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/stoptokjob", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml
+
+== compare st-r-ww-cmds2 rc=0
+# st-r-ww-cmds3
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213899305
+
+## windows (lci exit 0, 1.6s, 5 GitHub jobs)
+
+- `ci.yml/keycase (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `ci.yml/keycase (windows-latest)` marker `env_WW_K1`: GitHub=None lci='"k1"'
+- `ci.yml/keycase (windows-latest)` marker `st_k_same_lower`: GitHub='failure|{}' lci='success|{}'
+- `ci.yml/keycase (windows-latest)` marker `st_k_stop_lower`: GitHub='success|{}' lci='failure|{}'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/keycase", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/tokmask", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/tokread", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/comp", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.3s, 5 GitHub jobs)
+
+- `ci.yml/keycase (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/keycase", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/tokmask", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/tokread", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/comp", "reason": "skip:os-mismatch"}]
+
+== compare st-r-ww-cmds3 rc=0
+ALLDONE

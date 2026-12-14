@@ -1,0 +1,91 @@
+name: hd
+on: push
+jobs:
+  hd:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # delimiter with inner spaces
+      - id: c1
+        run: printf 'n<<END OF TEXT\na\nEND OF TEXT\n' >> "$GITHUB_OUTPUT"
+      # delimiter with a leading blank: the line "EOF" is a value line
+      - id: c2
+        run: printf 'n<< EOF\na\nEOF\n EOF\n' >> "$GITHUB_OUTPUT"
+      # delimiter "<<"
+      - id: c3
+        run: printf 'n<<<<\na\n<<\n' >> "$GITHUB_OUTPUT"
+      # delimiter "="
+      - id: c4
+        run: printf 'n<<=\na\n=\n' >> "$GITHUB_OUTPUT"
+      # delimiter "<E"
+      - id: c5
+        run: printf 'n<<<E\na\n<E\n' >> "$GITHUB_OUTPUT"
+      # value of only blank lines
+      - id: c6
+        run: printf 'n<<E\n\n\n\nE\n' >> "$GITHUB_OUTPUT"
+      # tab delimiter
+      - id: c7
+        run: printf 'n<<\tE\na\n\tE\n' >> "$GITHUB_OUTPUT"
+      # delimiter text inside value lines; a NAME=value line inside the value; a line after the end
+      - id: c8
+        run: printf 'n<<E\nEa\naE\nE E\nn2=x\nE\nm=1\n' >> "$GITHUB_OUTPUT"
+      # end delimiter at end of file without a newline
+      - id: c9
+        run: printf 'n<<E\na\nE' >> "$GITHUB_OUTPUT"
+      # = before <<
+      - id: c10
+        run: printf 'n=<<E\n' >> "$GITHUB_OUTPUT"
+      # heredoc then plain line with the same name
+      - id: c11
+        run: printf 'n<<E\na\nE\nn=b\n' >> "$GITHUB_OUTPUT"
+      # NFC delimiter, NFD value line
+      - id: c12
+        run: printf 'n<<\xc3\xa9\ne\xcc\x81\n\xc3\xa9\n' >> "$GITHUB_OUTPUT"
+      # value line without newline at end of file (no delimiter)
+      - id: f1
+        continue-on-error: true
+        run: printf 'pre=1\nn<<E\na' >> "$GITHUB_OUTPUT"
+      # delimiter with a trailing blank on the end line only
+      - id: f2
+        continue-on-error: true
+        run: printf 'pre=2\nn<<E\na\nE \n' >> "$GITHUB_OUTPUT"
+      # same forms in GITHUB_ENV: inner-space delimiter, blank-only value
+      - id: e1
+        run: |
+          printf 'TH_E1<<END OF TEXT\na b\nEND OF TEXT\n' >> "$GITHUB_ENV"
+          printf 'TH_E2<<E\n\n\nE\n' >> "$GITHUB_ENV"
+      - if: always()
+        env:
+          C1: ${{ steps.c1.outputs.n }}
+          C2: ${{ steps.c2.outputs.n }}
+          C3: ${{ steps.c3.outputs.n }}
+          C4: ${{ steps.c4.outputs.n }}
+          C5: ${{ steps.c5.outputs.n }}
+          C6: ${{ steps.c6.outputs.n }}
+          C7: ${{ steps.c7.outputs.n }}
+          C8: ${{ steps.c8.outputs.n }}
+          C8N2: ${{ steps.c8.outputs.n2 }}
+          C8M: ${{ steps.c8.outputs.m }}
+          C9: ${{ steps.c9.outputs.n }}
+          C10: ${{ steps.c10.outputs.n }}
+          C11: ${{ steps.c11.outputs.n }}
+          C12: ${{ steps.c12.outputs.n }}
+          F1: ${{ steps.f1.outputs.n }}
+          F1P: ${{ steps.f1.outputs.pre }}
+          F2: ${{ steps.f2.outputs.n }}
+          F2P: ${{ steps.f2.outputs.pre }}
+        run: |
+          hx() { printf %s "$1" | od -An -tx1 | tr -d ' \n'; }
+          for v in C1 C2 C3 C4 C5 C6 C7 C8 C8N2 C8M C9 C10 C11 C12 F1 F1P F2 F2P; do
+            echo "DIFF::hd_$v=$(hx "${!v}")"
+          done
+          echo "DIFF::hd_E1=$(hx "${TH_E1-unset}")"
+          echo "DIFF::hd_E2=$(hx "${TH_E2-unset}")"
+          echo "DIFF::hd_outcomes=${{ steps.f1.outcome }}-${{ steps.f2.outcome }}-${{ steps.e1.outcome }}"

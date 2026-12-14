@@ -1,0 +1,29 @@
+name: wwcomp
+description: composite that writes ::set-env:: from inner steps
+outputs:
+  i3:
+    description: inner output
+    value: ${{ steps.in3.outputs.o }}
+runs:
+  using: composite
+  steps:
+    - name: inner1 (flag only from the uses step env)
+      continue-on-error: true
+      shell: bash
+      run: echo "::set-env name=WW_CMP1::c1"
+    - name: inner2 (flag in inner step env)
+      continue-on-error: true
+      shell: bash
+      env:
+        ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'
+      run: echo "::set-env name=WW_CMP2::c2"
+    - name: inner3 (flag set false in the same step)
+      id: in3
+      continue-on-error: true
+      shell: bash
+      env:
+        ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'
+      run: |
+        echo "::set-env name=ACTIONS_ALLOW_UNSECURE_COMMANDS::false"
+        echo "::set-env name=WW_CMP3::c3"
+        echo "o=ran" >> "$GITHUB_OUTPUT"

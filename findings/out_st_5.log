@@ -1,0 +1,26 @@
+free commit MB 21053
+win st-fake done
+== win st-fake rc=0
+free commit MB 21306
+linux st-fake done
+== linux st-fake rc=0
+gh st-fake 2 jobs
+== gh st-fake rc=0
+# st-fake
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49212130968
+
+## windows (lci exit 0, 4.3s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "fake.yml/lin", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "fake.yml/win", "reason": "skip:os-mismatch"}]
+
+== compare st-fake rc=0
+ALLDONE

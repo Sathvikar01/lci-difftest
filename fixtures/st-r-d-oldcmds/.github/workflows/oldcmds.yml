@@ -1,0 +1,95 @@
+name: d-oldcmds
+on: push
+jobs:
+  cmds:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: set-env disabled
+        id: setenv
+        continue-on-error: true
+        run: echo "::set-env name=OLD_ENV::old"
+      - name: add-path disabled
+        id: addpath
+        continue-on-error: true
+        run: echo "::add-path::/opt/oldpath"
+      - name: read disabled
+        if: always()
+        run: |
+          echo "DIFF::setenv_outcome=${{ steps.setenv.outcome }}"
+          echo "DIFF::addpath_outcome=${{ steps.addpath.outcome }}"
+          echo "DIFF::old_env=[${OLD_ENV-unset}]"
+          echo "DIFF::oldpath=$(echo "$PATH" | grep -c oldpath || true)"
+      - name: set-env allowed
+        id: setenv2
+        continue-on-error: true
+        env:
+          ACTIONS_ALLOW_UNSECURE_COMMANDS: "true"
+        run: |
+          echo "::set-env name=OLD_ENV2::old2"
+          echo "::add-path::/opt/oldpath2"
+      - name: read allowed
+        if: always()
+        run: |
+          echo "DIFF::setenv2_outcome=${{ steps.setenv2.outcome }}"
+          echo "DIFF::old_env2=[${OLD_ENV2-unset}]"
+          echo "DIFF::oldpath2=$(echo "$PATH" | grep -c oldpath2 || true)"
+      - name: command variants
+        id: variants
+        run: |
+          echo "::SET-OUTPUT name=upper::U"
+          echo "  ::set-output name=indented::I"
+          echo "::set-output name=stderr::E" >&2
+          echo "::set-output name=esc::a%0Ab%25c%3A%2C"
+          echo "::set-output name=noval::"
+          echo "::set-output name=Mixed::M"
+          echo "::set-output name=sp ace::S"
+          echo "::set-output  name=twosp::T"
+          echo "::set-output name=semi;x::Q"
+      - name: read variants
+        run: |
+          echo "DIFF::upper=[${{ steps.variants.outputs.upper }}]"
+          echo "DIFF::indented=[${{ steps.variants.outputs.indented }}]"
+          echo "DIFF::stderr=[${{ steps.variants.outputs.stderr }}]"
+          echo "DIFF::esc=[${{ toJSON(steps.variants.outputs.esc) }}]"
+          echo "DIFF::noval=[${{ steps.variants.outputs.noval }}]"
+          echo "DIFF::mixed=[${{ steps.variants.outputs.mixed }}]"
+          echo "DIFF::space=[${{ steps.variants.outputs['sp ace'] }}]"
+          echo "DIFF::twosp=[${{ steps.variants.outputs.twosp }}]"
+      - name: save-state in run step
+        id: state
+        run: |
+          echo "::save-state name=S1::v1"
+          echo "S2=v2" >> "$GITHUB_STATE"
+      - name: read state
+        run: |
+          echo "DIFF::state_env=[${STATE_S1-unset}][${STATE_S2-unset}]"
+      - name: error command does not fail
+        id: errcmd
+        run: |
+          echo "::error title=T,file=a.txt,line=1::bad thing"
+          echo "::warning::warn"
+          echo "::notice::note"
+          echo "::debug::dbg"
+      - name: unknown command
+        id: unknown
+        run: echo "::frobnicate::x"
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::errcmd=${{ steps.errcmd.outcome }}"
+          echo "DIFF::unknown=${{ steps.unknown.outcome }}"
+      - name: planted failure
+        run: |
+          echo "::error::planted"
+          exit 1
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=green"

@@ -1,0 +1,197 @@
+name: ww-cmds2
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  ok:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python src/app.py
+        env: {APP_MODE: release}
+
+  build:
+    # planted: configure relies on ::set-env:: without ACTIONS_ALLOW_UNSECURE_COMMANDS
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: configure
+        run: echo "::set-env name=APP_MODE::release"
+      - name: test
+        run: python src/app.py
+
+  lint:
+    # planted: more than 50 annotations in one job, and lint errors
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: lint a
+        continue-on-error: true
+        run: python src/lint.py lintsrc/mod_a.txt
+      - name: lint b
+        run: python src/lint.py lintsrc/mod_b.txt
+
+  stoptok:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - {id: v_1, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: '1'}, run: python src/stopcase.py stop pause-logging}
+      - {id: v_dtrue, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: '$true'}, run: python src/stopcase.py stop pause-logging}
+      - {id: v_upTRUE, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: 'TRUE'}, run: python src/stopcase.py stop pause-logging}
+      - {id: v_True, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: 'True'}, run: python src/stopcase.py stop pause-logging}
+      - {id: v_sp_true, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: ' true'}, run: python src/stopcase.py stop pause-logging}
+      - {id: v_true_sp, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: 'true '}, run: python src/stopcase.py stop pause-logging}
+      - {id: v_yes, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: 'yes'}, run: python src/stopcase.py stop pause-logging}
+      - {id: v_0, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: '0'}, run: python src/stopcase.py stop pause-logging}
+      - {id: v_bool, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: '${{ true }}'}, run: python src/stopcase.py stop pause-logging}
+      - {id: v_cmd_unsec, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'}, run: python src/stopcase.py stop pause-logging}
+      - {id: m_mask, continue-on-error: true, run: python src/stopcase.py mask wwtok1234567}
+      - name: flag through GITHUB_ENV
+        run: echo "ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS=1" >> "$GITHUB_ENV"
+      - {id: g_env1, continue-on-error: true, run: python src/stopcase.py stop pause-logging}
+      - name: read
+        if: always()
+        env: {WW_STEPS: '${{ toJSON(steps) }}'}
+        run: python src/readsteps.py
+
+  stoptokjob:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+      - {id: j_1, continue-on-error: true, run: python src/stopcase.py stop pause-logging}
+      - {id: j_over, continue-on-error: true, env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: 'no'}, run: python src/stopcase.py stop pause-logging}
+      - name: read
+        if: always()
+        env: {WW_STEPS: '${{ toJSON(steps) }}'}
+        run: python src/readsteps.py
+
+  stopempty:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: 'true'}
+    steps:
+      - uses: actions/checkout@v4
+      - {id: e_1, continue-on-error: true, run: python src/stopcase.py empty}
+      - {id: e_2, continue-on-error: true, run: python src/stopcase.py plain e2}
+      - name: read
+        if: always()
+        env: {WW_STEPS: '${{ toJSON(steps) }}'}
+        run: python src/readsteps.py
+
+  unreg:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    env: {ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS: 'true'}
+    steps:
+      - uses: actions/checkout@v4
+      - {id: r_so, continue-on-error: true, run: python src/stopcase.py unreg set-output}
+      - {id: r_so_next, continue-on-error: true, run: python src/stopcase.py plain after-so}
+      - {id: r_warn, continue-on-error: true, run: python src/stopcase.py unreg warning}
+      - {id: r_warn_next, continue-on-error: true, run: python src/stopcase.py plain after-warn}
+      - name: read
+        if: always()
+        env: {WW_STEPS: '${{ toJSON(steps) }}'}
+        run: python src/readsteps.py
+
+  samestep:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: u_off
+        continue-on-error: true
+        env: {ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'}
+        run: |
+          echo "::set-env name=WW_A::a1"
+          echo "::set-env name=ACTIONS_ALLOW_UNSECURE_COMMANDS::false"
+          echo "::set-env name=WW_B::b1"
+          echo "::add-path::/wwp-u-off"
+          echo "after=1" >> "$GITHUB_OUTPUT"
+      - id: u_stop_on
+        continue-on-error: true
+        env: {ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'}
+        run: |
+          echo "::set-env name=ACTIONS_ALLOW_UNSECURE_STOPCOMMAND_TOKENS::true"
+          python src/stopcase.py stop pause-logging
+      - id: u_next
+        continue-on-error: true
+        run: |
+          echo "::set-env name=WW_C::c1"
+          python src/stopcase.py stop pause-logging
+      - id: u_file_same
+        continue-on-error: true
+        env: {ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'}
+        run: |
+          echo "ACTIONS_ALLOW_UNSECURE_COMMANDS=false" >> "$GITHUB_ENV"
+          echo "::set-env name=WW_D::d1"
+      - name: read
+        if: always()
+        env: {WW_STEPS: '${{ toJSON(steps) }}'}
+        run: python src/readsteps.py
+
+  comp:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c_flag
+        continue-on-error: true
+        uses: ./.github/actions/wwcomp
+        env: {ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'}
+      - id: c_noflag
+        continue-on-error: true
+        uses: ./.github/actions/wwcomp
+      - id: n_flag
+        continue-on-error: true
+        uses: ./.github/actions/wwnode
+        with: {tag: a}
+        env: {ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'}
+      - name: read
+        if: always()
+        env: {WW_STEPS: '${{ toJSON(steps) }}'}
+        run: python src/readsteps.py
+
+  nodeno:
+    # the node action without the flag: main and post set-env are refused
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n_noflag
+        continue-on-error: true
+        uses: ./.github/actions/wwnode
+        with: {tag: b}
+      - name: read
+        if: always()
+        env: {WW_STEPS: '${{ toJSON(steps) }}'}
+        run: python src/readsteps.py
+
+  ann:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: python
+        run: |
+          import sys
+          for s in [
+              "::warning file=src/app.py,line=5,endColumn=7::ann-ec-alone",
+              "::warning file=src/app.py,line=2,endLine=4,col=3,endColumn=5::ann-multi-cols",
+              "::warning file=src/app.py,line=2,col=5,endColumn=3::ann-ec-lt-c",
+              "::warning file=src/app.py,line= 3::ann-nbsp-line",
+              "::warning file=src/app.py,line=　3::ann-ideo-line",
+              "::warning file=src/app.py,line=3 ::ann-nbsp-trail",
+              "::warning file=src/app.py,endLine=4,col=2::ann-el-col",
+              "::notice file=src/app.py,line=3,endLine=3,col=2,endColumn=2::ann-point",
+              "::notice file=src/app.py,line=3,endLine=03,col=2,endColumn=4::ann-endline-03",
+              "::notice file=src/app.py,line=3,endLine= 3,col=2,endColumn=4::ann-endline-sp",
+          ]:
+              sys.stdout.buffer.write((s + "\n").encode("utf-8"))
+              sys.stdout.flush()

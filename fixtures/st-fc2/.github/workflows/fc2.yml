@@ -1,0 +1,78 @@
+name: fc2
+on: push
+jobs:
+  ps5:
+    runs-on: windows-latest
+    steps:
+      - id: s
+        shell: powershell
+        run: |
+          "a=1" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "b<<EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "line1" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "PS5E=x y" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "c=3" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+      - id: t
+        shell: powershell
+        run: |
+          Set-Content -Path $env:GITHUB_OUTPUT -Value "d=4"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "e=5"
+          "f=6" >> $env:GITHUB_ENV
+      - name: report
+        shell: bash
+        run: |
+          hx() { printf %s "$1" | od -An -tx1 | tr -d ' \n'; }
+          echo "DIFF::ps5_a=$(hx '${{ steps.s.outputs.a }}')"
+          echo "DIFF::ps5_b=$(hx '${{ steps.s.outputs.b }}')"
+          echo "DIFF::ps5_c=$(hx '${{ steps.s.outputs.c }}')"
+          echo "DIFF::ps5_PS5E=$(hx "$PS5E")"
+          echo "DIFF::ps5_d=$(hx '${{ steps.t.outputs.d }}')"
+          echo "DIFF::ps5_e=$(hx '${{ steps.t.outputs.e }}')"
+          echo "DIFF::ps5_f=$(hx "${f:-unset}")"
+  pw7:
+    runs-on: windows-latest
+    steps:
+      - id: s
+        shell: pwsh
+        run: |
+          "f=6" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8BOM -Append
+          "g=7" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "h<<E`r`nv1`r`n`r`nv2`r`nE`r`n")
+          [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "i<<E`rq1`rE`r")
+          "j=8" >> $env:GITHUB_OUTPUT
+      - name: report
+        shell: bash
+        run: |
+          hx() { printf %s "$1" | od -An -tx1 | tr -d ' \n'; }
+          echo "DIFF::pw7_f=$(hx '${{ steps.s.outputs.f }}')"
+          echo "DIFF::pw7_g=$(hx '${{ steps.s.outputs.g }}')"
+          echo "DIFF::pw7_h=$(hx '${{ steps.s.outputs.h }}')"
+          echo "DIFF::pw7_i=$(hx '${{ steps.s.outputs.i }}')"
+          echo "DIFF::pw7_j=$(hx '${{ steps.s.outputs.j }}')"
+  cm:
+    runs-on: windows-latest
+    steps:
+      - id: s
+        shell: cmd
+        run: |
+          echo j=8>>"%GITHUB_OUTPUT%"
+          echo k=  9  >>"%GITHUB_OUTPUT%"
+          (echo l^<^<E& echo l1& echo E)>>"%GITHUB_OUTPUT%"
+          echo CMDE=z>>"%GITHUB_ENV%"
+          echo C:\st dir;x>>"%GITHUB_PATH%"
+          echo %RUNNER_TEMP%\stfc2 >>"%GITHUB_PATH%"
+      - name: report
+        shell: bash
+        run: |
+          hx() { printf %s "$1" | od -An -tx1 | tr -d ' \n'; }
+          echo "DIFF::cm_j=$(hx '${{ steps.s.outputs.j }}')"
+          echo "DIFF::cm_k=$(hx '${{ steps.s.outputs.k }}')"
+          echo "DIFF::cm_l=$(hx '${{ steps.s.outputs.l }}')"
+          echo "DIFF::cm_CMDE=$(hx "$CMDE")"
+          case "$PATH" in *"st dir;x"*) echo "DIFF::cm_path=whole";; *"st dir"*) echo "DIFF::cm_path=part";; *) echo "DIFF::cm_path=none";; esac
+          case "$PATH" in *"stfc2 :"*|*"stfc2 ") echo "DIFF::cm_path_trail=space";; *stfc2*) echo "DIFF::cm_path_trail=trimmed";; *) echo "DIFF::cm_path_trail=none";; esac
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"

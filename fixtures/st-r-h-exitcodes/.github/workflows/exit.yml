@@ -1,0 +1,111 @@
+name: exitcodes
+on: push
+jobs:
+  codes:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: pw256
+        continue-on-error: true
+        shell: pwsh
+        run: exit 256
+      - id: pwneg1
+        continue-on-error: true
+        shell: pwsh
+        run: exit -1
+      - id: pwneg2
+        continue-on-error: true
+        shell: pwsh
+        run: exit -2
+      - id: pwenv3
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::pwenv3_before=1"
+          [Environment]::Exit(3)
+      - id: pwenvneg
+        continue-on-error: true
+        shell: pwsh
+        run: '[Environment]::Exit(-5)'
+      - id: pwbig
+        continue-on-error: true
+        shell: pwsh
+        run: exit 70000
+      - id: pwstr
+        continue-on-error: true
+        shell: pwsh
+        run: exit "12"
+      - id: bashneg
+        continue-on-error: true
+        shell: bash
+        run: exit -1
+      - id: bash300
+        continue-on-error: true
+        shell: bash
+        run: exit 300
+      - id: pyneg
+        continue-on-error: true
+        shell: python
+        run: raise SystemExit(-1)
+      - id: py300
+        continue-on-error: true
+        shell: python
+        run: raise SystemExit(300)
+      - id: py_msg
+        continue-on-error: true
+        shell: python
+        run: raise SystemExit("boom")
+      - id: ps51neg
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: powershell
+        run: exit -1
+      - id: ps51_256
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: powershell
+        run: exit 256
+      - id: cmd300
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: cmd
+        run: exit 300
+      - id: cmdneg
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: cmd
+        run: exit /b -1
+      - id: cmdhex
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: cmd
+        run: exit /b 0xC0000005
+      - name: outcomes
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_pw256=${{ steps.pw256.outcome }}"
+          echo "DIFF::o_pwneg1=${{ steps.pwneg1.outcome }}"
+          echo "DIFF::o_pwneg2=${{ steps.pwneg2.outcome }}"
+          echo "DIFF::o_pwenv3=${{ steps.pwenv3.outcome }}"
+          echo "DIFF::o_pwenvneg=${{ steps.pwenvneg.outcome }}"
+          echo "DIFF::o_pwbig=${{ steps.pwbig.outcome }}"
+          echo "DIFF::o_pwstr=${{ steps.pwstr.outcome }}"
+          echo "DIFF::o_bashneg=${{ steps.bashneg.outcome }}"
+          echo "DIFF::o_bash300=${{ steps.bash300.outcome }}"
+          echo "DIFF::o_pyneg=${{ steps.pyneg.outcome }}"
+          echo "DIFF::o_py300=${{ steps.py300.outcome }}"
+          echo "DIFF::o_py_msg=${{ steps.py_msg.outcome }}"
+          echo "DIFF::o_ps51neg=${{ steps.ps51neg.outcome }}"
+          echo "DIFF::o_ps51_256=${{ steps.ps51_256.outcome }}"
+          echo "DIFF::o_cmd300=${{ steps.cmd300.outcome }}"
+          echo "DIFF::o_cmdneg=${{ steps.cmdneg.outcome }}"
+          echo "DIFF::o_cmdhex=${{ steps.cmdhex.outcome }}"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"

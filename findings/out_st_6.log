@@ -1,0 +1,49 @@
+free commit MB 21084
+== main win st-fake 0
+free commit MB 21096
+== main linux st-fake 0
+# st-m-fake
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49212130968
+
+## windows (lci exit 0, 4.3s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "fake.yml/lin", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "fake.yml/win", "reason": "skip:os-mismatch"}]
+
+free commit MB 21204
+== main win st-min-progfmt 0
+free commit MB 21056
+== main linux st-min-progfmt 0
+# st-m-min-progfmt
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49211883596
+
+## windows (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `progfmt.yml/progfmt (windows-latest)`: conclusion GitHub=failure lci=success
+- `progfmt.yml/progfmt (windows-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::ran=1"', 'failure']]
+  - lci:    [['Run echo "DIFF::ran=1"', 'success', '']]
+- `progfmt.yml/progfmt (windows-latest)` marker `ran`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "progfmt.yml/progfmt", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "progfmt.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 2 GitHub jobs)
+
+- `progfmt.yml/progfmt (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `progfmt.yml/progfmt (ubuntu-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::ran=1"', 'failure']]
+  - lci:    [['Run echo "DIFF::ran=1"', 'success', '']]
+- `progfmt.yml/progfmt (ubuntu-latest)` marker `ran`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "progfmt.yml/progfmt", "reason": "skip:os-mismatch"}]
+
+ALLDONE

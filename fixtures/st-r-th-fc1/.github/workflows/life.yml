@@ -1,0 +1,52 @@
+name: life
+on: push
+jobs:
+  life:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: s1
+        run: |
+          echo "TH_PREV_ENV=$GITHUB_ENV" >> "$GITHUB_ENV"
+          echo "TH_PREV_OUT=$GITHUB_OUTPUT" >> "$GITHUB_ENV"
+          echo "early=1" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/th_late_bin"
+          # late writer: writes to this step's files 8 s after the step ends
+          bash -c 'sleep 8
+            echo "TH_LATE=yes" >> "$1"
+            echo "late=yes" >> "$2"
+            echo "$3" >> "$4"
+            echo "TH_LATE_DONE=yes" > "$5"' th "$GITHUB_ENV" "$GITHUB_OUTPUT" "$RUNNER_TEMP/th_late_bin" "$GITHUB_PATH" "$RUNNER_TEMP/th_late_flag" </dev/null >/dev/null 2>&1 &
+          echo "DIFF::s1=done"
+      - id: s2
+        run: |
+          e=no; [ -e "$TH_PREV_ENV" ] && e=yes
+          o=no; [ -e "$TH_PREV_OUT" ] && o=yes
+          echo "DIFF::s2_prev_env_exists=$e"
+          echo "DIFF::s2_prev_out_exists=$o"
+          d="$RUNNER_TEMP/_runner_file_commands"
+          echo "DIFF::s2_n_set_env=$(ls "$d" | grep -c '^set_env_')"
+          echo "DIFF::s2_n_set_output=$(ls "$d" | grep -c '^set_output_')"
+          echo "DIFF::s2_n_add_path=$(ls "$d" | grep -c '^add_path_')"
+          echo "DIFF::s2_n_save_state=$(ls "$d" | grep -c '^save_state_')"
+          echo "DIFF::s2_n_step_summary=$(ls "$d" | grep -c '^step_summary_')"
+          sz=$(wc -c < "$GITHUB_ENV" | tr -d ' ')
+          echo "DIFF::s2_env_size=$sz"
+          sleep 12
+      - id: s3
+        run: |
+          echo "DIFF::s3_late_flag=$([ -e "$RUNNER_TEMP/th_late_flag" ] && echo yes || echo no)"
+          echo "DIFF::s3_late_env=${TH_LATE:-unset}"
+          echo "DIFF::s3_late_out=${{ steps.s1.outputs.late }}"
+          echo "DIFF::s3_early_out=${{ steps.s1.outputs.early }}"
+          case "$PATH" in *th_late_bin*) p=yes;; *) p=no;; esac
+          echo "DIFF::s3_late_path=$p"
+          e=no; [ -e "$TH_PREV_ENV" ] && e=yes
+          echo "DIFF::s3_prev_env_exists=$e"

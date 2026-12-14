@@ -1,0 +1,241 @@
+name: wn-state
+on: push
+jobs:
+  smain:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {id: ok, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: ok}}
+      - {id: emptyname, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: emptyname}}
+      - {id: eqonly, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: eqonly}}
+      - {id: noeq, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: noeq}}
+      - {id: unclosed, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: unclosed}}
+      - {id: emptydelim, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: emptydelim}}
+      - {id: emptynamehd, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: emptynamehd}}
+      - {id: crlf, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: crlf}}
+      - {id: bom, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: bom}}
+      - {id: nonl, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: nonl}}
+      - {id: hdnonl, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: hdnonl}}
+      - {id: big, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: big}}
+      - {id: spacey, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: spacey}}
+      - {id: lonecr, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: lonecr}}
+      - {id: hdeqname, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: hdeqname}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_ok=${{ steps.ok.outcome }}"
+          echo "DIFF::o_emptyname=${{ steps.emptyname.outcome }}"
+          echo "DIFF::o_eqonly=${{ steps.eqonly.outcome }}"
+          echo "DIFF::o_noeq=${{ steps.noeq.outcome }}"
+          echo "DIFF::o_unclosed=${{ steps.unclosed.outcome }}"
+          echo "DIFF::o_emptydelim=${{ steps.emptydelim.outcome }}"
+          echo "DIFF::o_emptynamehd=${{ steps.emptynamehd.outcome }}"
+          echo "DIFF::o_crlf=${{ steps.crlf.outcome }}"
+          echo "DIFF::o_bom=${{ steps.bom.outcome }}"
+          echo "DIFF::o_nonl=${{ steps.nonl.outcome }}"
+          echo "DIFF::o_hdnonl=${{ steps.hdnonl.outcome }}"
+          echo "DIFF::o_big=${{ steps.big.outcome }}"
+          echo "DIFF::o_spacey=${{ steps.spacey.outcome }}"
+          echo "DIFF::o_lonecr=${{ steps.lonecr.outcome }}"
+          echo "DIFF::o_hdeqname=${{ steps.hdeqname.outcome }}"
+  snul:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {id: nul, continue-on-error: true, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: nul}}
+      - if: always()
+        shell: bash
+        run: echo "DIFF::o_nul=${{ steps.nul.outcome }}"
+  srun:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: r_emptyname
+        continue-on-error: true
+        shell: bash
+        run: printf 'before=1\n=x\nafter=2\n' >> "$GITHUB_STATE"
+      - id: r_eqonly
+        continue-on-error: true
+        shell: bash
+        run: printf '=\n' >> "$GITHUB_STATE"
+      - id: r_noeq
+        continue-on-error: true
+        shell: bash
+        run: printf 'garbage\n' >> "$GITHUB_STATE"
+      - id: r_unclosed
+        continue-on-error: true
+        shell: bash
+        run: printf 'h<<EOF\nv\n' >> "$GITHUB_STATE"
+      - id: r_env_emptyname
+        continue-on-error: true
+        shell: bash
+        run: printf 'WN_R1=1\n=x\nWN_R2=2\n' >> "$GITHUB_ENV"
+      - id: r_out_emptyname
+        continue-on-error: true
+        shell: bash
+        run: printf 'before=1\n=x\nafter=2\n' >> "$GITHUB_OUTPUT"
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_r_emptyname=${{ steps.r_emptyname.outcome }}"
+          echo "DIFF::o_r_eqonly=${{ steps.r_eqonly.outcome }}"
+          echo "DIFF::o_r_noeq=${{ steps.r_noeq.outcome }}"
+          echo "DIFF::o_r_unclosed=${{ steps.r_unclosed.outcome }}"
+          echo "DIFF::o_r_env_emptyname=${{ steps.r_env_emptyname.outcome }}"
+          echo "DIFF::o_r_out_emptyname=${{ steps.r_out_emptyname.outcome }}"
+          echo "DIFF::r_out_before=${{ steps.r_out_emptyname.outputs.before }}"
+          echo "DIFF::r_out_after=${{ steps.r_out_emptyname.outputs.after }}"
+          echo "DIFF::r_env=${WN_R1-unset}_${WN_R2-unset}"
+  scomp:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: c_state_emptyname
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/.github/actions/comp@fx/wn-state
+        with: {content: 'before=1\n=x\nafter=2\n', file: GITHUB_STATE, case: ok, tag: c_state_emptyname}
+      - id: c_state_noeq
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/.github/actions/comp@fx/wn-state
+        with: {content: 'garbage\n', file: GITHUB_STATE, case: ok, tag: c_state_noeq}
+      - id: c_env_noeq
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/.github/actions/comp@fx/wn-state
+        with: {content: 'WN_C1=1\ngarbage\n', file: GITHUB_ENV, case: ok, tag: c_env_noeq}
+      - id: c_node_emptyname
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/.github/actions/comp@fx/wn-state
+        with: {content: 'x=1\n', file: GITHUB_STATE, case: emptyname, tag: c_node_emptyname}
+      - id: c_node_noeq
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/.github/actions/comp@fx/wn-state
+        with: {content: 'x=1\n', file: GITHUB_STATE, case: noeq, tag: c_node_noeq}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_c_state_emptyname=${{ steps.c_state_emptyname.outcome }}"
+          echo "DIFF::o_c_state_noeq=${{ steps.c_state_noeq.outcome }}"
+          echo "DIFF::o_c_env_noeq=${{ steps.c_env_noeq.outcome }}"
+          echo "DIFF::o_c_node_emptyname=${{ steps.c_node_emptyname.outcome }}"
+          echo "DIFF::o_c_node_noeq=${{ steps.c_node_noeq.outcome }}"
+          echo "DIFF::c_env=${WN_C1-unset}"
+  p_post_state_emptyname:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_post_state_emptyname_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: emptyname, where: post, file: state, tag: p_post_state_emptyname}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_post_state_emptyname_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_post_state_emptyname_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_post_state_emptyname_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"
+  p_post_state_noeq:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_post_state_noeq_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: noeq, where: post, file: state, tag: p_post_state_noeq}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_post_state_noeq_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_post_state_noeq_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_post_state_noeq_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"
+  p_post_env_emptyname:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_post_env_emptyname_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: emptyname, where: post, file: env, tag: p_post_env_emptyname}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_post_env_emptyname_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_post_env_emptyname_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_post_env_emptyname_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"
+  p_post_env_noeq:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_post_env_noeq_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: noeq, where: post, file: env, tag: p_post_env_noeq}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_post_env_noeq_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_post_env_noeq_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_post_env_noeq_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"
+  p_post_env_ok:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_post_env_ok_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: ok, where: post, file: env, tag: p_post_env_ok}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_post_env_ok_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_post_env_ok_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_post_env_ok_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"
+  p_pre_state_emptyname:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_pre_state_emptyname_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: emptyname, where: pre, file: state, tag: p_pre_state_emptyname}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_pre_state_emptyname_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_pre_state_emptyname_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_pre_state_emptyname_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"
+  p_pre_state_noeq:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_pre_state_noeq_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: noeq, where: pre, file: state, tag: p_pre_state_noeq}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_pre_state_noeq_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_pre_state_noeq_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_pre_state_noeq_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"
+  p_pre_env_noeq:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_pre_env_noeq_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: noeq, where: pre, file: env, tag: p_pre_env_noeq}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_pre_env_noeq_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_pre_env_noeq_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_pre_env_noeq_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"
+  p_pre_env_emptyname:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_pre_env_emptyname_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: emptyname, where: pre, file: env, tag: p_pre_env_emptyname}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_pre_env_emptyname_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_pre_env_emptyname_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_pre_env_emptyname_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"
+  p_pre_out_ok:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: read, tag: p_pre_out_ok_rd}}
+      - {id: w, uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state, with: {case: ok, where: pre, file: output, tag: p_pre_out_ok}}
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p_pre_out_ok_w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::p_pre_out_ok_w_out=${{ steps.w.outputs.a }}_${{ steps.w.outputs.h }}"
+          echo "DIFF::p_pre_out_ok_env=${WN_before-unset}_${WN_after-unset}_${WN_a-unset}"

@@ -1,0 +1,16 @@
+name: progfmt
+on: push
+jobs:
+  progfmt:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: 'bash{0} {0}'
+        run: echo "DIFF::ran=1"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"

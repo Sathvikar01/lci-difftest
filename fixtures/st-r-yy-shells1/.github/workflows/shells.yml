@@ -1,0 +1,448 @@
+name: yy-shells1
+on: push
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: w01
+        name: powershell native fails mid
+        continue-on-error: true
+        shell: powershell
+        run: |
+          cmd /c exit 3
+          Write-Output "DIFF::w01.after=ran lec=$LASTEXITCODE"
+      - id: w02
+        name: powershell native writes stderr
+        continue-on-error: true
+        shell: powershell
+        run: |
+          cmd /c "echo warn-on-stderr 1>&2"
+          Write-Output "DIFF::w02.after=ran lec=$LASTEXITCODE"
+      - id: w03
+        name: pwsh native writes stderr
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          cmd /c "echo warn-on-stderr 1>&2"
+          Write-Output "DIFF::w03.after=ran lec=$LASTEXITCODE"
+      - id: w04
+        name: powershell native stderr redirected 2>&1
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $o = cmd /c "echo e1 1>&2" 2>&1
+          Write-Output "DIFF::w04.after=ran"
+      - id: w05
+        name: powershell Write-Error
+        continue-on-error: true
+        shell: powershell
+        run: |
+          Write-Error "planted error"
+          Write-Output "DIFF::w05.after=ran"
+      - id: w06
+        name: powershell Continue + Write-Error
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Write-Error "soft error"
+          Write-Output "DIFF::w06.after=ran"
+      - id: w07
+        name: powershell throw
+        continue-on-error: true
+        shell: powershell
+        run: |
+          throw "planted throw"
+          Write-Output "DIFF::w07.after=ran"
+      - id: w08
+        name: powershell exit 7
+        continue-on-error: true
+        shell: powershell
+        run: |
+          Write-Output "DIFF::w08.eap=$ErrorActionPreference ps=$($PSVersionTable.PSVersion.Major)"
+          exit 7
+      - id: w09
+        name: powershell non-ASCII literal and script bytes
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $s = "é€ü"
+          Write-Output ("DIFF::w09.codes=" + (($s.ToCharArray() | ForEach-Object { [int]$_ }) -join ','))
+          $b = [IO.File]::ReadAllBytes($PSCommandPath)
+          Write-Output ("DIFF::w09.head=" + ($b[0..2] -join ','))
+          Write-Output ("DIFF::w09.len=" + $b.Length + " crs=" + @($b | Where-Object { $_ -eq 13 }).Count)
+          Write-Output ("DIFF::w09.ext=" + [IO.Path]::GetExtension($PSCommandPath))
+      - id: w10
+        name: pwsh non-ASCII literal and script bytes
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $s = "é€ü"
+          Write-Output ("DIFF::w10.codes=" + (($s.ToCharArray() | ForEach-Object { [int]$_ }) -join ','))
+          $b = [IO.File]::ReadAllBytes($PSCommandPath)
+          Write-Output ("DIFF::w10.head=" + ($b[0..2] -join ','))
+          Write-Output ("DIFF::w10.len=" + $b.Length + " crs=" + @($b | Where-Object { $_ -eq 13 }).Count)
+      - id: w11
+        name: powershell 5.1 >> GITHUB_OUTPUT (UTF-16)
+        continue-on-error: true
+        shell: powershell
+        run: |
+          "w11=abc" >> $env:GITHUB_OUTPUT
+          "W11ENV=xyz" | Out-File -Append -FilePath $env:GITHUB_ENV
+      - id: w12
+        name: cmd failing command not last
+        continue-on-error: true
+        shell: cmd
+        run: |
+          dir nosuchfile_yy >nul 2>&1
+          echo DIFF::w12.after=ran el=%ERRORLEVEL%
+      - id: w13
+        name: cmd exit /b in the middle
+        continue-on-error: true
+        shell: cmd
+        run: |
+          echo DIFF::w13.before=ran
+          exit /b 4
+          echo DIFF::w13.after=ran
+      - id: w14
+        name: cmd percent and bang
+        continue-on-error: true
+        shell: cmd
+        run: |
+          set "X=a!b"
+          echo DIFF::w14.x=%X%
+          echo DIFF::w14.pct=100%% and %%PATH%% and !X!
+          echo DIFF::w14.undef=[%YY_UNDEFINED_VAR%]
+      - id: w15
+        name: cmd delayed expansion
+        continue-on-error: true
+        shell: cmd
+        run: |
+          setlocal EnableDelayedExpansion
+          set V=1
+          (set V=2
+          echo DIFF::w15.v=%V%/!V!)
+          echo DIFF::w15.bang=a^^!b
+      - id: w16
+        name: cmd command line
+        continue-on-error: true
+        shell: cmd
+        run: |
+          echo %CMDCMDLINE%> "%RUNNER_TEMP%\yy_w16.txt"
+          echo %~f0>> "%RUNNER_TEMP%\yy_w16.txt"
+          echo DIFF::w16.ext=%~x0
+      - id: w16b
+        name: normalize cmd command line
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $l = Get-Content "$env:RUNNER_TEMP\yy_w16.txt"
+          $c = $l[0].Replace($l[1], 'X')
+          Write-Output ("DIFF::w16.args=" + $c.Substring($c.IndexOf(' /')))
+      - id: w17
+        name: cmd non-ASCII file name
+        continue-on-error: true
+        shell: cmd
+        run: |
+          mkdir yyw17
+          echo x> yyw17\é.txt
+      - id: w17b
+        name: list w17 names
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Get-ChildItem yyw17 | ForEach-Object { Write-Output ("DIFF::w17.name=" + (($_.Name.ToCharArray() | ForEach-Object { [int]$_ }) -join ',')) }
+      - id: w18
+        name: bash pipefail on Windows
+        continue-on-error: true
+        shell: bash
+        run: |
+          false | true
+          echo "DIFF::w18.after=ran"
+      - id: w19
+        name: sh on Windows (no pipefail)
+        continue-on-error: true
+        shell: sh
+        run: |
+          false | true
+          echo "DIFF::w19.after=ran"
+      - id: w20
+        name: python sys.exit message
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          print("DIFF::w20.out=a")
+          sys.exit("planted python exit")
+      - id: w21
+        name: python non-ASCII source
+        continue-on-error: true
+        shell: python
+        run: |
+          print("DIFF::w21.codes=" + ",".join(str(ord(c)) for c in "é€ü"))
+          b = open(__file__, "rb").read()
+          print("DIFF::w21.head=%d,%d,%d crs=%d ext=%s" % (b[0], b[1], b[2], b.count(b"\r"), __file__[-3:]))
+      - id: w22
+        name: python buffered output lost by os._exit
+        continue-on-error: true
+        shell: python
+        run: |
+          import os
+          print("DIFF::w22.lost=no")
+          os._exit(0)
+      - id: w23
+        name: custom pwsh & template
+        continue-on-error: true
+        shell: pwsh -NoProfile -Command "& '{0}'"
+        run: |
+          cmd /c exit 5
+          Write-Output "DIFF::w23.after=ran lec=$LASTEXITCODE eap=$ErrorActionPreference"
+      - id: w24
+        name: custom powershell -File quoted
+        continue-on-error: true
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -File "{0}"
+        run: |
+          Write-Output "DIFF::w24.ext=$([IO.Path]::GetExtension($PSCommandPath)) eap=$ErrorActionPreference"
+          exit 6
+      - id: w25
+        name: custom cmd /V:ON
+        continue-on-error: true
+        shell: cmd /V:ON /C "{0}"
+        run: |
+          set X=1
+          echo DIFF::w25.x=!X! ext=%~x0
+          exit /b 3
+      - id: w26
+        name: custom node
+        continue-on-error: true
+        shell: node {0}
+        run: |
+          const path = require('path');
+          console.log("DIFF::w26.ext=[" + path.extname(process.argv[1]) + "]");
+          process.exit(4);
+      - id: w27
+        name: custom python -u
+        continue-on-error: true
+        shell: python -u {0}
+        run: |
+          import sys
+          print("DIFF::w27.ext=" + sys.argv[0][-3:])
+      - id: w29
+        name: pwsh command line
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $c = [Environment]::CommandLine.Replace($PSCommandPath, 'X')
+          Write-Output ("DIFF::w29.args=" + $c.Substring($c.IndexOf(' -')))
+      - id: w30
+        name: powershell command line
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $c = [Environment]::CommandLine.Replace($PSCommandPath, 'X')
+          Write-Output ("DIFF::w30.args=" + $c.Substring($c.IndexOf(' -')))
+      - id: w31
+        name: powershell native fail then native ok
+        continue-on-error: true
+        shell: powershell
+        run: |
+          cmd /c exit 3
+          cmd /c exit 0
+          Write-Output "DIFF::w31.after=ran"
+      - id: w32
+        name: build script ps1 (planted native failure)
+        continue-on-error: true
+        shell: powershell
+        run: .\scripts\build.ps1 -Name w32
+      - id: w33
+        name: test script cmd (planted failure)
+        continue-on-error: true
+        shell: cmd
+        run: call scripts\test.cmd
+      - id: w34
+        name: check.py (planted failure)
+        continue-on-error: true
+        shell: python
+        run: |
+          import runpy, sys
+          sys.argv = ["check.py", "src"]
+          runpy.run_path("tools/check.py", run_name="__main__")
+      - name: outcomes
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::win.w01=${{ steps.w01.outcome }}"
+          echo "DIFF::win.w02=${{ steps.w02.outcome }}"
+          echo "DIFF::win.w03=${{ steps.w03.outcome }}"
+          echo "DIFF::win.w04=${{ steps.w04.outcome }}"
+          echo "DIFF::win.w05=${{ steps.w05.outcome }}"
+          echo "DIFF::win.w06=${{ steps.w06.outcome }}"
+          echo "DIFF::win.w07=${{ steps.w07.outcome }}"
+          echo "DIFF::win.w08=${{ steps.w08.outcome }}"
+          echo "DIFF::win.w09=${{ steps.w09.outcome }}"
+          echo "DIFF::win.w10=${{ steps.w10.outcome }}"
+          echo "DIFF::win.w11=${{ steps.w11.outcome }} out=${{ steps.w11.outputs.w11 }}"
+          echo "DIFF::win.w11env=[$W11ENV]"
+          echo "DIFF::win.w12=${{ steps.w12.outcome }}"
+          echo "DIFF::win.w13=${{ steps.w13.outcome }}"
+          echo "DIFF::win.w14=${{ steps.w14.outcome }}"
+          echo "DIFF::win.w15=${{ steps.w15.outcome }}"
+          echo "DIFF::win.w16=${{ steps.w16.outcome }}"
+          echo "DIFF::win.w17=${{ steps.w17.outcome }}"
+          echo "DIFF::win.w18=${{ steps.w18.outcome }}"
+          echo "DIFF::win.w19=${{ steps.w19.outcome }}"
+          echo "DIFF::win.w20=${{ steps.w20.outcome }}"
+          echo "DIFF::win.w21=${{ steps.w21.outcome }}"
+          echo "DIFF::win.w22=${{ steps.w22.outcome }}"
+          echo "DIFF::win.w23=${{ steps.w23.outcome }}"
+          echo "DIFF::win.w24=${{ steps.w24.outcome }}"
+          echo "DIFF::win.w25=${{ steps.w25.outcome }}"
+          echo "DIFF::win.w26=${{ steps.w26.outcome }}"
+          echo "DIFF::win.w27=${{ steps.w27.outcome }}"
+          echo "DIFF::win.w29=${{ steps.w29.outcome }}"
+          echo "DIFF::win.w30=${{ steps.w30.outcome }}"
+          echo "DIFF::win.w31=${{ steps.w31.outcome }}"
+          echo "DIFF::win.w32=${{ steps.w32.outcome }}"
+          echo "DIFF::win.w33=${{ steps.w33.outcome }}"
+          echo "DIFF::win.w34=${{ steps.w34.outcome }}"
+
+  lin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: l01
+        name: sh (dash) no pipefail
+        continue-on-error: true
+        shell: sh
+        run: |
+          false | true
+          echo "DIFF::l01.after=ran flags=$-"
+          printf 'DIFF::l01.echo=%s\n' "$(echo 'a\nb' | wc -l)"
+      - id: l02
+        name: default shell (bash -e)
+        continue-on-error: true
+        run: |
+          false | true
+          echo "DIFF::l02.after=ran flags=$-"
+          if shopt -qo pipefail; then echo "DIFF::l02.pf=on"; else echo "DIFF::l02.pf=off"; fi
+      - id: l03
+        name: bash pipefail
+        continue-on-error: true
+        shell: bash
+        run: |
+          false | true
+          echo "DIFF::l03.after=ran"
+      - id: l04
+        name: pwsh native fails mid
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          /bin/false
+          Write-Output "DIFF::l04.after=ran lec=$LASTEXITCODE"
+      - id: l05
+        name: pwsh non-ASCII and script bytes
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $s = "é€ü"
+          Write-Output ("DIFF::l05.codes=" + (($s.ToCharArray() | ForEach-Object { [int]$_ }) -join ','))
+          $b = [IO.File]::ReadAllBytes($PSCommandPath)
+          Write-Output ("DIFF::l05.head=" + ($b[0..2] -join ',') + " len=" + $b.Length + " ext=" + [IO.Path]::GetExtension($PSCommandPath))
+      - id: l06
+        name: pwsh native stderr
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          bash -c 'echo err >&2'
+          Write-Output "DIFF::l06.after=ran"
+      - id: l07
+        name: python sys.exit message
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          print("DIFF::l07.out=a")
+          sys.exit("planted python exit")
+      - id: l08
+        name: perl custom
+        continue-on-error: true
+        shell: perl {0}
+        run: |
+          print "DIFF::l08.ext=[" . ($0 =~ /(\.\w+)$/ ? $1 : "") . "]\n";
+          exit 3;
+      - id: l09
+        name: bash -e custom
+        continue-on-error: true
+        shell: bash --noprofile --norc -e {0}
+        run: |
+          false | true
+          echo "DIFF::l09.after=ran"
+      - id: l10
+        name: python buffered output lost
+        continue-on-error: true
+        shell: python
+        run: |
+          import os
+          print("DIFF::l10.lost=no")
+          os._exit(0)
+      - id: l11
+        name: pwsh command line
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $c = [Environment]::CommandLine.Replace($PSCommandPath, 'X')
+          Write-Output ("DIFF::l11.args=" + $c.Substring($c.IndexOf(' -')))
+      - id: l12
+        name: sh script with bashism (planted)
+        continue-on-error: true
+        shell: sh
+        run: |
+          if [[ "a" == "a" ]]; then echo "DIFF::l12.bashism=ok"; fi
+          echo "DIFF::l12.after=ran"
+      - id: l13
+        name: check.py (planted failure)
+        continue-on-error: true
+        shell: python
+        run: |
+          import runpy, sys
+          sys.argv = ["check.py", "src"]
+          runpy.run_path("tools/check.py", run_name="__main__")
+      - name: outcomes
+        if: always()
+        run: |
+          echo "DIFF::lin.l01=${{ steps.l01.outcome }}"
+          echo "DIFF::lin.l02=${{ steps.l02.outcome }}"
+          echo "DIFF::lin.l03=${{ steps.l03.outcome }}"
+          echo "DIFF::lin.l04=${{ steps.l04.outcome }}"
+          echo "DIFF::lin.l05=${{ steps.l05.outcome }}"
+          echo "DIFF::lin.l06=${{ steps.l06.outcome }}"
+          echo "DIFF::lin.l07=${{ steps.l07.outcome }}"
+          echo "DIFF::lin.l08=${{ steps.l08.outcome }}"
+          echo "DIFF::lin.l09=${{ steps.l09.outcome }}"
+          echo "DIFF::lin.l10=${{ steps.l10.outcome }}"
+          echo "DIFF::lin.l11=${{ steps.l11.outcome }}"
+          echo "DIFF::lin.l12=${{ steps.l12.outcome }}"
+          echo "DIFF::lin.l13=${{ steps.l13.outcome }}"
+
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: passing check
+        shell: python
+        run: |
+          import runpy, sys
+          sys.argv = ["check.py", "ok"]
+          runpy.run_path("tools/check.py", run_name="__main__")
+      - name: pwsh native failure is the step result (planted)
+        shell: pwsh
+        run: |
+          python tools/check.py src
+          Write-Output "DIFF::build.${{ runner.os }}.after=ran lec=$LASTEXITCODE"

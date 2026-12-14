@@ -1,0 +1,130 @@
+name: pwsh-exit
+on: push
+jobs:
+  pw:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - id: in_func
+        continue-on-error: true
+        run: |
+          function f { exit 7 }
+          f
+          Write-Output "DIFF::in_func_after=1"
+      - id: in_block
+        continue-on-error: true
+        run: |
+          & { exit 8 }
+          Write-Output "DIFF::in_block_after=1"
+      - id: in_dot
+        continue-on-error: true
+        run: |
+          . { exit 9 }
+          Write-Output "DIFF::in_dot_after=1"
+      - id: in_script
+        continue-on-error: true
+        run: |
+          Set-Content -Path "$env:RUNNER_TEMP/inner.ps1" -Value 'exit 11'
+          & "$env:RUNNER_TEMP/inner.ps1"
+          Write-Output "DIFF::in_script_after=1 lec=$LASTEXITCODE"
+      - id: ret_top
+        continue-on-error: true
+        run: |
+          Write-Output "DIFF::ret_before=1"
+          return
+          Write-Output "DIFF::ret_after=1"
+      - id: lec_set
+        continue-on-error: true
+        run: |
+          $global:LASTEXITCODE = 13
+          Write-Output "DIFF::lec_set_ran=1"
+      - id: native_eap
+        continue-on-error: true
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          pwsh -NoProfile -Command 'exit 4'
+          Write-Output "DIFF::native_eap_after=1"
+      - id: native_eap_off
+        continue-on-error: true
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          pwsh -NoProfile -Command 'exit 4'
+          Write-Output "DIFF::native_eap_off_after=1"
+      - id: we_silent
+        continue-on-error: true
+        run: |
+          Write-Error "quiet" -ErrorAction SilentlyContinue
+          Write-Output "DIFF::we_silent_after=1"
+      - id: we_continue_last
+        continue-on-error: true
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Write-Output "DIFF::we_continue_before=1"
+          Write-Error "last line error"
+      - id: throw_caught
+        continue-on-error: true
+        run: |
+          try { throw "x" } catch { Write-Output "DIFF::caught=1" }
+      - id: trap_cont
+        continue-on-error: true
+        run: |
+          trap { Write-Output "DIFF::trapped=1"; continue }
+          throw "t"
+          Write-Output "DIFF::trap_after=1"
+      - id: stderr_native
+        continue-on-error: true
+        run: |
+          pwsh -NoProfile -Command '[Console]::Error.WriteLine("to stderr")'
+          Write-Output "DIFF::stderr_native_after=1"
+      - id: edition
+        run: |
+          Write-Output "DIFF::pw_edition=$($PSVersionTable.PSEdition)"
+          Write-Output "DIFF::pw_eap=$ErrorActionPreference"
+          Write-Output "DIFF::pw_native_pref=$PSNativeCommandUseErrorActionPreference"
+      - id: ps51
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: powershell
+        run: |
+          Write-Output "DIFF::ps51_edition=$($PSVersionTable.PSEdition)"
+          function g { exit 6 }
+          g
+      - id: ps51_we
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Write-Error "e51"
+          Write-Output "DIFF::ps51_we_after=1"
+      - name: outcomes
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_in_func=${{ steps.in_func.outcome }}"
+          echo "DIFF::o_in_block=${{ steps.in_block.outcome }}"
+          echo "DIFF::o_in_dot=${{ steps.in_dot.outcome }}"
+          echo "DIFF::o_in_script=${{ steps.in_script.outcome }}"
+          echo "DIFF::o_ret_top=${{ steps.ret_top.outcome }}"
+          echo "DIFF::o_lec_set=${{ steps.lec_set.outcome }}"
+          echo "DIFF::o_native_eap=${{ steps.native_eap.outcome }}"
+          echo "DIFF::o_native_eap_off=${{ steps.native_eap_off.outcome }}"
+          echo "DIFF::o_we_silent=${{ steps.we_silent.outcome }}"
+          echo "DIFF::o_we_continue_last=${{ steps.we_continue_last.outcome }}"
+          echo "DIFF::o_throw_caught=${{ steps.throw_caught.outcome }}"
+          echo "DIFF::o_trap_cont=${{ steps.trap_cont.outcome }}"
+          echo "DIFF::o_stderr_native=${{ steps.stderr_native.outcome }}"
+          echo "DIFF::o_ps51=${{ steps.ps51.outcome }}"
+          echo "DIFF::o_ps51_we=${{ steps.ps51_we.outcome }}"
+  ok:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: Write-Output "DIFF::ok=1"

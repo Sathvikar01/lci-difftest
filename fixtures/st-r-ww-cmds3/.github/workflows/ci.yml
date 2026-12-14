@@ -1,0 +1,78 @@
+name: ww-cmds3
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  ok:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::ok=1"
+
+  keycase:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: k_stop_lower
+        continue-on-error: true
+        env: {actions_allow_unsecure_stopcommand_tokens: 'true'}
+        run: |
+          echo "::stop-commands::pause-logging"
+          echo "::pause-logging::"
+      - id: k_same_lower
+        continue-on-error: true
+        env: {ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'}
+        run: |
+          echo "::set-env name=actions_allow_unsecure_commands::false"
+          echo "::set-env name=WW_K1::k1"
+      - name: read
+        if: always()
+        env: {WW_STEPS: '${{ toJSON(steps) }}'}
+        run: python readsteps.py
+
+  tokmask:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o_tok: ${{ steps.s.outputs.v }}
+      o_part: ${{ steps.s.outputs.w }}
+      o_plain: ${{ steps.s.outputs.p }}
+    steps:
+      - id: s
+        run: |
+          echo "::stop-commands::wwstoptok9"
+          echo "::wwstoptok9::"
+          echo "v=wwstoptok9" >> "$GITHUB_OUTPUT"
+          echo "w=pre-wwstoptok9-post" >> "$GITHUB_OUTPUT"
+          echo "p=plain" >> "$GITHUB_OUTPUT"
+      - run: echo "DIFF::same_job=${{ steps.s.outputs.v }}"
+
+  tokread:
+    needs: tokmask
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          echo "DIFF::o_tok=${{ needs.tokmask.outputs.o_tok }}"
+          echo "DIFF::o_part=${{ needs.tokmask.outputs.o_part }}"
+          echo "DIFF::o_plain=${{ needs.tokmask.outputs.o_plain }}"
+
+  comp:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c_flag
+        continue-on-error: true
+        uses: ./.github/actions/wwcomp
+        env: {ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'}
+      - id: c_after
+        continue-on-error: true
+        env: {ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'}
+        run: echo "::set-env name=WW_AFTER::x"
+      - name: read
+        if: always()
+        env: {WW_STEPS: '${{ toJSON(steps) }}'}
+        run: python readsteps.py

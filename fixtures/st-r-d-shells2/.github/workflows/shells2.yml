@@ -1,0 +1,112 @@
+name: d-shells2
+on: push
+jobs:
+  sh:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: custom bash template
+        shell: bash --noprofile --norc -eo pipefail {0}
+        run: |
+          echo "DIFF::cb_opts=$-"
+          echo "DIFF::cb_ext=${0##*.}"
+      - name: custom bash with arg after
+        continue-on-error: true
+        shell: bash {0} extra1 "two words"
+        run: |
+          echo "DIFF::cba_argc=$#"
+          echo "DIFF::cba_args=$1|$2"
+      - name: custom python3 template
+        continue-on-error: true
+        shell: python3 -u {0}
+        run: |
+          import sys, os
+          print("DIFF::py3_ext=" + os.path.splitext(sys.argv[0])[1])
+          print("DIFF::py3_argc=%d" % len(sys.argv))
+      - name: custom pwsh file template
+        continue-on-error: true
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          Write-Output "DIFF::pwf_ext=$([IO.Path]::GetExtension($PSCommandPath))"
+          Write-Output "DIFF::pwf_eap=$ErrorActionPreference"
+      - name: pwsh default eap
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::pw_eap=$ErrorActionPreference"
+          Write-Output "DIFF::pw_ext=$([IO.Path]::GetExtension($PSCommandPath))"
+          Write-Output "DIFF::pw_native=$PSNativeCommandUseErrorActionPreference"
+      - name: sh shell
+        continue-on-error: true
+        shell: sh
+        run: |
+          echo "DIFF::sh_opts=$-"
+          echo "DIFF::sh_ext=${0##*.}"
+      - name: bash default
+        shell: bash
+        run: |
+          echo "DIFF::b_opts=$-"
+          echo "DIFF::b_ext=${0##*.}"
+          set -o | grep pipefail | tr -s ' \t' ' ' | sed 's/^/DIFF::b_pipefail=/'
+      - name: working dir with spaces
+        shell: bash
+        run: |
+          mkdir -p "dir with space/sub"
+          echo "DIFF::wd_made=yes"
+      - name: run in spaced dir
+        shell: bash
+        working-directory: dir with space/sub
+        run: echo "DIFF::wd_base=$(basename "$PWD")|$(basename "$(dirname "$PWD")")"
+      - name: pwsh in spaced dir
+        shell: pwsh
+        working-directory: dir with space
+        run: Write-Output "DIFF::pwd_wd=$(Split-Path -Leaf (Get-Location))"
+      - name: cmd specifics
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          echo DIFF::cmd_delayed=!PATH:~0,0!x
+          set FOO=bar
+          echo DIFF::cmd_ext=%~x0
+          echo DIFF::cmd_errlvl=%ERRORLEVEL%
+      - name: powershell 5.1 specifics
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          Write-Output "DIFF::ps51_major=$($PSVersionTable.PSVersion.Major)"
+          Write-Output "DIFF::ps51_eap=$ErrorActionPreference"
+          Write-Output "DIFF::ps51_ext=$([IO.Path]::GetExtension($PSCommandPath))"
+      - name: custom cmd template
+        continue-on-error: true
+        if: runner.os == 'Windows'
+        shell: cmd /C CALL {0}
+        run: |
+          echo DIFF::cc_ext=%~x0
+      - name: crlf script content
+        continue-on-error: true
+        shell: bash
+        run: "echo \"DIFF::crlf_in_script=[a]\"\r\necho \"DIFF::crlf_second=[b]\"\r\n"
+      - name: planted pipeline failure
+        id: pipefail
+        continue-on-error: true
+        shell: bash
+        run: |
+          (exit 3) | cat
+          echo "DIFF::after_pipe_should_not=printed"
+      - name: report
+        if: always()
+        shell: bash
+        run: echo "DIFF::pipefail_outcome=${{ steps.pipefail.outcome }}"
+      - name: planted failure
+        shell: python
+        run: raise SystemExit(6)
+  ok:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ok=green"

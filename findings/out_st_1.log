@@ -1,0 +1,337 @@
+published st-r-c-shells 156500a3ea
+== publish st-r-c-shells rc=0
+published st-r-c-envfiles fd3baed53c
+== publish st-r-c-envfiles rc=0
+published st-r-c-cmds 8a90bb0459
+== publish st-r-c-cmds rc=0
+published st-r-h-exitcodes 88130732c2
+== publish st-r-h-exitcodes rc=0
+published st-r-h-pwsh-exit a3df9e1d30
+== publish st-r-h-pwsh-exit rc=0
+published st-r-d-shells2 70da64bc8b
+== publish st-r-d-shells2 rc=0
+published st-r-yy-shells1 e5197bb597
+== publish st-r-yy-shells1 rc=0
+published st-r-wn-state 380d25553f
+== publish st-r-wn-state rc=0
+published st-r-ww-cmds ae2a750e32
+== publish st-r-ww-cmds rc=0
+published st-r-zg-cmd fb38585200
+== publish st-r-zg-cmd rc=0
+published st-r-zg-pwsh 280c14b842
+== publish st-r-zg-pwsh rc=0
+published st-r-d-oldcmds 945da74ed3
+== publish st-r-d-oldcmds rc=0
+free commit MB 21947
+win st-r-c-shells done
+== win st-r-c-shells rc=0
+free commit MB 21750
+linux st-r-c-shells done
+== linux st-r-c-shells rc=0
+free commit MB 21798
+win st-r-c-envfiles done
+== win st-r-c-envfiles rc=0
+free commit MB 22007
+linux st-r-c-envfiles done
+== linux st-r-c-envfiles rc=0
+free commit MB 21666
+win st-r-c-cmds done
+== win st-r-c-cmds rc=0
+free commit MB 21750
+linux st-r-c-cmds done
+== linux st-r-c-cmds rc=0
+free commit MB 21551
+win st-r-h-exitcodes done
+== win st-r-h-exitcodes rc=0
+free commit MB 21740
+linux st-r-h-exitcodes done
+== linux st-r-h-exitcodes rc=0
+free commit MB 21849
+win st-r-h-pwsh-exit done
+== win st-r-h-pwsh-exit rc=0
+free commit MB 21848
+linux st-r-h-pwsh-exit done
+== linux st-r-h-pwsh-exit rc=0
+free commit MB 20585
+win st-r-d-shells2 done
+== win st-r-d-shells2 rc=0
+free commit MB 21703
+linux st-r-d-shells2 done
+== linux st-r-d-shells2 rc=0
+free commit MB 21563
+win st-r-yy-shells1 done
+== win st-r-yy-shells1 rc=0
+free commit MB 21739
+linux st-r-yy-shells1 done
+== linux st-r-yy-shells1 rc=0
+free commit MB 21874
+win st-r-wn-state done
+== win st-r-wn-state rc=0
+free commit MB 21664
+linux st-r-wn-state done
+== linux st-r-wn-state rc=0
+free commit MB 21411
+win st-r-ww-cmds done
+== win st-r-ww-cmds rc=0
+free commit MB 21244
+linux st-r-ww-cmds done
+== linux st-r-ww-cmds rc=0
+free commit MB 20208
+win st-r-zg-cmd done
+== win st-r-zg-cmd rc=0
+free commit MB 21074
+linux st-r-zg-cmd done
+== linux st-r-zg-cmd rc=0
+free commit MB 21222
+win st-r-zg-pwsh done
+== win st-r-zg-pwsh rc=0
+free commit MB 21235
+linux st-r-zg-pwsh done
+== linux st-r-zg-pwsh rc=0
+free commit MB 21280
+win st-r-d-oldcmds done
+== win st-r-d-oldcmds rc=0
+free commit MB 21771
+linux st-r-d-oldcmds done
+== linux st-r-d-oldcmds rc=0
+gh st-r-c-shells 4 jobs
+== gh st-r-c-shells rc=0
+gh st-r-c-envfiles 2 jobs
+== gh st-r-c-envfiles rc=0
+gh st-r-c-cmds 2 jobs
+== gh st-r-c-cmds rc=0
+gh st-r-h-exitcodes 3 jobs
+== gh st-r-h-exitcodes rc=0
+gh st-r-h-pwsh-exit 3 jobs
+== gh st-r-h-pwsh-exit rc=0
+gh st-r-d-shells2 4 jobs
+== gh st-r-d-shells2 rc=0
+gh st-r-yy-shells1 4 jobs
+== gh st-r-yy-shells1 rc=0
+gh st-r-wn-state 28 jobs
+== gh st-r-wn-state rc=0
+gh st-r-ww-cmds 0 jobs
+== gh st-r-ww-cmds rc=0
+gh st-r-zg-cmd 3 jobs
+== gh st-r-zg-cmd rc=0
+gh st-r-zg-pwsh 4 jobs
+== gh st-r-zg-pwsh rc=0
+gh st-r-d-oldcmds 3 jobs
+== gh st-r-d-oldcmds rc=0
+# st-r-c-shells
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209762869
+
+## windows (lci exit 1, 14.9s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "shells.yml/shells", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "shells.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "shells.yml/shells", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "shells.yml/planted", "reason": "skip:os-mismatch"}]
+
+== compare st-r-c-shells rc=0
+# st-r-c-envfiles
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209769248
+
+## windows (lci exit 1, 3.3s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "envfiles.yml/files", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "envfiles.yml/files", "reason": "skip:os-mismatch"}]
+
+== compare st-r-c-envfiles rc=0
+# st-r-c-cmds
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209775408
+
+## windows (lci exit 1, 1.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cmds.yml/cmds", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cmds.yml/cmds", "reason": "skip:os-mismatch"}]
+
+== compare st-r-c-cmds rc=0
+# st-r-h-exitcodes
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209783575
+
+## windows (lci exit 0, 6.8s, 1 GitHub jobs)
+
+- `exit.yml/codes (windows-latest)`: failing exit codes GitHub=[1, 1, 1, 3, -5, 1, 1, 255, 44, -1, 300, 1, 1, 1, 300, -1] lci=[1, 1, 1, 3, -5, 1, 1, 255, 44, 300, 1, 1, 1, 300]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "exit.yml/codes", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "exit.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 4.5s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "exit.yml/codes", "reason": "skip:os-mismatch"}]
+
+== compare st-r-h-exitcodes rc=0
+# st-r-h-pwsh-exit
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209790396
+
+## windows (lci exit 0, 17.6s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pwsh.yml/pw", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 11.4s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pwsh.yml/pw", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pwsh.yml/ok", "reason": "skip:os-mismatch"}]
+
+== compare st-r-h-pwsh-exit rc=0
+# st-r-d-shells2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209796587
+
+## windows (lci exit 1, 5.0s, 2 GitHub jobs)
+
+- `shells2.yml/sh (windows-latest)`: failing exit codes GitHub=[3, 6] lci=[9009, 3, 6]
+- `shells2.yml/sh (windows-latest)` marker `py3_argc`: GitHub='1' lci=None
+- `shells2.yml/sh (windows-latest)` marker `py3_ext`: GitHub='' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "shells2.yml/sh", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "shells2.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 2.3s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "shells2.yml/sh", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "shells2.yml/ok", "reason": "skip:os-mismatch"}]
+
+== compare st-r-d-shells2 rc=0
+# st-r-yy-shells1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209804442
+
+## windows (lci exit 1, 18.0s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "shells.yml/lin", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "shells.yml/build", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 3.8s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "shells.yml/win", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "shells.yml/build", "reason": "skip:os-mismatch"}]
+
+== compare st-r-yy-shells1 rc=0
+# st-r-wn-state
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209811442
+
+## windows (lci exit 1, 23.3s, 14 GitHub jobs)
+
+- `wn-state.yml/p_pre_env_emptyname (windows-latest)`: steps differ
+  - GitHub: [['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success'], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run echo "DIFF::p_pre_env_emptyname_w_outcome=skipped"', 'success']]
+  - lci:    [['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run echo "DIFF::p_pre_env_emptyname_w_outcome=skipped"', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', '']]
+- `wn-state.yml/p_pre_env_noeq (windows-latest)`: steps differ
+  - GitHub: [['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success'], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run echo "DIFF::p_pre_env_noeq_w_outcome=skipped"', 'success']]
+  - lci:    [['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run echo "DIFF::p_pre_env_noeq_w_outcome=skipped"', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', '']]
+- `wn-state.yml/p_pre_state_noeq (windows-latest)`: steps differ
+  - GitHub: [['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success'], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run echo "DIFF::p_pre_state_noeq_w_outcome=skipped"', 'success']]
+  - lci:    [['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run echo "DIFF::p_pre_state_noeq_w_outcome=skipped"', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', '']]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wn-state.yml/smain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wn-state.yml/snul", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wn-state.yml/srun", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wn-state.yml/scomp", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wn-state.yml/p_post_state_emptyname", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest
+
+## linux (lci exit 1, 13.8s, 14 GitHub jobs)
+
+- `wn-state.yml/p_pre_env_emptyname (ubuntu-latest)`: steps differ
+  - GitHub: [['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success'], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run echo "DIFF::p_pre_env_emptyname_w_outcome=skipped"', 'success']]
+  - lci:    [['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run echo "DIFF::p_pre_env_emptyname_w_outcome=skipped"', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', '']]
+- `wn-state.yml/p_pre_env_noeq (ubuntu-latest)`: steps differ
+  - GitHub: [['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success'], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run echo "DIFF::p_pre_env_noeq_w_outcome=skipped"', 'success']]
+  - lci:    [['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run echo "DIFF::p_pre_env_noeq_w_outcome=skipped"', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', '']]
+- `wn-state.yml/p_pre_state_noeq (ubuntu-latest)`: steps differ
+  - GitHub: [['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success'], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped'], ['Run echo "DIFF::p_pre_state_noeq_w_outcome=skipped"', 'success']]
+  - lci:    [['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'skipped', 'skip:previous-failure'], ['Run echo "DIFF::p_pre_state_noeq_w_outcome=skipped"', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Pre Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'failure', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', ''], ['Post Run sankalphs/lci-difftest/.github/actions/st@fx/wn-state', 'success', '']]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wn-state.yml/smain", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wn-state.yml/snul", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wn-state.yml/srun", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wn-state.yml/scomp", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wn-state.yml/p_post_state_emptyname", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-
+
+== compare st-r-wn-state rc=0
+# st-r-ww-cmds
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209818097
+
+## windows (lci exit 2, 0.1s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/ci.yml:46: The identifier 'v_True' may not be used more than once within the same scope.", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/ci.yml", "line": 46, "message": "The identifier 'v_True' may not be used more than once within 
+
+## linux (lci exit 2, 0.1s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/ci.yml:46: The identifier 'v_True' may not be used more than once within the same scope.", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/ci.yml", "line": 46, "message": "The identifier 'v_True' may not be used more than once within 
+
+== compare st-r-ww-cmds rc=0
+# st-r-zg-cmd
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209824790
+
+## windows (lci exit 1, 6.4s, 3 GitHub jobs)
+
+- MATCH
+
+## linux (lci exit 0, 0.1s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/cm", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/bad", "reason": "skip:os-mismatch"}]
+
+== compare st-r-zg-cmd rc=0
+# st-r-zg-pwsh
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209830684
+
+## windows (lci exit 1, 65.2s, 2 GitHub jobs)
+
+- `ci.yml/ps (windows-latest)` marker `s_execpol`: GitHub='Unrestricted' lci='RemoteSigned'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ps", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/red", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 26.3s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/ps", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/red", "reason": "skip:os-mismatch"}]
+
+== compare st-r-zg-pwsh rc=0
+# st-r-d-oldcmds
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209837779
+
+## windows (lci exit 1, 1.4s, 1 GitHub jobs)
+
+- `oldcmds.yml/cmds (windows-latest)`: failing exit codes GitHub=[1] lci=[1, 1, 1]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "oldcmds.yml/cmds", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "oldcmds.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 2 GitHub jobs)
+
+- `oldcmds.yml/cmds (ubuntu-latest)`: failing exit codes GitHub=[1] lci=[1, 1, 1]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "oldcmds.yml/cmds", "reason": "skip:os-mismatch"}]
+
+== compare st-r-d-oldcmds rc=0
+ALLDONE

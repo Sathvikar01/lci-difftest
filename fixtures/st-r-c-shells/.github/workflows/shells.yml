@@ -1,0 +1,198 @@
+name: c-shells
+on: push
+jobs:
+  shells:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bash_pipe
+        continue-on-error: true
+        shell: bash
+        run: |
+          false | true
+          echo "DIFF::bash_pipe_after=1"
+      - id: def_linux_pipe
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          false | true
+          echo "DIFF::defl_pipe_after=1"
+      - id: cbash_e
+        continue-on-error: true
+        shell: bash -e {0}
+        run: |
+          false | true
+          echo "DIFF::cbash_e_after_pipe=1"
+          false
+          echo "DIFF::cbash_e_after_false=1"
+      - id: cbash_noe
+        continue-on-error: true
+        shell: bash {0}
+        run: |
+          false
+          echo "DIFF::cbash_noe_after=1"
+      - id: sh_e
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        shell: sh
+        run: |
+          false
+          echo "DIFF::sh_after=1"
+      - id: bash_exit7
+        continue-on-error: true
+        shell: bash
+        run: exit 7
+      - id: bash_exit256
+        continue-on-error: true
+        shell: bash
+        run: exit 256
+      - id: bash_setplus
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          false
+          echo "DIFF::bash_setplus_after=1"
+          (exit 9)
+      - id: bash_script
+        continue-on-error: true
+        shell: bash
+        run: bash ./scripts/fail.sh 11
+      - id: pwsh_native
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          cmd /c exit 3
+          Write-Output "DIFF::pwsh_native_after=1"
+      - id: pwsh_native_reset
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          cmd /c exit 3
+          cmd /c exit 0
+          Write-Output "DIFF::pwsh_reset_after=1"
+      - id: pwsh_err
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Write-Error "boom"
+          Write-Output "DIFF::pwsh_err_after=1"
+      - id: pwsh_cont
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Write-Error "soft"
+          Write-Output "DIFF::pwsh_cont_after=1"
+      - id: pwsh_throw
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          throw "thrown"
+      - id: pwsh_exit256
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: exit 256
+      - id: ps5
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: powershell
+        run: |
+          Write-Output "DIFF::ps5_ran=$($PSVersionTable.PSVersion.Major)"
+          exit 6
+      - id: ps5_native
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: powershell
+        run: |
+          cmd /c exit 5
+          Write-Output "DIFF::ps5_native_after=1"
+      - id: cmd_exitb
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: cmd
+        run: |
+          echo DIFF::cmd_ran=1
+          exit /b 4
+      - id: cmd_mid
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: cmd
+        run: |
+          cmd /c exit 2
+          echo DIFF::cmd_mid_after=1
+      - id: cmd_last
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: cmd
+        run: |
+          echo DIFF::cmd_last_ran=1
+          cmd /c exit 8
+      - id: py
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          print("DIFF::py_ran=1")
+          sys.exit(5)
+      - id: custom_py
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: python -u {0}
+        run: |
+          raise SystemExit(12)
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_bash_pipe=${{ steps.bash_pipe.outcome }}"
+          echo "DIFF::o_def_linux_pipe=${{ steps.def_linux_pipe.outcome }}"
+          echo "DIFF::o_cbash_e=${{ steps.cbash_e.outcome }}"
+          echo "DIFF::o_cbash_noe=${{ steps.cbash_noe.outcome }}"
+          echo "DIFF::o_sh_e=${{ steps.sh_e.outcome }}"
+          echo "DIFF::o_bash_exit7=${{ steps.bash_exit7.outcome }}"
+          echo "DIFF::o_bash_exit256=${{ steps.bash_exit256.outcome }}"
+          echo "DIFF::o_bash_setplus=${{ steps.bash_setplus.outcome }}"
+          echo "DIFF::o_bash_script=${{ steps.bash_script.outcome }}"
+          echo "DIFF::o_pwsh_native=${{ steps.pwsh_native.outcome }}"
+          echo "DIFF::o_pwsh_native_reset=${{ steps.pwsh_native_reset.outcome }}"
+          echo "DIFF::o_pwsh_err=${{ steps.pwsh_err.outcome }}"
+          echo "DIFF::o_pwsh_cont=${{ steps.pwsh_cont.outcome }}"
+          echo "DIFF::o_pwsh_throw=${{ steps.pwsh_throw.outcome }}"
+          echo "DIFF::o_pwsh_exit256=${{ steps.pwsh_exit256.outcome }}"
+          echo "DIFF::o_ps5=${{ steps.ps5.outcome }}"
+          echo "DIFF::o_ps5_native=${{ steps.ps5_native.outcome }}"
+          echo "DIFF::o_cmd_exitb=${{ steps.cmd_exitb.outcome }}"
+          echo "DIFF::o_cmd_mid=${{ steps.cmd_mid.outcome }}"
+          echo "DIFF::o_cmd_last=${{ steps.cmd_last.outcome }}"
+          echo "DIFF::o_py=${{ steps.py.outcome }}"
+          echo "DIFF::o_custom_py=${{ steps.custom_py.outcome }}"
+          echo "DIFF::c_bash_exit7=${{ steps.bash_exit7.conclusion }}"
+  planted:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: passing step
+        shell: bash
+        run: echo "DIFF::planted_first=ok"
+      - name: planted failure
+        shell: bash
+        run: bash ./scripts/fail.sh 3
+      - name: skipped after failure
+        shell: bash
+        run: echo "DIFF::planted_never=ran"

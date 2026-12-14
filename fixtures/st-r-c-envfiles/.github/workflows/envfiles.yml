@@ -1,0 +1,129 @@
+name: c-envfiles
+on: push
+env:
+  WF_VAR: wf
+  OVER: wf
+jobs:
+  files:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      OVER: job
+      JOB_VAR: job
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: write env
+        run: |
+          echo "PLAIN=hello world" >> "$GITHUB_ENV"
+          echo "EQ=a=b=c" >> "$GITHUB_ENV"
+          echo "EMPTY=" >> "$GITHUB_ENV"
+          echo "OVER=from_env_file" >> "$GITHUB_ENV"
+          echo "STEPOVER=from_env_file" >> "$GITHUB_ENV"
+          {
+            echo "MULTI<<EOF_MARK"
+            echo "line one"
+            echo "line two"
+            echo "EOF_MARK"
+          } >> "$GITHUB_ENV"
+          echo "TRAIL=  spaced  " >> "$GITHUB_ENV"
+          echo "DUP=first" >> "$GITHUB_ENV"
+          echo "DUP=second" >> "$GITHUB_ENV"
+          mkdir -p tools/bin
+          printf '#!/usr/bin/env bash\necho tool-ran\n' > tools/bin/mytool
+          chmod +x tools/bin/mytool
+          echo "$PWD/tools/bin" >> "$GITHUB_PATH"
+          echo "DIFF::same_step_plain=${PLAIN:-unset}"
+      - name: read env
+        env:
+          STEPOVER: from_step
+        run: |
+          echo "DIFF::plain=$PLAIN"
+          echo "DIFF::eq=$EQ"
+          echo "DIFF::empty=[${EMPTY-unset}]"
+          echo "DIFF::over=$OVER"
+          echo "DIFF::stepover=$STEPOVER"
+          echo "DIFF::multi=$(printf '%s' "$MULTI" | tr '\n' '|')"
+          echo "DIFF::multi_lines=$(printf '%s\n' "$MULTI" | wc -l | tr -d ' ')"
+          echo "DIFF::trail=[$TRAIL]"
+          echo "DIFF::dup=$DUP"
+          echo "DIFF::tool=$(mytool)"
+          echo "DIFF::wf_var=$WF_VAR"
+          echo "DIFF::job_var=$JOB_VAR"
+      - name: read via expressions
+        run: |
+          echo "DIFF::x_plain=${{ env.PLAIN }}"
+          echo "DIFF::x_over=${{ env.OVER }}"
+          echo "DIFF::x_multi_len=${{ env.MULTI != '' }}"
+          echo "DIFF::x_dup=${{ env.DUP }}"
+      - name: outputs
+        id: out
+        run: |
+          echo "simple=one" >> "$GITHUB_OUTPUT"
+          echo "withEq=k=v" >> "$GITHUB_OUTPUT"
+          echo "Mixed=Case" >> "$GITHUB_OUTPUT"
+          {
+            echo "block<<DELIM"
+            echo "alpha"
+            echo ""
+            echo "gamma"
+            echo "DELIM"
+          } >> "$GITHUB_OUTPUT"
+          echo "json={\"a\":[1,2],\"b\":\"x\"}" >> "$GITHUB_OUTPUT"
+      - name: read outputs
+        env:
+          BLOCK: ${{ steps.out.outputs.block }}
+        run: |
+          echo "DIFF::o_simple=${{ steps.out.outputs.simple }}"
+          echo "DIFF::o_witheq=${{ steps.out.outputs.withEq }}"
+          echo "DIFF::o_mixed_lower=${{ steps.out.outputs.mixed }}"
+          echo "DIFF::o_block=$(printf '%s' "$BLOCK" | tr '\n' '|')"
+          echo "DIFF::o_json_b=${{ fromJSON(steps.out.outputs.json).b }}"
+          echo "DIFF::o_json_a1=${{ fromJSON(steps.out.outputs.json).a[1] }}"
+          echo "DIFF::o_missing=[${{ steps.out.outputs.nope }}]"
+      - name: summary
+        run: |
+          echo "## hi" >> "$GITHUB_STEP_SUMMARY"
+          echo "DIFF::summary_exists=$([ -f "$GITHUB_STEP_SUMMARY" ] && echo yes || echo no)"
+      - name: pwsh env file
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          "PSVAR=from pwsh" | Out-File -FilePath $env:GITHUB_ENV -Append
+          Add-Content -Path $env:GITHUB_ENV -Value "PSVAR2=added"
+          "PSOUT=pso" >> $env:GITHUB_OUTPUT
+      - name: pwsh env read
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::psvar=$env:PSVAR"
+          Write-Output "DIFF::psvar2=$env:PSVAR2"
+      - name: bad env file line (planted)
+        id: bad
+        continue-on-error: true
+        run: |
+          echo "NOEQUALS" >> "$GITHUB_ENV"
+      - name: after bad
+        if: always()
+        run: |
+          echo "DIFF::bad_outcome=${{ steps.bad.outcome }}"
+      - name: unterminated heredoc (planted)
+        id: unterm
+        continue-on-error: true
+        run: |
+          echo "OPEN<<NEVER" >> "$GITHUB_ENV"
+          echo "x" >> "$GITHUB_ENV"
+      - name: after unterm
+        if: always()
+        run: |
+          echo "DIFF::unterm_outcome=${{ steps.unterm.outcome }}"
+          echo "DIFF::open=[${OPEN-unset}]"
+      - name: planted fail
+        run: |
+          echo "DIFF::before_fail=1"
+          test "$PLAIN" = "goodbye"
