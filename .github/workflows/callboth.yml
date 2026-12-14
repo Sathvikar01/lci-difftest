@@ -1,0 +1,20 @@
+name: callboth
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/callee-both.yml
+  side:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "DIFF::both_side=ok"
+  cons:
+    needs: [call, side]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "DIFF::both_res=${{ needs.call.result }}"
+          echo "DIFF::both_both_end=${{ endsWith(needs.call.outputs.both, 'YZ') }}"
+          echo "DIFF::both_both_start=${{ startsWith(needs.call.outputs.both, 'AAA') }}"
