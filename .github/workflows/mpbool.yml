@@ -1,0 +1,11 @@
+name: mpbool
+on: push
+jobs:
+  j:
+    strategy:
+      max-parallel: true
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mpbool=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

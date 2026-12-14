@@ -1,0 +1,11 @@
+name: ffT
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: TRUE
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ffT=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

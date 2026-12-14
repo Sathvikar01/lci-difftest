@@ -1,0 +1,11 @@
+name: mpq
+on: push
+jobs:
+  j:
+    strategy:
+      max-parallel: '2'
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mpq=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

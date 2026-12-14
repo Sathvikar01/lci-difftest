@@ -1,0 +1,9 @@
+name: noma
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::noma=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"
