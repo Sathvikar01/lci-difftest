@@ -1,0 +1,12 @@
+name: lref
+description: local composite with an inner remote action that GitHub cannot resolve
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::lref.inner_before=ran"
+    - uses: sankalphs/lci-difftest/info@fx/sq-no-such-branch
+      with:
+        tag: lref
+    - shell: bash
+      run: echo "DIFF::lref.inner_after=ran"
