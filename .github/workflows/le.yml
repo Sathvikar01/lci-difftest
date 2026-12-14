@@ -1,0 +1,40 @@
+name: le
+on: push
+jobs:
+  conc:
+    concurrency: ${{ matrix.g }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            g: rn-legerr-grp-b
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::conc_${{ matrix.v }}=ran"
+  jenv:
+    env:
+      X: ${{ fromJSON(matrix.j) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        j: ['{', '1']
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jenv_${{ strategy.job-index }}=$X"
+  jtmerr:
+    timeout-minutes: ${{ fromJSON(matrix.j) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        j: ['{', '5']
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jtmerr_${{ strategy.job-index }}=ran"
+  report:
+    needs: [conc, jenv, jtmerr]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::report=${{ needs.conc.result }}|${{ needs.jenv.result }}|${{ needs.jtmerr.result }}"
