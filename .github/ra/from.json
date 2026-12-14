@@ -1,0 +1,16 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-from",
+      "pattern": [
+        {
+          "regexp": "^RF1\\|([^|]*)\\|([^|]*)\\|(.*)$",
+          "fromPath": 1,
+          "file": 2,
+          "message": 3
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

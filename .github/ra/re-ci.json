@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-ci",
+      "pattern": [
+        {
+          "regexp": "(?i)^RI1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "warning"
+    }
+  ]
+}

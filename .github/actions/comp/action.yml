@@ -1,0 +1,11 @@
+name: comp
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        echo "RN2 from composite"
+        echo "::add-matcher::.github/ra/comp.json"
+        echo "RCP inside comp"
+    - shell: bash
+      run: echo "RCP comp step2"

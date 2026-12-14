@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-ord",
+      "pattern": [
+        {
+          "regexp": "^OR1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "warning"
+    }
+  ]
+}

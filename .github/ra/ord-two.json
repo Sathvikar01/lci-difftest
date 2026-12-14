@@ -1,0 +1,24 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-two1",
+      "severity": "warning",
+      "pattern": [
+        {
+          "regexp": "^OR2 (.*)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "ra-two2",
+      "severity": "notice",
+      "pattern": [
+        {
+          "regexp": "^OR2 (.*)$",
+          "message": 1
+        }
+      ]
+    }
+  ]
+}

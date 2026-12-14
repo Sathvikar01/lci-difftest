@@ -1,0 +1,16 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-named",
+      "pattern": [
+        {
+          "regexp": "^RN1 (?<f>[^:]+):(\\d+): (.*)$",
+          "line": 1,
+          "message": 2,
+          "file": 3
+        }
+      ],
+      "severity": "warning"
+    }
+  ]
+}

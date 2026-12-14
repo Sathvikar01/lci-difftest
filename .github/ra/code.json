@@ -1,0 +1,15 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-code",
+      "pattern": [
+        {
+          "regexp": "^RK1\\|([^|]*)\\|(.*)$",
+          "code": 1,
+          "message": 2
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

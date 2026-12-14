@@ -1,0 +1,174 @@
+name: m
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  m1:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: basic
+        run: |
+          echo "::add-matcher::.github/ra/basic.json"
+          echo x > "$RUNNER_TEMP/t.txt"
+          echo 'RB1|a.txt|3|4|basic msg'
+          echo 'RB1|nonexist.txt|3|4|nofile msg'
+          echo 'RB1|./sub/../a.txt|2||dotdot msg'
+          echo 'RB1|a.txt|007|0|leading zero'
+          echo 'RB1|a.txt|99999999999||overflow'
+          echo "RB1|$GITHUB_WORKSPACE/a.txt|5||abs path"
+          echo "RB1|$RUNNER_TEMP/t.txt|1||outside ws"
+          echo 'RB1|sub/a.txt|1||subdir file'
+          echo 'RB1|a.txt|1|1|   '
+          echo 'RB1|a.txt|1|1|trailing spaces   '
+          echo 'RB1|a.txt|+3||plus line'
+      - name: nest
+        run: |
+          for n in nest nest2 nest3 nest4 nest5; do mkdir -p $n/.git $n/deep; echo x > $n/f.txt; echo y > $n/deep/g.txt; done
+          printf '[remote "origin"]\n\turl = https://github.com/sankalphs/lci-difftest\n' > nest/.git/config
+          printf '[remote "origin"]\n\turl = https://github.com/someone/else\n' > nest2/.git/config
+          printf '[remote "origin"]\n\turl = HTTPS://GITHUB.COM/SANKALPHS/LCI-DIFFTEST\n' > nest3/.git/config
+          printf '[remote "origin"]\n\turl = https://github.com/sankalphs/lci-difftest.git\n' > nest4/.git/config
+          printf '[remote "origin"]\n\turl = git@github.com:sankalphs/lci-difftest.git\n' > nest5/.git/config
+          echo 'RB1|nest/f.txt|1||nest same repo'
+          echo 'RB1|nest2/f.txt|1||nest other repo'
+          echo 'RB1|nest3/f.txt|1||nest upper url'
+          echo 'RB1|nest4/f.txt|1||nest dotgit url'
+          echo 'RB1|nest5/f.txt|1||nest ssh url'
+          echo 'RB1|nest/deep/g.txt|2||nest deep'
+          printf '\033[31mRB1|a.txt|2|1|colored\033[0m\n'
+          echo 'RB1|a.txt|3|1|on stderr' >&2
+          printf 'RB1|a.txt|4|1|crlf line\r\n'
+      - name: cmds
+        run: |
+          echo "::add-matcher::.github/ra/cmd.json"
+          echo '::debug::RC1|debug v2'
+          echo '::group::RC1|group v2'
+          echo '::endgroup::'
+          echo '##[group]RC1|group legacy'
+          echo '##[endgroup]'
+          echo '##[debug]RC1|debug legacy'
+          echo '##[section]RC1|section legacy'
+          echo '::unknowncmd::RC1|unknown v2'
+          echo '::Debug::RC1|debug case'
+          echo '  ::debug::RC1|debug lead space'
+          echo 'x ##[debug]RC1|debug legacy mid'
+          echo '::stop-commands::tok1zz'
+          echo '::debug::RC1|debug while stopped'
+          echo '::tok1zz::'
+      - name: sev
+        run: |
+          echo "::add-matcher::.github/ra/sev.json"
+          echo 'RS1|ERROR|sev upper error'
+          echo 'RS1|Notice|sev mixed notice'
+          echo 'RS1||sev empty default'
+          echo 'RS1|info|sev unknown'
+          echo 'RS1| warning|sev spaced'
+          echo 'RS1|WARNING|sev upper warning'
+          echo 'RS1|eRrOr|sev mixed error'
+          echo "::add-matcher::.github/ra/code.json"
+          echo 'RK1|E123|with code'
+          echo 'RK1| |blank code'
+      - name: from
+        run: |
+          echo "::add-matcher::.github/ra/from.json"
+          echo 'RF1|sub/proj.csproj|a.txt|from sub'
+          echo 'RF1|proj.csproj|a.txt|from root'
+          echo 'RF1||a.txt|from empty'
+          echo 'RF1|sub/x/y.proj|../a.txt|from up'
+          echo 'RF1|sub\proj.csproj|a.txt|from backslash'
+          echo "RF1|sub/proj.csproj|$GITHUB_WORKSPACE/a.txt|from abs file"
+          echo "RF1|$GITHUB_WORKSPACE/sub/p.proj|a.txt|from abs dir"
+          echo 'RF1|/|a.txt|from root slash'
+          echo 'RF1|sub/|a.txt|from trailing slash'
+      - name: next
+        run: |
+          echo 'RB1|a.txt|9||next step'
+          echo "DIFF::m1=done"
+  m2:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: ml
+        run: |
+          echo "::add-matcher::.github/ra/ml.json"
+          echo "::add-matcher::.github/ra/loop.json"
+          printf '%s\n' 'ML1 FILE a.txt' 'ML1 LINE 2' 'ML1 MSG seq ok'
+          printf '%s\n' 'ML1 FILE a.txt' 'ML1 LINE 3' 'junk' 'ML1 MSG after junk'
+          printf '%s\n' 'ML1 FILE a.txt' 'ML1 MSG skip p2'
+          printf '%s\n' 'ML1 FILE a.txt' 'ML1 LINE 4' 'ML1 MSG first' 'ML1 MSG second'
+          printf '%s\n' 'ML1 FILE a.txt' 'ML1 FILE sub/a.txt' 'ML1 LINE 5' 'ML1 MSG refile'
+          printf '%s\n' 'ML1 FILE a.txt' 'ML1 LINE 7' 'ML1 FILE sub/a.txt' 'ML1 MSG refile2'
+          printf '%s\n' 'ML1 LINE 6' 'ML1 MSG no p1'
+          printf '%s\n' 'LP1 FILE a.txt' 'LP1 1: l1' 'LP1 2: l2' 'junk' 'LP1 3: l3'
+          printf '%s\n' 'LP1 FILE sub/a.txt' 'LP1 4: l4' 'LP1 FILE a.txt' 'LP1 5: l5'
+      - name: order
+        run: |
+          echo "::add-matcher::.github/ra/ord-a.json"
+          echo 'OR1 a only'
+          echo "::add-matcher::.github/ra/ord-b.json"
+          echo 'OR1 case replaced'
+          echo "::add-matcher::.github/ra/ord-c.json"
+          echo 'OR1 newest wins'
+          echo "::remove-matcher owner=RA-ORD2::"
+          echo 'OR1 after remove'
+          echo "::remove-matcher owner=nosuch::"
+          echo "::remove-matcher::.github/ra/ord-a.json"
+          echo 'OR1 none left'
+          echo "::add-matcher::.github/ra/ord-a.json"
+          echo "::add-matcher::.github/ra/ord-a.json"
+          echo 'OR1 twice added'
+          echo "::add-matcher::.github/ra/ord-two.json"
+          echo 'OR2 file order'
+          echo "::add-matcher::.github/ra/ord-fb.json"
+          echo "::add-matcher::.github/ra/ord-unk.json"
+          echo 'OR3 info fallback'
+          echo 'OR3 warning direct'
+      - name: regex1
+        run: |
+          for f in named named2 udigit uword space; do echo "::add-matcher::.github/ra/re-$f.json"; done
+          echo 'RN1 a.txt:4: named groups'
+          echo 'RN2 only named'
+          printf 'RU1 \xd9\xa1\xd9\xa2 unicode digits\n'
+          echo 'RU1 12 ascii digits'
+          printf 'RW1 caf\xc3\xa9 word\n'
+          printf 'RV1\vvt\n'
+          printf 'RV1\xc2\xa0nbsp\n'
+          echo 'RV1 plain'
+      - name: regex2
+        run: |
+          for f in ci posix sub fold dot; do echo "::add-matcher::.github/ra/re-$f.json"; done
+          echo 'ri1 case insens'
+          echo 'RP1 12 posix'
+          echo 'RX1 bcd'
+          printf 'RK2 \xc5\xbffold\n'
+          printf 'RD1 \xf0\x9f\x98\x80x\n'
+          echo 'RD1 ax'
+      - name: persist
+        run: |
+          echo 'RN2 persists next step'
+      - uses: ./.github/actions/comp
+      - name: after
+        run: |
+          echo 'RCP after composite'
+          echo 'DIFF::m2=done'
+  m3:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: other
+        run: |
+          echo 'RN2 other job'
+          echo 'RB1|a.txt|1||other job'
