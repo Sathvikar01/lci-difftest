@@ -1,0 +1,42 @@
+name: rl-min-postto
+on: push
+jobs:
+  # the job timeout passes while a post step (default post-if: always()) runs
+  postalways:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 1
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/sig       # its post runs last and reports
+        with:
+          tag: pa
+          st: ${{ job.status }}
+      - uses: ./.github/actions/sig       # its post runs 100 s and logs signals
+        with:
+          tag: pb
+          postmode: sleep
+          st: ${{ job.status }}
+
+  # the same with post-if: success() on the long post
+  postsuccess:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 1
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/sig
+        with:
+          tag: pc
+          st: ${{ job.status }}
+      - uses: ./.github/actions/sigok
+        with:
+          tag: pk
+          postmode: sleep
+          st: ${{ job.status }}
