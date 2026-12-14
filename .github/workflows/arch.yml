@@ -1,0 +1,38 @@
+name: rv-min-javaarch
+on: push
+# Maven files go to settings-path under runner.temp on both sides (never ~/.m2).
+jobs:
+  arch:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: homes
+        run: |
+          {
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+      - id: x8664
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', architecture: x86_64, settings-path: '${{ runner.temp }}/a'}
+      - id: upper
+        continue-on-error: true
+        uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25', architecture: X64, settings-path: '${{ runner.temp }}/a'}
+      - id: amd64
+        continue-on-error: true
+        uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25', architecture: amd64, settings-path: '${{ runner.temp }}/a'}
+      - env: {P: '${{ steps.amd64.outputs.path }}'}
+        run: |
+          echo "DIFF::x8664=${{ steps.x8664.outcome }}"
+          echo "DIFF::upper=${{ steps.upper.outcome }}"
+          echo "DIFF::amd64=${{ steps.amd64.outcome }}"
+          echo "DIFF::amd64_env=$([ -n "$P" ] && [ "${JAVA_HOME_25_AMD64:-}" = "$P" ] && echo JAVA_HOME_25_AMD64 || echo other)"
