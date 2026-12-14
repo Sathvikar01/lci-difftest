@@ -1,0 +1,19 @@
+name: wdbad
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        continue-on-error: true
+        working-directory: ${{ fromJSON('z') }}
+        shell: bash
+        run: echo "DIFF::wdbad_ran=yes"
+      - if: always()
+        shell: bash
+        run: echo "DIFF::wdbad=${{ steps.s.outcome }}/${{ steps.s.conclusion }}"

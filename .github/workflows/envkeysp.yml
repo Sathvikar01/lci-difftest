@@ -1,0 +1,19 @@
+name: envkeysp
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        env:
+          'A B': x
+        shell: bash
+        run: echo "DIFF::sp=$(env | grep -c '^A B=x$')"
+      - if: always()
+        shell: bash
+        run: echo "DIFF::envkeysp=${{ steps.s.outcome }}/${{ steps.s.conclusion }}"

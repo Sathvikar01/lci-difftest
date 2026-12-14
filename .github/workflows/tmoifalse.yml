@@ -1,0 +1,23 @@
+name: tmoifalse
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        if: false
+        timeout-minutes: ${{ fromJSON('x') }}
+        continue-on-error: ${{ fromJSON('y') }}
+        working-directory: ${{ fromJSON('z') }}
+        env:
+          Q: ${{ fromJSON('w') }}
+        shell: bash
+        run: echo never
+      - if: always()
+        shell: bash
+        run: echo "DIFF::tmoifalse=${{ steps.s.outcome }}/${{ steps.s.conclusion }}"

@@ -1,0 +1,17 @@
+name: runuses
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        uses: ./.github/actions/ok
+        run: echo both
+      - if: always()
+        shell: bash
+        run: echo "DIFF::runuses=${{ steps.s.outcome }}/${{ steps.s.conclusion }}"

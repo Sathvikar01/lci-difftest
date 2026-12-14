@@ -1,0 +1,17 @@
+name: useswd
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        uses: ./.github/actions/ok
+        working-directory: sub
+      - if: always()
+        shell: bash
+        run: echo "DIFF::useswd=${{ steps.s.outcome }}/${{ steps.s.conclusion }}"

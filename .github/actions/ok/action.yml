@@ -1,0 +1,7 @@
+name: ok
+description: prints its cwd
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::act_cwd=$(basename "$PWD")"
