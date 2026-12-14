@@ -1,0 +1,24 @@
+on: push
+jobs:
+  jb1:
+    name: "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jb1=$GITHUB_JOB"
+  jb2:
+    name: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jb2=$GITHUB_JOB"
+  jb4:
+    name: "日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jb4=$GITHUB_JOB"
+  jb3:
+    strategy:
+      matrix:
+        v: ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jb3=$GITHUB_JOB"
