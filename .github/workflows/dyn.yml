@@ -1,0 +1,251 @@
+name: ss-dyn
+on: push
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    outputs:
+      empty: ${{ steps.g.outputs.empty }}
+      obj: ${{ steps.g.outputs.obj }}
+      nested: ${{ steps.g.outputs.nested }}
+      big: ${{ steps.g.outputs.big }}
+      mixed: ${{ steps.g.outputs.mixed }}
+      objs: ${{ steps.g.outputs.objs }}
+      str: ${{ steps.g.outputs.str }}
+      num: ${{ steps.g.outputs.num }}
+      nul: ${{ steps.g.outputs.nul }}
+      inc: ${{ steps.g.outputs.inc }}
+      incempty: ${{ steps.g.outputs.incempty }}
+      exc: ${{ steps.g.outputs.exc }}
+      excall: ${{ steps.g.outputs.excall }}
+      nokey: ${{ steps.g.outputs.nokey }}
+      arr: ${{ steps.g.outputs.arr }}
+    steps:
+      - id: g
+        shell: bash
+        run: |
+          echo 'empty=[]' >> "$GITHUB_OUTPUT"
+          echo 'obj={}' >> "$GITHUB_OUTPUT"
+          echo 'nested=[[1,2],[3]]' >> "$GITHUB_OUTPUT"
+          echo 'big=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256]' >> "$GITHUB_OUTPUT"
+          echo 'mixed=[1,"1",true,"true",null,1.0]' >> "$GITHUB_OUTPUT"
+          echo 'objs=[{"k":1},{"k":"1"},{}]' >> "$GITHUB_OUTPUT"
+          echo 'str="x"' >> "$GITHUB_OUTPUT"
+          echo 'num=5' >> "$GITHUB_OUTPUT"
+          echo 'nul=null' >> "$GITHUB_OUTPUT"
+          echo 'inc={"include":[{"a":1},{"a":2,"b":"x"}]}' >> "$GITHUB_OUTPUT"
+          echo 'incempty={"include":[]}' >> "$GITHUB_OUTPUT"
+          echo 'exc={"a":[1,2,3],"exclude":[{"a":"2"}],"include":[{"a":"3","t":"y"},{"a":"0x1","t":"h"}]}' >> "$GITHUB_OUTPUT"
+          echo 'excall={"a":[1],"exclude":[{"a":1}]}' >> "$GITHUB_OUTPUT"
+          echo 'nokey={"exclude":[{"a":1}]}' >> "$GITHUB_OUTPUT"
+          echo 'arr=[{"a":1}]' >> "$GITHUB_OUTPUT"
+  dempty:
+    needs: gen
+    name: dempty-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ${{ fromJSON(needs.gen.outputs.empty) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::dempty.total=${{ strategy.job-total }}'
+          echo 'DIFF::dempty.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  dobj:
+    needs: gen
+    name: dobj-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ${{ fromJSON(needs.gen.outputs.obj) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::dobj.total=${{ strategy.job-total }}'
+          echo 'DIFF::dobj.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  dnested:
+    needs: gen
+    name: dnested-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ${{ fromJSON(needs.gen.outputs.nested) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::dnested.total=${{ strategy.job-total }}'
+          echo 'DIFF::dnested.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  dbig:
+    needs: gen
+    name: dbig-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ${{ fromJSON(needs.gen.outputs.big) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::dbig.total=${{ strategy.job-total }}'
+          echo 'DIFF::dbig.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  dmixed:
+    needs: gen
+    name: dmixed-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ${{ fromJSON(needs.gen.outputs.mixed) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::dmixed.total=${{ strategy.job-total }}'
+          echo 'DIFF::dmixed.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  dobjs:
+    needs: gen
+    name: dobjs-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ${{ fromJSON(needs.gen.outputs.objs) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::dobjs.total=${{ strategy.job-total }}'
+          echo 'DIFF::dobjs.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  dstr:
+    needs: gen
+    name: dstr-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ${{ fromJSON(needs.gen.outputs.str) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::dstr.total=${{ strategy.job-total }}'
+          echo 'DIFF::dstr.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  dnum:
+    needs: gen
+    name: dnum-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ${{ fromJSON(needs.gen.outputs.num) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::dnum.total=${{ strategy.job-total }}'
+          echo 'DIFF::dnum.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  dnul:
+    needs: gen
+    name: dnul-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ${{ fromJSON(needs.gen.outputs.nul) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::dnul.total=${{ strategy.job-total }}'
+          echo 'DIFF::dnul.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  winc:
+    needs: gen
+    name: winc-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.inc) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::winc.total=${{ strategy.job-total }}'
+          echo 'DIFF::winc.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  wincempty:
+    needs: gen
+    name: wincempty-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.incempty) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::wincempty.total=${{ strategy.job-total }}'
+          echo 'DIFF::wincempty.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  wexc:
+    needs: gen
+    name: wexc-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.exc) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::wexc.total=${{ strategy.job-total }}'
+          echo 'DIFF::wexc.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  wexcall:
+    needs: gen
+    name: wexcall-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.excall) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::wexcall.total=${{ strategy.job-total }}'
+          echo 'DIFF::wexcall.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  wnokey:
+    needs: gen
+    name: wnokey-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.nokey) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::wnokey.total=${{ strategy.job-total }}'
+          echo 'DIFF::wnokey.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  warr:
+    needs: gen
+    name: warr-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.arr) }}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::warr.total=${{ strategy.job-total }}'
+          echo 'DIFF::warr.m=${{ toJSON(matrix.a) }}|${{ toJSON(matrix.b) }}|${{ toJSON(matrix.t) }}'
+  report:
+    needs: [dempty, dobj, dnested, dbig, dmixed, dobjs, dstr, dnum, dnul, winc, wincempty, wexc, wexcall, wnokey, warr]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::r.dempty=${{ needs.dempty.result }}'
+          echo 'DIFF::r.dobj=${{ needs.dobj.result }}'
+          echo 'DIFF::r.dnested=${{ needs.dnested.result }}'
+          echo 'DIFF::r.dbig=${{ needs.dbig.result }}'
+          echo 'DIFF::r.dmixed=${{ needs.dmixed.result }}'
+          echo 'DIFF::r.dobjs=${{ needs.dobjs.result }}'
+          echo 'DIFF::r.dstr=${{ needs.dstr.result }}'
+          echo 'DIFF::r.dnum=${{ needs.dnum.result }}'
+          echo 'DIFF::r.dnul=${{ needs.dnul.result }}'
+          echo 'DIFF::r.winc=${{ needs.winc.result }}'
+          echo 'DIFF::r.wincempty=${{ needs.wincempty.result }}'
+          echo 'DIFF::r.wexc=${{ needs.wexc.result }}'
+          echo 'DIFF::r.wexcall=${{ needs.wexcall.result }}'
+          echo 'DIFF::r.wnokey=${{ needs.wnokey.result }}'
+          echo 'DIFF::r.warr=${{ needs.warr.result }}'
