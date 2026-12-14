@@ -1,0 +1,22 @@
+name: re-cache2
+on: push
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test "$(cat link.txt)" = ok
+  exec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./run.sh
+  pyver:
+    runs-on: ubuntu-latest
+    steps:
+      - run: python --version 2>&1 | grep -q "Python 3"
+  outside:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test ! -f ../outside.txt
