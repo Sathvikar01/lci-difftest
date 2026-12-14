@@ -1,0 +1,62 @@
+name: rm-pr
+on: pull_request
+jobs:
+  show:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: context
+        shell: bash
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "DIFF::event=${{ github.event_name }}"
+          echo "DIFF::action=${{ github.event.action }}"
+          echo "DIFF::ref=${{ github.ref }}"
+          echo "DIFF::ref_name=${{ github.ref_name }}"
+          echo "DIFF::head_ref=${{ github.head_ref }}"
+          echo "DIFF::base_ref=${{ github.base_ref }}"
+          echo "DIFF::number_eq=${{ github.event.number == github.event.pull_request.number }}"
+          echo "DIFF::has_before=${{ github.event.before != null }}"
+          echo "DIFF::after_is_head=${{ github.event.after == github.event.pull_request.head.sha }}"
+          echo "DIFF::head_sha=${{ github.event.pull_request.head.sha }}"
+          echo "DIFF::sha_is_head=${{ github.sha == github.event.pull_request.head.sha }}"
+          echo "DIFF::checkout_head_is_sha=$(test "$(git rev-parse HEAD)" = "${{ github.sha }}" && echo y || echo n)"
+          echo "DIFF::commits=${{ github.event.pull_request.commits }}"
+          echo "DIFF::changed_files=${{ github.event.pull_request.changed_files }}"
+          echo "DIFF::additions=${{ github.event.pull_request.additions }}"
+          echo "DIFF::deletions=${{ github.event.pull_request.deletions }}"
+          echo "DIFF::merged=${{ toJSON(github.event.pull_request.merged) }}"
+          echo "DIFF::merged_at=${{ toJSON(github.event.pull_request.merged_at) }}"
+          echo "DIFF::draft=${{ github.event.pull_request.draft }}"
+          echo "DIFF::state=${{ github.event.pull_request.state }}"
+          echo "DIFF::locked=${{ github.event.pull_request.locked }}"
+          echo "DIFF::author_association=${{ github.event.pull_request.author_association }}"
+          echo "DIFF::fork=${{ github.event.pull_request.head.repo.fork }}"
+          echo "DIFF::auto_merge=${{ toJSON(github.event.pull_request.auto_merge) }}"
+          echo "DIFF::milestone=${{ toJSON(github.event.pull_request.milestone) }}"
+          echo "DIFF::reviewers=${{ join(github.event.pull_request.requested_reviewers.*.login, ',') }}"
+          echo "DIFF::labels=${{ join(github.event.pull_request.labels.*.name, ',') }}"
+          echo "DIFF::user_login_set=${{ github.event.pull_request.user.login != '' }}"
+          echo "DIFF::html_url_ok=${{ endsWith(github.event.pull_request.html_url, format('/pull/{0}', github.event.number)) }}"
+          echo "DIFF::body_json=${{ toJSON(github.event.pull_request.body) }}"
+          echo "DIFF::title=$PR_TITLE"
+          echo "DIFF::body_lines=$(printf '%s' "$PR_BODY" | wc -l | tr -d ' ')"
+          echo "DIFF::label_obj=${{ toJSON(github.event.label) }}"
+          echo "DIFF::maint_modify=${{ github.event.pull_request.maintainer_can_modify }}"
+      - name: payload keys
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then py=python; else py=python3; fi
+          $py - "$GITHUB_EVENT_PATH" <<'PY'
+          import json, sys
+          ev = json.load(open(sys.argv[1], encoding='utf-8'))
+          print('DIFF::top_keys=' + ','.join(sorted(ev)))
+          print('DIFF::pr_keys=' + ','.join(sorted(ev.get('pull_request', {}))))
+          print('DIFF::head_keys=' + ','.join(sorted(ev.get('pull_request', {}).get('head', {}))))
+          PY
