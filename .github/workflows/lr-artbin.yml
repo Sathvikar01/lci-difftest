@@ -1,0 +1,73 @@
+name: lr-artbin
+on: push
+jobs:
+  green:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::green=ok"
+        shell: bash
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release -q
+        shell: bash
+      - name: install to prefix and PATH
+        shell: bash
+        run: |
+          cargo install --path . --root "$RUNNER_TEMP/inst" -q
+          echo "$RUNNER_TEMP/inst/bin" >> "$GITHUB_PATH"
+      - name: run via PATH
+        shell: bash
+        run: |
+          echo "DIFF::path_run=$(lrbin)"
+          echo "DIFF::path_run_pwsh=$(pwsh -c lrbin)"
+      - name: backtrace
+        id: bt
+        continue-on-error: true
+        shell: bash
+        env:
+          RUST_BACKTRACE: '0'
+        run: lrbin bt 2>&1 | sed -E 's/\(([0-9]+)\)//' | head -4
+      - run: echo "DIFF::bt=${{ steps.bt.outcome }}"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-${{ matrix.os }}
+          path: target/release/lrbin*
+          if-no-files-found: error
+  use:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bin-${{ matrix.os }}
+      - name: ls
+        shell: bash
+        run: |
+          ls | sed 's/^/ls: /'
+          if [ -x ./lrbin ] || [ -x ./lrbin.exe ]; then echo "DIFF::exec_bit=yes"; else echo "DIFF::exec_bit=no"; fi
+      - name: run without chmod
+        id: r
+        continue-on-error: true
+        shell: bash
+        run: |
+          out=$(./lrbin 2>&1); echo "DIFF::run_noexec=$out"
+      - run: echo "DIFF::r=${{ steps.r.outcome }}"
+        shell: bash
+      - name: final
+        shell: bash
+        run: |
+          chmod +x lrbin* 2>/dev/null; ./lrbin* x; exit 3
