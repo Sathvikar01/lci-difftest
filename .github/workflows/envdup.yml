@@ -1,0 +1,14 @@
+name: envdup
+on: push
+jobs:
+  dup:
+    runs-on: windows-latest
+    steps:
+      - name: ctx
+        env:
+          FOO: step-upper
+          foo: step-lower
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::foo_env=$env:FOO"
+          Write-Output "DIFF::foo_ctx=${{ env.foo }}|${{ env.FOO }}"
