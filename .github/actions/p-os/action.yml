@@ -1,0 +1,10 @@
+name: p-os
+description: d
+inputs:
+  tag: { description: d, default: dtag }
+  fail: { description: d, default: 'no' }
+runs:
+  using: node24
+  main: main.js
+  post: post.js
+  post-if: "runner.os == 'Linux'"

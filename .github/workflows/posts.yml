@@ -1,0 +1,567 @@
+name: posts
+on: push
+jobs:
+  ok:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: first
+        shell: bash
+        run: echo first
+      - id: p_default
+        continue-on-error: true
+        uses: ./.github/actions/p-default
+        env: { YG_CASE: ok.p-default, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_always
+        continue-on-error: true
+        uses: ./.github/actions/p-always
+        env: { YG_CASE: ok.p-always, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_success
+        continue-on-error: true
+        uses: ./.github/actions/p-success
+        env: { YG_CASE: ok.p-success, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_failure
+        continue-on-error: true
+        uses: ./.github/actions/p-failure
+        env: { YG_CASE: ok.p-failure, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_false
+        continue-on-error: true
+        uses: ./.github/actions/p-false
+        env: { YG_CASE: ok.p-false, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_falsebool
+        continue-on-error: true
+        uses: ./.github/actions/p-falsebool
+        env: { YG_CASE: ok.p-falsebool, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_os
+        continue-on-error: true
+        uses: ./.github/actions/p-os
+        env: { YG_CASE: ok.p-os, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wrapped
+        continue-on-error: true
+        uses: ./.github/actions/p-wrapped
+        env: { YG_CASE: ok.p-wrapped, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wrapalways
+        continue-on-error: true
+        uses: ./.github/actions/p-wrapalways
+        env: { YG_CASE: ok.p-wrapalways, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wraptrue
+        continue-on-error: true
+        uses: ./.github/actions/p-wraptrue
+        env: { YG_CASE: ok.p-wraptrue, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wrapinputs
+        continue-on-error: true
+        uses: ./.github/actions/p-wrapinputs
+        env: { YG_CASE: ok.p-wrapinputs, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_ghjob
+        continue-on-error: true
+        uses: ./.github/actions/p-ghjob
+        env: { YG_CASE: ok.p-ghjob, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_matrix
+        continue-on-error: true
+        uses: ./.github/actions/p-matrix
+        env: { YG_CASE: ok.p-matrix, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_hash
+        continue-on-error: true
+        uses: ./.github/actions/p-hash
+        env: { YG_CASE: ok.p-hash, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_ternary
+        continue-on-error: true
+        uses: ./.github/actions/p-ternary
+        env: { YG_CASE: ok.p-ternary, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_not
+        continue-on-error: true
+        uses: ./.github/actions/p-not
+        env: { YG_CASE: ok.p-not, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_strategy
+        continue-on-error: true
+        uses: ./.github/actions/p-strategy
+        env: { YG_CASE: ok.p-strategy, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_zero
+        continue-on-error: true
+        uses: ./.github/actions/p-zero
+        env: { YG_CASE: ok.p-zero, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_inputs
+        continue-on-error: true
+        uses: ./.github/actions/p-inputs
+        env: { YG_CASE: ok.p-inputs, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_env
+        continue-on-error: true
+        uses: ./.github/actions/p-env
+        env: { YG_CASE: ok.p-env, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_event
+        continue-on-error: true
+        uses: ./.github/actions/p-event
+        env: { YG_CASE: ok.p-event, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_cancelled
+        continue-on-error: true
+        uses: ./.github/actions/p-cancelled
+        env: { YG_CASE: ok.p-cancelled, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_steps
+        continue-on-error: true
+        uses: ./.github/actions/p-steps
+        env: { YG_CASE: ok.p-steps, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_jobstatus
+        continue-on-error: true
+        uses: ./.github/actions/p-jobstatus
+        env: { YG_CASE: ok.p-jobstatus, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_empty
+        continue-on-error: true
+        uses: ./.github/actions/p-empty
+        env: { YG_CASE: ok.p-empty, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_str
+        continue-on-error: true
+        uses: ./.github/actions/p-str
+        env: { YG_CASE: ok.p-str, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - if: always()
+        shell: bash
+        env:
+          O_p_default: ${{ steps.p_default.outcome }}
+          O_p_always: ${{ steps.p_always.outcome }}
+          O_p_success: ${{ steps.p_success.outcome }}
+          O_p_failure: ${{ steps.p_failure.outcome }}
+          O_p_false: ${{ steps.p_false.outcome }}
+          O_p_falsebool: ${{ steps.p_falsebool.outcome }}
+          O_p_os: ${{ steps.p_os.outcome }}
+          O_p_wrapped: ${{ steps.p_wrapped.outcome }}
+          O_p_wrapalways: ${{ steps.p_wrapalways.outcome }}
+          O_p_wraptrue: ${{ steps.p_wraptrue.outcome }}
+          O_p_wrapinputs: ${{ steps.p_wrapinputs.outcome }}
+          O_p_ghjob: ${{ steps.p_ghjob.outcome }}
+          O_p_matrix: ${{ steps.p_matrix.outcome }}
+          O_p_hash: ${{ steps.p_hash.outcome }}
+          O_p_ternary: ${{ steps.p_ternary.outcome }}
+          O_p_not: ${{ steps.p_not.outcome }}
+          O_p_strategy: ${{ steps.p_strategy.outcome }}
+          O_p_zero: ${{ steps.p_zero.outcome }}
+          O_p_inputs: ${{ steps.p_inputs.outcome }}
+          O_p_env: ${{ steps.p_env.outcome }}
+          O_p_event: ${{ steps.p_event.outcome }}
+          O_p_cancelled: ${{ steps.p_cancelled.outcome }}
+          O_p_steps: ${{ steps.p_steps.outcome }}
+          O_p_jobstatus: ${{ steps.p_jobstatus.outcome }}
+          O_p_empty: ${{ steps.p_empty.outcome }}
+          O_p_str: ${{ steps.p_str.outcome }}
+        run: for l in "DIFF::ok.p_default.outcome=$O_p_default" "DIFF::ok.p_always.outcome=$O_p_always" "DIFF::ok.p_success.outcome=$O_p_success" "DIFF::ok.p_failure.outcome=$O_p_failure" "DIFF::ok.p_false.outcome=$O_p_false" "DIFF::ok.p_falsebool.outcome=$O_p_falsebool" "DIFF::ok.p_os.outcome=$O_p_os" "DIFF::ok.p_wrapped.outcome=$O_p_wrapped" "DIFF::ok.p_wrapalways.outcome=$O_p_wrapalways" "DIFF::ok.p_wraptrue.outcome=$O_p_wraptrue" "DIFF::ok.p_wrapinputs.outcome=$O_p_wrapinputs" "DIFF::ok.p_ghjob.outcome=$O_p_ghjob" "DIFF::ok.p_matrix.outcome=$O_p_matrix" "DIFF::ok.p_hash.outcome=$O_p_hash" "DIFF::ok.p_ternary.outcome=$O_p_ternary" "DIFF::ok.p_not.outcome=$O_p_not" "DIFF::ok.p_strategy.outcome=$O_p_strategy" "DIFF::ok.p_zero.outcome=$O_p_zero" "DIFF::ok.p_inputs.outcome=$O_p_inputs" "DIFF::ok.p_env.outcome=$O_p_env" "DIFF::ok.p_event.outcome=$O_p_event" "DIFF::ok.p_cancelled.outcome=$O_p_cancelled" "DIFF::ok.p_steps.outcome=$O_p_steps" "DIFF::ok.p_jobstatus.outcome=$O_p_jobstatus" "DIFF::ok.p_empty.outcome=$O_p_empty" "DIFF::ok.p_str.outcome=$O_p_str"; do echo "$l"; done
+  fail:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: first
+        shell: bash
+        run: echo first
+      - id: p_default
+        continue-on-error: true
+        uses: ./.github/actions/p-default
+        env: { YG_CASE: fail.p-default, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_always
+        continue-on-error: true
+        uses: ./.github/actions/p-always
+        env: { YG_CASE: fail.p-always, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_success
+        continue-on-error: true
+        uses: ./.github/actions/p-success
+        env: { YG_CASE: fail.p-success, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_failure
+        continue-on-error: true
+        uses: ./.github/actions/p-failure
+        env: { YG_CASE: fail.p-failure, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_false
+        continue-on-error: true
+        uses: ./.github/actions/p-false
+        env: { YG_CASE: fail.p-false, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_falsebool
+        continue-on-error: true
+        uses: ./.github/actions/p-falsebool
+        env: { YG_CASE: fail.p-falsebool, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_os
+        continue-on-error: true
+        uses: ./.github/actions/p-os
+        env: { YG_CASE: fail.p-os, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wrapped
+        continue-on-error: true
+        uses: ./.github/actions/p-wrapped
+        env: { YG_CASE: fail.p-wrapped, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wrapalways
+        continue-on-error: true
+        uses: ./.github/actions/p-wrapalways
+        env: { YG_CASE: fail.p-wrapalways, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wraptrue
+        continue-on-error: true
+        uses: ./.github/actions/p-wraptrue
+        env: { YG_CASE: fail.p-wraptrue, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wrapinputs
+        continue-on-error: true
+        uses: ./.github/actions/p-wrapinputs
+        env: { YG_CASE: fail.p-wrapinputs, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_ghjob
+        continue-on-error: true
+        uses: ./.github/actions/p-ghjob
+        env: { YG_CASE: fail.p-ghjob, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_matrix
+        continue-on-error: true
+        uses: ./.github/actions/p-matrix
+        env: { YG_CASE: fail.p-matrix, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_hash
+        continue-on-error: true
+        uses: ./.github/actions/p-hash
+        env: { YG_CASE: fail.p-hash, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_ternary
+        continue-on-error: true
+        uses: ./.github/actions/p-ternary
+        env: { YG_CASE: fail.p-ternary, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_not
+        continue-on-error: true
+        uses: ./.github/actions/p-not
+        env: { YG_CASE: fail.p-not, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_strategy
+        continue-on-error: true
+        uses: ./.github/actions/p-strategy
+        env: { YG_CASE: fail.p-strategy, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_zero
+        continue-on-error: true
+        uses: ./.github/actions/p-zero
+        env: { YG_CASE: fail.p-zero, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_inputs
+        continue-on-error: true
+        uses: ./.github/actions/p-inputs
+        env: { YG_CASE: fail.p-inputs, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_env
+        continue-on-error: true
+        uses: ./.github/actions/p-env
+        env: { YG_CASE: fail.p-env, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_event
+        continue-on-error: true
+        uses: ./.github/actions/p-event
+        env: { YG_CASE: fail.p-event, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_cancelled
+        continue-on-error: true
+        uses: ./.github/actions/p-cancelled
+        env: { YG_CASE: fail.p-cancelled, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_steps
+        continue-on-error: true
+        uses: ./.github/actions/p-steps
+        env: { YG_CASE: fail.p-steps, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_jobstatus
+        continue-on-error: true
+        uses: ./.github/actions/p-jobstatus
+        env: { YG_CASE: fail.p-jobstatus, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_empty
+        continue-on-error: true
+        uses: ./.github/actions/p-empty
+        env: { YG_CASE: fail.p-empty, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_str
+        continue-on-error: true
+        uses: ./.github/actions/p-str
+        env: { YG_CASE: fail.p-str, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - shell: bash
+        run: exit 1
+      - if: always()
+        shell: bash
+        env:
+          O_p_default: ${{ steps.p_default.outcome }}
+          O_p_always: ${{ steps.p_always.outcome }}
+          O_p_success: ${{ steps.p_success.outcome }}
+          O_p_failure: ${{ steps.p_failure.outcome }}
+          O_p_false: ${{ steps.p_false.outcome }}
+          O_p_falsebool: ${{ steps.p_falsebool.outcome }}
+          O_p_os: ${{ steps.p_os.outcome }}
+          O_p_wrapped: ${{ steps.p_wrapped.outcome }}
+          O_p_wrapalways: ${{ steps.p_wrapalways.outcome }}
+          O_p_wraptrue: ${{ steps.p_wraptrue.outcome }}
+          O_p_wrapinputs: ${{ steps.p_wrapinputs.outcome }}
+          O_p_ghjob: ${{ steps.p_ghjob.outcome }}
+          O_p_matrix: ${{ steps.p_matrix.outcome }}
+          O_p_hash: ${{ steps.p_hash.outcome }}
+          O_p_ternary: ${{ steps.p_ternary.outcome }}
+          O_p_not: ${{ steps.p_not.outcome }}
+          O_p_strategy: ${{ steps.p_strategy.outcome }}
+          O_p_zero: ${{ steps.p_zero.outcome }}
+          O_p_inputs: ${{ steps.p_inputs.outcome }}
+          O_p_env: ${{ steps.p_env.outcome }}
+          O_p_event: ${{ steps.p_event.outcome }}
+          O_p_cancelled: ${{ steps.p_cancelled.outcome }}
+          O_p_steps: ${{ steps.p_steps.outcome }}
+          O_p_jobstatus: ${{ steps.p_jobstatus.outcome }}
+          O_p_empty: ${{ steps.p_empty.outcome }}
+          O_p_str: ${{ steps.p_str.outcome }}
+        run: for l in "DIFF::fail.p_default.outcome=$O_p_default" "DIFF::fail.p_always.outcome=$O_p_always" "DIFF::fail.p_success.outcome=$O_p_success" "DIFF::fail.p_failure.outcome=$O_p_failure" "DIFF::fail.p_false.outcome=$O_p_false" "DIFF::fail.p_falsebool.outcome=$O_p_falsebool" "DIFF::fail.p_os.outcome=$O_p_os" "DIFF::fail.p_wrapped.outcome=$O_p_wrapped" "DIFF::fail.p_wrapalways.outcome=$O_p_wrapalways" "DIFF::fail.p_wraptrue.outcome=$O_p_wraptrue" "DIFF::fail.p_wrapinputs.outcome=$O_p_wrapinputs" "DIFF::fail.p_ghjob.outcome=$O_p_ghjob" "DIFF::fail.p_matrix.outcome=$O_p_matrix" "DIFF::fail.p_hash.outcome=$O_p_hash" "DIFF::fail.p_ternary.outcome=$O_p_ternary" "DIFF::fail.p_not.outcome=$O_p_not" "DIFF::fail.p_strategy.outcome=$O_p_strategy" "DIFF::fail.p_zero.outcome=$O_p_zero" "DIFF::fail.p_inputs.outcome=$O_p_inputs" "DIFF::fail.p_env.outcome=$O_p_env" "DIFF::fail.p_event.outcome=$O_p_event" "DIFF::fail.p_cancelled.outcome=$O_p_cancelled" "DIFF::fail.p_steps.outcome=$O_p_steps" "DIFF::fail.p_jobstatus.outcome=$O_p_jobstatus" "DIFF::fail.p_empty.outcome=$O_p_empty" "DIFF::fail.p_str.outcome=$O_p_str"; do echo "$l"; done
+  coe:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: first
+        shell: bash
+        run: echo first
+      - id: p_default
+        continue-on-error: true
+        uses: ./.github/actions/p-default
+        env: { YG_CASE: coe.p-default, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_always
+        continue-on-error: true
+        uses: ./.github/actions/p-always
+        env: { YG_CASE: coe.p-always, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_success
+        continue-on-error: true
+        uses: ./.github/actions/p-success
+        env: { YG_CASE: coe.p-success, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_failure
+        continue-on-error: true
+        uses: ./.github/actions/p-failure
+        env: { YG_CASE: coe.p-failure, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_false
+        continue-on-error: true
+        uses: ./.github/actions/p-false
+        env: { YG_CASE: coe.p-false, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_falsebool
+        continue-on-error: true
+        uses: ./.github/actions/p-falsebool
+        env: { YG_CASE: coe.p-falsebool, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_os
+        continue-on-error: true
+        uses: ./.github/actions/p-os
+        env: { YG_CASE: coe.p-os, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wrapped
+        continue-on-error: true
+        uses: ./.github/actions/p-wrapped
+        env: { YG_CASE: coe.p-wrapped, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wrapalways
+        continue-on-error: true
+        uses: ./.github/actions/p-wrapalways
+        env: { YG_CASE: coe.p-wrapalways, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wraptrue
+        continue-on-error: true
+        uses: ./.github/actions/p-wraptrue
+        env: { YG_CASE: coe.p-wraptrue, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_wrapinputs
+        continue-on-error: true
+        uses: ./.github/actions/p-wrapinputs
+        env: { YG_CASE: coe.p-wrapinputs, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_ghjob
+        continue-on-error: true
+        uses: ./.github/actions/p-ghjob
+        env: { YG_CASE: coe.p-ghjob, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_matrix
+        continue-on-error: true
+        uses: ./.github/actions/p-matrix
+        env: { YG_CASE: coe.p-matrix, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_hash
+        continue-on-error: true
+        uses: ./.github/actions/p-hash
+        env: { YG_CASE: coe.p-hash, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_ternary
+        continue-on-error: true
+        uses: ./.github/actions/p-ternary
+        env: { YG_CASE: coe.p-ternary, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_not
+        continue-on-error: true
+        uses: ./.github/actions/p-not
+        env: { YG_CASE: coe.p-not, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_strategy
+        continue-on-error: true
+        uses: ./.github/actions/p-strategy
+        env: { YG_CASE: coe.p-strategy, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_zero
+        continue-on-error: true
+        uses: ./.github/actions/p-zero
+        env: { YG_CASE: coe.p-zero, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_inputs
+        continue-on-error: true
+        uses: ./.github/actions/p-inputs
+        env: { YG_CASE: coe.p-inputs, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_env
+        continue-on-error: true
+        uses: ./.github/actions/p-env
+        env: { YG_CASE: coe.p-env, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_event
+        continue-on-error: true
+        uses: ./.github/actions/p-event
+        env: { YG_CASE: coe.p-event, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_cancelled
+        continue-on-error: true
+        uses: ./.github/actions/p-cancelled
+        env: { YG_CASE: coe.p-cancelled, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_steps
+        continue-on-error: true
+        uses: ./.github/actions/p-steps
+        env: { YG_CASE: coe.p-steps, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_jobstatus
+        continue-on-error: true
+        uses: ./.github/actions/p-jobstatus
+        env: { YG_CASE: coe.p-jobstatus, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_empty
+        continue-on-error: true
+        uses: ./.github/actions/p-empty
+        env: { YG_CASE: coe.p-empty, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - id: p_str
+        continue-on-error: true
+        uses: ./.github/actions/p-str
+        env: { YG_CASE: coe.p-str, YG_P: 'on' }
+        with: { tag: 'yes' }
+      - shell: bash
+        continue-on-error: true
+        run: exit 1
+  mainfail:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: mf1
+        continue-on-error: true
+        uses: ./.github/actions/p-default
+        env: { YG_CASE: mf.default }
+        with: { fail: main }
+      - id: mf2
+        continue-on-error: true
+        uses: ./.github/actions/p-failure
+        env: { YG_CASE: mf.failure }
+        with: { fail: main }
+      - id: mf3
+        continue-on-error: true
+        uses: ./.github/actions/p-success
+        env: { YG_CASE: mf.success }
+        with: { fail: main }
+      - id: nomain
+        continue-on-error: true
+        uses: ./.github/actions/p-nomain
+        env: { YG_CASE: mf.nomain }
+      - id: pre
+        uses: ./.github/actions/p-pre
+        env: { YG_CASE: mf.pre }
+        with: { tag: pre }
+      - id: twice1
+        uses: ./.github/actions/p-default
+        env: { YG_CASE: mf.twice1 }
+        with: { tag: one }
+      - id: twice2
+        uses: ./.github/actions/p-default
+        env: { YG_CASE: mf.twice2 }
+        with: { tag: two }
+      - id: skipped
+        if: env.NOPE == 'x'
+        uses: ./.github/actions/p-always
+        env: { YG_CASE: mf.skipped }
+      - if: always()
+        shell: bash
+        env:
+          O_mf1: ${{ steps.mf1.outcome }}
+          O_mf2: ${{ steps.mf2.outcome }}
+          O_mf3: ${{ steps.mf3.outcome }}
+          O_nomain: ${{ steps.nomain.outcome }}
+          O_pre: ${{ steps.pre.outcome }}
+          O_twice1: ${{ steps.twice1.outcome }}
+        run: for l in "DIFF::mf.mf1.outcome=$O_mf1" "DIFF::mf.mf2.outcome=$O_mf2" "DIFF::mf.mf3.outcome=$O_mf3" "DIFF::mf.nomain.outcome=$O_nomain" "DIFF::mf.pre.outcome=$O_pre" "DIFF::mf.twice1.outcome=$O_twice1"; do echo "$l"; done
+  postfail-coe:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pf
+        continue-on-error: true
+        uses: ./.github/actions/p-default
+        env: { YG_CASE: pfc.default }
+        with: { fail: post }
+      - id: np
+        continue-on-error: true
+        uses: ./.github/actions/p-nopost
+        env: { YG_CASE: pfc.nopost }
+  postfail:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pf
+        uses: ./.github/actions/p-default
+        env: { YG_CASE: pf.default }
+        with: { fail: post }
+      - run: echo "DIFF::pf.after=yes"
+        shell: bash
+  nopost:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: np
+        uses: ./.github/actions/p-nopost
+        env: { YG_CASE: np.nopost }
+      - run: echo "DIFF::np.after=yes"
+        shell: bash

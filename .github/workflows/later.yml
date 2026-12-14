@@ -1,0 +1,22 @@
+name: later
+on: push
+jobs:
+  later:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    env: { YG_JOBENV: j1 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/lt
+        env: { YG_STEPENV: s1 }
+        with: { tag: lt1, later: "${{ env.YG_LATER }}|${{ steps.later.outputs.v }}" }
+      - id: later
+        shell: bash
+        run: |
+          echo "YG_LATER=late" >> "$GITHUB_ENV"
+          echo "YG_JOBENV=j2" >> "$GITHUB_ENV"
+          echo "v=lv" >> "$GITHUB_OUTPUT"
+          echo "$RUNNER_TEMP/yg-later-bin" >> "$GITHUB_PATH"
+      - uses: ./.github/actions/lt
+        env: { YG_STEPENV: s2 }
+        with: { tag: lt2, later: "${{ env.YG_LATER }}|${{ steps.later.outputs.v }}" }

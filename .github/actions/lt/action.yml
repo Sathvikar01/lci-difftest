@@ -1,0 +1,10 @@
+name: lt
+description: post sees later env, path, with re-evaluation
+inputs:
+  tag: { description: d }
+  later: { description: d }
+runs:
+  using: node24
+  main: main.js
+  post: post.js
+  post-if: "steps.later.outcome == 'success'"
