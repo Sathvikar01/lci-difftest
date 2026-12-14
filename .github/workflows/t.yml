@@ -1,0 +1,29 @@
+name: trailsp
+on: push
+jobs:
+  t:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\spdir" | Out-Null
+          Set-Content -Encoding ascii -Path "$env:RUNNER_TEMP\spdir\sltI.cmd" -Value "@echo DIFF::ran_sltI=1"
+          "$env:RUNNER_TEMP\spdir  " >> $env:GITHUB_PATH
+      - id: i
+        continue-on-error: true
+        shell: sltI {0}
+        run: echo x
+      - id: c
+        continue-on-error: true
+        shell: cmd
+        run: call sltI
+      - if: always()
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::shell_outcome=${{ steps.i.outcome }}"
+          Write-Output "DIFF::cmd_outcome=${{ steps.c.outcome }}"
+          Write-Output "DIFF::getcommand=$([bool](Get-Command sltI -ErrorAction SilentlyContinue))"
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::u=1"
