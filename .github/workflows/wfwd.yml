@@ -1,0 +1,15 @@
+name: wfwd
+on: push
+defaults:
+  run:
+    working-directory: ${{ github.workspace }}
+jobs:
+  wfwd:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::wfwd_ran=1"

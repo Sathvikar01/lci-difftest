@@ -1,0 +1,16 @@
+name: wfenv
+on: push
+env:
+  SH: bash
+defaults:
+  run:
+    shell: ${{ env.SH }}
+jobs:
+  wfenv:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::wfenv_bash=${BASH_VERSION:+yes}"
