@@ -1,0 +1,72 @@
+name: types
+inputs:
+  n: {description: n}
+  b: {description: b}
+  f: {description: f}
+  e: {description: e}
+  d7: {default: 7}
+  dhex: {default: 0x10}
+  dbool: {default: true}
+  dfloat: {default: 1.50}
+  dnone: {description: no default}
+  My-Input: {default: mi}
+  'sp ace': {default: sp}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        T_N: ${{ toJSON(inputs.n) }}
+        T_B: ${{ toJSON(inputs.b) }}
+        T_E: ${{ toJSON(inputs.e) }}
+        T_D7: ${{ toJSON(inputs.d7) }}
+        T_DHEX: ${{ toJSON(inputs.dhex) }}
+        T_DBOOL: ${{ toJSON(inputs.dbool) }}
+        T_DFLOAT: ${{ toJSON(inputs.dfloat) }}
+        T_DNONE: ${{ toJSON(inputs.dnone) }}
+        T_UNDECL: ${{ toJSON(inputs.nope) }}
+        T_BEQ: ${{ inputs.b == true }}
+        T_BEQS: ${{ inputs.b == 'true' }}
+        T_FEQ: ${{ inputs.f == false }}
+        T_NEQ: ${{ inputs.n == 7 }}
+        T_NLT: ${{ inputs.n < 10 }}
+        T_HY: ${{ inputs.my-input }}
+        T_HYU: ${{ inputs.MY-INPUT }}
+        T_SP: ${{ inputs['sp ace'] }}
+        T_ALL: ${{ toJSON(inputs) }}
+        T_INN: ${{ inputs.n }}
+      run: |
+        echo "DIFF::t_n=$T_N"
+        echo "DIFF::t_b=$T_B"
+        echo "DIFF::t_e=$T_E"
+        echo "DIFF::t_d7=$T_D7"
+        echo "DIFF::t_dhex=$T_DHEX"
+        echo "DIFF::t_dbool=$T_DBOOL"
+        echo "DIFF::t_dfloat=$T_DFLOAT"
+        echo "DIFF::t_dnone=$T_DNONE"
+        echo "DIFF::t_undecl=$T_UNDECL"
+        echo "DIFF::t_beq=$T_BEQ"
+        echo "DIFF::t_beqs=$T_BEQS"
+        echo "DIFF::t_feq=$T_FEQ"
+        echo "DIFF::t_neq=$T_NEQ"
+        echo "DIFF::t_nlt=$T_NLT"
+        echo "DIFF::t_hy=$T_HY"
+        echo "DIFF::t_hyu=$T_HYU"
+        echo "DIFF::t_sp=$T_SP"
+        echo "DIFF::t_all=$(printf '%s' "$T_ALL" | tr -d '\r\n ')"
+        echo "DIFF::t_inputn_env=${INPUT_N-unset}"
+    - if: inputs.f
+      shell: bash
+      run: echo "DIFF::if_f_plain=ran"
+    - if: ${{ inputs.f == 'false' }}
+      shell: bash
+      run: echo "DIFF::if_f_str=ran"
+    - if: ${{ !inputs.f }}
+      shell: bash
+      run: echo "DIFF::if_f_not=ran"
+    - if: inputs.dnone
+      shell: bash
+      run: echo "DIFF::if_dnone=ran"
+    - if: inputs.e == ''
+      shell: bash
+      run: echo "DIFF::if_e_empty=ran"

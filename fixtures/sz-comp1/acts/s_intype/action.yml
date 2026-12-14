@@ -1,0 +1,11 @@
+name: s_intype
+inputs:
+  i:
+    type: string
+    default: v
+    bogus: [1]
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::s_intype_inner=${{ inputs.i }}"

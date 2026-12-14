@@ -1,0 +1,7 @@
+name: s_usesworkdir
+runs:
+  using: composite
+  steps:
+    - uses: ./acts/pp
+      working-directory: acts
+      with: {k: s_usesworkdir_nested}

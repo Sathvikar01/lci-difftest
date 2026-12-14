@@ -1,0 +1,33 @@
+name: outs
+inputs:
+  x: {default: xv}
+outputs:
+  o_num: {value: '${{ 3 }}'}
+  o_bool: {value: '${{ true }}'}
+  o_null: {value: '${{ null }}'}
+  o_float: {value: '${{ 1.50 }}'}
+  o_mix: {value: 'a-${{ inputs.x }}-b'}
+  o_missing: {value: '${{ steps.nope.outputs.x }}'}
+  o_case: {value: '${{ steps.w.outputs.VAL }}'}
+  o_case2: {value: '${{ steps.W.outputs.val }}'}
+  o_ml: {value: '${{ steps.w.outputs.ml }}'}
+  o_job: {value: '${{ job.status }}'}
+  o_outcome: {value: '${{ steps.w.outcome }}'}
+  o_skip: {value: '${{ steps.sk.outcome }}/${{ steps.sk.outputs.z }}'}
+  O_Upper: {value: up}
+  o_lit: {value: 'plain text'}
+runs:
+  using: composite
+  steps:
+    - id: w
+      shell: bash
+      run: |
+        echo "val=lower" >> "$GITHUB_OUTPUT"
+        echo "leak=1" >> "$GITHUB_OUTPUT"
+        printf 'ml<<EOF\nl1\nl2\nEOF\n' >> "$GITHUB_OUTPUT"
+    - shell: bash
+      run: echo "noid=1" >> "$GITHUB_OUTPUT"
+    - id: sk
+      if: false
+      shell: bash
+      run: echo "z=1" >> "$GITHUB_OUTPUT"

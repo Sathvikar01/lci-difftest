@@ -1,0 +1,404 @@
+on: push
+jobs:
+  types:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./acts/types
+        with:
+          n: 7
+          b: true
+          f: false
+          e: ''
+      - uses: ./acts/types
+        with:
+          n: ${{ 7 }}
+          b: ${{ true }}
+          f: ${{ false }}
+          e: ${{ '' }}
+  outs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: o
+        uses: ./acts/outs
+      - name: report outs
+        env:
+          J_NULL: ${{ toJSON(steps.o.outputs.o_null) }}
+          J_NUM: ${{ toJSON(steps.o.outputs.o_num) }}
+          J_BOOL: ${{ toJSON(steps.o.outputs.o_bool) }}
+          ML: ${{ steps.o.outputs.o_ml }}
+          OUT_UP: ${{ steps.o.outputs.o_upper }}
+          OUT_UP2: ${{ steps.o.outputs.O_Upper }}
+          HAS_LEAK: ${{ steps.o.outputs.leak }}|${{ steps.o.outputs.val }}|${{ steps.o.outputs.noid }}
+          CMP_BOOL: ${{ steps.o.outputs.o_bool == true }}
+          CMP_NUM: ${{ steps.o.outputs.o_num == 3 }}
+        run: |
+          echo "DIFF::o_num=${{ steps.o.outputs.o_num }}"
+          echo "DIFF::o_bool=${{ steps.o.outputs.o_bool }}"
+          echo "DIFF::o_null=[${{ steps.o.outputs.o_null }}]"
+          echo "DIFF::o_float=${{ steps.o.outputs.o_float }}"
+          echo "DIFF::o_mix=${{ steps.o.outputs.o_mix }}"
+          echo "DIFF::o_missing=[${{ steps.o.outputs.o_missing }}]"
+          echo "DIFF::o_case=${{ steps.o.outputs.o_case }}"
+          echo "DIFF::o_case2=${{ steps.o.outputs.o_case2 }}"
+          echo "DIFF::o_ml=$(printf '%s' "$ML" | tr '\n' '|')"
+          echo "DIFF::o_job=${{ steps.o.outputs.o_job }}"
+          echo "DIFF::o_outcome=${{ steps.o.outputs.o_outcome }}"
+          echo "DIFF::o_skip=${{ steps.o.outputs.o_skip }}"
+          echo "DIFF::o_lit=${{ steps.o.outputs.o_lit }}"
+          echo "DIFF::o_up=$OUT_UP/$OUT_UP2"
+          echo "DIFF::o_leak=$HAS_LEAK"
+          echo "DIFF::o_jnull=$J_NULL"
+          echo "DIFF::o_jnum=$J_NUM"
+          echo "DIFF::o_jbool=$J_BOOL"
+          echo "DIFF::o_cmpbool=$CMP_BOOL"
+          echo "DIFF::o_cmpnum=$CMP_NUM"
+
+      - id: oobj
+        continue-on-error: true
+        uses: ./acts/oobj
+      - if: always()
+        env:
+          V: ${{ steps.oobj.outputs.o }}
+        run: echo "DIFF::oobj=${{ steps.oobj.outcome }}|$V"
+
+      - id: oarr
+        continue-on-error: true
+        uses: ./acts/oarr
+      - if: always()
+        env:
+          V: ${{ steps.oarr.outputs.o }}
+        run: echo "DIFF::oarr=${{ steps.oarr.outcome }}|$V"
+
+      - id: oerr
+        continue-on-error: true
+        uses: ./acts/oerr
+      - if: always()
+        env:
+          V: ${{ steps.oerr.outputs.o }}
+        run: echo "DIFF::oerr=${{ steps.oerr.outcome }}|$V"
+
+      - id: ohf
+        continue-on-error: true
+        uses: ./acts/ohf
+      - if: always()
+        env:
+          V: ${{ steps.ohf.outputs.o }}
+        run: echo "DIFF::ohf=${{ steps.ohf.outcome }}|$V"
+
+      - id: osec
+        continue-on-error: true
+        uses: ./acts/osec
+      - if: always()
+        env:
+          V: ${{ steps.osec.outputs.o }}
+        run: echo "DIFF::osec=${{ steps.osec.outcome }}|$V"
+
+      - id: oobjtxt
+        continue-on-error: true
+        uses: ./acts/oobjtxt
+      - if: always()
+        env:
+          V: ${{ steps.oobjtxt.outputs.o }}
+        run: echo "DIFF::oobjtxt=${{ steps.oobjtxt.outcome }}|$V"
+  paths:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: |
+          rm -rf ../zz-sz-act && mkdir -p ../zz-sz-act && cp acts/zz-tmpl/action.yml ../zz-sz-act/action.yml
+
+      - id: plain
+        continue-on-error: true
+        uses: ./acts/pp
+        with: {k: plain}
+      - if: always()
+        run: echo "DIFF::po_plain=${{ steps.plain.outcome }}"
+
+      - id: slash
+        continue-on-error: true
+        uses: ./acts/pp/
+        with: {k: slash}
+      - if: always()
+        run: echo "DIFF::po_slash=${{ steps.slash.outcome }}"
+
+      - id: dslash
+        continue-on-error: true
+        uses: ./acts/pp//
+        with: {k: dslash}
+      - if: always()
+        run: echo "DIFF::po_dslash=${{ steps.dslash.outcome }}"
+
+      - id: dot
+        continue-on-error: true
+        uses: ./acts/pp/.
+        with: {k: dot}
+      - if: always()
+        run: echo "DIFF::po_dot=${{ steps.dot.outcome }}"
+
+      - id: file
+        continue-on-error: true
+        uses: ./acts/pp/action.yml
+        with: {k: file}
+      - if: always()
+        run: echo "DIFF::po_file=${{ steps.file.outcome }}"
+
+      - id: space
+        continue-on-error: true
+        uses: ./acts/sp ace
+        with: {k: space}
+      - if: always()
+        run: echo "DIFF::po_space=${{ steps.space.outcome }}"
+
+      - id: dotdir
+        continue-on-error: true
+        uses: ./acts/a.b
+        with: {k: dotdir}
+      - if: always()
+        run: echo "DIFF::po_dotdir=${{ steps.dotdir.outcome }}"
+
+      - id: uni
+        continue-on-error: true
+        uses: ./acts/ünï
+        with: {k: uni}
+      - if: always()
+        run: echo "DIFF::po_uni=${{ steps.uni.outcome }}"
+
+      - id: root
+        continue-on-error: true
+        uses: ./
+        with: {k: root}
+      - if: always()
+        run: echo "DIFF::po_root=${{ steps.root.outcome }}"
+
+      - id: rootdot
+        continue-on-error: true
+        uses: ./.
+        with: {k: rootdot}
+      - if: always()
+        run: echo "DIFF::po_rootdot=${{ steps.rootdot.outcome }}"
+
+      - id: trail
+        continue-on-error: true
+        uses: './acts/pp '
+        with: {k: trail}
+      - if: always()
+        run: echo "DIFF::po_trail=${{ steps.trail.outcome }}"
+
+      - id: updown
+        continue-on-error: true
+        uses: ./acts/../acts/pp
+        with: {k: updown}
+      - if: always()
+        run: echo "DIFF::po_updown=${{ steps.updown.outcome }}"
+
+      - id: escape
+        continue-on-error: true
+        uses: ./../zz-sz-act
+        with: {k: escape}
+      - if: always()
+        run: echo "DIFF::po_escape=${{ steps.escape.outcome }}"
+
+      - if: always()
+        run: rm -rf ../zz-sz-act
+  hf:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: hf
+        continue-on-error: true
+        uses: ./acts/hf
+      - if: always()
+        run: echo "DIFF::hf_out=${{ steps.hf.outcome }}|${{ steps.hf.outputs.o }}"
+  state:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./acts/state
+        with: {x: given}
+      - run: |
+          echo "DIFF::st_k1_job=${STATE_k1-unset}"
+          echo "DIFF::st_k2_job=${STATE_k2-unset}"
+          echo "DIFF::st_ap_job=${GITHUB_ACTION_PATH-unset}"
+  empt:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./acts/empt
+        with:
+          a: ''
+          b: ${{ '' }}
+          c: "${{ '' }}"
+          s: ' '
+          tag: first
+      - uses: ./acts/empt
+        with:
+          a: X
+          w: W
+          tag: second
+      - uses: ./acts/empt
+        with:
+          tag: third
+      - uses: ./acts/empt
+  schema:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: s_tmo
+        continue-on-error: true
+        uses: ./acts/s_tmo
+      - if: always()
+        run: echo "DIFF::so_s_tmo=${{ steps.s_tmo.outcome }}"
+
+      - id: s_usesshell
+        continue-on-error: true
+        uses: ./acts/s_usesshell
+      - if: always()
+        run: echo "DIFF::so_s_usesshell=${{ steps.s_usesshell.outcome }}"
+
+      - id: s_runwith
+        continue-on-error: true
+        uses: ./acts/s_runwith
+      - if: always()
+        run: echo "DIFF::so_s_runwith=${{ steps.s_runwith.outcome }}"
+
+      - id: s_bogus
+        continue-on-error: true
+        uses: ./acts/s_bogus
+      - if: always()
+        run: echo "DIFF::so_s_bogus=${{ steps.s_bogus.outcome }}"
+
+      - id: s_usesworkdir
+        continue-on-error: true
+        uses: ./acts/s_usesworkdir
+      - if: always()
+        run: echo "DIFF::so_s_usesworkdir=${{ steps.s_usesworkdir.outcome }}"
+
+      - id: s_strategy
+        continue-on-error: true
+        uses: ./acts/s_strategy
+      - if: always()
+        run: echo "DIFF::so_s_strategy=${{ steps.s_strategy.outcome }}"
+
+      - id: s_runsfoo
+        continue-on-error: true
+        uses: ./acts/s_runsfoo
+      - if: always()
+        run: echo "DIFF::so_s_runsfoo=${{ steps.s_runsfoo.outcome }}"
+
+      - id: s_runsmain
+        continue-on-error: true
+        uses: ./acts/s_runsmain
+      - if: always()
+        run: echo "DIFF::so_s_runsmain=${{ steps.s_runsmain.outcome }}"
+
+      - id: s_outbogus
+        continue-on-error: true
+        uses: ./acts/s_outbogus
+      - if: always()
+        run: echo "DIFF::so_s_outbogus=${{ steps.s_outbogus.outcome }}"
+
+      - id: s_intype
+        continue-on-error: true
+        uses: ./acts/s_intype
+      - if: always()
+        run: echo "DIFF::so_s_intype=${{ steps.s_intype.outcome }}"
+
+      - id: s_topfoo
+        continue-on-error: true
+        uses: ./acts/s_topfoo
+      - if: always()
+        run: echo "DIFF::so_s_topfoo=${{ steps.s_topfoo.outcome }}"
+
+      - id: s_outnomap
+        continue-on-error: true
+        uses: ./acts/s_outnomap
+      - if: always()
+        run: echo "DIFF::so_s_outnomap=${{ steps.s_outnomap.outcome }}"
+
+      - id: s_innomap
+        continue-on-error: true
+        uses: ./acts/s_innomap
+      - if: always()
+        run: echo "DIFF::so_s_innomap=${{ steps.s_innomap.outcome }}"
+
+      - id: s_nameexpr
+        continue-on-error: true
+        uses: ./acts/s_nameexpr
+      - if: always()
+        run: echo "DIFF::so_s_nameexpr=${{ steps.s_nameexpr.outcome }}"
+  rec:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: rec
+        continue-on-error: true
+        uses: ./acts/rec
+      - if: always()
+        run: echo "DIFF::rec=${{ steps.rec.outcome }}"

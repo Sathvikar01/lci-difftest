@@ -1,0 +1,18 @@
+name: hf2
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        H1: ${{ hashFiles('marker.txt') != '' }}
+        H2: ${{ hashFiles('acts/hf2/marker.txt') != '' }}
+        H3: ${{ hashFiles('**/hf2/marker.txt') != '' }}
+        H5: ${{ hashFiles(format('{0}/acts/hf2/marker.txt', github.workspace)) != '' }}
+      run: |
+        echo "DIFF::hf2_rel=$H1"
+        echo "DIFF::hf2_ws=$H2"
+        echo "DIFF::hf2_glob=$H3"
+        echo "DIFF::hf2_wsabs=$H5"
+    - if: hashFiles('marker.txt') != ''
+      shell: bash
+      run: echo "DIFF::hf2_if_rel=ran"

@@ -1,0 +1,11 @@
+name: e_with
+runs:
+  using: composite
+  steps:
+    - uses: ./acts/pp
+      with: {k: "${{ fromJSON('x') }}"}
+    - shell: bash
+      run: echo "DIFF::e_with_next=ran"
+    - if: always()
+      shell: bash
+      run: echo "DIFF::e_with_always=ran"

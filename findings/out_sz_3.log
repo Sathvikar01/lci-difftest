@@ -1,0 +1,89 @@
+published sz-comp3 9699907ba5
+published sz-min-usestrim 3b6816eea8
+published sz-min-usesexpr 6ea6cdb7af
+free commit MB before win sz-comp3: 22809
+win sz-comp3 done
+free commit MB before win sz-min-usestrim: 24173
+win sz-min-usestrim done
+free commit MB before win sz-min-usesexpr: 23256
+win sz-min-usesexpr done
+free commit MB before linux sz-comp3: 25473
+linux sz-comp3 done
+free commit MB before linux sz-min-usestrim: 23468
+linux sz-min-usestrim done
+free commit MB before linux sz-min-usesexpr: 23364
+linux sz-min-usesexpr done
+gh sz-comp3 12 jobs
+# sz-comp3
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49230317885, https://github.com/sankalphs/lci-difftest/actions/runs/49230319623
+
+## windows (lci exit 1, 2.8s, 6 GitHub jobs)
+
+- `sz-uexpr.yml/uexpr (windows-latest)`: only in lci (success )
+- `sz.yml/hfenv (windows-latest)` marker `e_env2_body`: GitHub='[][]' lci=None
+- `sz.yml/hfenv (windows-latest)` marker `e_envobj_body`: GitHub='[][]' lci=None
+- `sz.yml/hfenv (windows-latest)` marker `hfabs_body`: GitHub='[][]' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz-uexpr.yml/uexpr", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.yml/apctx", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.yml/ux", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.yml/err", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.yml/wd", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.yml/annot", "r
+
+## linux (lci exit 1, 0.4s, 6 GitHub jobs)
+
+- `sz-uexpr.yml/uexpr (ubuntu-latest)`: only in lci (success )
+- `sz.yml/hfenv (ubuntu-latest)` marker `e_env2_body`: GitHub='[][]' lci=None
+- `sz.yml/hfenv (ubuntu-latest)` marker `e_envobj_body`: GitHub='[][]' lci=None
+- `sz.yml/hfenv (ubuntu-latest)` marker `hfabs_body`: GitHub='[][]' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz-uexpr.yml/uexpr", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz.yml/apctx", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz.yml/ux", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz.yml/err", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz.yml/wd", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz.yml/anno
+
+gh sz-min-usestrim 8 jobs
+# sz-min-usestrim
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49230326761, https://github.com/sankalphs/lci-difftest/actions/runs/49230326530, https://github.com/sankalphs/lci-difftest/actions/runs/49230326581, https://github.com/sankalphs/lci-difftest/actions/runs/49230326537
+
+## windows (lci exit 1, 1.0s, 4 GitHub jobs)
+
+- `lead.yml/lead (windows-latest)`: only on GitHub (success)
+- `tab.yml/tab (windows-latest)` marker `ap_tab`: GitHub='/./.github/actions/pp' lci=None
+- `tab.yml/tab (windows-latest)` marker `gap_tab`: GitHub='/./.github/actions/pp' lci=None
+- `tab.yml/tab (windows-latest)` marker `outcome_tab`: GitHub='success' lci='failure'
+- `tab.yml/tab (windows-latest)` marker `p_tab`: GitHub='ran' lci=None
+- `trail.yml/trail (windows-latest)` marker `ap_trail`: GitHub='/./.github/actions/pp' lci=None
+- `trail.yml/trail (windows-latest)` marker `gap_trail`: GitHub='/./.github/actions/pp' lci=None
+- `trail.yml/trail (windows-latest)` marker `outcome_trail`: GitHub='success' lci='failure'
+- `trail.yml/trail (windows-latest)` marker `p_trail`: GitHub='ran' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "inner.yml/inner", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tab.yml/tab", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "trail.yml/trail", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 4 GitHub jobs)
+
+- `lead.yml/lead (ubuntu-latest)`: only on GitHub (success)
+- `tab.yml/tab (ubuntu-latest)` marker `ap_tab`: GitHub='/./.github/actions/pp' lci=None
+- `tab.yml/tab (ubuntu-latest)` marker `gap_tab`: GitHub='/./.github/actions/pp' lci=None
+- `tab.yml/tab (ubuntu-latest)` marker `outcome_tab`: GitHub='success' lci='failure'
+- `tab.yml/tab (ubuntu-latest)` marker `p_tab`: GitHub='ran' lci=None
+- `trail.yml/trail (ubuntu-latest)` marker `ap_trail`: GitHub='/./.github/actions/pp' lci=None
+- `trail.yml/trail (ubuntu-latest)` marker `gap_trail`: GitHub='/./.github/actions/pp' lci=None
+- `trail.yml/trail (ubuntu-latest)` marker `outcome_trail`: GitHub='success' lci='failure'
+- `trail.yml/trail (ubuntu-latest)` marker `p_trail`: GitHub='ran' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "inner.yml/inner", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tab.yml/tab", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "trail.yml/trail", "reason": "skip:os-mismatch"}]
+
+gh sz-min-usesexpr 2 jobs
+# sz-min-usesexpr
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49230336265, https://github.com/sankalphs/lci-difftest/actions/runs/49230334555
+
+## windows (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `usesexpr.yml/usesexpr (windows-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "plain.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "usesexpr.yml/usesexpr", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `usesexpr.yml/usesexpr (ubuntu-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "plain.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "usesexpr.yml/usesexpr", "reason": "skip:os-mismatch"}]
+
+exit=0

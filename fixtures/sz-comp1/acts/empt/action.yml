@@ -1,0 +1,15 @@
+name: empt
+inputs:
+  a: {default: D}
+  b: {default: D}
+  c: {default: D}
+  w: {default: D}
+  s: {default: D}
+  tag: {default: none}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        V: "[${{ inputs.a }}][${{ inputs.b }}][${{ inputs.c }}][${{ inputs.w }}][${{ inputs.s }}]"
+      run: echo "DIFF::em_${{ inputs.tag }}=$V"

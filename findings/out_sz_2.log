@@ -1,0 +1,63 @@
+published sz-comp2 341e60195f
+published sz-min-outobj f8427546f7
+free commit MB before win sz-comp2: 21627
+win sz-comp2 done
+free commit MB before win sz-min-outobj: 23405
+win sz-min-outobj done
+free commit MB before linux sz-comp2: 23549
+linux sz-comp2 done
+free commit MB before linux sz-min-outobj: 23682
+linux sz-min-outobj done
+gh sz-comp2 12 jobs
+# sz-comp2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49229949454, https://github.com/sankalphs/lci-difftest/actions/runs/49229947581
+
+## windows (lci exit 1, 0.4s, 6 GitHub jobs)
+
+- `sz-uexpr.yml/uexpr (windows-latest)`: only in lci (success )
+- `sz.yml/annot (windows-latest)`: only on GitHub (success)
+- `sz.yml/apctx (windows-latest)`: only on GitHub (success)
+- `sz.yml/err (windows-latest)`: only on GitHub (success)
+- `sz.yml/hfenv (windows-latest)`: only on GitHub (failure)
+- `sz.yml/ux (windows-latest)`: only on GitHub (success)
+- `sz.yml/wd (windows-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz-uexpr.yml/uexpr", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 6 GitHub jobs)
+
+- `sz-uexpr.yml/uexpr (ubuntu-latest)`: only in lci (success )
+- `sz.yml/annot (ubuntu-latest)`: only on GitHub (success)
+- `sz.yml/apctx (ubuntu-latest)`: only on GitHub (success)
+- `sz.yml/err (ubuntu-latest)`: only on GitHub (success)
+- `sz.yml/hfenv (ubuntu-latest)`: only on GitHub (failure)
+- `sz.yml/ux (ubuntu-latest)`: only on GitHub (success)
+- `sz.yml/wd (ubuntu-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz-uexpr.yml/uexpr", "reason": "skip:os-mismatch"}]
+
+gh sz-min-outobj 2 jobs
+# sz-min-outobj
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49229955162
+
+## windows (lci exit 0, 0.6s, 1 GitHub jobs)
+
+- `outobj.yml/outobj (windows-latest)` marker `arr`: GitHub='' lci='[1,2]'
+- `outobj.yml/outobj (windows-latest)` marker `obj`: GitHub='' lci='{a:1}'
+- `outobj.yml/outobj (windows-latest)` marker `outcome`: GitHub='failure' lci='success'
+- `outobj.yml/outobj (windows-latest)` marker `txt`: GitHub='' lci='plain'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "outobj.yml/outobj", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `outobj.yml/outobj (ubuntu-latest)` marker `arr`: GitHub='' lci='[1,2]'
+- `outobj.yml/outobj (ubuntu-latest)` marker `obj`: GitHub='' lci='{a:1}'
+- `outobj.yml/outobj (ubuntu-latest)` marker `outcome`: GitHub='failure' lci='success'
+- `outobj.yml/outobj (ubuntu-latest)` marker `txt`: GitHub='' lci='plain'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "outobj.yml/outobj", "reason": "skip:os-mismatch"}]
+
+exit=0

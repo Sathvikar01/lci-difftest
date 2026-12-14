@@ -1,0 +1,12 @@
+name: e_env
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: {V: "${{ fromJSON('x') }}"}
+      run: echo "$V"
+    - shell: bash
+      run: echo "DIFF::e_env_next=ran"
+    - if: always()
+      shell: bash
+      run: echo "DIFF::e_env_always=ran"

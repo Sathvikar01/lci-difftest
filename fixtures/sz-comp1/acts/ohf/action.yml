@@ -1,0 +1,8 @@
+name: ohf
+outputs:
+  o: {value: '${{ hashFiles(''acts/ohf/action.yml'') != '''' }}'}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::ohf_inner=ran"

@@ -1,0 +1,7 @@
+name: e_env2
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: {V: "${{ fromJSON('x') }}", OK: still}
+      run: echo "DIFF::e_env2_body=[$V][$OK]"

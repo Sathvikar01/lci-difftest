@@ -1,0 +1,7 @@
+name: e_envobj
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: {V: "${{ fromJSON('{\"a\":1}') }}", OK: still}
+      run: echo "DIFF::e_envobj_body=[$V][$OK]"

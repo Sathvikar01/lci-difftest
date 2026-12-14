@@ -1,0 +1,6 @@
+name: innertrim
+runs:
+  using: composite
+  steps:
+    - uses: './acts/pp '
+      with: {k: inner_trail}

@@ -1,0 +1,12 @@
+name: e_coe
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      continue-on-error: ${{ fromJSON('x') }}
+      run: echo "DIFF::e_coe_body=ran"
+    - shell: bash
+      run: echo "DIFF::e_coe_next=ran"
+    - if: always()
+      shell: bash
+      run: echo "DIFF::e_coe_always=ran"

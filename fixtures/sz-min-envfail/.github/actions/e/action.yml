@@ -1,0 +1,16 @@
+name: e
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BAD: ${{ fromJSON('x') }}
+        GOOD: still
+      run: |
+        echo "DIFF::body=ran [$BAD][$GOOD]"
+        echo side > "$RUNNER_TEMP/sz-envfail-side.txt"
+    - shell: bash
+      run: echo "DIFF::next=ran"
+    - if: always()
+      shell: bash
+      run: echo "DIFF::always=ran"

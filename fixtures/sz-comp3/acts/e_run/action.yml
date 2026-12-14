@@ -1,0 +1,11 @@
+name: e_run
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "${{ fromJSON('x') }}"
+    - shell: bash
+      run: echo "DIFF::e_run_next=ran"
+    - if: always()
+      shell: bash
+      run: echo "DIFF::e_run_always=ran"

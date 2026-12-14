@@ -1,0 +1,25 @@
+published sz-min-envfail 2228b262ce
+free commit MB before win sz-min-envfail: 25230
+win sz-min-envfail done
+free commit MB before linux sz-min-envfail: 25223
+linux sz-min-envfail done
+gh sz-min-envfail 2 jobs
+# sz-min-envfail
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49230894855
+
+## windows (lci exit 0, 0.8s, 1 GitHub jobs)
+
+- `envfail.yml/envfail (windows-latest)` marker `body`: GitHub='ran [][]' lci=None
+- `envfail.yml/envfail (windows-latest)` marker `side`: GitHub='yes' lci='no'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "envfail.yml/envfail", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `envfail.yml/envfail (ubuntu-latest)` marker `body`: GitHub='ran [][]' lci=None
+- `envfail.yml/envfail (ubuntu-latest)` marker `side`: GitHub='yes' lci='no'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "envfail.yml/envfail", "reason": "skip:os-mismatch"}]
+
+exit=0

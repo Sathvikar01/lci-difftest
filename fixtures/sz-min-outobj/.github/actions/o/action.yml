@@ -1,0 +1,10 @@
+name: o
+outputs:
+  obj: {value: "${{ fromJSON('{\"a\":1}') }}"}
+  arr: {value: "${{ fromJSON('[1,2]') }}"}
+  txt: {value: plain}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::inner=ran"

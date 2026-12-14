@@ -1,0 +1,9 @@
+name: hfabs
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        H4: ${{ hashFiles(format('{0}/action.yml', github.action_path)) != '' }}
+        OK: still
+      run: echo "DIFF::hfabs_body=[$H4][$OK]"

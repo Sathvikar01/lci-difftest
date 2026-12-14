@@ -1,0 +1,12 @@
+name: e_name
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      name: n-${{ fromJSON('x') }}
+      run: echo "DIFF::e_name_body=ran"
+    - shell: bash
+      run: echo "DIFF::e_name_next=ran"
+    - if: always()
+      shell: bash
+      run: echo "DIFF::e_name_always=ran"

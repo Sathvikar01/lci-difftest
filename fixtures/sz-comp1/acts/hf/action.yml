@@ -1,0 +1,24 @@
+name: hf
+outputs:
+  o: {value: "${{ steps.s.outputs.v }}"}
+runs:
+  using: composite
+  steps:
+    - id: s
+      shell: bash
+      env:
+        H1: ${{ hashFiles('marker.txt') != '' }}
+        H2: ${{ hashFiles('acts/hf/marker.txt') != '' }}
+        H3: ${{ hashFiles('**/hf/marker.txt') != '' }}
+        H4: ${{ hashFiles(format('{0}/marker.txt', github.action_path)) != '' }}
+        H5: ${{ hashFiles('marker.txt') == hashFiles('acts/hf/marker.txt') }}
+      run: |
+        echo "DIFF::hf_rel=$H1"
+        echo "DIFF::hf_ws=$H2"
+        echo "DIFF::hf_glob=$H3"
+        echo "DIFF::hf_abs=$H4"
+        echo "DIFF::hf_same=$H5"
+        echo "v=$H1" >> "$GITHUB_OUTPUT"
+    - if: hashFiles('marker.txt') != ''
+      shell: bash
+      run: echo "DIFF::hf_if_rel=ran"

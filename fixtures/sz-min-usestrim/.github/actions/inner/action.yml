@@ -1,0 +1,6 @@
+name: inner
+runs:
+  using: composite
+  steps:
+    - uses: './.github/actions/pp '
+      with: {k: inner}

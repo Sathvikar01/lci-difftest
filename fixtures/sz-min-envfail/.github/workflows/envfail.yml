@@ -1,0 +1,22 @@
+on: push
+jobs:
+  envfail:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: e
+        continue-on-error: true
+        uses: ./.github/actions/e
+      - if: always()
+        run: |
+          echo "DIFF::outcome=${{ steps.e.outcome }}"
+          if [ -f "$RUNNER_TEMP/sz-envfail-side.txt" ]; then echo "DIFF::side=yes"; else echo "DIFF::side=no"; fi
+          rm -f "$RUNNER_TEMP/sz-envfail-side.txt"

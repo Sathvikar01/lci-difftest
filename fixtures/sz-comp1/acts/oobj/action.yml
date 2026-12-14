@@ -1,0 +1,8 @@
+name: oobj
+outputs:
+  o: {value: '${{ fromJSON(''{"a":1}'') }}'}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::oobj_inner=ran"

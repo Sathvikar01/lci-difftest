@@ -1,0 +1,20 @@
+on: push
+jobs:
+  uexpr:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: ue
+        continue-on-error: true
+        uses: ./acts/${{ 'pp' }}
+        with: {k: uexpr}
+      - if: always()
+        run: echo "DIFF::uexpr=${{ steps.ue.outcome }}"

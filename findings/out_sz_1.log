@@ -1,0 +1,65 @@
+log timeout: repos/sankalphs/lci-difftest/actions/jobs/151430468452/logs
+log timeout: repos/sankalphs/lci-difftest/actions/jobs/151430468489/logs
+gh sz-comp1 16 jobs
+# sz-comp1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49223536536
+
+## windows (lci exit 0, 7.7s, 8 GitHub jobs)
+
+- `sz.yml/hf (windows-latest)` marker `hf_abs`: GitHub='' lci=None
+- `sz.yml/hf (windows-latest)` marker `hf_glob`: GitHub='' lci=None
+- `sz.yml/hf (windows-latest)` marker `hf_rel`: GitHub='' lci=None
+- `sz.yml/hf (windows-latest)` marker `hf_same`: GitHub='' lci=None
+- `sz.yml/hf (windows-latest)` marker `hf_ws`: GitHub='' lci=None
+- `sz.yml/outs (windows-latest)` marker `oarr`: GitHub='failure|' lci='success|[1,2]'
+- `sz.yml/outs (windows-latest)` marker `oobj`: GitHub='failure|' lci='success|{"a":1}'
+- `sz.yml/paths (windows-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run rm -rf ../zz-sz-act && mkdir -p ../zz-sz-act && cp acts/zz-tmpl/action.yml ../zz-sz-act/action.yml', 'success'], ['Run ./acts/pp', 'success'], ['Run echo "DIFF::po_plain=success"', 'success'], ['Run ./acts/pp/', 'success'], ['Run echo "DIFF::po_slash=success"', 'success'], ['Run ./acts/pp//', 'success'], ['Run echo "DIFF::po_dslash=success"', 'success'], ['Run ./acts/pp/.', 'success'], ['Run echo "DIFF::po_dot=success"', 'success'], ['Run ./acts/pp/action.yml', 'success'], ['Run echo "DIFF::po_file=failure"', 'success'], ['Run ./acts/sp ace', 'success'], ['Run echo "DIFF::po_space=success"', 'success'], ['Run ./acts/a.b', 'success'], ['Run echo "DIFF::po_dotdir=success"', 'success'], ['Run ./acts/ünï', 'success'], ['Run echo "DIFF::po_uni=success"', 'success'], ['Run ./', 'success'], ['Run echo "DIFF::po_root=success"', 'success'], ['Run ./.', 'success'], ['Run echo "DIFF::po_rootdot=success"', 'success'], ['Run ./acts/pp', 'success'], ['Run echo "DIFF::po_trail=success"', 'success'], ['Run ./acts/../acts/pp', 'success'], ['Run echo "DIFF::po_updown=success"', 'success'], ['Run ./../zz-sz-act', 'success'], ['Run echo "DIFF::po_escape=success"', 'success'], ['Run rm -rf ../zz-sz-act', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run rm -rf ../zz-sz-act && mkdir -p ../zz-sz-act && cp acts/zz-tmpl/action.yml ../zz-sz-act/action.yml', 'success', ''], ['Run ./acts/pp', 'success', ''], ['Run echo "DIFF::po_plain=success"', 'success', ''], ['Run ./acts/pp/', 'success', ''], ['Run echo "DIFF::po_slash=success"', 'success', ''], ['Run ./acts/pp//', 'success', ''], ['Run echo "DIFF::po_dslash=success"', 'success', ''], ['Run ./acts/pp/.', 'success', ''], ['Run echo "DIFF::po_dot=success"', 'success', ''], ['Run ./acts/pp/action.yml', 'success', 'failure:continue-on-error'], ['Run echo "DIFF::po_file=failure"', 'success', ''], ['Run ./acts/sp ace', 'success', ''], ['Run echo "DIFF::po_space=success"', 'success', ''], ['Run ./acts/a.b', 'success', ''], ['Run echo "DIFF::po_dotdir=success"', 'success', ''], ['Run ./acts/ünï', 'success', ''], ['Run echo "DIFF::po_uni=success"', 'success', ''], ['Run ./', 'success', ''], ['Run echo "DIFF::po_root=success"', 'success', ''], ['Run ./.', 'success', ''], ['Run echo "DIFF::po_rootdot=success"', 'success', ''], ['Run ./acts/pp', 'success', 'failure:continue-on-error'], ['Run echo "DIFF::po_trail=failure"', 'success', ''], ['Run ./acts/../acts/pp', 'success', ''], ['Run echo "DIFF::po_updown=success"', 'success', ''], ['Run ./../zz-sz-act', 'skipped', 'unsupported:local-action-missing'], ['Run echo "DIFF::po_escape=skipped"', 'success', ''], ['Run rm -rf ../zz-sz-act', 'success', '']]
+- `sz.yml/paths (windows-latest)` marker `ap_escape`: GitHub='/./../zz-sz-act' lci=None
+- `sz.yml/paths (windows-latest)` marker `ap_trail`: GitHub='/./acts/pp' lci=None
+- `sz.yml/paths (windows-latest)` marker `gap_escape`: GitHub='/./../zz-sz-act' lci=None
+- `sz.yml/paths (windows-latest)` marker `gap_trail`: GitHub='/./acts/pp' lci=None
+- `sz.yml/paths (windows-latest)` marker `p_escape`: GitHub='ran' lci=None
+- `sz.yml/paths (windows-latest)` marker `p_trail`: GitHub='ran' lci=None
+- `sz.yml/paths (windows-latest)` marker `po_escape`: GitHub='success' lci='skipped'
+- `sz.yml/paths (windows-latest)` marker `po_trail`: GitHub='success' lci='failure'
+- `sz.yml/rec (windows-latest)`: conclusion GitHub=cancelled lci=success
+- `sz.yml/rec (windows-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run ./acts/rec', None], ['Run echo "DIFF::rec=${{ steps.rec.outcome }}"', None]]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run ./acts/rec', 'success', 'failure:continue-on-error'], ['Run echo "DIFF::rec=failure"', 'success', '']]
+- `sz.yml/rec (windows-latest)` marker `rec`: GitHub=None lci='failure'
+- `sz.yml/types (windows-latest)` marker `t_all`: GitHub='{"n":"7","b":"true","f":"false","e":"","d7":"7","dhex":"16","dbool":"true","dfloat":"1.5","dnone":"","My-Input":"mi","space":"sp"}' lci='{"My-Input":"mi","b":"true","d7":"7","dbool":"true","dfloat":"1.5","dhex":"16","dnone":"","e":"","f":"false","n":"7","space":"sp"}'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.yml/types", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.yml/outs", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.yml/paths", "reason": "skip:os-mismatch"}, {"id": "action:./../zz-sz-act", "kind": "action", "job": "sz.yml/paths", "reason": "unsupported:local-action-missing"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.yml/hf", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sz.y
+
+## linux (lci exit 0, 1.0s, 8 GitHub jobs)
+
+- `sz.yml/hf (ubuntu-latest)` marker `hf_abs`: GitHub='' lci=None
+- `sz.yml/hf (ubuntu-latest)` marker `hf_glob`: GitHub='' lci=None
+- `sz.yml/hf (ubuntu-latest)` marker `hf_rel`: GitHub='' lci=None
+- `sz.yml/hf (ubuntu-latest)` marker `hf_same`: GitHub='' lci=None
+- `sz.yml/hf (ubuntu-latest)` marker `hf_ws`: GitHub='' lci=None
+- `sz.yml/outs (ubuntu-latest)` marker `oarr`: GitHub='failure|' lci='success|[1,2]'
+- `sz.yml/outs (ubuntu-latest)` marker `oobj`: GitHub='failure|' lci='success|{"a":1}'
+- `sz.yml/paths (ubuntu-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run rm -rf ../zz-sz-act && mkdir -p ../zz-sz-act && cp acts/zz-tmpl/action.yml ../zz-sz-act/action.yml', 'success'], ['Run ./acts/pp', 'success'], ['Run echo "DIFF::po_plain=success"', 'success'], ['Run ./acts/pp/', 'success'], ['Run echo "DIFF::po_slash=success"', 'success'], ['Run ./acts/pp//', 'success'], ['Run echo "DIFF::po_dslash=success"', 'success'], ['Run ./acts/pp/.', 'success'], ['Run echo "DIFF::po_dot=success"', 'success'], ['Run ./acts/pp/action.yml', 'success'], ['Run echo "DIFF::po_file=failure"', 'success'], ['Run ./acts/sp ace', 'success'], ['Run echo "DIFF::po_space=success"', 'success'], ['Run ./acts/a.b', 'success'], ['Run echo "DIFF::po_dotdir=success"', 'success'], ['Run ./acts/ünï', 'success'], ['Run echo "DIFF::po_uni=success"', 'success'], ['Run ./', 'success'], ['Run echo "DIFF::po_root=success"', 'success'], ['Run ./.', 'success'], ['Run echo "DIFF::po_rootdot=success"', 'success'], ['Run ./acts/pp', 'success'], ['Run echo "DIFF::po_trail=success"', 'success'], ['Run ./acts/../acts/pp', 'success'], ['Run echo "DIFF::po_updown=success"', 'success'], ['Run ./../zz-sz-act', 'success'], ['Run echo "DIFF::po_escape=success"', 'success'], ['Run rm -rf ../zz-sz-act', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run rm -rf ../zz-sz-act && mkdir -p ../zz-sz-act && cp acts/zz-tmpl/action.yml ../zz-sz-act/action.yml', 'success', ''], ['Run ./acts/pp', 'success', ''], ['Run echo "DIFF::po_plain=success"', 'success', ''], ['Run ./acts/pp/', 'success', ''], ['Run echo "DIFF::po_slash=success"', 'success', ''], ['Run ./acts/pp//', 'success', ''], ['Run echo "DIFF::po_dslash=success"', 'success', ''], ['Run ./acts/pp/.', 'success', ''], ['Run echo "DIFF::po_dot=success"', 'success', ''], ['Run ./acts/pp/action.yml', 'success', 'failure:continue-on-error'], ['Run echo "DIFF::po_file=failure"', 'success', ''], ['Run ./acts/sp ace', 'success', ''], ['Run echo "DIFF::po_space=success"', 'success', ''], ['Run ./acts/a.b', 'success', ''], ['Run echo "DIFF::po_dotdir=success"', 'success', ''], ['Run ./acts/ünï', 'success', ''], ['Run echo "DIFF::po_uni=success"', 'success', ''], ['Run ./', 'success', ''], ['Run echo "DIFF::po_root=success"', 'success', ''], ['Run ./.', 'success', ''], ['Run echo "DIFF::po_rootdot=success"', 'success', ''], ['Run ./acts/pp', 'success', 'failure:continue-on-error'], ['Run echo "DIFF::po_trail=failure"', 'success', ''], ['Run ./acts/../acts/pp', 'success', ''], ['Run echo "DIFF::po_updown=success"', 'success', ''], ['Run ./../zz-sz-act', 'skipped', 'unsupported:local-action-missing'], ['Run echo "DIFF::po_escape=skipped"', 'success', ''], ['Run rm -rf ../zz-sz-act', 'success', '']]
+- `sz.yml/paths (ubuntu-latest)` marker `ap_escape`: GitHub='/./../zz-sz-act' lci=None
+- `sz.yml/paths (ubuntu-latest)` marker `ap_trail`: GitHub='/./acts/pp' lci=None
+- `sz.yml/paths (ubuntu-latest)` marker `gap_escape`: GitHub='/./../zz-sz-act' lci=None
+- `sz.yml/paths (ubuntu-latest)` marker `gap_trail`: GitHub='/./acts/pp' lci=None
+- `sz.yml/paths (ubuntu-latest)` marker `p_escape`: GitHub='ran' lci=None
+- `sz.yml/paths (ubuntu-latest)` marker `p_trail`: GitHub='ran' lci=None
+- `sz.yml/paths (ubuntu-latest)` marker `po_escape`: GitHub='success' lci='skipped'
+- `sz.yml/paths (ubuntu-latest)` marker `po_trail`: GitHub='success' lci='failure'
+- `sz.yml/rec (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `sz.yml/rec (ubuntu-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run ./acts/rec', None], ['Run echo "DIFF::rec=${{ steps.rec.outcome }}"', None]]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run ./acts/rec', 'success', 'failure:continue-on-error'], ['Run echo "DIFF::rec=failure"', 'success', '']]
+- `sz.yml/rec (ubuntu-latest)` marker `rec`: GitHub=None lci='failure'
+- `sz.yml/types (ubuntu-latest)` marker `t_all`: GitHub='{"n":"7","b":"true","f":"false","e":"","d7":"7","dhex":"16","dbool":"true","dfloat":"1.5","dnone":"","My-Input":"mi","space":"sp"}' lci='{"My-Input":"mi","b":"true","d7":"7","dbool":"true","dfloat":"1.5","dhex":"16","dnone":"","e":"","f":"false","n":"7","space":"sp"}'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz.yml/types", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz.yml/outs", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz.yml/paths", "reason": "skip:os-mismatch"}, {"id": "action:./../zz-sz-act", "kind": "action", "job": "sz.yml/paths", "reason": "unsupported:local-action-missing"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sz.yml/hf", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": 
+

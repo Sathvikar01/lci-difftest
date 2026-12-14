@@ -1,0 +1,8 @@
+name: usesx
+inputs:
+  n: {default: pp}
+runs:
+  using: composite
+  steps:
+    - uses: ./acts/${{ inputs.n }}
+      with: {k: usesx_inner}

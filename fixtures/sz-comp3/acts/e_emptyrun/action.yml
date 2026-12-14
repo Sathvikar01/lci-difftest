@@ -1,0 +1,8 @@
+name: e_emptyrun
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: ""
+    - shell: bash
+      run: echo "DIFF::e_emptyrun_next=ran"

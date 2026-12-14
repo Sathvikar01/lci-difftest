@@ -1,0 +1,16 @@
+name: state
+inputs:
+  x: {default: d}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        echo "k1=v1" >> "$GITHUB_STATE"
+        echo "::save-state name=k2::v2"
+        echo "DIFF::st_input_env=${INPUT_X-unset}"
+        echo "DIFF::st_state_file_set=$([ -n "$GITHUB_STATE" ] && echo y || echo n)"
+    - shell: bash
+      run: |
+        echo "DIFF::st_k1_next=${STATE_k1-unset}"
+        echo "DIFF::st_k2_next=${STATE_k2-unset}"

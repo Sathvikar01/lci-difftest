@@ -1,0 +1,8 @@
+name: osec
+outputs:
+  o: {value: '${{ secrets.GITHUB_TOKEN != '''' }}'}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::osec_inner=ran"
