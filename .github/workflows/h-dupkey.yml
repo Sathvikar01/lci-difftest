@@ -1,0 +1,9 @@
+on:
+  push:
+    branches: ['nomatch-sy']
+    branches: ['fx/**']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=${{ github.event_name }}"
