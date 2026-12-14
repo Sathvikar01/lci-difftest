@@ -1,0 +1,40 @@
+name: summary
+on: push
+jobs:
+  sum:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: empty
+        run: ': > "$GITHUB_STEP_SUMMARY"'
+      - name: markdown
+        run: |
+          echo "# Title" >> "$GITHUB_STEP_SUMMARY"
+          echo "| a | b |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::md done"
+      - name: big
+        run: python -c "import os; open(os.environ['GITHUB_STEP_SUMMARY'],'w').write('x'*(1024*1024+100))"
+      - name: after big
+        if: always()
+        run: echo "DIFF::after_big=${{ job.status }}"
+      - name: exactly 1MiB
+        run: python -c "import os; open(os.environ['GITHUB_STEP_SUMMARY'],'w').write('y'*(1024*1024))"
+      - name: after exact
+        if: always()
+        run: echo "DIFF::after_exact=${{ job.status }}"
+      - name: big then fail
+        id: bf
+        continue-on-error: true
+        run: |
+          python -c "import os; open(os.environ['GITHUB_STEP_SUMMARY'],'w').write('z'*(1100*1024))"
+          exit 2
+      - name: read bf
+        if: always()
+        run: echo "DIFF::bf=${{ steps.bf.outcome }}/${{ steps.bf.conclusion }}/${{ job.status }}"
