@@ -1,0 +1,18 @@
+name: rf-casepair
+on: push
+jobs:
+  casepair:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: which name and content
+        shell: bash
+        run: |
+          echo "DIFF::names=$(ls | grep -i '^readme.txt$' | sort | paste -sd'|' -)"
+          for n in Readme.txt README.txt; do echo "DIFF::content_$n=$(cat "$n" 2>/dev/null | tr -d '\r' || echo none)"; done
+          echo "DIFF::status=$(git status --porcelain | sed 's/^\(..\) .*\(..........\)$/\1 \2/' | sort | paste -sd'|' -)"
+          echo "DIFF::ls_files=$(git ls-files | grep -ic '^readme.txt$')"
