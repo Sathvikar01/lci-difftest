@@ -1,0 +1,14 @@
+name: z
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          V: "${{ 'a' < 'a\u0000' }}"
+        run: echo "DIFF::nul=$V"
