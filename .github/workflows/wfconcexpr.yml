@@ -1,0 +1,12 @@
+name: wfconcexpr
+on: push
+concurrency: ${{ '' }}
+jobs:
+  a:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::wfconcexpr=ran"
+        shell: bash
