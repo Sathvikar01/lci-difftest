@@ -1,0 +1,22 @@
+name: caller
+on: push
+jobs:
+  call:
+    permissions:
+      id-token: write
+      contents: read
+    uses: ./.github/workflows/callee.yml
+  direct:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - shell: bash
+        run: |
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then u=set; else u=unset; fi
+          echo "DIFF::direct_${{ runner.os }}=$u"
+          echo "length url=${#ACTIONS_ID_TOKEN_REQUEST_URL}"

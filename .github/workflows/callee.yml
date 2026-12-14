@@ -1,0 +1,16 @@
+name: callee
+on:
+  workflow_call:
+# No permissions here: the job gets the caller job's id-token: write.
+jobs:
+  inner:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then u=set; else u=unset; fi
+          echo "DIFF::inner_${{ runner.os }}=$u"
+          echo "length url=${#ACTIONS_ID_TOKEN_REQUEST_URL}"
