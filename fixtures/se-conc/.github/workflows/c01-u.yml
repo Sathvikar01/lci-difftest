@@ -1,0 +1,33 @@
+name: c01-u
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    outputs:
+      blank: ${{ steps.s.outputs.blank }}
+      sp: ${{ steps.s.outputs.sp }}
+      t: ${{ steps.s.outputs.t }}
+      long: ${{ steps.s.outputs.long }}
+    steps:
+      - id: s
+        run: |
+          echo "blank=" >> "$GITHUB_OUTPUT"
+          echo "sp=   " >> "$GITHUB_OUTPUT"
+          echo "t=true" >> "$GITHUB_OUTPUT"
+          echo "long=$(printf 'b%.0s' $(seq 1 401))" >> "$GITHUB_OUTPUT"
+  c:
+    runs-on: ubuntu-latest
+    needs: gen
+    concurrency:
+      group: ${{ needs.gen.outputs.sp }}
+    steps:
+      - run: echo "DIFF::c01=ran"
+  report:
+    needs: c
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::c01.r=${{ needs.c.result }}"

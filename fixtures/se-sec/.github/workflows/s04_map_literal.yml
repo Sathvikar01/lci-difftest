@@ -1,0 +1,13 @@
+name: sec-s04_map_literal
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/sc_req.yml
+    secrets:
+      REQ: literal-value
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s04_map_literal=${{ needs.call.result }}"

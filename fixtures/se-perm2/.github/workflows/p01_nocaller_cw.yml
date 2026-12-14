@@ -1,0 +1,11 @@
+name: perm-p01_nocaller_cw
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/ce_cw.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p01_nocaller_cw=${{ needs.call.result }}"

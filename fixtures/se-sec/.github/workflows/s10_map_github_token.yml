@@ -1,0 +1,13 @@
+name: sec-s10_map_github_token
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/sc_req.yml
+    secrets:
+      REQ: ${{ github.token }}
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s10_map_github_token=${{ needs.call.result }}"

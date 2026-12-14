@@ -1,0 +1,13 @@
+name: perm-p15_cR_cr
+on: push
+jobs:
+  call:
+    permissions:
+      contents: Read
+    uses: ./.github/workflows/ce_cr.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p15_cR_cr=${{ needs.call.result }}"

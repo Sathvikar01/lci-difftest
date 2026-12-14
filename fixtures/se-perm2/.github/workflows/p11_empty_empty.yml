@@ -1,0 +1,12 @@
+name: perm-p11_empty_empty
+on: push
+jobs:
+  call:
+    permissions: {}
+    uses: ./.github/workflows/ce_empty.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p11_empty_empty=${{ needs.call.result }}"

@@ -1,0 +1,58 @@
+name: called
+on:
+  workflow_call:
+    inputs:
+      n:
+        type: number
+        default: 3
+      b:
+        type: boolean
+        default: false
+      s:
+        type: string
+        default: dflt
+      fail:
+        type: boolean
+        default: false
+      os:
+        type: string
+        required: true
+    outputs:
+      x:
+        value: ${{ jobs.j2.outputs.x }}
+      y:
+        value: ${{ jobs.j1.outputs.y }}
+      typ:
+        value: ${{ jobs.j1.outputs.typ }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  j1:
+    runs-on: ${{ inputs.os }}
+    outputs:
+      y: ${{ steps.s.outputs.y }}
+      typ: ${{ steps.s.outputs.typ }}
+    steps:
+      - id: s
+        run: |
+          echo "DIFF::j1=${{ inputs.n }}:${{ inputs.b }}:${{ inputs.s }}:${{ inputs.n == 3 }}:${{ inputs.b == false }}"
+          echo "y=y-${{ inputs.s }}" >> "$GITHUB_OUTPUT"
+          echo "typ=${{ inputs.n > 2 }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.fail }}" = true ]; then exit 1; fi
+  j2:
+    needs: j1
+    if: always()
+    runs-on: ${{ inputs.os }}
+    outputs:
+      x: ${{ steps.s.outputs.x }}
+    steps:
+      - id: s
+        run: |
+          echo "DIFF::j2=${{ needs.j1.result }}:${{ success() }}:${{ failure() }}"
+          echo "x=x-${{ needs.j1.result }}" >> "$GITHUB_OUTPUT"
+  j3:
+    needs: j1
+    runs-on: ${{ inputs.os }}
+    steps:
+      - run: echo "DIFF::j3=ran"

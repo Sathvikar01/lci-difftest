@@ -1,0 +1,9 @@
+name: ev-trailbs
+on:
+  push:
+    branches: ['fx/se-ev1', 'z\']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::trailbs=ran"

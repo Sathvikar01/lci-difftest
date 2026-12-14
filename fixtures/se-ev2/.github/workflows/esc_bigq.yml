@@ -1,0 +1,9 @@
+name: ev2-esc_bigq
+on:
+  push:
+    branches: ['fx/se-ev\Q2']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::esc_bigq=ran"

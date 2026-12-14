@@ -1,0 +1,12 @@
+name: perm-p05_writeall_idw
+on: push
+jobs:
+  call:
+    permissions: write-all
+    uses: ./.github/workflows/ce_idw.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p05_writeall_idw=${{ needs.call.result }}"

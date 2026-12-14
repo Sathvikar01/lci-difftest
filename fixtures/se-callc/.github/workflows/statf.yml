@@ -1,0 +1,57 @@
+name: statf
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+      v:
+        type: string
+        default: none
+      idx:
+        type: number
+        default: -1
+    outputs:
+      o:
+        value: ${{ jobs.s3.outputs.o }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  s1:
+    if: failure()
+    runs-on: ${{ inputs.os }}
+    steps:
+      - run: echo "DIFF::s1=ran:${{ inputs.v }}"
+  s2:
+    if: ${{ !success() }}
+    runs-on: ${{ inputs.os }}
+    steps:
+      - run: echo "DIFF::s2=ran:${{ inputs.v }}"
+  s3:
+    runs-on: ${{ inputs.os }}
+    outputs:
+      o: ${{ steps.s.outputs.o }}
+    steps:
+      - id: s
+        run: |
+          echo "DIFF::s3=ran:${{ inputs.v }}:${{ inputs.idx }}:${{ strategy.job-index }}:${{ strategy.job-total }}:${{ toJSON(matrix) }}"
+          echo "o=o-${{ inputs.v }}-${{ inputs.idx }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.v }}" = q ]; then exit 1; fi
+  s4:
+    needs: s3
+    if: failure()
+    runs-on: ${{ inputs.os }}
+    steps:
+      - run: echo "DIFF::s4=ran:${{ inputs.v }}"
+  s5:
+    needs: s3
+    if: ${{ !cancelled() }}
+    runs-on: ${{ inputs.os }}
+    steps:
+      - run: echo "DIFF::s5=ran:${{ inputs.v }}:${{ needs.s3.result }}"
+  s6:
+    if: ${{ !failure() }}
+    runs-on: ${{ inputs.os }}
+    steps:
+      - run: echo "DIFF::s6=ran:${{ inputs.v }}"

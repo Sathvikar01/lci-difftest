@@ -1,0 +1,38 @@
+name: job-w
+on: push
+jobs:
+  src:
+    runs-on: windows-latest
+    outputs:
+      none: ${{ steps.s.outputs.none }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "nothing written"
+  deploy:
+    needs: src
+    runs-on: windows-latest
+    concurrency:
+      group: cip-empty-w
+      cancel-in-progress: ${{ needs.src.outputs.none }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::deploy=ran"
+  deploy_null:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        v: [1]
+    concurrency:
+      group: cip-null-w
+      cancel-in-progress: ${{ matrix.none }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::deploy_null=ran"
+  report:
+    needs: [deploy, deploy_null]
+    if: always()
+    runs-on: windows-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::report=${{ needs.deploy.result }}:${{ needs.deploy_null.result }}"

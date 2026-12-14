@@ -1,0 +1,9 @@
+name: ev-ign_case
+on:
+  push:
+    branches-ignore: ['fx/SE-*']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ign_case=ran"

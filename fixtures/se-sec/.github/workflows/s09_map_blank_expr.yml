@@ -1,0 +1,13 @@
+name: sec-s09_map_blank_expr
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/sc_req.yml
+    secrets:
+      REQ: ${{ '' }}
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s09_map_blank_expr=${{ needs.call.result }}"

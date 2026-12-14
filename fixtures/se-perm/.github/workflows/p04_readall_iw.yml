@@ -1,0 +1,12 @@
+name: perm-p04_readall_iw
+on: push
+jobs:
+  call:
+    permissions: read-all
+    uses: ./.github/workflows/ce_iw.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p04_readall_iw=${{ needs.call.result }}"

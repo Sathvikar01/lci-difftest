@@ -1,0 +1,9 @@
+name: ev-negcls
+on:
+  push:
+    branches: ['fx/se-ev[!0]']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::negcls=ran"

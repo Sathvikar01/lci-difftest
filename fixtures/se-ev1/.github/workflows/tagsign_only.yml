@@ -1,0 +1,9 @@
+name: ev-tagsign_only
+on:
+  push:
+    tags-ignore: ['*']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::tagsign_only=ran"

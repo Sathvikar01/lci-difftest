@@ -1,0 +1,9 @@
+name: ev-brace
+on:
+  push:
+    branches: ['fx/se-ev{1,2}']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::brace=ran"

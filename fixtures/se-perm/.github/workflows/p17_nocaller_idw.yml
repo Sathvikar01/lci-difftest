@@ -1,0 +1,11 @@
+name: perm-p17_nocaller_idw
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/ce_idw.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p17_nocaller_idw=${{ needs.call.result }}"

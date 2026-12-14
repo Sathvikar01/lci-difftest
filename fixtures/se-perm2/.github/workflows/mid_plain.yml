@@ -1,0 +1,6 @@
+name: mid_plain
+on:
+  workflow_call:
+jobs:
+  in:
+    uses: ./.github/workflows/ce_cw.yml

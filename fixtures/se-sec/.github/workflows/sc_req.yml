@@ -1,0 +1,13 @@
+name: sc_req
+on:
+  workflow_call:
+    secrets:
+      REQ:
+        required: true
+      OPT:
+        required: false
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::inner=${{ secrets.REQ == '' }}:${{ secrets.OPT == '' }}:${{ secrets.req == secrets.REQ }}"

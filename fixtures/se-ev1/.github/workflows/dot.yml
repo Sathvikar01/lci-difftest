@@ -1,0 +1,9 @@
+name: ev-dot
+on:
+  push:
+    branches: ['fx/se.ev1']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::dot=ran"

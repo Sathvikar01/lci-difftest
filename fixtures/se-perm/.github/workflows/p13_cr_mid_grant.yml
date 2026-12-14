@@ -1,0 +1,13 @@
+name: perm-p13_cr_mid_grant
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/mid_grant.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p13_cr_mid_grant=${{ needs.call.result }}"

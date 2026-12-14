@@ -1,0 +1,12 @@
+name: sec-s02_nested_inherit
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/sc_mid.yml
+    secrets: inherit
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s02_nested_inherit=${{ needs.call.result }}"

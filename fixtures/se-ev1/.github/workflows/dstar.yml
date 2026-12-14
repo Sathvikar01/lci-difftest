@@ -1,0 +1,9 @@
+name: ev-dstar
+on:
+  push:
+    branches: ['fx**1']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::dstar=ran"

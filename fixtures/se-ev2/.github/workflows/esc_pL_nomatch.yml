@@ -1,0 +1,9 @@
+name: ev2-esc_pL_nomatch
+on:
+  push:
+    branches: ['fx/se-ev\p{L}']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::esc_pL_nomatch=ran"

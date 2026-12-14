@@ -1,0 +1,13 @@
+name: perm-p08_cr_cupw
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ce_cupw.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p08_cr_cupw=${{ needs.call.result }}"

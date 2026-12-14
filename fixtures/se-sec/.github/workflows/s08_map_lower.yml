@@ -1,0 +1,13 @@
+name: sec-s08_map_lower
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/sc_req.yml
+    secrets:
+      req: ${{ secrets.NOPE }}
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s08_map_lower=${{ needs.call.result }}"

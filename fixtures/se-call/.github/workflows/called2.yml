@@ -1,0 +1,27 @@
+name: called2
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+      fail:
+        type: boolean
+        default: false
+    outputs:
+      z:
+        value: ${{ jobs.inner.outputs.x }}
+jobs:
+  inner:
+    uses: ./.github/workflows/called.yml
+    with:
+      os: ${{ inputs.os }}
+      fail: ${{ inputs.fail }}
+      s: nested
+  after:
+    needs: inner
+    if: always()
+    runs-on: ${{ inputs.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::c2after=${{ needs.inner.result }}:${{ needs.inner.outputs.x }}:${{ needs.inner.outputs.y }}"

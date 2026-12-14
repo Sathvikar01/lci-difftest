@@ -1,0 +1,11 @@
+name: perm-p16_nocaller_wa
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/ce_wa.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p16_nocaller_wa=${{ needs.call.result }}"

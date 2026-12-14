@@ -1,0 +1,9 @@
+name: ce_empty
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo "DIFF::ce_empty=ran"

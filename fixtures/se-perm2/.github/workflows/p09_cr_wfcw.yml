@@ -1,0 +1,13 @@
+name: perm-p09_cr_wfcw
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ce_wfcw.yml
+  after:
+    needs: call
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p09_cr_wfcw=${{ needs.call.result }}"

@@ -1,0 +1,11 @@
+name: sc_mid_map
+on:
+  workflow_call:
+    secrets:
+      REQ:
+        required: false
+jobs:
+  in:
+    uses: ./.github/workflows/sc_req.yml
+    secrets:
+      REQ: ${{ secrets.REQ }}

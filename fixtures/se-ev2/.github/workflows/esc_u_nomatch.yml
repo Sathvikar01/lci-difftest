@@ -1,0 +1,9 @@
+name: ev2-esc_u_nomatch
+on:
+  push:
+    branches: ['fx/se-ev\u0033']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::esc_u_nomatch=ran"

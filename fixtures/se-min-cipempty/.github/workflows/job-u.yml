@@ -1,0 +1,38 @@
+name: job-u
+on: push
+jobs:
+  src:
+    runs-on: ubuntu-latest
+    outputs:
+      none: ${{ steps.s.outputs.none }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "nothing written"
+  deploy:
+    needs: src
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cip-empty-u
+      cancel-in-progress: ${{ needs.src.outputs.none }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::deploy=ran"
+  deploy_null:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [1]
+    concurrency:
+      group: cip-null-u
+      cancel-in-progress: ${{ matrix.none }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::deploy_null=ran"
+  report:
+    needs: [deploy, deploy_null]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::report=${{ needs.deploy.result }}:${{ needs.deploy_null.result }}"
