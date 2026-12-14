@@ -1,0 +1,5 @@
+name: n20
+description: prints node major
+runs:
+  using: node20
+  main: index.js

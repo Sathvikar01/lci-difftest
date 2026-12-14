@@ -1,0 +1,93 @@
+name: wi-node
+on: push
+jobs:
+  sel:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        tag: [def, unsec, force_false, force_true, both]
+        include:
+          - tag: def
+            unsec: ''
+            force: ''
+          - tag: unsec
+            unsec: 'true'
+            force: ''
+          - tag: force_false
+            unsec: ''
+            force: 'false'
+          - tag: force_true
+            unsec: ''
+            force: 'true'
+          - tag: both
+            unsec: 'true'
+            force: 'true'
+    runs-on: ${{ matrix.os }}
+    env:
+      WI_TAG: ${{ matrix.tag }}
+      ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: ${{ matrix.unsec }}
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: ${{ matrix.force }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: a12
+        continue-on-error: true
+        uses: ./.github/actions/n12
+      - id: a16
+        continue-on-error: true
+        uses: ./.github/actions/n16
+      - id: a20
+        continue-on-error: true
+        uses: ./.github/actions/n20
+      - id: a24
+        continue-on-error: true
+        uses: ./.github/actions/n24
+      - shell: bash
+        run: |
+          echo "DIFF::${{ matrix.tag }}.o12=${{ steps.a12.outcome }}"
+          echo "DIFF::${{ matrix.tag }}.o16=${{ steps.a16.outcome }}"
+          echo "DIFF::${{ matrix.tag }}.o20=${{ steps.a20.outcome }}"
+          echo "DIFF::${{ matrix.tag }}.o24=${{ steps.a24.outcome }}"
+  stdin:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - id: si
+        continue-on-error: true
+        uses: ./.github/actions/stdin
+      - shell: bash
+        run: echo "DIFF::stdin.outcome=${{ steps.si.outcome }}"
+  stepenv:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: s20
+        continue-on-error: true
+        uses: ./.github/actions/n20
+        env:
+          WI_TAG: step_unsec
+          ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: 'true'
+      - shell: bash
+        run: |
+          echo "ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true" >> "$GITHUB_ENV"
+          echo "WI_TAG=genv_unsec" >> "$GITHUB_ENV"
+      - id: g20
+        continue-on-error: true
+        uses: ./.github/actions/n20
+      - id: g16
+        continue-on-error: true
+        uses: ./.github/actions/n16
+      - shell: bash
+        run: |
+          echo "DIFF::stepenv.s20=${{ steps.s20.outcome }}"
+          echo "DIFF::stepenv.g20=${{ steps.g20.outcome }}"
+          echo "DIFF::stepenv.g16=${{ steps.g16.outcome }}"

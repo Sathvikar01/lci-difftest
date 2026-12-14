@@ -1,0 +1,5 @@
+name: n16
+description: prints node major
+runs:
+  using: node16
+  main: index.js
