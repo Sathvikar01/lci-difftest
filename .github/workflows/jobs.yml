@@ -1,0 +1,36 @@
+name: rf-jobs
+on: push
+jobs:
+  a:
+    runs-on: windows-latest
+    outputs:
+      rt: ${{ steps.s.outputs.rt }}
+      tmp: ${{ steps.s.outputs.tmp }}
+      ws: ${{ steps.s.outputs.ws }}
+      tc: ${{ steps.s.outputs.tc }}
+    steps:
+      - id: s
+        run: |
+          "rt=$env:RUNNER_TEMP" >> $env:GITHUB_OUTPUT
+          "tmp=$env:TEMP" >> $env:GITHUB_OUTPUT
+          "ws=$env:GITHUB_WORKSPACE" >> $env:GITHUB_OUTPUT
+          "tc=$env:RUNNER_TOOL_CACHE" >> $env:GITHUB_OUTPUT
+          Set-Content -LiteralPath "$env:RUNNER_TEMP\rf-a.txt" -Value a
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP\rf-adir" | Out-Null
+  b:
+    needs: a
+    runs-on: windows-latest
+    steps:
+      - env:
+          A_RT: ${{ needs.a.outputs.rt }}
+          A_TMP: ${{ needs.a.outputs.tmp }}
+          A_WS: ${{ needs.a.outputs.ws }}
+          A_TC: ${{ needs.a.outputs.tc }}
+        run: |
+          function Rel([string]$a, [string]$b) { if ($a -ceq $b) { 'same' } elseif ($a -ieq $b) { 'case' } else { 'diff' } }
+          Write-Output "DIFF::rt_ab=$(Rel $env:A_RT $env:RUNNER_TEMP)"
+          Write-Output "DIFF::tmp_ab=$(Rel $env:A_TMP $env:TEMP)"
+          Write-Output "DIFF::ws_ab=$(Rel $env:A_WS $env:GITHUB_WORKSPACE)"
+          Write-Output "DIFF::tc_ab=$(Rel $env:A_TC $env:RUNNER_TOOL_CACHE)"
+          Write-Output "DIFF::rt_a_file=$([int](Test-Path -LiteralPath "$env:RUNNER_TEMP\rf-a.txt"))$([int](Test-Path -LiteralPath "$env:RUNNER_TEMP\rf-adir"))"
+          Write-Output "DIFF::rt_old_exists=$([int](Test-Path -LiteralPath "$env:A_RT\rf-a.txt"))"
