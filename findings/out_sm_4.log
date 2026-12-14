@@ -1,0 +1,20 @@
+published sm-misc a6f18d5ca8
+linux sm-misc done
+win sm-misc done
+gh sm-misc 1 jobs
+# sm-misc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49201833185
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "misc.yml/misc", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `misc.yml/misc` marker `envpwd_bash`: GitHub='lci-difftest' lci='fx_sm-misc-a6f18d5c'
+- `misc.yml/misc` marker `envpwd_py`: GitHub='/var/tmp' lci='unset'
+- `misc.yml/misc` marker `steppwd_py`: GitHub='/etc' lci='unset'
+

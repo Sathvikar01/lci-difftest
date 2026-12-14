@@ -1,0 +1,61 @@
+published sm-min-setsid ccd41392d6
+published sm-min-oom 889ac18e46
+published sm-rtclean 052f55ac73
+win sm-min-setsid done
+win sm-min-oom done
+linux sm-min-setsid done
+win sm-rtclean done
+linux sm-min-oom done
+gh sm-min-oom 1 jobs
+gh sm-min-setsid 2 jobs
+linux sm-rtclean done
+gh sm-rtclean 2 jobs
+# sm-min-setsid
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49201650663
+
+## windows (lci exit 0, 0.7s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "setsid.yml/setsid", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "setsid.yml/green", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 2 GitHub jobs)
+
+- `setsid.yml/setsid`: failing exit codes GitHub=[5, 4] lci=[]
+- `setsid.yml/setsid` marker `es`: GitHub='failure' lci='success'
+- `setsid.yml/setsid` marker `ss`: GitHub='failure' lci='success'
+- `setsid.yml/setsid` marker `step_is_group_leader`: GitHub='n' lci='y'
+
+# sm-min-oom
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49201657771
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "oom.yml/oom", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `oom.yml/oom` marker `child_oom_score_adj`: GitHub='500' lci='0'
+- `oom.yml/oom` marker `step_oom_score_adj`: GitHub='500' lci='0'
+
+# sm-rtclean
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49201664068
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rtclean.yml/clean", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rtclean.yml/green", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 2 GitHub jobs)
+
+- `rtclean.yml/clean`: failing exit codes GitHub=[] lci=[255]
+- `rtclean.yml/clean` marker `gc`: GitHub='success' lci='failure'
+- `rtclean.yml/clean` marker `gc_after`: GitHub='after' lci=None
+- `rtclean.yml/clean` marker `gc_read`: GitHub='after' lci='none'
+

@@ -1,0 +1,9 @@
+name: sm-min-oom
+on: push
+jobs:
+  oom:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::step_oom_score_adj=$(cat /proc/$$/oom_score_adj)"
+          echo "DIFF::child_oom_score_adj=$(cat /proc/self/oom_score_adj)"

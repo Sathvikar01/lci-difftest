@@ -1,0 +1,24 @@
+published sm-min-rtclean 273d0594e5
+win sm-min-rtclean done
+linux sm-min-rtclean done
+gh sm-min-rtclean 2 jobs
+# sm-min-rtclean
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202032588
+
+## windows (lci exit 0, 1.0s, 1 GitHub jobs)
+
+- `rtclean.yml/clean (windows-latest)`: failing exit codes GitHub=[] lci=[255]
+- `rtclean.yml/clean (windows-latest)` marker `gc`: GitHub='success' lci='failure'
+- `rtclean.yml/clean (windows-latest)` marker `gc_after`: GitHub='after' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rtclean.yml/clean", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `rtclean.yml/clean (ubuntu-latest)`: failing exit codes GitHub=[] lci=[255]
+- `rtclean.yml/clean (ubuntu-latest)` marker `gc`: GitHub='success' lci='failure'
+- `rtclean.yml/clean (ubuntu-latest)` marker `gc_after`: GitHub='after' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rtclean.yml/clean", "reason": "skip:os-mismatch"}]
+

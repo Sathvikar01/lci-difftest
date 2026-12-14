@@ -1,0 +1,257 @@
+name: sm-probe1
+on: push
+jobs:
+  forms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: default shell
+        run: |
+          . .github/sm/lib.sh; info default
+      - name: bash
+        shell: bash
+        run: |
+          . .github/sm/lib.sh; info bash
+      - name: sh
+        shell: sh
+        run: |
+          . .github/sm/lib.sh; info sh
+      - name: bash plain
+        shell: bash {0}
+        run: |
+          . .github/sm/lib.sh; info bashplain
+          false
+          m bashplain.afterfalse y
+      - name: bash login
+        shell: bash -l {0}
+        run: |
+          . .github/sm/lib.sh; info bashlogin
+      - name: abs bash
+        shell: /bin/bash -e {0}
+        run: |
+          . .github/sm/lib.sh; info absbash
+      - name: no newline
+        run: '. .github/sm/lib.sh; info nonl'
+      - name: folded
+        run: >-
+          . .github/sm/lib.sh;
+          info folded
+      - name: heredoc at end
+        run: |-
+          cat <<EOF
+          DIFF::hd=ok
+          EOF
+      - name: set +e top
+        run: |
+          set +e
+          false
+          echo "DIFF::sete=after"
+      - name: cd away
+        run: cd /var/tmp && pwd
+      - name: after cd
+        run: |
+          . .github/sm/lib.sh; m cwd_after "$(pwd | nrm)"
+      - name: exec
+        run: exec bash -c 'echo DIFF::exec=ok; exit 0'
+      - name: exec code
+        id: ex7
+        continue-on-error: true
+        run: exec sh -c 'exit 7'
+      - name: exec report
+        run: echo "DIFF::ex7=${{ steps.ex7.outcome }}"
+
+  sig:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: signals and stdio
+        run: |
+          . .github/sm/lib.sh; set +e
+          m sigign "$(awk '/^SigIgn/{print $2}' /proc/self/status)"
+          m sigblk "$(awk '/^SigBlk/{print $2}' /proc/self/status)"
+          set +o pipefail
+          yes | head -1 >/dev/null; m yespipe "${PIPESTATUS[*]}"
+          read -r pid pgid sid tty <<EOF
+          $(ps -o pid=,pgid=,sid=,tty= -p $$)
+          EOF
+          m pgid_self "$([ "$pgid" = "$$" ] && echo y || echo n)"
+          m sid_self "$([ "$sid" = "$$" ] && echo y || echo n)"
+          m sid_eq_pgid "$([ "$sid" = "$pgid" ] && echo y || echo n)"
+          m tty "$tty"
+          m pstat "$(ps -o stat= -p $$ | tr -d ' ')"
+          m kill_grp "$(kill -0 -- -$$ 2>/dev/null && echo y || echo n)"
+          m stdin_tty "$([ -t 0 ] && echo y || echo n)"
+          m stdin_type "$(stat -L -c %F /proc/$$/fd/0)"
+          m stdout_type "$(stat -L -c %F /proc/$$/fd/1)"
+          m stderr_same "$([ "$(stat -L -c %i /proc/$$/fd/1)" = "$(stat -L -c %i /proc/$$/fd/2)" ] && echo y || echo n)"
+          m stdout_tty "$([ -t 1 ] && echo y || echo n)"
+          if read -r x; then m read_rc 0; else m read_rc $?; fi
+          rc=0; timeout 10 cat >/dev/null || rc=$?; m cat_rc $rc
+          m fds "$(ls /proc/$$/fd | sort -n | tr '\n' ,)"
+          m nice "$(nice)"
+          m oom "$(cat /proc/$$/oom_score_adj)"
+          sleep 1 & wait $!; m wait_rc $?
+          rc=0; bash -c 'kill -TERM $$' || rc=$?; m term_rc $rc
+          rc=0; timeout 5 sh -c ': </dev/tty' 2>"$RUNNER_TEMP/tty.err" || rc=$?; m devtty_rc $rc; m devtty_err "$(sed 's/^.*: //' "$RUNNER_TEMP/tty.err" | head -1)"
+          trap 'm int caught' INT; kill -INT $$; m after_int y
+      - name: trap exit ok
+        run: |
+          trap 'echo "DIFF::trap_ok=ran $?"' EXIT
+          true
+      - name: trap exit 3
+        id: t3
+        continue-on-error: true
+        run: |
+          trap 'echo "DIFF::trap3=ran $?"' EXIT
+          exit 3
+      - name: report
+        run: echo "DIFF::t3=${{ steps.t3.outcome }}"
+
+  modes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: modes
+        run: |
+          . .github/sm/lib.sh; set +e
+          m umask "$(umask)"
+          touch "$RUNNER_TEMP/f"; mkdir "$RUNNER_TEMP/d"
+          m newf "$(stat -c %a "$RUNNER_TEMP/f")"; m newd "$(stat -c %a "$RUNNER_TEMP/d")"
+          touch ws_new.txt; m wsnewf "$(stat -c %a ws_new.txt)"; rm ws_new.txt
+          m rt_mode "$(stat -c %a "$RUNNER_TEMP")"
+          m ws_mode "$(stat -c %a "$GITHUB_WORKSPACE")"
+          m env_mode "$(stat -c %a "$GITHUB_ENV")"
+          m out_mode "$(stat -c %a "$GITHUB_OUTPUT")"
+          m path_mode "$(stat -c %a "$GITHUB_PATH")"
+          m sum_mode "$(stat -c %a "$GITHUB_STEP_SUMMARY")"
+          m event_mode "$(stat -c %a "$GITHUB_EVENT_PATH")"
+          m envdir "$(dirname "$GITHUB_ENV" | nrm)"
+          m tmp_mode "$(stat -c %a /tmp)"
+          m tmpdir_set "${TMPDIR+set}"
+          m tracked_f "$(stat -c %a a.txt)"
+          m tracked_x "$(stat -c %a bin/run.sh)"
+          m tracked_d "$(stat -c %a sub)"
+          m lnk_is_link "$([ -L lnk ] && echo y || echo n)"
+          m lnk_target "$(readlink lnk)"
+          m flink "$(readlink flink)"
+          m flink_cat "$(cat flink)"
+          m dang "$(readlink dang)"
+          m core_symlinks "$(git config --get core.symlinks || echo unset)"
+          m core_filemode "$(git config --get core.filemode || echo unset)"
+          m runx "$(./bin/run.sh)"
+          m rt_entries "$(ls -A "$RUNNER_TEMP" | sed 's/[0-9a-f-]\{36\}/UUID/g' | sort -u | tr '\n' ,)"
+      - name: wd symlink bash
+        working-directory: lnk
+        run: |
+          . ../.github/sm/lib.sh
+          m wd_PWD "$(basename "$PWD")"
+          m wd_pwd "$(basename "$(pwd)")"
+          m wd_pwdP "$(basename "$(pwd -P)")"
+      - name: wd symlink sh
+        working-directory: lnk
+        shell: sh
+        run: |
+          . ../.github/sm/lib.sh
+          m wdsh_PWD "$(basename "$PWD")"
+      - name: wd symlink bash plain
+        working-directory: lnk
+        shell: bash {0}
+        run: |
+          . ../.github/sm/lib.sh
+          m wdbp_PWD "$(basename "$PWD")"
+      - name: wd symlink python
+        working-directory: lnk
+        shell: python3 {0}
+        run: |
+          import os
+          print("DIFF::wdpy_cwd=" + os.path.basename(os.getcwd()))
+          p = os.environ.get("PWD")
+          print("DIFF::wdpy_PWD=" + (os.path.basename(p) if p else "unset"))
+
+  envs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: env values
+        run: |
+          . .github/sm/lib.sh; set +e
+          locale 2>&1 | sed 's/^/INFO locale /'
+          m lang_set "${LANG+set}"
+          m lc_all "${LC_ALL-unset}"
+          m echar "$(printf '%s' é | wc -m)"
+          m ebytes "$(printf '%s' é | wc -c)"
+          v=é; m elen "${#v}"
+          m sort "$(printf '%s\n' b B a A _ 1 | sort | tr '\n' ,)"
+          m csort "$(printf '%s\n' b B a A _ 1 | LC_ALL=C sort | tr '\n' ,)"
+          echo "INFO ulimit n=$(ulimit -n) s=$(ulimit -s) u=$(ulimit -u) c=$(ulimit -c)"
+          m uid0 "$([ "$(id -u)" = 0 ] && echo y || echo n)"
+          m user_ok "$([ "${USER-}" = "$(id -un)" ] && echo y || echo n)"
+          m logname_ok "$([ "${LOGNAME-}" = "$(id -un)" ] && echo y || echo n)"
+          m shell "${SHELL-unset}"
+          m term "${TERM-unset}"
+          m ci "${CI-unset}"
+          m deb "${DEBIAN_FRONTEND-unset}"
+          m xdg "$(env | cut -d= -f1 | grep '^XDG_' | sort | tr '\n' ,)"
+          m oldpwd "${OLDPWD+set}"
+          m shlvl "${SHLVL-unset}"
+          m pwd_ws "$([ "$PWD" = "$GITHUB_WORKSPACE" ] && echo y || echo n)"
+          m home_ok "$([ "$HOME" = "$(getent passwd "$(id -un)" | cut -d: -f6)" ] && echo y || echo n)"
+          echo "INFO sudo=$(sudo -n true 2>/dev/null && echo y || echo n)"
+      - name: add p1
+        run: |
+          mkdir -p "$RUNNER_TEMP/p1" "$RUNNER_TEMP/p2"
+          printf '#!/bin/sh\necho DIFF::fakebash=used\nexec /bin/bash "$@"\n' > "$RUNNER_TEMP/p1/bash"
+          printf '#!/bin/sh\necho DIFF::fakesh=used\nexec /bin/sh "$@"\n' > "$RUNNER_TEMP/p2/sh"
+          printf '#!/bin/sh\necho fakegit\n' > "$RUNNER_TEMP/p1/smtool"
+          chmod +x "$RUNNER_TEMP/p1/bash" "$RUNNER_TEMP/p2/sh" "$RUNNER_TEMP/p1/smtool"
+          echo "$RUNNER_TEMP/p1" >> "$GITHUB_PATH"
+      - name: add p2
+        run: echo "$RUNNER_TEMP/p2" >> "$GITHUB_PATH"
+      - name: path bash
+        shell: bash
+        run: |
+          . .github/sm/lib.sh
+          m path_head "$(echo "$PATH" | tr : '\n' | head -2 | nrm | tr '\n' ,)"
+          m cmdv_bash "$(command -v bash | nrm)"
+          m cmdv_smtool "$(command -v smtool | nrm)"
+          m exe "$(readlink /proc/$$/exe)"
+      - name: path default
+        run: |
+          . .github/sm/lib.sh; m pdef_exe "$(readlink /proc/$$/exe)"
+      - name: path sh
+        shell: sh
+        run: |
+          . .github/sm/lib.sh; m psh_exe "$(readlink /proc/$$/exe)"
+
+  tmp1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: write
+        run: |
+          echo x > "$RUNNER_TEMP/keep.txt"
+          echo "DIFF::t1_entries=$(ls -A "$RUNNER_TEMP" | sed 's/[0-9a-f-]\{36\}/UUID/g' | sort -u | tr '\n' ,)"
+      - name: read
+        run: echo "DIFF::t1_keep=$([ -f "$RUNNER_TEMP/keep.txt" ] && echo y || echo n)"
+  tmp2:
+    needs: tmp1
+    runs-on: ubuntu-latest
+    steps:
+      - name: read
+        run: |
+          echo "DIFF::t2_keep=$([ -f "$RUNNER_TEMP/keep.txt" ] && echo y || echo n)"
+          echo "DIFF::t2_entries=$(ls -A "$RUNNER_TEMP" | sed 's/[0-9a-f-]\{36\}/UUID/g' | sort -u | tr '\n' ,)"
+
+  wctl:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: stdio control
+        run: |
+          set +o pipefail
+          yes | head -1 >/dev/null; echo "DIFF::w_yespipe=${PIPESTATUS[*]}"
+          echo "DIFF::w_stdin_tty=$([ -t 0 ] && echo y || echo n)"
+          if read -r x; then echo "DIFF::w_read_rc=0"; else echo "DIFF::w_read_rc=$?"; fi
+          rc=0; timeout 10 cat >/dev/null || rc=$?; echo "DIFF::w_cat_rc=$rc"
+          echo "DIFF::w_flags=$-"

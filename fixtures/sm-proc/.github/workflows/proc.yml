@@ -1,0 +1,68 @@
+name: sm-proc
+on: push
+jobs:
+  bg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: start background
+        run: |
+          (sleep 4; echo late > "$RUNNER_TEMP/bg.txt") >/dev/null 2>&1 &
+          sleep 97 >/dev/null 2>&1 &
+          echo "DIFF::bg_started=y"
+      - name: later step
+        run: |
+          sleep 6
+          echo "DIFF::bg_file=$(cat "$RUNNER_TEMP/bg.txt" 2>/dev/null || echo none)"
+          echo "DIFF::bg97_alive=$(pgrep -fx 'sleep 97' >/dev/null && echo y || echo n)"
+      - name: exec setsid
+        id: es
+        continue-on-error: true
+        run: exec setsid sh -c 'sleep 2; echo "DIFF::es_out=done"; exit 5'
+      - name: setsid shell
+        id: ss
+        continue-on-error: true
+        shell: setsid bash -e {0}
+        run: |
+          sleep 2
+          echo "DIFF::ss_out=done"
+          exit 4
+      - name: report
+        run: |
+          sleep 3
+          echo "DIFF::es=${{ steps.es.outcome }}"
+          echo "DIFF::ss=${{ steps.ss.outcome }}"
+      - name: plain setsid
+        id: ps
+        continue-on-error: true
+        run: |
+          setsid sh -c 'exit 6'
+      - name: report2
+        run: echo "DIFF::ps=${{ steps.ps.outcome }}"
+
+  timeout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: traps at timeout
+        timeout-minutes: 1
+        run: |
+          trap 'echo "DIFF::to_int=caught"' INT
+          trap 'echo "DIFF::to_term=caught"' TERM
+          trap 'echo "DIFF::to_exit=ran"' EXIT
+          sleep 98 >/dev/null 2>&1 &
+          p=$!
+          s=$(date +%s)
+          rc=0; wait $p || rc=$?
+          echo "DIFF::to_w1=$rc"
+          s1=$(date +%s)
+          rc=0; wait $p || rc=$?
+          echo "DIFF::to_w2=$rc"
+          s2=$(date +%s)
+          d=$((s2 - s1))
+          echo "DIFF::to_gap_ge7=$([ $d -ge 7 ] && echo y || echo n)"
+          echo "DIFF::to_gap_le9=$([ $d -le 9 ] && echo y || echo n)"
+          sleep 30
+          echo "DIFF::to_end=reached"
+      - name: after timeout
+        if: always()
+        run: |
+          echo "DIFF::to98_alive=$(pgrep -fx 'sleep 98' >/dev/null && echo y || echo n)"

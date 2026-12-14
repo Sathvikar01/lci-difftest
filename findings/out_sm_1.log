@@ -1,0 +1,40 @@
+published sm-probe1 1b9596ba65
+win sm-probe1 done
+linux sm-probe1 done
+gh sm-probe1 8 jobs
+# sm-probe1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49200986639, https://github.com/sankalphs/lci-difftest/actions/runs/49200986918
+
+## windows (lci exit 0, 0.8s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "forms2.yml/forms2", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "probe.yml/forms", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "probe.yml/sig", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "probe.yml/modes", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "probe.yml/envs", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "p
+
+## linux (lci exit 0, 2.7s, 7 GitHub jobs)
+
+- `forms2.yml/forms2` marker `envbash.sext`: GitHub='/home/runner/work/_temp/b9d4b479-5179-4347-9e68-f46e27d62cf6' lci='/tmp/lci-2622597556/15a68e71-ea96-40e0-a160-3a3c732a5111'
+- `probe.yml/envs` marker `deb`: GitHub='noninteractive' lci='unset'
+- `probe.yml/envs` marker `oldpwd`: GitHub='' lci='set'
+- `probe.yml/envs` marker `term`: GitHub='dumb' lci='xterm-256color'
+- `probe.yml/envs` marker `xdg`: GitHub='XDG_CONFIG_HOME,XDG_RUNTIME_DIR,' lci='XDG_RUNTIME_DIR,'
+- `probe.yml/forms` marker `absbash.sext`: GitHub='/home/runner/work/_temp/88395fc9-9e84-48f7-935e-ae95c03faa06' lci='/tmp/lci-1377784030/cddd74cb-7326-4636-b9c6-fa84f8c9a047'
+- `probe.yml/modes` marker `rt_entries`: GitHub='UUID.sh,_github_workflow,_runner_file_commands,d,f,' lci='UUID.sh,_github_home,_github_workflow,_runner_file_commands,d,f,'
+- `probe.yml/modes` marker `rt_mode`: GitHub='755' lci='700'
+- `probe.yml/modes` marker `tmpdir_set`: GitHub='' lci='set'
+- `probe.yml/modes` marker `wd_PWD`: GitHub='sub' lci='lnk'
+- `probe.yml/modes` marker `wd_pwd`: GitHub='sub' lci='lnk'
+- `probe.yml/modes` marker `wdbp_PWD`: GitHub='sub' lci='lnk'
+- `probe.yml/modes` marker `wdsh_PWD`: GitHub='sub' lci='lnk'
+- `probe.yml/sig` marker `fds`: GitHub='0,1,2,3,142,145,255,' lci='0,1,2,3,255,'
+- `probe.yml/sig` marker `kill_grp`: GitHub='n' lci='y'
+- `probe.yml/sig` marker `oom`: GitHub='500' lci='0'
+- `probe.yml/sig` marker `pgid_self`: GitHub='n' lci='y'
+- `probe.yml/sig` marker `pstat`: GitHub='S' lci='Ss'
+- `probe.yml/sig` marker `sid_self`: GitHub='n' lci='y'
+- `probe.yml/tmp1` marker `t1_entries`: GitHub='UUID.sh,_github_workflow,_runner_file_commands,keep.txt,' lci='UUID.sh,_github_home,_github_workflow,_runner_file_commands,keep.txt,'
+- `probe.yml/tmp2` marker `t2_entries`: GitHub='UUID.sh,_github_workflow,_runner_file_commands,' lci='UUID.sh,_github_home,_github_workflow,_runner_file_commands,'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "probe.yml/wctl", "reason": "skip:os-mismatch"}]
+
