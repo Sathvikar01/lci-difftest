@@ -1,0 +1,54 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python mk.py
+      - name: g01
+        id: g01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_G01: "${{ hashFiles('**/', '!.git', '!.github') }}"
+        run: python pr.py
+      - name: g02
+        id: g02
+        if: always()
+        continue-on-error: true
+        env:
+          XS_G02: "${{ hashFiles('**/', '!**/.git/**', '!.github/**', '!*.py') }}"
+        run: python pr.py
+      - name: g03
+        id: g03
+        if: always()
+        continue-on-error: true
+        env:
+          XS_G03: "${{ hashFiles('d/**/') }}"
+        run: python pr.py
+      - name: g04
+        id: g04
+        if: always()
+        continue-on-error: true
+        env:
+          XS_G04: "${{ hashFiles('top.txt', '!**/') }}"
+        run: python pr.py
+      - name: outcomes all
+        if: always()
+        env:
+          XS_O_G01: ${{ steps.g01.outcome }}
+          XS_O_G02: ${{ steps.g02.outcome }}
+          XS_O_G03: ${{ steps.g03.outcome }}
+          XS_O_G04: ${{ steps.g04.outcome }}
+        run: python pr.py
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 6
