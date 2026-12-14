@@ -1,0 +1,86 @@
+name: envnames
+on: push
+jobs:
+  en:
+    runs-on: windows-latest
+    steps:
+      - id: n1
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, "SL SP=1`n")'
+      - id: n2
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, "SLé=1`n")'
+      - id: n3
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, "=SLX=1`n")'
+      - id: n4
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, "=Z:=Z:\x`n")'
+      - id: n5
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, "SL;S=1`n")'
+      - id: n7
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, "SL%P=1`n")'
+      - id: n8
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, "SLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL=1`n")'
+      - id: n9
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, "SL`tTAB=1`n")'
+      - id: n10
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, " SLLEAD=1`n")'
+      - id: n11
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_ENV, "SLTRAIL =1`n")'
+      - id: r
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $i = 0
+          try { $v = [Environment]::GetEnvironmentVariable("SL SP") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("SLé") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("SLX") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("Z:") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("=Z:") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("SL;S") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("SL%P") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("SLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("SL`tTAB") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("SLLEAD") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable(" SLLEAD") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("SLTRAIL ") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          try { $v = [Environment]::GetEnvironmentVariable("SLTRAIL") } catch { $v = 'err' }; Write-Output "DIFF::r_$i=$v"; $i++
+          $k = [Environment]::GetEnvironmentVariables().Keys | Where-Object { $_ -like '*SL*' } | ForEach-Object { $_.Length } | Sort-Object
+          Write-Output "DIFF::r_lens=$($k -join '+')"
+      - id: rc
+        continue-on-error: true
+        shell: cmd
+        run: |
+          echo DIFF::rc_sp=%SL SP%
+          echo DIFF::rc_semi=%SL;S%
+      - id: rb
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::rb_count=$(env | grep -c '^SL')"
+      - name: report
+        if: always()
+        shell: pwsh
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: ($env:STEPS_JSON | ConvertFrom-Json).PSObject.Properties | Sort-Object Name | ForEach-Object { Write-Output "DIFF::o_$($_.Name)=$($_.Value.outcome)" }
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::u=1"
