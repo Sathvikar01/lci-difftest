@@ -1,0 +1,30 @@
+name: a
+on: push
+jobs:
+  ok:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::a_ok=ran"
+  red:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::a_red=ran"
+          exit 3
+  bad:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: ["${{ format('{0:}', 1) }}"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::bad=ran-${{ matrix.v }}"
