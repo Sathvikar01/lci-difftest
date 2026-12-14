@@ -1,0 +1,56 @@
+name: tmo3
+on: push
+jobs:
+  bg:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: t
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: bash
+        run: |
+          date +%s > "$RUNNER_TEMP/sw_t0"
+          sleep 200 &
+          sleep 75
+          echo late
+      - id: r
+        shell: bash
+        run: |
+          e=$(( $(date +%s) - $(cat "$RUNNER_TEMP/sw_t0") ))
+          if [ $e -lt 90 ]; then b=lt90; else b=ge90; fi
+          echo "DIFF::bg_elapsed=$b"
+          echo "DIFF::bg_t=${{ steps.t.outcome }}/${{ steps.t.conclusion }}"
+  shells:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: py
+        if: runner.os == 'Linux'
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: python
+        run: |
+          import time
+          time.sleep(75)
+          print("late")
+      - id: ps
+        if: runner.os == 'Windows'
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: pwsh
+        run: Start-Sleep -Seconds 75
+      - id: cm
+        if: runner.os == 'Windows'
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: cmd
+        run: ping -n 80 127.0.0.1 >nul
+      - shell: bash
+        run: echo "DIFF::sh=${{ steps.py.outcome }}/${{ steps.py.conclusion }} ${{ steps.ps.outcome }}/${{ steps.ps.conclusion }} ${{ steps.cm.outcome }}/${{ steps.cm.conclusion }} ${{ job.status }}"
