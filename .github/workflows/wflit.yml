@@ -1,0 +1,40 @@
+name: wflit
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  inherit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::inherit_bash=${BASH_VERSION:+yes}"
+      - run: echo "DIFF::inherit_flags=$-"
+      - run: |
+          false | true
+          echo "DIFF::inherit_pipefail_passed=1"
+  jobwd:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - run: echo "DIFF::jobwd_bash=${BASH_VERSION:+yes}"
+  jobshell:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: ${{ matrix.os == 'windows-latest' && 'cmd' || 'sh' }}
+    steps:
+      - run: echo DIFF::jobshell_ran=1
