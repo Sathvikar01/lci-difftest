@@ -1,0 +1,25 @@
+name: sq-nest3
+description: level 3 of 3 nested repository composites
+inputs:
+  tag:
+    description: marker prefix
+    required: true
+outputs:
+  deep:
+    description: value from level 3
+    value: ${{ steps.loc.outputs.who }}-${{ steps.me.outputs.lvl }}
+runs:
+  using: composite
+  steps:
+    - id: me
+      shell: bash
+      env:
+        T: ${{ inputs.tag }}
+        AP: ${{ github.action_path }}
+      run: |
+        p="${GITHUB_ACTION_PATH//\\//}"; q="${AP//\\//}"
+        echo "lvl=$(cat "$p/lvl.txt")" >> "$GITHUB_OUTPUT"
+        echo "DIFF::$T.l3_base=${p##*/} ctx=${q##*/}"
+        echo "DIFF::$T.l3_env=${GITHUB_ACTION_REPOSITORY-unset}|${GITHUB_ACTION_REF-unset}"
+    - id: loc
+      uses: ./sq-local

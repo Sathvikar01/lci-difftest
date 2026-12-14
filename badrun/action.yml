@@ -1,0 +1,12 @@
+name: sq-badrun
+description: inner step uses a bad action
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::badrun.inner_before=ran"
+    - uses: sankalphs/lci-difftest/noaction@fx/sq-actlib
+      with:
+        tag: badrun-inner
+    - shell: bash
+      run: echo "DIFF::badrun.inner_after=ran"
