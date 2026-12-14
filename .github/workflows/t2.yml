@@ -1,0 +1,5 @@
+name: t2
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/t2-callee.yml
