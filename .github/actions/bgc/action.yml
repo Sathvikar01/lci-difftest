@@ -1,0 +1,7 @@
+name: sj bg composite
+description: starts a background process in a composite bash step
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python tools/sjbg.py run 60 - sjbg_vcomp &

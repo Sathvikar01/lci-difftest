@@ -1,0 +1,31 @@
+name: sj-gbvar
+on: push
+jobs:
+  gbvar:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - shell: sh
+        run: python tools/sjbg.py run 60 - sjbg_vsh &
+      - shell: bash
+        run: python tools/sjbg.py run 60 - sjbg_vout > "$RUNNER_TEMP/sj_vout.txt" &
+      - shell: bash
+        run: python tools/sjbg.py run 60 - sjbg_verr 2> "$RUNNER_TEMP/sj_verr.txt" &
+      - shell: bash
+        run: python tools/sjbg.py run 60 - sjbg_vboth > "$RUNNER_TEMP/sj_vboth.txt" 2>&1 &
+      - uses: ./.github/actions/bgc
+      - shell: bash
+        run: node -e "setTimeout(() => {}, 60000)" sjbg_vnode &
+      - shell: bash {0}
+        run: python tools/sjbg.py run 60 - sjbg_vcustom &
+      - shell: bash
+        run: |
+          python tools/sjbg.py run 60 - sjbg_vsub &
+          sleep 1
+      - shell: pwsh
+        run: ./tools/alive.ps1 gbvar vsh vout verr vboth vcomp vnode vcustom vsub
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
