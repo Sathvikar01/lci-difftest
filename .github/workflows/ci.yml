@@ -1,0 +1,19 @@
+name: lj-min-javafake
+on: push
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: fake java earlier on PATH
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/fake"
+          printf '#!/bin/sh\necho FAKE-JAVA\n' > "$RUNNER_TEMP/fake/java"; chmod +x "$RUNNER_TEMP/fake/java"
+          echo "$RUNNER_TEMP/fake" >> "$GITHUB_PATH"
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: which java
+        shell: bash
+        run: |
+          echo "DIFF::java_out=$(java -version 2>&1 | head -1 | cut -c1-12)"
+          echo "DIFF::first_is_javahome=$([ "$(echo "$PATH" | cut -d: -f1)" = "$JAVA_HOME/bin" ] && echo y || echo n)"
