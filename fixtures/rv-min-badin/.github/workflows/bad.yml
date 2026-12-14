@@ -1,0 +1,56 @@
+name: rv-min-badin
+on: push
+# Maven files go to settings-path under runner.temp on both sides (never ~/.m2).
+jobs:
+  bad:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: homes
+        run: |
+          {
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+      - id: sig
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', verify-signature: maybe, settings-path: '${{ runner.temp }}/b'}
+      - id: ids
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          settings-path: '${{ runner.temp }}/b'
+          mvn-toolchain-id: |
+            x
+            y
+      - id: creds
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', mvn-server-credentials: bad-entry, settings-path: '${{ runner.temp }}/b'}
+      - id: mirror
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', mvn-mirrors: bad, settings-path: '${{ runner.temp }}/b'}
+      - id: pm
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', problem-matcher: maybe, settings-path: '${{ runner.temp }}/b'}
+      - id: good
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/b'}
+      - run: |
+          echo "DIFF::sig=${{ steps.sig.outcome }}"
+          echo "DIFF::ids=${{ steps.ids.outcome }}"
+          echo "DIFF::creds=${{ steps.creds.outcome }}"
+          echo "DIFF::mirror=${{ steps.mirror.outcome }}"
+          echo "DIFF::pm=${{ steps.pm.outcome }}"
+          echo "DIFF::good=${{ steps.good.outcome }}"

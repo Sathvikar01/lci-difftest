@@ -1,0 +1,118 @@
+name: rv-dotnet1
+on: push
+# Tool homes are moved under RUNNER_TEMP in the first step of each job (both sides):
+# DOTNET_INSTALL_DIR, DOTNET_CLI_HOME, NUGET_PACKAGES, NUGET_HTTP_CACHE_PATH, NUGET_PLUGINS_CACHE_PATH,
+# MAVEN_OPTS, GRADLE_USER_HOME. DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false keeps the HKCU Path unchanged.
+env:
+  DOTNET_NOLOGO: '1'
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+  DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+  DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false'
+jobs:
+  save:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: homes
+        run: |
+          {
+            echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/dotnet"
+            echo "DOTNET_CLI_HOME=$RUNNER_TEMP/dncli"
+            echo "NUGET_PACKAGES=$RUNNER_TEMP/nupkg"
+            echo "NUGET_HTTP_CACHE_PATH=$RUNNER_TEMP/nuhttp"
+            echo "NUGET_PLUGINS_CACHE_PATH=$RUNNER_TEMP/nuplug"
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+      - id: sd
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+          cache: true
+          cache-dependency-path: app/packages.lock.json
+      - run: |
+          echo "DIFF::save_hit=${{ steps.sd.outputs.cache-hit }}"
+          echo "DIFF::save_major=$(echo '${{ steps.sd.outputs.dotnet-version }}' | cut -d. -f1)"
+          echo "DIFF::save_pkg_before=$([ -d "$NUGET_PACKAGES/newtonsoft.json/13.0.3" ] && echo yes || echo no)"
+      - run: dotnet run --project app
+      - run: echo "DIFF::save_pkg_after=$([ -d "$NUGET_PACKAGES/newtonsoft.json/13.0.3" ] && echo yes || echo no)"
+
+  restore:
+    needs: save
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: homes
+        run: |
+          {
+            echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/dotnet"
+            echo "DOTNET_CLI_HOME=$RUNNER_TEMP/dncli"
+            echo "NUGET_PACKAGES=$RUNNER_TEMP/nupkg"
+            echo "NUGET_HTTP_CACHE_PATH=$RUNNER_TEMP/nuhttp"
+            echo "NUGET_PLUGINS_CACHE_PATH=$RUNNER_TEMP/nuplug"
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+      - id: sd
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8'
+          cache: true
+          cache-dependency-path: app/packages.lock.json
+      - run: |
+          echo "DIFF::restore_hit=${{ steps.sd.outputs.cache-hit }}"
+          echo "DIFF::restore_major=$(echo '${{ steps.sd.outputs.dotnet-version }}' | cut -d. -f1)"
+          echo "DIFF::restore_pkg_before=$([ -d "$NUGET_PACKAGES/newtonsoft.json/13.0.3" ] && echo yes || echo no)"
+      - name: offline restore from the cache only
+        run: dotnet restore app --locked-mode --source "$RUNNER_TEMP/empty-src" || echo "DIFF::offline_restore=failed"
+      - name: planted bug (wrong value)
+        run: |
+          out=$(dotnet run --project app --no-restore)
+          echo "$out"
+          echo "$out" | grep -q 'app_sum=4'
+
+  nolock:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: homes
+        run: |
+          {
+            echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/dotnet"
+            echo "DOTNET_CLI_HOME=$RUNNER_TEMP/dncli"
+            echo "NUGET_PACKAGES=$RUNNER_TEMP/nupkg"
+          } >> "$GITHUB_ENV"
+      - id: n1
+        continue-on-error: true
+        uses: actions/setup-dotnet@v5
+        with: {cache: true}
+      - id: n2
+        continue-on-error: true
+        uses: actions/setup-dotnet@v5
+        with: {cache: true, cache-dependency-path: nosuch/packages.lock.json}
+      - run: |
+          echo "DIFF::n1=${{ steps.n1.outcome }}"
+          echo "DIFF::n2=${{ steps.n2.outcome }}"
+          echo "DIFF::n1_hit=${{ steps.n1.outputs.cache-hit }}"

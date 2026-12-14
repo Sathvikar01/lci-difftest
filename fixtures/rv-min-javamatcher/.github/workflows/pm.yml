@@ -1,0 +1,34 @@
+name: rv-min-javamatcher
+on: push
+# Compare annotations only. Maven files go to settings-path under runner.temp (never ~/.m2).
+jobs:
+  pm:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        ref: [v6, v6.0.0-off, v6-on]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: homes
+        run: |
+          {
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+      - if: matrix.ref == 'v6'
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/p'}
+      - if: matrix.ref == 'v6.0.0-off'
+        uses: actions/setup-java@v6.0.0
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/p', problem-matcher: 'false'}
+      - if: matrix.ref == 'v6-on'
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/p', problem-matcher: 'true'}
+      - name: planted compile error (step stays green)
+        run: |
+          javac -d "$RUNNER_TEMP/cls" src/Broken.java && echo "DIFF::compiled=yes" || echo "DIFF::compiled=no"
