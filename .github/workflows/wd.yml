@@ -1,0 +1,108 @@
+name: wd
+on: push
+env:
+  WD: sub
+jobs:
+  wd:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: sub
+    steps:
+      - uses: actions/checkout@v4
+      - name: default
+        shell: bash
+        run: echo "DIFF::def=$(basename "$PWD")"
+      - name: override
+        working-directory: sub2
+        shell: bash
+        run: echo "DIFF::ovr=$(basename "$PWD")"
+      - name: expr
+        working-directory: ${{ env.WD }}/../sub2/deep
+        shell: bash
+        run: echo "DIFF::expr=$(basename "$PWD")"
+      - name: dotdot
+        working-directory: ../
+        shell: bash
+        run: echo "DIFF::dotdot_is_ws_parent=$([ "$PWD" -ef "$GITHUB_WORKSPACE/.." ] && echo yes || echo no)"
+      - name: dotslash
+        working-directory: ./sub2/./deep/
+        shell: bash
+        run: echo "DIFF::dotslash=$(basename "$PWD")"
+      - name: wscontext
+        working-directory: ${{ github.workspace }}/sub2
+        shell: bash
+        run: echo "DIFF::wsctx=$(basename "$PWD")"
+      - name: cmd
+        if: runner.os == 'Windows'
+        working-directory: sub2\deep
+        shell: cmd
+        run: |
+          for %%I in (.) do echo DIFF::cmd=%%~nxI
+      - name: pwsh
+        if: runner.os == 'Windows'
+        working-directory: sub2/deep
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::pwsh=$(Split-Path -Leaf (Get-Location).Path)"
+      - name: python
+        working-directory: sub2
+        shell: python
+        run: |
+          import os
+          print("DIFF::py=" + os.path.basename(os.getcwd()))
+      - name: missing
+        id: miss
+        working-directory: nosuchdir
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::missing_ran=yes"
+      - name: missing-parent
+        id: missp
+        working-directory: sub/../nosuch/../sub2
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::missp=$(basename "$PWD")"
+      - name: file-as-dir
+        id: fad
+        working-directory: sub/file.txt
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::fad_ran=yes"
+      - name: otheros
+        id: oth
+        working-directory: ${{ runner.os == 'Windows' && '/tmp' || 'C:\Windows' }}
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::oth=$(basename "$PWD")"
+      - name: report
+        if: always()
+        shell: bash
+        working-directory: .
+        run: |
+          echo "DIFF::miss=${{ steps.miss.outcome }}/${{ steps.miss.conclusion }}"
+          echo "DIFF::missp_o=${{ steps.missp.outcome }}"
+          echo "DIFF::fad=${{ steps.fad.outcome }}"
+          echo "DIFF::oth_o=${{ steps.oth.outcome }}"
+  nocheckout:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: mk
+        shell: bash
+        run: mkdir -p made/inner
+      - name: made
+        working-directory: made/inner
+        shell: bash
+        run: echo "DIFF::made=$(basename "$PWD")"
+      - name: tempdir
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: echo "DIFF::temp_eq=$([ "$PWD" -ef "$RUNNER_TEMP" ] && echo yes || echo no)"
