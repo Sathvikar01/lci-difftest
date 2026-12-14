@@ -1,0 +1,21 @@
+name: c2
+inputs:
+  v:
+    required: false
+outputs:
+  o:
+    value: ${{ case(steps.a.outputs.r == 'w1', 'out-w1', 'out-other') }}
+runs:
+  using: composite
+  steps:
+    - id: a
+      shell: bash
+      run: echo "r=${{ inputs.v }}" >> "$GITHUB_OUTPUT"
+    - shell: bash
+      working-directory: ${{ case(true, 'sub', '.') }}
+      run: echo "DIFF::cwd=$(basename "$PWD")"
+    - shell: bash
+      continue-on-error: ${{ case(inputs.v == 'w1', true, false) }}
+      run: exit 4
+    - shell: bash
+      run: echo "DIFF::cafter=ran"

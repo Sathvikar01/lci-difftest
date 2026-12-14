@@ -1,0 +1,29 @@
+name: callee
+on:
+  workflow_call:
+    inputs:
+      s:
+        type: string
+      n:
+        type: number
+      b:
+        type: boolean
+    outputs:
+      out:
+        value: ${{ case(jobs.c.outputs.x == '1', 'one', 'other') }}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    outputs:
+      x: ${{ steps.s.outputs.x }}
+    steps:
+      - id: s
+        env:
+          S: ${{ toJSON(inputs.s) }}
+          N: ${{ toJSON(inputs.n) }}
+          B: ${{ toJSON(inputs.b) }}
+        run: |
+          echo "DIFF::cs=$S"
+          echo "DIFF::cn=$N"
+          echo "DIFF::cb=$B"
+          echo "x=1" >> "$GITHUB_OUTPUT"
