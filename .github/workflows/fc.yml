@@ -1,0 +1,87 @@
+name: fc
+on: push
+jobs:
+  fc:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: w
+        shell: bash
+        run: |
+          {
+            printf 'sp name=1\n'
+            printf 'tr <<EOF\nv1\nEOF\n'
+            printf 'td<<EOF \nv1b\nEOF \n'
+            printf '\303\234n\303\257<<EOF\nv2\nEOF\n'
+            printf 'em<<EOF\nEOF\n'
+            printf 'el<<EOF\na\n\nEOF\n'
+            printf 'eq=a=b==c\n'
+            printf '  lead=4\n'
+            printf 'tab\t=5\n'
+            printf 'dup=1\ndup=2\n'
+            printf 'dh<<EOF\nh1\nEOF\ndh=plain\n'
+            printf 'n.dot=6\n'
+            printf 'Case=7\ncase=8\n'
+            printf 'ver=%s\n' "$(cat src/version.txt)"
+          } >> "$GITHUB_OUTPUT"
+          {
+            printf 'RS SP=1\n'
+            printf 'RS_TR <<EOF\nv\nEOF\n'
+            printf 'RS_EQ==x\n'
+            printf 'RS_EL<<EOF\n\n\nEOF\n'
+            printf 'RS_DL<<EOF\nEOFX\nxEOF\nEOF\n'
+          } >> "$GITHUB_ENV"
+      - shell: bash
+        env:
+          A1: ${{ toJSON(steps.w.outputs['sp name']) }}
+          A2: ${{ toJSON(steps.w.outputs['tr ']) }}
+          A2b: ${{ toJSON(steps.w.outputs.tr) }}
+          A3: ${{ toJSON(steps.w.outputs['td']) }}
+          A4: ${{ toJSON(steps.w.outputs['Ünï']) }}
+          A5: ${{ toJSON(steps.w.outputs.em) }}
+          A6: ${{ toJSON(steps.w.outputs.el) }}
+          A7: ${{ toJSON(steps.w.outputs.eq) }}
+          A8: ${{ toJSON(steps.w.outputs['  lead']) }}
+          A9: ${{ toJSON(steps.w.outputs['tab	']) }}
+          A10: ${{ toJSON(steps.w.outputs.dup) }}
+          A11: ${{ toJSON(steps.w.outputs.dh) }}
+          A12: ${{ toJSON(steps.w.outputs['n.dot']) }}
+          A13: ${{ toJSON(steps.w.outputs.case) }}
+          A14: ${{ toJSON(steps.w.outputs.Case) }}
+          E1: ${{ toJSON(env['RS SP']) }}
+          E2: ${{ toJSON(env['RS_TR ']) }}
+          E3: ${{ toJSON(env.RS_EQ) }}
+          E4: ${{ toJSON(env.RS_EL) }}
+          E5: ${{ toJSON(env.RS_DL) }}
+        run: |
+          for v in A1 A2 A2b A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 E1 E2 E3 E4 E5; do echo "DIFF::$v=${!v}"; done
+          echo "DIFF::pe_sp=$(printenv 'RS SP' || echo none)"
+          echo "DIFF::pe_tr=$(printenv 'RS_TR ' || echo none)"
+          echo "DIFF::ver=${{ steps.w.outputs.ver }}"
+      - id: pd
+        continue-on-error: true
+        shell: bash
+        run: |
+          rm -f "$GITHUB_PATH"
+          mkdir "$GITHUB_PATH"
+          echo "DIFF::pd_ran=1"
+      - id: ed
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "RS_ED=1" >> "$GITHUB_ENV"
+          rm -f "$GITHUB_ENV"
+          mkdir "$GITHUB_ENV"
+      - id: plan
+        continue-on-error: true
+        shell: bash
+        run: |
+          # planted bug: the version check expects 2.x
+          case "$(cat src/version.txt)" in 2.*) echo ok ;; *) echo "DIFF::plan=bad"; exit 1 ;; esac
+      - if: always()
+        shell: bash
+        run: echo "DIFF::o=${{ steps.pd.outcome }},${{ steps.ed.outcome }},${{ steps.plan.outcome }},${{ env.RS_ED }}"
