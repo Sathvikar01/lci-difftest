@@ -1,0 +1,56 @@
+name: sq-refs2
+on: push
+jobs:
+  refs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: br
+        uses: sankalphs/lci-difftest/info@fx/sq-actlib
+        with:
+          tag: br
+      - id: lw
+        uses: sankalphs/lci-difftest/info@fxtag-sq-lw
+        with:
+          tag: lw
+      - id: ann
+        uses: sankalphs/lci-difftest/info@fxtag-sq-ann
+        with:
+          tag: ann
+      - id: sha
+        uses: sankalphs/lci-difftest/info@bca4be2210b1228289ca86374e150e48f58d46b7
+        with:
+          tag: sha
+      - id: rh
+        uses: sankalphs/lci-difftest/info@refs/heads/fx/sq-actlib
+        with:
+          tag: rh
+      - id: rt
+        uses: sankalphs/lci-difftest/info@refs/tags/fxtag-sq-ann
+        with:
+          tag: rt
+      - id: v2
+        uses: sankalphs/lci-difftest/info@fx/sq-actlib2
+        with:
+          tag: v2
+      - id: root
+        uses: sankalphs/lci-difftest@fx/sq-actlib
+        with:
+          tag: root
+      - id: yaml
+        uses: sankalphs/lci-difftest/yamlonly@fx/sq-actlib
+        with:
+          tag: yaml
+      - id: slash
+        uses: sankalphs/lci-difftest/info/@fx/sq-actlib
+        with:
+          tag: slash
+      - shell: bash
+        if: always()
+        run: echo "DIFF::refs.outs=${{ steps.br.outputs.ver }},${{ steps.v2.outputs.ver }},${{ steps.ann.outputs.ver }},${{ steps.sha.outputs.ver }}"
+      - shell: bash
+        if: always()
+        run: echo "DIFF::refs.outcomes=${{ steps.br.outcome }},${{ steps.root.outcome }},${{ steps.yaml.outcome }},${{ steps.slash.outcome }}"
