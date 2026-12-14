@@ -1,0 +1,7 @@
+on: workflow_call
+run-name: ${{ fromJSON('[1]') }}
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::c=ok"
