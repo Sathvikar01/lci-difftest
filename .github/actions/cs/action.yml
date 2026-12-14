@@ -1,0 +1,5 @@
+name: so cache service probe
+description: raw cache service v2 calls
+runs:
+  using: node24
+  main: main.mjs
