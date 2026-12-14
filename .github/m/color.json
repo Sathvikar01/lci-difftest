@@ -1,0 +1,34 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "cl1",
+      "severity": "warning",
+      "pattern": [
+        {
+          "regexp": "^CL1 (.*)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "cl2",
+      "severity": "warning",
+      "pattern": [
+        {
+          "regexp": "^CL2 (\\w+) inside (\\w+) end$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "cl3",
+      "severity": "warning",
+      "pattern": [
+        {
+          "regexp": "^CL3 (.*)$",
+          "message": 1
+        }
+      ]
+    }
+  ]
+}
