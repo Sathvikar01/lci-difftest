@@ -1,0 +1,81 @@
+name: ci
+on: push
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+jobs:
+  warnings:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: w
+        run: dotnet build warn -tl:off 2>&1 | tee w.log
+      - id: werr
+        continue-on-error: true
+        run: dotnet build warn -tl:off -warnaserror 2>&1 | tee we.log; exit ${PIPESTATUS[0]}
+      - id: tw
+        continue-on-error: true
+        run: dotnet build warn -tl:off -p:TreatWarningsAsErrors=true -p:WarningsNotAsErrors=CS8600 --no-incremental 2>&1 | tee tw.log; exit ${PIPESTATUS[0]}
+      - if: always()
+        run: |
+          echo "DIFF::w_outcome=${{ steps.w.outcome }}"
+          echo "DIFF::w_codes=$(grep -oE 'warning CS[0-9]+' w.log | sort -u | tr '\n' ' ')"
+          echo "DIFF::w_count=$(grep -E '^ +[0-9]+ Warning\(s\)' w.log | tr -d ' \r')"
+          echo "DIFF::werr_outcome=${{ steps.werr.outcome }}"
+          echo "DIFF::werr_codes=$(grep -oE 'error CS[0-9]+' we.log | sort -u | tr '\n' ' ')"
+          echo "DIFF::werr_summary=$(grep -E '^ +[0-9]+ (Warning|Error)\(s\)' we.log | tr -d ' \r' | tr '\n' ' ')"
+          echo "DIFF::tw_outcome=${{ steps.tw.outcome }}"
+          echo "DIFF::tw_codes=$(grep -oE '(error|warning) CS[0-9]+' tw.log | sort -u | tr '\n' ' ')"
+          echo "DIFF::msbuild_line_form=$(grep -oE 'Program.cs\([0-9]+,[0-9]+\): warning CS[0-9]+' w.log | sort -u | head -3 | tr '\n' ' ')"
+
+  errors:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: e
+        continue-on-error: true
+        run: dotnet build bad -tl:off 2>&1 | tee e.log; exit ${PIPESTATUS[0]}
+      - id: ann
+        if: always()
+        run: |
+          echo "DIFF::e_outcome=${{ steps.e.outcome }}"
+          echo "DIFF::e_codes=$(grep -oE 'error CS[0-9]+' e.log | sort -u | tr '\n' ' ')"
+          echo "DIFF::e_summary=$(grep -E '^ +[0-9]+ Error\(s\)' e.log | tr -d ' \r')"
+          echo "DIFF::e_build_failed=$(grep -c 'Build FAILED' e.log)"
+          echo "::error file=bad/Program.cs,line=1,col=9,title=Compile::manual annotation"
+          echo "::warning file=warn/Program.cs,line=6::manual warn"
+      - name: run after failed build
+        id: r
+        continue-on-error: true
+        run: dotnet run --project bad --no-restore -tl:off 2>&1 | tail -3; exit ${PIPESTATUS[0]}
+      - run: |
+          echo "DIFF::r_outcome=${{ steps.r.outcome }}"
+
+  good:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet build good -c Release -tl:off -v:minimal 2>&1 | tail -n 2 | sed -E 's/\(.*//' | head -0; dotnet build good -c Release -tl:off -v:minimal >/dev/null && echo "DIFF::good_build=ok"
+      - run: echo "DIFF::good_run=$(dotnet run --project good -c Release --no-build)"
