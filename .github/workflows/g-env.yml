@@ -1,0 +1,15 @@
+name: g-env
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-env:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ (toJSON(github.env) == 'null' || toJSON(github.env) == '""') && format('rp-g-{0}', toJSON(github.env) == 'null') || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_env=ran"

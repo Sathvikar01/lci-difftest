@@ -1,0 +1,15 @@
+name: g-workspace
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-workspace:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ (toJSON(github.workspace) == 'null' || toJSON(github.workspace) == '""') && format('rp-g-{0}', toJSON(github.workspace) == 'null') || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_workspace=ran"

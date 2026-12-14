@@ -1,0 +1,15 @@
+name: g-varunset
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-varunset:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ vars.RP_NOPE == '' && 'rp-g-v' || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_varunset=ran"

@@ -1,0 +1,15 @@
+name: g-runattempt
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-runattempt:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ (toJSON(github.run_attempt) == 'null' || toJSON(github.run_attempt) == '""') && format('rp-g-{0}', toJSON(github.run_attempt) == 'null') || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_runattempt=ran"

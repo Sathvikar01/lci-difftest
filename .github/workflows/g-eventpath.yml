@@ -1,0 +1,15 @@
+name: g-eventpath
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-eventpath:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ (toJSON(github.event_path) == 'null' || toJSON(github.event_path) == '""') && format('rp-g-{0}', toJSON(github.event_path) == 'null') || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_eventpath=ran"

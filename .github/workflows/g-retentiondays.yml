@@ -1,0 +1,15 @@
+name: g-retentiondays
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-retentiondays:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ (toJSON(github.retention_days) == 'null' || toJSON(github.retention_days) == '""') && format('rp-g-{0}', toJSON(github.retention_days) == 'null') || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_retentiondays=ran"

@@ -1,0 +1,15 @@
+name: g-job
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-job:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ (toJSON(github.job) == 'null' || toJSON(github.job) == '""') && format('rp-g-{0}', toJSON(github.job) == 'null') || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_job=ran"

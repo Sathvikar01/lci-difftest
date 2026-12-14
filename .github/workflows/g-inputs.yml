@@ -1,0 +1,15 @@
+name: g-inputs
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-inputs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ toJSON(inputs) == 'null' && 'rp-g-in' || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_inputs=ran"
