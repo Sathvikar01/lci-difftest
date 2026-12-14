@@ -1,0 +1,110 @@
+name: l50
+on: push
+jobs:
+  ok:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::l50=ran"
+  c01:
+    uses: ./.github/workflows/_u01.yml
+  c02:
+    uses: ./.github/workflows/_u02.yml
+  c03:
+    uses: ./.github/workflows/_u03.yml
+  c04:
+    uses: ./.github/workflows/_u04.yml
+  c05:
+    uses: ./.github/workflows/_u05.yml
+  c06:
+    uses: ./.github/workflows/_u06.yml
+  c07:
+    uses: ./.github/workflows/_u07.yml
+  c08:
+    uses: ./.github/workflows/_u08.yml
+  c09:
+    uses: ./.github/workflows/_u09.yml
+  c10:
+    uses: ./.github/workflows/_u10.yml
+  c11:
+    uses: ./.github/workflows/_u11.yml
+  c12:
+    uses: ./.github/workflows/_u12.yml
+  c13:
+    uses: ./.github/workflows/_u13.yml
+  c14:
+    uses: ./.github/workflows/_u14.yml
+  c15:
+    uses: ./.github/workflows/_u15.yml
+  c16:
+    uses: ./.github/workflows/_u16.yml
+  c17:
+    uses: ./.github/workflows/_u17.yml
+  c18:
+    uses: ./.github/workflows/_u18.yml
+  c19:
+    uses: ./.github/workflows/_u19.yml
+  c20:
+    uses: ./.github/workflows/_u20.yml
+  c21:
+    uses: ./.github/workflows/_u21.yml
+  c22:
+    uses: ./.github/workflows/_u22.yml
+  c23:
+    uses: ./.github/workflows/_u23.yml
+  c24:
+    uses: ./.github/workflows/_u24.yml
+  c25:
+    uses: ./.github/workflows/_u25.yml
+  c26:
+    uses: ./.github/workflows/_u26.yml
+  c27:
+    uses: ./.github/workflows/_u27.yml
+  c28:
+    uses: ./.github/workflows/_u28.yml
+  c29:
+    uses: ./.github/workflows/_u29.yml
+  c30:
+    uses: ./.github/workflows/_u30.yml
+  c31:
+    uses: ./.github/workflows/_u31.yml
+  c32:
+    uses: ./.github/workflows/_u32.yml
+  c33:
+    uses: ./.github/workflows/_u33.yml
+  c34:
+    uses: ./.github/workflows/_u34.yml
+  c35:
+    uses: ./.github/workflows/_u35.yml
+  c36:
+    uses: ./.github/workflows/_u36.yml
+  c37:
+    uses: ./.github/workflows/_u37.yml
+  c38:
+    uses: ./.github/workflows/_u38.yml
+  c39:
+    uses: ./.github/workflows/_u39.yml
+  c40:
+    uses: ./.github/workflows/_u40.yml
+  c41:
+    uses: ./.github/workflows/_u41.yml
+  c42:
+    uses: ./.github/workflows/_u42.yml
+  c43:
+    uses: ./.github/workflows/_u43.yml
+  c44:
+    uses: ./.github/workflows/_u44.yml
+  c45:
+    uses: ./.github/workflows/_u45.yml
+  c46:
+    uses: ./.github/workflows/_u46.yml
+  c47:
+    uses: ./.github/workflows/_u47.yml
+  c48:
+    uses: ./.github/workflows/_u48.yml
+  c49:
+    uses: ./.github/workflows/_u49.yml
+  c50:
+    uses: ./.github/workflows/_u50.yml
