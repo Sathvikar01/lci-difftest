@@ -1,0 +1,102 @@
+name: ss-min-srvoct
+on: push
+jobs:
+  o1:
+    if: ${{ '0o17777777777' == 2147483647 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::o1=ran'
+  o2:
+    if: ${{ '0o20000000000' == 2147483648 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::o2=ran'
+  o3:
+    if: ${{ '0o20000000000' == -2147483648 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::o3=ran'
+  o4:
+    if: ${{ '0o37777777777' == -1 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::o4=ran'
+  o5:
+    if: ${{ '0o37777777777' == 4294967295 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::o5=ran'
+  o6:
+    if: ${{ '0o40000000000' == 4294967296 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::o6=ran'
+  o7:
+    if: ${{ '0o37777777777' > 0 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::o7=ran'
+  o8:
+    if: ${{ '0o37777777777' < 1 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::o8=ran'
+  o9:
+    if: ${{ '0o10' == 8 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::o9=ran'
+  h1:
+    if: ${{ '0xFFFFFFFF' == 4294967295 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::h1=ran'
+  h2:
+    if: ${{ '0x7FFFFFFFFFFFFFFF' > 4294967296 }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::h2=ran'
