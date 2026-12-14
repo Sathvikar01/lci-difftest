@@ -1,0 +1,349 @@
+name: zg-pwsh
+on: push
+jobs:
+  ps:
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p_mid
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          pwsh -NoProfile -Command 'exit 3'
+          Get-Date | Out-Null
+          Write-Output "DIFF::p_mid_after=$LASTEXITCODE"
+      - id: p_last
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          Write-Output "DIFF::p_last_before=1"
+          pwsh -NoProfile -Command 'exit 3'
+      - id: p_we
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          Write-Error "zg"
+          Write-Output "DIFF::p_we_after=1"
+      - id: p_throw
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          throw "zg"
+          Write-Output "DIFF::p_throw_after=1"
+      - id: p_exit3
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          exit 3
+          Write-Output "DIFF::p_exit3_after=1"
+      - id: p_neap
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          pwsh -NoProfile -Command 'exit 3'
+          Write-Output "DIFF::p_neap_after=$LASTEXITCODE"
+      - id: p_stderr
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          if ($IsLinux) { sh -c 'echo zgerr >&2' } else { cmd /c "echo zgerr 1>&2" }
+          Write-Output "DIFF::p_stderr_after=$LASTEXITCODE"
+      - id: p_stderr_redir
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          $o = if ($IsLinux) { sh -c 'echo zgerr >&2' } else { cmd /c "echo zgerr 1>&2" } 2>&1
+          Write-Output "DIFF::p_stderr_redir_t=$(@($o)[0].GetType().Name)"
+      - id: p_stderr_null
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          if ($IsLinux) { sh -c 'echo zgerr >&2' } else { cmd /c "echo zgerr 1>&2" } 2>$null
+          Write-Output "DIFF::p_stderr_null_after=$LASTEXITCODE"
+      - id: p_trap
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          trap { Write-Output "DIFF::p_trap_hit=1" }
+          throw "t"
+          Write-Output "DIFF::p_trap_after=1"
+      - id: p_eapc
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Get-Item ./nosuch_zg
+          Write-Output "DIFF::p_eapc_after=$?"
+      - id: p_eapc_last
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Write-Output "DIFF::p_eapc_last_before=1"
+          Get-Item ./nosuch_zg
+      - id: p_eapc_nat
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          $ErrorActionPreference = 'Continue'
+          pwsh -NoProfile -Command 'exit 3'
+          Write-Output "DIFF::p_eapc_nat_after=$LASTEXITCODE"
+      - id: p_strict
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          Set-StrictMode -Version Latest
+          $x = $zgUndefined
+          Write-Output "DIFF::p_strict_after=1"
+      - id: p_lec0
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          $global:LASTEXITCODE = 0
+          pwsh -NoProfile -Command 'exit 3'
+          $global:LASTEXITCODE = 0
+          Write-Output "DIFF::p_lec0_after=1"
+      - id: p_exitfn
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          function f { exit 4 }
+          f
+          Write-Output "DIFF::p_exitfn_after=1"
+      - id: p_info
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          Write-Output "DIFF::p_major=$($PSVersionTable.PSVersion.Major)"
+          Write-Output "DIFF::p_host=$($host.Name)"
+          Write-Output "DIFF::p_eap=$ErrorActionPreference"
+          Write-Output "DIFF::p_neapv=$PSNativeCommandUseErrorActionPreference"
+          Write-Output "DIFF::p_inv=$($MyInvocation.InvocationName)|$($MyInvocation.CommandOrigin)"
+          Write-Output "DIFF::p_redir=$([Console]::IsOutputRedirected)|$([Console]::IsErrorRedirected)"
+          Write-Output "DIFF::p_interactive=$([Environment]::UserInteractive)"
+          Write-Output "DIFF::p_lang=$($ExecutionContext.SessionState.LanguageMode)"
+          Write-Output "DIFF::p_cp=$([Console]::OutputEncoding.CodePage)|$([Console]::InputEncoding.CodePage)|$($OutputEncoding.CodePage)"
+          Write-Output "DIFF::p_lec_start=$(Test-Path variable:\LASTEXITCODE)"
+          Write-Output "DIFF::p_scope=$((Get-Variable -Name ErrorActionPreference -Scope 0 -ErrorAction SilentlyContinue) -ne $null)"
+
+          & "$env:GITHUB_WORKSPACE/tools/h.ps1" $PSCommandPath p_self
+      - id: p_uni
+        continue-on-error: true
+        shell: 'pwsh'
+        run: |
+          $s = 'é中😀'
+          Write-Output "DIFF::p_uni_units=$(($s.ToCharArray() | ForEach-Object { [int]$_ }) -join ',')"
+          Write-Output "DIFF::p_uni_raw=$s"
+          pwsh -NoProfile -File "$env:GITHUB_WORKSPACE/tools/cp.ps1" p_uni_arg $s
+          $s | pwsh -NoProfile -File "$env:GITHUB_WORKSPACE/tools/cp.ps1" p_uni_pipe
+          $n = pwsh -NoProfile -Command "[char]0xE9 + [char]0x4E2D"
+          Write-Output "DIFF::p_uni_capture=$(($n.ToCharArray() | ForEach-Object { [int]$_ }) -join ',')"
+      - id: s_mid
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          pwsh -NoProfile -Command 'exit 3'
+          Get-Date | Out-Null
+          Write-Output "DIFF::s_mid_after=$LASTEXITCODE"
+      - id: s_last
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          Write-Output "DIFF::s_last_before=1"
+          pwsh -NoProfile -Command 'exit 3'
+      - id: s_we
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          Write-Error "zg"
+          Write-Output "DIFF::s_we_after=1"
+      - id: s_throw
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          throw "zg"
+          Write-Output "DIFF::s_throw_after=1"
+      - id: s_exit3
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          exit 3
+          Write-Output "DIFF::s_exit3_after=1"
+      - id: s_neap
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          pwsh -NoProfile -Command 'exit 3'
+          Write-Output "DIFF::s_neap_after=$LASTEXITCODE"
+      - id: s_stderr
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          if ($IsLinux) { sh -c 'echo zgerr >&2' } else { cmd /c "echo zgerr 1>&2" }
+          Write-Output "DIFF::s_stderr_after=$LASTEXITCODE"
+      - id: s_stderr_redir
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          $o = if ($IsLinux) { sh -c 'echo zgerr >&2' } else { cmd /c "echo zgerr 1>&2" } 2>&1
+          Write-Output "DIFF::s_stderr_redir_t=$(@($o)[0].GetType().Name)"
+      - id: s_stderr_null
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          if ($IsLinux) { sh -c 'echo zgerr >&2' } else { cmd /c "echo zgerr 1>&2" } 2>$null
+          Write-Output "DIFF::s_stderr_null_after=$LASTEXITCODE"
+      - id: s_trap
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          trap { Write-Output "DIFF::s_trap_hit=1" }
+          throw "t"
+          Write-Output "DIFF::s_trap_after=1"
+      - id: s_eapc
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Get-Item ./nosuch_zg
+          Write-Output "DIFF::s_eapc_after=$?"
+      - id: s_eapc_last
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Write-Output "DIFF::s_eapc_last_before=1"
+          Get-Item ./nosuch_zg
+      - id: s_eapc_nat
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          $ErrorActionPreference = 'Continue'
+          pwsh -NoProfile -Command 'exit 3'
+          Write-Output "DIFF::s_eapc_nat_after=$LASTEXITCODE"
+      - id: s_strict
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          Set-StrictMode -Version Latest
+          $x = $zgUndefined
+          Write-Output "DIFF::s_strict_after=1"
+      - id: s_lec0
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          $global:LASTEXITCODE = 0
+          pwsh -NoProfile -Command 'exit 3'
+          $global:LASTEXITCODE = 0
+          Write-Output "DIFF::s_lec0_after=1"
+      - id: s_exitfn
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          function f { exit 4 }
+          f
+          Write-Output "DIFF::s_exitfn_after=1"
+      - id: s_info
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          Write-Output "DIFF::s_major=$($PSVersionTable.PSVersion.Major)"
+          Write-Output "DIFF::s_host=$($host.Name)"
+          Write-Output "DIFF::s_eap=$ErrorActionPreference"
+          Write-Output "DIFF::s_neapv=$PSNativeCommandUseErrorActionPreference"
+          Write-Output "DIFF::s_inv=$($MyInvocation.InvocationName)|$($MyInvocation.CommandOrigin)"
+          Write-Output "DIFF::s_redir=$([Console]::IsOutputRedirected)|$([Console]::IsErrorRedirected)"
+          Write-Output "DIFF::s_interactive=$([Environment]::UserInteractive)"
+          Write-Output "DIFF::s_lang=$($ExecutionContext.SessionState.LanguageMode)"
+          Write-Output "DIFF::s_cp=$([Console]::OutputEncoding.CodePage)|$([Console]::InputEncoding.CodePage)|$($OutputEncoding.CodePage)"
+          Write-Output "DIFF::s_lec_start=$(Test-Path variable:\LASTEXITCODE)"
+          Write-Output "DIFF::s_scope=$((Get-Variable -Name ErrorActionPreference -Scope 0 -ErrorAction SilentlyContinue) -ne $null)"
+          Write-Output "DIFF::s_execpol=$(Get-ExecutionPolicy)"
+          & "$env:GITHUB_WORKSPACE/tools/h.ps1" $PSCommandPath s_self
+      - id: s_uni
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: 'powershell'
+        run: |
+          $s = 'é中😀'
+          Write-Output "DIFF::s_uni_units=$(($s.ToCharArray() | ForEach-Object { [int]$_ }) -join ',')"
+          Write-Output "DIFF::s_uni_raw=$s"
+          pwsh -NoProfile -File "$env:GITHUB_WORKSPACE/tools/cp.ps1" s_uni_arg $s
+          $s | pwsh -NoProfile -File "$env:GITHUB_WORKSPACE/tools/cp.ps1" s_uni_pipe
+          $n = pwsh -NoProfile -Command "[char]0xE9 + [char]0x4E2D"
+          Write-Output "DIFF::s_uni_capture=$(($n.ToCharArray() | ForEach-Object { [int]$_ }) -join ',')"
+      - name: outcomes
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_p_mid=${{ steps.p_mid.outcome }}"
+          echo "DIFF::o_p_last=${{ steps.p_last.outcome }}"
+          echo "DIFF::o_p_we=${{ steps.p_we.outcome }}"
+          echo "DIFF::o_p_throw=${{ steps.p_throw.outcome }}"
+          echo "DIFF::o_p_exit3=${{ steps.p_exit3.outcome }}"
+          echo "DIFF::o_p_neap=${{ steps.p_neap.outcome }}"
+          echo "DIFF::o_p_stderr=${{ steps.p_stderr.outcome }}"
+          echo "DIFF::o_p_stderr_redir=${{ steps.p_stderr_redir.outcome }}"
+          echo "DIFF::o_p_stderr_null=${{ steps.p_stderr_null.outcome }}"
+          echo "DIFF::o_p_trap=${{ steps.p_trap.outcome }}"
+          echo "DIFF::o_p_eapc=${{ steps.p_eapc.outcome }}"
+          echo "DIFF::o_p_eapc_last=${{ steps.p_eapc_last.outcome }}"
+          echo "DIFF::o_p_eapc_nat=${{ steps.p_eapc_nat.outcome }}"
+          echo "DIFF::o_p_strict=${{ steps.p_strict.outcome }}"
+          echo "DIFF::o_p_lec0=${{ steps.p_lec0.outcome }}"
+          echo "DIFF::o_p_exitfn=${{ steps.p_exitfn.outcome }}"
+          echo "DIFF::o_p_info=${{ steps.p_info.outcome }}"
+          echo "DIFF::o_p_uni=${{ steps.p_uni.outcome }}"
+          echo "DIFF::o_s_mid=${{ steps.s_mid.outcome }}"
+          echo "DIFF::o_s_last=${{ steps.s_last.outcome }}"
+          echo "DIFF::o_s_we=${{ steps.s_we.outcome }}"
+          echo "DIFF::o_s_throw=${{ steps.s_throw.outcome }}"
+          echo "DIFF::o_s_exit3=${{ steps.s_exit3.outcome }}"
+          echo "DIFF::o_s_neap=${{ steps.s_neap.outcome }}"
+          echo "DIFF::o_s_stderr=${{ steps.s_stderr.outcome }}"
+          echo "DIFF::o_s_stderr_redir=${{ steps.s_stderr_redir.outcome }}"
+          echo "DIFF::o_s_stderr_null=${{ steps.s_stderr_null.outcome }}"
+          echo "DIFF::o_s_trap=${{ steps.s_trap.outcome }}"
+          echo "DIFF::o_s_eapc=${{ steps.s_eapc.outcome }}"
+          echo "DIFF::o_s_eapc_last=${{ steps.s_eapc_last.outcome }}"
+          echo "DIFF::o_s_eapc_nat=${{ steps.s_eapc_nat.outcome }}"
+          echo "DIFF::o_s_strict=${{ steps.s_strict.outcome }}"
+          echo "DIFF::o_s_lec0=${{ steps.s_lec0.outcome }}"
+          echo "DIFF::o_s_exitfn=${{ steps.s_exitfn.outcome }}"
+          echo "DIFF::o_s_info=${{ steps.s_info.outcome }}"
+          echo "DIFF::o_s_uni=${{ steps.s_uni.outcome }}"
+  red:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: pwsh
+        run: |
+          Write-Output "DIFF::red_before=1"
+          exit 7
