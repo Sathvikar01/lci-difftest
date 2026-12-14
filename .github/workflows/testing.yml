@@ -1,0 +1,54 @@
+---
+# Upstream: https://github.com/mephiles/torntools_extension .github/workflows/testing.yml at e627e6dc (GPL-3.0).
+# Changes for the difftest fixture: on: push without the branch filter (pull_request, workflow_dispatch dropped);
+# matrix os [ubuntu-latest, windows-latest] added with defaults.run.shell bash; "bun run build" replaced by
+# "bun run types" (the WXT build is not copied); "bun install" without --frozen-lockfile; BUN_INSTALL_CACHE_DIR
+# under runner.temp; the Oxlint check of code-quality-checking.yml added as a step; DIFF:: markers added.
+name: Testing
+
+on:
+    push:
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+    cancel-in-progress: true
+
+jobs:
+    build-as-test:
+        runs-on: ${{ matrix.os }}
+
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, windows-latest]
+
+        defaults:
+            run:
+                shell: bash
+
+        permissions:
+            contents: read
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: oven-sh/setup-bun@v2
+              id: bun
+
+            - name: Bun cache under runner.temp
+              run: |
+                  echo "BUN_INSTALL_CACHE_DIR=$RUNNER_TEMP/bun-cache" >> "$GITHUB_ENV"
+                  echo "DIFF::bun_major=$(bun --version | cut -d. -f1)"
+                  echo "DIFF::cache_hit=${{ steps.bun.outputs.cache-hit }}"
+
+            - name: Install dependencies
+              run: bun install
+
+            - name: Build as test
+              run: bun run types
+
+            - name: Oxlint
+              run: bun oxlint --max-warnings 0
+
+            - name: Run tests
+              run: bun test
