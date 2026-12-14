@@ -1,0 +1,10 @@
+name: locked
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: sankalphs/lci-difftest@fx/rc-actlib
