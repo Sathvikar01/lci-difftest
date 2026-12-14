@@ -1,0 +1,29 @@
+name: cpstep
+on: push
+jobs:
+  cps:
+    runs-on: windows-latest
+    steps:
+      - shell: cmd
+        run: for /f "tokens=2 delims=:." %%a in ('chcp') do echo DIFF::s1_chcp=%%a
+      - shell: cmd
+        run: chcp 437
+      - shell: cmd
+        run: for /f "tokens=2 delims=:." %%a in ('chcp') do echo DIFF::s3_chcp=%%a
+      - shell: pwsh
+        run: |
+          Write-Output "DIFF::s4_out=$([Console]::OutputEncoding.CodePage)"
+          $x = cmd /c "echo é€"
+          Write-Output "DIFF::s4_native=$x"
+      - shell: python
+        run: |
+          import ctypes
+          k = ctypes.windll.kernel32
+          print("DIFF::s5_cp=%d_%d" % (k.GetConsoleCP(), k.GetConsoleOutputCP()))
+      - if: always()
+        shell: cmd
+        run: chcp 65001
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::u=1"
