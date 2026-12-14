@@ -1,0 +1,7 @@
+name: caller
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/callee.yml
