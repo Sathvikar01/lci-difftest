@@ -1,0 +1,12 @@
+[submodule "lib"]
+	path = lib
+	url = ../lci-difftest.git
+	branch = fx/rt-subtgt
+[submodule "nolib"]
+	path = nolib
+	url = ../lci-difftest
+	update = none
+[submodule "shal"]
+	path = shal
+	url = ../lci-difftest.git
+	shallow = true
