@@ -1,0 +1,39 @@
+name: si-coe
+on:
+  push:
+    branches: ['fx/si-**']
+jobs:
+  # task-cached job under continue-on-error: ADR 0103 says such a pass is never stored
+  coe:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - shell: bash
+        run: cat src/f.txt
+  # duplicate legs: the two legs differ only in an unread matrix value
+  dup:
+    strategy:
+      matrix:
+        n: [1, 2]
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::dup=$GITHUB_JOB"
+  # a failing leg in run 1 must not be stored; s.sh fails only at c2
+  fl:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - shell: bash
+        run: bash ci/s.sh
+  # two jobs with the same content: each must run (or be keyed) on its own
+  same1:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::same=$GITHUB_JOB"; test "$GITHUB_JOB" != same2 || exit 0
+  same2:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::same=$GITHUB_JOB"; test "$GITHUB_JOB" != same2 || exit 0

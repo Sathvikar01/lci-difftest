@@ -1,0 +1,17 @@
+name: si-task-wfshell
+on:
+  push:
+    branches: ['fx/si-**']
+# workflow-level defaults.run.shell names a repository script
+defaults:
+  run:
+    shell: bash ci/wrap3.sh {0}
+jobs:
+  run:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat src/b.txt

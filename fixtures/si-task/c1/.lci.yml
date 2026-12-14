@@ -1,0 +1,15 @@
+task_cache:
+  - job: ci.yml/plain
+    inputs: [src/c.txt]
+  - job: ci.yml/wsha
+    inputs: [src/a.txt]
+  - job: ci.yml/wjob
+    inputs: [src/a2.txt]
+  - job: ci.yml/dshell
+    inputs: [src/b.txt]
+  - job: ci.yml/sshell
+    inputs: [src/b.txt]
+  - job: wfshell.yml/run
+    inputs: [src/b.txt]
+  - job: ci.yml/snode
+    inputs: [src/d.txt]

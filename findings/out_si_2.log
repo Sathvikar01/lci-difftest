@@ -1,0 +1,87 @@
+# si-task2
+GitHub c1 93162aad0e: https://github.com/sankalphs/lci-difftest/actions/runs/49191853790 success
+GitHub c2 b100150c28: https://github.com/sankalphs/lci-difftest/actions/runs/49191903124 failure
+
+## win run 1: c1  exit 0 cache={"off": "", "stored": 9} dirty=''
+  warn: task cache: ci.yml/wdir: miss: no stored pass yet
+  warn: task cache: ci.yml/wdir2: miss: no stored pass yet
+  warn: task cache: ci.yml/wdir3: miss: no stored pass yet
+  DIFF ci.yml/wdir (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wdir (windows-latest): success    
+  DIFF ci.yml/wdir2 (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wdir2 (windows-latest): success    
+  DIFF ci.yml/wdir3 (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; check: gh='ok' lci=None 
+  ok   ci.yml/wdir3 (windows-latest): success    
+
+## win run 2: c1  exit 0 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/wdir: hit: reused the pass of run 20261214T012817Z-08ca (2 input files unchanged)
+  warn: task cache: ci.yml/wdir2: hit: reused the pass of run 20261214T012817Z-08ca (2 input files unchanged)
+  warn: task cache: ci.yml/wdir3: hit: reused the pass of run 20261214T012817Z-08ca (3 input files unchanged)
+  DIFF ci.yml/wdir (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wdir (windows-latest): success success:cached (from 20261214T012817Z-08ca)  
+  DIFF ci.yml/wdir2 (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wdir2 (windows-latest): success success:cached (from 20261214T012817Z-08ca)  
+  DIFF ci.yml/wdir3 (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; check: gh='ok' lci=None 
+  ok   ci.yml/wdir3 (windows-latest): success success:cached (from 20261214T012817Z-08ca)  
+
+## win run 3: c2  exit 1 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/wdir: hit: reused the pass of run 20261214T012817Z-08ca (2 input files unchanged)
+  warn: task cache: ci.yml/wdir2: hit: reused the pass of run 20261214T012817Z-08ca (2 input files unchanged)
+  warn: task cache: ci.yml/wdir3: miss: 1 input file(s) changed: sub3/check.sh (removed)
+  DIFF ci.yml/wdir (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure 
+  DIFF ci.yml/wdir (windows-latest): success success:cached (from 20261214T012817Z-08ca) CONCLUSION gh=cancelled 
+  DIFF ci.yml/wdir2 (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure 
+  DIFF ci.yml/wdir2 (windows-latest): success success:cached (from 20261214T012817Z-08ca) CONCLUSION gh=cancelled 
+  DIFF ci.yml/wdir3 (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure 
+  DIFF ci.yml/wdir3 (windows-latest): failure   CONCLUSION gh=cancelled 
+
+## win run 4: c2 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/wdir, ci.yml/wdir2, ci.yml/wdir3: the cache is off (no-cache)
+  DIFF ci.yml/wdir (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure 
+  DIFF ci.yml/wdir (windows-latest): failure   CONCLUSION gh=cancelled 
+  DIFF ci.yml/wdir2 (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure 
+  DIFF ci.yml/wdir2 (windows-latest): failure   CONCLUSION gh=cancelled 
+  DIFF ci.yml/wdir3 (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure 
+  DIFF ci.yml/wdir3 (windows-latest): failure   CONCLUSION gh=cancelled 
+
+## linux run 1: c1  exit 0 cache={"off": "", "stored": 9} dirty=''
+  warn: task cache: ci.yml/wdir: miss: no stored pass yet
+  warn: task cache: ci.yml/wdir2: miss: no stored pass yet
+  warn: task cache: ci.yml/wdir3: miss: no stored pass yet
+  ok   ci.yml/wdir (ubuntu-latest): success    
+  DIFF ci.yml/wdir (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wdir2 (ubuntu-latest): success    
+  DIFF ci.yml/wdir2 (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wdir3 (ubuntu-latest): success    
+  DIFF ci.yml/wdir3 (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; check: gh='ok' lci=None 
+
+## linux run 2: c1  exit 0 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/wdir: hit: reused the pass of run 20261214T012828Z-0ac4 (2 input files unchanged)
+  warn: task cache: ci.yml/wdir2: hit: reused the pass of run 20261214T012828Z-0ac4 (2 input files unchanged)
+  warn: task cache: ci.yml/wdir3: hit: reused the pass of run 20261214T012828Z-0ac4 (3 input files unchanged)
+  ok   ci.yml/wdir (ubuntu-latest): success success:cached (from 20261214T012828Z-0ac4)  
+  DIFF ci.yml/wdir (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wdir2 (ubuntu-latest): success success:cached (from 20261214T012828Z-0ac4)  
+  DIFF ci.yml/wdir2 (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wdir3 (ubuntu-latest): success success:cached (from 20261214T012828Z-0ac4)  
+  DIFF ci.yml/wdir3 (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; check: gh='ok' lci=None 
+
+## linux run 3: c2  exit 1 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/wdir: hit: reused the pass of run 20261214T012828Z-0ac4 (2 input files unchanged)
+  warn: task cache: ci.yml/wdir2: hit: reused the pass of run 20261214T012828Z-0ac4 (2 input files unchanged)
+  warn: task cache: ci.yml/wdir3: miss: 1 input file(s) changed: sub3/check.sh (removed)
+  DIFF ci.yml/wdir (ubuntu-latest): success success:cached (from 20261214T012828Z-0ac4) CONCLUSION gh=failure 
+  DIFF ci.yml/wdir (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 
+  DIFF ci.yml/wdir2 (ubuntu-latest): success success:cached (from 20261214T012828Z-0ac4) CONCLUSION gh=failure 
+  DIFF ci.yml/wdir2 (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 
+  ok   ci.yml/wdir3 (ubuntu-latest): failure    
+  DIFF ci.yml/wdir3 (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 
+
+## linux run 4: c2 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/wdir, ci.yml/wdir2, ci.yml/wdir3: the cache is off (no-cache)
+  ok   ci.yml/wdir (ubuntu-latest): failure    
+  DIFF ci.yml/wdir (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 
+  ok   ci.yml/wdir2 (ubuntu-latest): failure    
+  DIFF ci.yml/wdir2 (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 
+  ok   ci.yml/wdir3 (ubuntu-latest): failure    
+  DIFF ci.yml/wdir3 (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 

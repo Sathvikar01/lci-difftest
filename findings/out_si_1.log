@@ -1,0 +1,199 @@
+# si-task
+GitHub c1 edb7969795: https://github.com/sankalphs/lci-difftest/actions/runs/49191670933 success, https://github.com/sankalphs/lci-difftest/actions/runs/49191670884 success
+GitHub c2 dcb060284e: https://github.com/sankalphs/lci-difftest/actions/runs/49191721202 failure, https://github.com/sankalphs/lci-difftest/actions/runs/49191721275 failure
+
+## win run 1: c1  exit 0 cache={"off": "", "stored": 23} dirty=''
+  warn: task cache: ci.yml/dshell: miss: no stored pass yet
+  warn: task cache: ci.yml/plain: miss: no stored pass yet
+  warn: task cache: ci.yml/snode: miss: no stored pass yet
+  warn: task cache: ci.yml/sshell: miss: no stored pass yet
+  warn: task cache: ci.yml/wjob: miss: no stored pass yet
+  warn: task cache: ci.yml/wsha: miss: no stored pass yet
+  warn: task cache: wfshell.yml/run: miss: no stored pass yet
+  DIFF ci.yml/dshell (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap: gh='v1' lci=None 
+  ok   ci.yml/dshell (windows-latest): success    
+  DIFF ci.yml/plain (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/plain (windows-latest): success    
+  ok   ci.yml/snode: success    
+  DIFF ci.yml/sshell (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap2: gh='v1' lci=None 
+  ok   ci.yml/sshell (windows-latest): success    
+  DIFF ci.yml/wjob (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wjob (windows-latest): success    
+  DIFF ci.yml/wjob_check (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wjob_is_head: gh='true' lci=None 
+  ok   ci.yml/wjob_check (windows-latest): success    
+  DIFF ci.yml/wsha (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wsha (windows-latest): success    
+  DIFF ci.yml/wsha_check (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wsha_is_head: gh='true' lci=None 
+  ok   ci.yml/wsha_check (windows-latest): success    
+  DIFF wfshell.yml/run (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap3: gh='v1' lci=None 
+  ok   wfshell.yml/run (windows-latest): success    
+
+## win run 2: c1  exit 0 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/dshell: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: ci.yml/plain: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: ci.yml/snode: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: ci.yml/sshell: hit: reused the pass of run 20261214T012634Z-da53 (3 input files unchanged)
+  warn: task cache: ci.yml/wjob: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: ci.yml/wsha: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: wfshell.yml/run: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  DIFF ci.yml/dshell (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap: gh='v1' lci=None 
+  ok   ci.yml/dshell (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  DIFF ci.yml/plain (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/plain (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  ok   ci.yml/snode: success success:cached (from 20261214T012634Z-da53)  
+  DIFF ci.yml/sshell (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap2: gh='v1' lci=None 
+  ok   ci.yml/sshell (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  DIFF ci.yml/wjob (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wjob (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  DIFF ci.yml/wjob_check (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wjob_is_head: gh='true' lci=None 
+  ok   ci.yml/wjob_check (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  DIFF ci.yml/wsha (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wsha (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  DIFF ci.yml/wsha_check (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wsha_is_head: gh='true' lci=None 
+  ok   ci.yml/wsha_check (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  DIFF wfshell.yml/run (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap3: gh='v1' lci=None 
+  ok   wfshell.yml/run (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+
+## win run 3: c2  exit 1 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/dshell: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: ci.yml/plain: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: ci.yml/snode: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: ci.yml/sshell: miss: 1 input file(s) changed: ci/wrap2.sh
+  warn: task cache: ci.yml/wjob: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: ci.yml/wsha: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  warn: task cache: wfshell.yml/run: hit: reused the pass of run 20261214T012634Z-da53 (2 input files unchanged)
+  DIFF ci.yml/dshell (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=cancelled; wrap: gh='v2' lci=None 
+  DIFF ci.yml/dshell (windows-latest): success success:cached (from 20261214T012634Z-da53) CONCLUSION gh=failure 
+  DIFF ci.yml/plain (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/plain (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  DIFF ci.yml/snode: success success:cached (from 20261214T012634Z-da53) CONCLUSION gh=failure 
+  DIFF ci.yml/sshell (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure; wrap2: gh='v2' lci=None 
+  DIFF ci.yml/sshell (windows-latest): failure   CONCLUSION gh=cancelled; wrap2: gh=None lci='v2' 
+  DIFF ci.yml/wjob (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wjob (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  DIFF ci.yml/wjob_check (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wjob_is_head: gh='true' lci=None 
+  DIFF ci.yml/wjob_check (windows-latest): failure   CONCLUSION gh=success; wjob_is_head: gh='true' lci='false' 
+  DIFF ci.yml/wsha (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wsha (windows-latest): success success:cached (from 20261214T012634Z-da53)  
+  DIFF ci.yml/wsha_check (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wsha_is_head: gh='true' lci=None 
+  DIFF ci.yml/wsha_check (windows-latest): failure   CONCLUSION gh=success; wsha_is_head: gh='true' lci='false' 
+  DIFF wfshell.yml/run (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure; wrap3: gh='v2' lci=None 
+  DIFF wfshell.yml/run (windows-latest): success success:cached (from 20261214T012634Z-da53) CONCLUSION gh=cancelled 
+
+## win run 4: c2 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/dshell, ci.yml/plain, ci.yml/snode, ci.yml/sshell, ci.yml/wjob, ci.yml/wsha, wfshell.yml/run: the cache is off (no-cache)
+  DIFF ci.yml/dshell (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=cancelled; wrap: gh='v2' lci=None 
+  ok   ci.yml/dshell (windows-latest): failure    
+  DIFF ci.yml/plain (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/plain (windows-latest): success    
+  ok   ci.yml/snode: failure    
+  DIFF ci.yml/sshell (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure; wrap2: gh='v2' lci=None 
+  DIFF ci.yml/sshell (windows-latest): failure   CONCLUSION gh=cancelled; wrap2: gh=None lci='v2' 
+  DIFF ci.yml/wjob (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wjob (windows-latest): success    
+  DIFF ci.yml/wjob_check (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wjob_is_head: gh='true' lci=None 
+  ok   ci.yml/wjob_check (windows-latest): success    
+  DIFF ci.yml/wsha (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wsha (windows-latest): success    
+  DIFF ci.yml/wsha_check (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=success; wsha_is_head: gh='true' lci=None 
+  ok   ci.yml/wsha_check (windows-latest): success    
+  DIFF wfshell.yml/run (ubuntu-latest): skipped skip:os-covered  CONCLUSION gh=failure; wrap3: gh='v2' lci=None 
+  DIFF wfshell.yml/run (windows-latest): failure   CONCLUSION gh=cancelled; wrap3: gh=None lci='v2' 
+
+## linux run 1: c1  exit 0 cache={"off": "", "stored": 23} dirty=''
+  warn: task cache: ci.yml/dshell: miss: no stored pass yet
+  warn: task cache: ci.yml/plain: miss: no stored pass yet
+  warn: task cache: ci.yml/snode: miss: no stored pass yet
+  warn: task cache: ci.yml/sshell: miss: no stored pass yet
+  warn: task cache: ci.yml/wjob: miss: no stored pass yet
+  warn: task cache: ci.yml/wsha: miss: no stored pass yet
+  warn: task cache: wfshell.yml/run: miss: no stored pass yet
+  ok   ci.yml/dshell (ubuntu-latest): success    
+  DIFF ci.yml/dshell (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap: gh='v1' lci=None 
+  ok   ci.yml/plain (ubuntu-latest): success    
+  DIFF ci.yml/plain (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/snode: success    
+  ok   ci.yml/sshell (ubuntu-latest): success    
+  DIFF ci.yml/sshell (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap2: gh='v1' lci=None 
+  ok   ci.yml/wjob (ubuntu-latest): success    
+  DIFF ci.yml/wjob (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wjob_check (ubuntu-latest): success    
+  DIFF ci.yml/wjob_check (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wjob_is_head: gh='true' lci=None 
+  ok   ci.yml/wsha (ubuntu-latest): success    
+  DIFF ci.yml/wsha (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wsha_check (ubuntu-latest): success    
+  DIFF ci.yml/wsha_check (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wsha_is_head: gh='true' lci=None 
+  ok   wfshell.yml/run (ubuntu-latest): success    
+  DIFF wfshell.yml/run (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap3: gh='v1' lci=None 
+
+## linux run 2: c1  exit 0 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/dshell: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: ci.yml/plain: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: ci.yml/snode: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: ci.yml/sshell: hit: reused the pass of run 20261214T012650Z-9e40 (3 input files unchanged)
+  warn: task cache: ci.yml/wjob: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: ci.yml/wsha: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: wfshell.yml/run: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  ok   ci.yml/dshell (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/dshell (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap: gh='v1' lci=None 
+  ok   ci.yml/plain (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/plain (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/snode: success success:cached (from 20261214T012650Z-9e40)  
+  ok   ci.yml/sshell (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/sshell (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap2: gh='v1' lci=None 
+  ok   ci.yml/wjob (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/wjob (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wjob_check (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/wjob_check (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wjob_is_head: gh='true' lci=None 
+  ok   ci.yml/wsha (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/wsha (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wsha_check (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/wsha_check (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wsha_is_head: gh='true' lci=None 
+  ok   wfshell.yml/run (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF wfshell.yml/run (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wrap3: gh='v1' lci=None 
+
+## linux run 3: c2  exit 1 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/dshell: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: ci.yml/plain: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: ci.yml/snode: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: ci.yml/sshell: miss: 1 input file(s) changed: ci/wrap2.sh
+  warn: task cache: ci.yml/wjob: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: ci.yml/wsha: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  warn: task cache: wfshell.yml/run: hit: reused the pass of run 20261214T012650Z-9e40 (2 input files unchanged)
+  DIFF ci.yml/dshell (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40) CONCLUSION gh=cancelled 
+  DIFF ci.yml/dshell (windows-latest): skipped skip:os-covered  CONCLUSION gh=failure; wrap: gh='v2' lci=None 
+  ok   ci.yml/plain (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/plain (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  DIFF ci.yml/snode: success success:cached (from 20261214T012650Z-9e40) CONCLUSION gh=failure 
+  ok   ci.yml/sshell (ubuntu-latest): failure    
+  DIFF ci.yml/sshell (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 
+  ok   ci.yml/wjob (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/wjob (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  DIFF ci.yml/wjob_check (ubuntu-latest): failure   CONCLUSION gh=success; wjob_is_head: gh='true' lci='false' 
+  DIFF ci.yml/wjob_check (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wjob_is_head: gh='true' lci=None 
+  ok   ci.yml/wsha (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40)  
+  DIFF ci.yml/wsha (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  DIFF ci.yml/wsha_check (ubuntu-latest): failure   CONCLUSION gh=success; wsha_is_head: gh='true' lci='false' 
+  DIFF ci.yml/wsha_check (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wsha_is_head: gh='true' lci=None 
+  DIFF wfshell.yml/run (ubuntu-latest): success success:cached (from 20261214T012650Z-9e40) CONCLUSION gh=failure 
+  DIFF wfshell.yml/run (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 
+
+## linux run 4: c2 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/dshell, ci.yml/plain, ci.yml/snode, ci.yml/sshell, ci.yml/wjob, ci.yml/wsha, wfshell.yml/run: the cache is off (no-cache)
+  DIFF ci.yml/dshell (ubuntu-latest): failure   CONCLUSION gh=cancelled 
+  DIFF ci.yml/dshell (windows-latest): skipped skip:os-covered  CONCLUSION gh=failure; wrap: gh='v2' lci=None 
+  ok   ci.yml/plain (ubuntu-latest): success    
+  DIFF ci.yml/plain (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/snode: failure    
+  ok   ci.yml/sshell (ubuntu-latest): failure    
+  DIFF ci.yml/sshell (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 
+  ok   ci.yml/wjob (ubuntu-latest): success    
+  DIFF ci.yml/wjob (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wjob_check (ubuntu-latest): success    
+  DIFF ci.yml/wjob_check (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wjob_is_head: gh='true' lci=None 
+  ok   ci.yml/wsha (ubuntu-latest): success    
+  DIFF ci.yml/wsha (windows-latest): skipped skip:os-covered  CONCLUSION gh=success 
+  ok   ci.yml/wsha_check (ubuntu-latest): success    
+  DIFF ci.yml/wsha_check (windows-latest): skipped skip:os-covered  CONCLUSION gh=success; wsha_is_head: gh='true' lci=None 
+  ok   wfshell.yml/run (ubuntu-latest): failure    
+  DIFF wfshell.yml/run (windows-latest): skipped skip:os-covered  CONCLUSION gh=cancelled 

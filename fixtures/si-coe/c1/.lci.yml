@@ -1,0 +1,4 @@
+reuse: [duplicate-legs]
+task_cache:
+  - job: ci.yml/coe
+    inputs: [src/f.txt]

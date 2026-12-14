@@ -1,0 +1,110 @@
+Leg cache recheck on main (Windows lci abdb238b), findings/si_yp.sh, state %TEMP%/si-state/yp-win (runmeta rerun: yp-win-runmeta)
+
+=== ignored workflow file / local action / callee edited (windows) ===
+[rc=2] r1: ok=False err=config.workflow_invalid off=None stored=None legs_cached=None | 
+[rc=2] ctl: ok=False err=config.workflow_invalid off=None stored=None legs_cached=None | 
+[rc=2] r2: ok=False err=config.workflow_invalid off=None stored=None legs_cached=None | 
+[rc=2] r3: ok=False err=config.workflow_invalid off=None stored=None legs_cached=None | 
+
+=== ignored .lci.yml options (env keyed; remote_actions, skip_jobs, actions_cache) (windows) ===
+[rc=0] r1: ok=True err= off='' stored=4 legs_cached=0 | ci.yml/ra[0]=success ci.yml/dep[0]=success ci.yml/uses_dep[0]=success ci.yml/envj[0]=success
+[rc=0] ctl: ok=True err= off='' stored=0 legs_cached=4 | ci.yml/ra[0]=success/CACHED(success:cached) ci.yml/dep[0]=success/CACHED(success:cached) ci.yml/uses_dep[0]=success/CACHED(success:cached) ci.yml/envj[0]=success/CACHED(success:cached)
+[rc=1] remote_on: ok=False err=run.job_failed off='' stored=1 legs_cached=2 | ci.yml/ra[0]=failure ci.yml/dep[0]=success ci.yml/uses_dep[0]=success/CACHED(success:cached) ci.yml/envj[0]=success/CACHED(success:cached)
+[rc=1] skip_dep: ok=False err=run.job_failed off='' stored=0 legs_cached=1 | ci.yml/ra[0]=failure ci.yml/dep=skipped(skip:config) ci.yml/uses_dep=skipped(skip:needs-skipped) ci.yml/envj[0]=success/CACHED(success:cached)
+[rc=1] env_bad: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/ra[0]=failure ci.yml/dep=skipped(skip:config) ci.yml/uses_dep=skipped(skip:needs-skipped) ci.yml/envj[0]=failure
+[rc=1] all_nocache: ok=False err=run.job_failed off='no-cache' stored=0 legs_cached=0 | ci.yml/ra[0]=failure ci.yml/dep=skipped(skip:config) ci.yml/uses_dep=skipped(skip:needs-skipped) ci.yml/envj[0]=failure
+
+=== flags: secrets, event-file, event, inputs, branch, os-policy, origin, origin/HEAD (windows) ===
+[rc=0] r1: ok=True err= off='' stored=1 legs_cached=0 | ci.yml/t[0]=success
+[rc=0] ctl: ok=True err= off='' stored=0 legs_cached=1 | ci.yml/t[0]=success/CACHED(success:cached)
+[rc=1] secret_changed: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/t[0]=failure
+[rc=0] inputs_r1: ok=True err= off='' stored=1 legs_cached=0 | ci.yml/t[0]=success
+[rc=1] inputs_bad: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/t[0]=failure
+[rc=1] branch_bad: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/t[0]=failure
+[rc=0] origin_local: ok=True err= off='' stored=1 legs_cached=0 | ci.yml/t[0]=success
+[rc=1] origin_ypbad: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/t[0]=failure
+[rc=2] ev_good: ok=False err=usage.no_merge_commit off=None stored=None legs_cached=None | 
+[rc=2] ev_good_ctl: ok=False err=usage.no_merge_commit off=None stored=None legs_cached=None | 
+[rc=2] ev_bad: ok=False err=usage.no_merge_commit off=None stored=None legs_cached=None | 
+
+=== run number/id read in a script file or a local composite (windows) ===
+[rc=1] r1: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/script[0]=failure ci.yml/comp[0]=failure ci.yml/inline[0]=failure
+[rc=1] r2: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/script[0]=failure ci.yml/comp[0]=failure ci.yml/inline[0]=failure
+[rc=1] r3: ok=False err=run.job_failed off='no-cache' stored=0 legs_cached=0 | ci.yml/script[0]=failure ci.yml/comp[0]=failure ci.yml/inline[0]=failure
+
+=== assume-unchanged / skip-worktree edits with a clean status (windows) ===
+status: []
+[rc=0] r1: ok=True err= off='dirty-tree' stored=0 legs_cached=0 | ci.yml/t[0]=success
+[rc=0] r2: ok=True err= off='dirty-tree' stored=0 legs_cached=0 | ci.yml/t[0]=success
+
+=== remote refs moving (fake server, remote_actions: true) (windows) ===
+[rc=0] r1: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/direct[0]=success ci.yml/localcomp[0]=success ci.yml/pinnedcomp[0]=success ci.yml/rwf/c[0]=success ci.yml/rwf[0]=success
+[rc=0] ctl: ok=True err= off='' stored=0 legs_cached=3 | ci.yml/direct[0]=success/CACHED(success:cached) ci.yml/localcomp[0]=success ci.yml/pinnedcomp[0]=success ci.yml/rwf/c[0]=success/CACHED(success:cached) ci.yml/rwf[0]=success/CACHED(success:cached)
+[rc=1] r2: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/direct[0]=failure ci.yml/localcomp[0]=failure ci.yml/pinnedcomp[0]=failure ci.yml/rwf/c[0]=failure ci.yml/rwf[0]=failure
+[rc=1] r3: ok=False err=run.job_failed off='no-cache' stored=0 legs_cached=0 | ci.yml/direct[0]=failure ci.yml/localcomp[0]=failure ci.yml/pinnedcomp[0]=failure ci.yml/rwf/c[0]=failure ci.yml/rwf[0]=failure
+
+=== tracked changes (each one is a commit; must miss) (windows) ===
+[rc=0] r1: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/t[0]=success ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=0] ctl: ok=True err= off='' stored=0 legs_cached=3 | ci.yml/t[0]=success/CACHED(success:cached) ci.yml/call/c[0]=success/CACHED(success:cached) ci.yml/call[0]=success/CACHED(success:cached)
+[rc=0] hashfile: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/t[0]=success ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=0] gitattributes: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/t[0]=success ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=0] action_yml: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/t[0]=success ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=0] callee: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/t[0]=success ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=0] mode_x: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/t[0]=success ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=0] empty_commit: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/t[0]=success ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=0] amend_msg: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/t[0]=success ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=1] rename: ok=False err=run.job_failed off='' stored=2 legs_cached=0 | ci.yml/t[0]=failure ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=1] sub_added: ok=False err=run.job_failed off='' stored=2 legs_cached=0 | ci.yml/t[0]=failure ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=1] sub_ctl: ok=False err=run.job_failed off='' stored=0 legs_cached=2 | ci.yml/t[0]=failure ci.yml/call/c[0]=success/CACHED(success:cached) ci.yml/call[0]=success/CACHED(success:cached)
+status after sub move: [ M sub]
+[rc=1] sub_moved_uncommitted: ok=False err=run.job_failed off='dirty-tree' stored=0 legs_cached=0 | ci.yml/t[0]=failure ci.yml/call/c[0]=success ci.yml/call[0]=success
+[rc=1] sub_ptr_committed: ok=False err=run.job_failed off='' stored=2 legs_cached=0 | ci.yml/t[0]=failure ci.yml/call/c[0]=success ci.yml/call[0]=success
+
+=== actions/cache leg is never stored (windows) ===
+[rc=0] r1: ok=True err= off='' stored=0 legs_cached=0 | ci.yml/t[0]=success
+[rc=0] r2: ok=True err= off='' stored=0 legs_cached=0 | ci.yml/t[0]=success
+
+=== untracked files: present at start; made by a step (windows) ===
+[rc=0] r1: ok=True err= off='' stored=1 legs_cached=0 | ci.yml/t[0]=success
+[rc=0] ctl: ok=True err= off='' stored=0 legs_cached=1 | ci.yml/t[0]=success/CACHED(success:cached)
+status: [?? bad.txt]
+[rc=1] untracked_present: ok=False err=run.job_failed off='dirty-tree' stored=0 legs_cached=0 | ci.yml/t[0]=failure
+    status guard: {"code": "guard.dirty_tree", "message": "the work tree has changes or untracked files", "hint": "git status --short; commit or stash the changes, then run: lci 
+[rc=0] step_makes_file: ok=True err= off='' stored=0 legs_cached=0 | ci.yml/t[0]=success | warn: the run changed the working tree; no leg was cached: made_by_step.txt (add them to .gitignore or write them to $RUNNER_TEMP)
+[rc=0] again_after_rm: ok=True err= off='' stored=0 legs_cached=0 | ci.yml/t[0]=success | warn: the run changed the working tree; no leg was cached: made_by_step.txt (add them to .gitignore or write them to $RUNNER_TEMP)
+
+=== ignored .lci.yml vars (windows) ===
+[rc=0] r1: ok=True err= off='' stored=1 legs_cached=0 | ci.yml/t[0]=success
+[rc=0] ctl: ok=True err= off='' stored=0 legs_cached=1 | ci.yml/t[0]=success/CACHED(success:cached)
+[rc=1] r2: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/t[0]=failure
+[rc=1] r3: ok=False err=run.job_failed off='no-cache' stored=0 legs_cached=0 | ci.yml/t[0]=failure
+
+=== remote action tags moved: lightweight and annotated (fake server) (windows) ===
+[rc=0] r1: ok=True err= off='' stored=2 legs_cached=0 | ci.yml/light[0]=success ci.yml/annotated[0]=success
+[rc=0] ctl: ok=True err= off='' stored=0 legs_cached=2 | ci.yml/light[0]=success/CACHED(success:cached) ci.yml/annotated[0]=success/CACHED(success:cached)
+Updated tag 'v1' (was 42d4853)
+Updated tag 'v2' (was 494bd73)
+[rc=1] r2: ok=False err=run.job_failed off='' stored=0 legs_cached=0 | ci.yml/light[0]=failure ci.yml/annotated[0]=failure
+[rc=1] r3: ok=False err=run.job_failed off='no-cache' stored=0 legs_cached=0 | ci.yml/light[0]=failure ci.yml/annotated[0]=failure
+
+=== case-only rename (Windows): committed, and on disk only (windows) ===
+[rc=0] r1: ok=True err= off='' stored=1 legs_cached=0 | ci.yml/t[0]=success
+[rc=0] ctl: ok=True err= off='' stored=0 legs_cached=1 | ci.yml/t[0]=success/CACHED(success:cached)
+on-disk rename status: [] ignorecase=true
+[rc=0] disk_only: ok=True err= off='' stored=0 legs_cached=1 | ci.yml/t[0]=success/CACHED(success:cached)
+[rc=0] disk_only_nocache: ok=True err= off='no-cache' stored=0 legs_cached=0 | ci.yml/t[0]=success
+committed: .github/workflows/ci.yml
+data.txt
+[rc=0] committed: ok=True err= off='' stored=1 legs_cached=0 | ci.yml/t[0]=success
+
+=== --job / --workflow filters after a full run (windows) ===
+[rc=0] r1: ok=True err= off='' stored=2 legs_cached=0 | ci.yml/a[0]=success ci.yml/b[0]=success
+[rc=0] job_b: ok=True err= off='' stored=0 legs_cached=2 | ci.yml/a[0]=success/CACHED(success:cached) ci.yml/b[0]=success/CACHED(success:cached)
+[rc=0] wf_ci: ok=True err= off='' stored=0 legs_cached=2 | ci.yml/a[0]=success/CACHED(success:cached) ci.yml/b[0]=success/CACHED(success:cached)
+
+--- runmeta rerun with its own state dir
+
+=== run number/id read in a script file or a local composite (windows) ===
+[rc=0] r1: ok=True err= off='' stored=3 legs_cached=0 | ci.yml/script[0]=success ci.yml/comp[0]=success ci.yml/inline[0]=success
+[rc=1] r2: ok=False err=run.job_failed off='' stored=0 legs_cached=2 | ci.yml/script[0]=success/CACHED(success:cached) ci.yml/comp[0]=success/CACHED(success:cached) ci.yml/inline[0]=failure
+[rc=1] r3: ok=False err=run.job_failed off='no-cache' stored=0 legs_cached=0 | ci.yml/script[0]=failure ci.yml/comp[0]=failure ci.yml/inline[0]=failure

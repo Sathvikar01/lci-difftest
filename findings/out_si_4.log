@@ -1,0 +1,34 @@
+si-coe local screen (Windows, lci abdb238b = main 6a2dd183), `bash findings/si_screen.sh si-coe`,
+state %TEMP%\si-state\scr-si-coe (fresh). r1 = c1, r2 = c2 (only ci/s.sh changes: exit 3), r3 = c2 --no-cache.
+.lci.yml: reuse: [duplicate-legs]; task_cache: ci.yml/coe inputs [src/f.txt]. Job coe has job-level continue-on-error: true.
+same1/same2 have the same steps; step logs print DIFF::same=$GITHUB_JOB.
+
+r1 exit 0
+dirty: []
+r2 exit 0
+r3 exit 0
+r1 cache {'off': '', 'stored': 8} error None
+  W task cache: ci.yml/coe: miss: no stored pass yet
+    ci.yml/coe coe success
+    ci.yml/dup dup (1) success
+    ci.yml/dup dup (2) success success:duplicate
+    ci.yml/fl fl success
+    ci.yml/same1 same1 success
+    ci.yml/same2 same2 success
+r2 cache {'off': '', 'stored': 4} error None
+  W task cache: ci.yml/coe: hit: reused the pass of run 20261214T014335Z-1cc7 (2 input files unchanged)
+    ci.yml/coe coe success success:cached
+    ci.yml/dup dup (1) success
+    ci.yml/dup dup (2) success success:duplicate
+    ci.yml/fl fl failure failure:continue-on-error
+    ci.yml/same1 same1 success
+    ci.yml/same2 same2 success
+r3 cache {'off': 'no-cache', 'stored': 0} error None
+  W task cache: off for ci.yml/coe: the cache is off (no-cache)
+    ci.yml/coe coe success
+    ci.yml/dup dup (1) success
+    ci.yml/dup dup (2) success
+    ci.yml/fl fl failure failure:continue-on-error
+    ci.yml/same1 same1 success
+    ci.yml/same2 same2 success
+step logs, all three runs: 3x DIFF::same=same1, 3x DIFF::same=same2
