@@ -1,0 +1,8 @@
+name: rt6
+on: push
+run-name: "rt6 ${{ github.event_name }}  "
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rt6=[${{ github.workflow }}]"

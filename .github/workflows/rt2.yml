@@ -1,0 +1,9 @@
+name: rt2
+on: push
+run-name: |
+  rt2 block
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rt2=[${{ github.workflow }}]"
