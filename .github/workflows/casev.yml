@@ -1,0 +1,166 @@
+name: casev
+on: push
+jobs:
+  casev:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: tt
+        continue-on-error: true
+        env:
+          V: ${{ case(true, 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: ff
+        continue-on-error: true
+        env:
+          V: ${{ case(false, 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: num1
+        continue-on-error: true
+        env:
+          V: ${{ case(1, 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: num0
+        continue-on-error: true
+        env:
+          V: ${{ case(0, 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: strx
+        continue-on-error: true
+        env:
+          V: ${{ case('x', 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: stre
+        continue-on-error: true
+        env:
+          V: ${{ case('', 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: nul
+        continue-on-error: true
+        env:
+          V: ${{ case(null, 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: strtrue
+        continue-on-error: true
+        env:
+          V: ${{ case('true', 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: strfalse
+        continue-on-error: true
+        env:
+          V: ${{ case('false', 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: chain
+        continue-on-error: true
+        env:
+          V: ${{ case(false, 'a', false, 'b', 'c') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: chain2
+        continue-on-error: true
+        env:
+          V: ${{ case(false, 'a', true, 'b', 'c') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: arr
+        continue-on-error: true
+        env:
+          V: ${{ toJSON(case(true, fromJSON('[1,2]'), 'x')) }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: numval
+        continue-on-error: true
+        env:
+          V: ${{ case(true, 1, 'b') == 1 }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: lazydef
+        continue-on-error: true
+        env:
+          V: ${{ case(true, 'a', fromJSON('{bad')) }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: lazyval
+        continue-on-error: true
+        env:
+          V: ${{ case(false, fromJSON('{bad'), 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: lazypred
+        continue-on-error: true
+        env:
+          V: ${{ case(true, 'a', fromJSON('{bad'), 'b', 'c') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: upper
+        continue-on-error: true
+        env:
+          V: ${{ CASE(true, 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: nested
+        continue-on-error: true
+        env:
+          V: ${{ case(case(false, true, false), 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: objpred
+        continue-on-error: true
+        env:
+          V: ${{ case(fromJSON('{}'), 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: arrpred
+        continue-on-error: true
+        env:
+          V: ${{ case(fromJSON('[]'), 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - id: nan
+        continue-on-error: true
+        env:
+          V: ${{ case(fromJSON('NaN'), 'a', 'b') }}
+        run: echo "v=$V" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - if: always()
+        run: |
+          echo "DIFF::tt=${{ steps.tt.outcome }}:${{ steps.tt.outputs.v }}"
+          echo "DIFF::ff=${{ steps.ff.outcome }}:${{ steps.ff.outputs.v }}"
+          echo "DIFF::num1=${{ steps.num1.outcome }}:${{ steps.num1.outputs.v }}"
+          echo "DIFF::num0=${{ steps.num0.outcome }}:${{ steps.num0.outputs.v }}"
+          echo "DIFF::strx=${{ steps.strx.outcome }}:${{ steps.strx.outputs.v }}"
+          echo "DIFF::stre=${{ steps.stre.outcome }}:${{ steps.stre.outputs.v }}"
+          echo "DIFF::nul=${{ steps.nul.outcome }}:${{ steps.nul.outputs.v }}"
+          echo "DIFF::strtrue=${{ steps.strtrue.outcome }}:${{ steps.strtrue.outputs.v }}"
+          echo "DIFF::strfalse=${{ steps.strfalse.outcome }}:${{ steps.strfalse.outputs.v }}"
+          echo "DIFF::chain=${{ steps.chain.outcome }}:${{ steps.chain.outputs.v }}"
+          echo "DIFF::chain2=${{ steps.chain2.outcome }}:${{ steps.chain2.outputs.v }}"
+          echo "DIFF::arr=${{ steps.arr.outcome }}:${{ steps.arr.outputs.v }}"
+          echo "DIFF::numval=${{ steps.numval.outcome }}:${{ steps.numval.outputs.v }}"
+          echo "DIFF::lazydef=${{ steps.lazydef.outcome }}:${{ steps.lazydef.outputs.v }}"
+          echo "DIFF::lazyval=${{ steps.lazyval.outcome }}:${{ steps.lazyval.outputs.v }}"
+          echo "DIFF::lazypred=${{ steps.lazypred.outcome }}:${{ steps.lazypred.outputs.v }}"
+          echo "DIFF::upper=${{ steps.upper.outcome }}:${{ steps.upper.outputs.v }}"
+          echo "DIFF::nested=${{ steps.nested.outcome }}:${{ steps.nested.outputs.v }}"
+          echo "DIFF::objpred=${{ steps.objpred.outcome }}:${{ steps.objpred.outputs.v }}"
+          echo "DIFF::arrpred=${{ steps.arrpred.outcome }}:${{ steps.arrpred.outputs.v }}"
+          echo "DIFF::nan=${{ steps.nan.outcome }}:${{ steps.nan.outputs.v }}"
+          echo "DIFF::ifcase=${{ case(true, 'y', 'n') }}"
+        shell: bash
+      - if: case(false, true, false)
+        run: echo "DIFF::if_ff=ran"
+        shell: bash
+      - if: case(true, true, false)
+        run: echo "DIFF::if_tt=ran"
+        shell: bash
