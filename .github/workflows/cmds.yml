@@ -1,0 +1,77 @@
+name: c-cmds
+on: push
+jobs:
+  cmds:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: annotations do not fail
+        run: |
+          echo "::error::planted error annotation"
+          echo "::warning file=a.txt,line=1::planted warning"
+          echo "::notice title=T::a notice"
+          echo "::debug::debug line"
+          echo "DIFF::after_annotations=1"
+      - name: mask
+        run: |
+          echo "::add-mask::s3cr3tval"
+          echo "DIFF::masked=a-s3cr3tval-b"
+      - name: mask persists to next step
+        run: echo "DIFF::masked_next=x s3cr3tval y"
+      - name: mask from env file value
+        run: |
+          V="multi word value"
+          echo "::add-mask::$V"
+          echo "DIFF::masked_words=[multi word value]"
+          echo "DIFF::masked_partial=[multi word]"
+      - name: stop commands
+        run: |
+          echo "::stop-commands::pausetoken123"
+          echo "::add-mask::notmasked1"
+          echo "DIFF::stopped=notmasked1"
+          echo "::pausetoken123::"
+          echo "::add-mask::masked2"
+          echo "DIFF::resumed=masked2"
+      - name: set-output deprecated
+        id: so
+        run: |
+          echo "::set-output name=legacy::legacyval"
+      - name: read legacy
+        run: echo "DIFF::legacy=[${{ steps.so.outputs.legacy }}]"
+      - name: group
+        run: |
+          echo "::group::My group"
+          echo "DIFF::in_group=1"
+          echo "::endgroup::"
+      - name: echo commands
+        run: |
+          echo "::echo::on"
+          echo "::add-mask::echoedmask"
+          echo "::echo::off"
+          echo "DIFF::echo_mask=echoedmask"
+      - name: escaped data
+        id: esc
+        run: |
+          echo "::add-mask::pct%25val"
+          echo "DIFF::pct=pct%val pct%25val"
+      - name: mask in output passed on
+        id: mo
+        run: |
+          echo "::add-mask::outsecret"
+          echo "val=outsecret" >> "$GITHUB_OUTPUT"
+      - name: read masked output
+        run: echo "DIFF::masked_out=${{ steps.mo.outputs.val }}"
+      - name: error command then exit 0
+        run: |
+          echo "::error title=X::still success"
+          exit 0
+      - name: planted fail with error annotation
+        run: |
+          echo "::error file=src/app.py,line=3,col=1::planted failure"
+          exit 2
