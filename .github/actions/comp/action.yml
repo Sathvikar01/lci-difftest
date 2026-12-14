@@ -1,0 +1,8 @@
+name: comp
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: for i in $(seq 1 7); do echo "::notice::CP-a$i"; done
+    - shell: bash
+      run: for i in $(seq 1 7); do echo "::notice::CP-b$i"; done
