@@ -1,0 +1,8 @@
+name: s_innomap
+inputs:
+  i: plain
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::s_innomap_inner=[${{ inputs.i }}]"

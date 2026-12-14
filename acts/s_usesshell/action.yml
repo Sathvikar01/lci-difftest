@@ -1,0 +1,7 @@
+name: s_usesshell
+runs:
+  using: composite
+  steps:
+    - uses: ./acts/pp
+      shell: bash
+      with: {k: s_usesshell_nested}

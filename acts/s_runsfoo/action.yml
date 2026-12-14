@@ -1,0 +1,7 @@
+name: s_runsfoo
+runs:
+  using: composite
+  foo: 1
+  steps:
+    - shell: bash
+      run: echo "DIFF::s_runsfoo_inner=ran"

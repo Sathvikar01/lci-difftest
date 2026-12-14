@@ -1,0 +1,7 @@
+name: s_tmo
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      timeout-minutes: 1
+      run: echo "DIFF::s_tmo_inner=ran"

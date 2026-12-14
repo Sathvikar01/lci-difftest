@@ -1,0 +1,5 @@
+name: rec
+runs:
+  using: composite
+  steps:
+    - uses: ./acts/rec

@@ -1,0 +1,10 @@
+name: s_outbogus
+outputs:
+  o:
+    value: v
+    bogus: 1
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::s_outbogus_inner=ran"

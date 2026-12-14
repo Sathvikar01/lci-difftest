@@ -1,0 +1,7 @@
+name: s_strategy
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      strategy: {}
+      run: echo "DIFF::s_strategy_inner=ran"

@@ -1,0 +1,8 @@
+name: oarr
+outputs:
+  o: {value: '${{ fromJSON(''[1,2]'') }}'}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::oarr_inner=ran"

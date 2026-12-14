@@ -1,0 +1,8 @@
+name: s_outnomap
+outputs:
+  o: plain
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::s_outnomap_inner=ran"

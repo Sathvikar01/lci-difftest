@@ -1,0 +1,7 @@
+name: s_nameexpr
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      name: n-${{ inputs.zz }}
+      run: echo "DIFF::s_nameexpr_inner=ran"

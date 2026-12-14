@@ -1,0 +1,7 @@
+name: s_runwith
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      with: {a: 1}
+      run: echo "DIFF::s_runwith_inner=ran"

@@ -1,0 +1,7 @@
+name: s_runsmain
+runs:
+  using: composite
+  main: x.js
+  steps:
+    - shell: bash
+      run: echo "DIFF::s_runsmain_inner=ran"

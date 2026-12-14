@@ -1,0 +1,7 @@
+name: s_bogus
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      bogus: 1
+      run: echo "DIFF::s_bogus_inner=ran"
