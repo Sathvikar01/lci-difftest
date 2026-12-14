@@ -1,0 +1,140 @@
+name: fc
+on: push
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - id: ps5
+        name: powershell 5 writers
+        shell: powershell
+        run: |
+          "a=1" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "b<<EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "line1" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "EOF" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "PS5E=x y" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "c=3" >> $env:GITHUB_OUTPUT
+      - id: ps5b
+        name: powershell 5 Set-Content default
+        shell: powershell
+        run: |
+          Set-Content -Path $env:GITHUB_OUTPUT -Value "d=4"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "e=5"
+      - id: pw7
+        name: pwsh 7 writers
+        shell: pwsh
+        run: |
+          "f=6" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8BOM -Append
+          "g=7" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "h<<E`r`nv1`r`n`r`nv2`r`nE`r`n")
+          [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "i<<E`rq1`rE`r")
+      - id: cm
+        name: cmd writers
+        shell: cmd
+        run: |
+          echo j=8>>"%GITHUB_OUTPUT%"
+          echo k=  9  >>"%GITHUB_OUTPUT%"
+          (echo l^<^<E& echo l1& echo E)>>"%GITHUB_OUTPUT%"
+          echo CMDE=z>>"%GITHUB_ENV%"
+          echo C:\st dir;x>>"%GITHUB_PATH%"
+      - name: report
+        shell: bash
+        run: |
+          hx() { printf %s "$1" | od -An -tx1 | tr -d ' \n'; }
+          echo "DIFF::ps5_a=$(hx '${{ steps.ps5.outputs.a }}')"
+          echo "DIFF::ps5_b=$(hx '${{ steps.ps5.outputs.b }}')"
+          echo "DIFF::ps5_c=$(hx '${{ steps.ps5.outputs.c }}')"
+          echo "DIFF::ps5_PS5E=$(hx "$PS5E")"
+          echo "DIFF::ps5b_d=$(hx '${{ steps.ps5b.outputs.d }}')"
+          echo "DIFF::ps5b_e=$(hx '${{ steps.ps5b.outputs.e }}')"
+          echo "DIFF::pw7_f=$(hx '${{ steps.pw7.outputs.f }}')"
+          echo "DIFF::pw7_g=$(hx '${{ steps.pw7.outputs.g }}')"
+          echo "DIFF::pw7_h=$(hx '${{ steps.pw7.outputs.h }}')"
+          echo "DIFF::pw7_i=$(hx '${{ steps.pw7.outputs.i }}')"
+          echo "DIFF::cm_j=$(hx '${{ steps.cm.outputs.j }}')"
+          echo "DIFF::cm_k=$(hx '${{ steps.cm.outputs.k }}')"
+          echo "DIFF::cm_l=$(hx '${{ steps.cm.outputs.l }}')"
+          echo "DIFF::cm_CMDE=$(hx "$CMDE")"
+          case "$PATH" in *"st dir;x"*) echo "DIFF::cm_path=whole";; *"st dir"*) echo "DIFF::cm_path=part";; *) echo "DIFF::cm_path=none";; esac
+  both:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: hd
+        name: heredoc edges
+        run: |
+          {
+            echo "m<<EOF"
+            echo "EOF "
+            echo " EOF"
+            echo "xEOF"
+            echo "EOF"
+            echo "n<<EOF"
+            echo "n2<<EOF"
+            echo "EOF"
+            echo "o = sp"
+            echo "p=a=b=c"
+            echo "q<<EOF=x"
+            echo "v"
+            echo "EOF=x"
+          } >> "$GITHUB_OUTPUT"
+      - id: cmds
+        name: workflow commands
+        run: |
+          echo "::set-output name=so1::v1"
+          echo "::set-output name=so 2::v2"
+          echo "::save-state name=st1::s1"
+          echo "::echo::on"
+          echo "::set-output name=so3::v3"
+          echo "::echo::off"
+          echo "::stop-commands::sttok1234"
+          echo "::set-output name=so4::v4"
+          echo "::sttok1234::"
+          echo "::set-output name=so5::v5"
+          echo "::add-mask::mk1%0Amk2"
+          echo "DIFF::mask_line1=mk1"
+          echo "DIFF::mask_line2=mk2"
+          echo "DIFF::mask_both=mk1%0Amk2"
+      - id: emptyname
+        continue-on-error: true
+        name: env name edge
+        run: |
+          echo "ST SP=1" >> "$GITHUB_ENV"
+      - id: eqname
+        continue-on-error: true
+        name: env heredoc name with equals
+        run: |
+          printf 'A=B<<EOF\nval\nEOF\n' >> "$GITHUB_ENV"
+      - id: hdin
+        continue-on-error: true
+        name: delimiter in value
+        run: |
+          printf 'R<<EOF\nfoo\nEOF\nbar\nEOF\n' >> "$GITHUB_ENV"
+      - name: report
+        if: always()
+        run: |
+          hx() { printf %s "$1" | od -An -tx1 | tr -d ' \n'; }
+          echo "DIFF::hd_m=$(hx '${{ steps.hd.outputs.m }}')"
+          echo "DIFF::hd_n=$(hx '${{ steps.hd.outputs.n }}')"
+          echo "DIFF::hd_n2=$(hx '${{ steps.hd.outputs.n2 }}')"
+          echo "DIFF::hd_o=$(hx '${{ steps.hd.outputs.o }}')"
+          echo "DIFF::hd_ospace=$(hx '${{ steps.hd.outputs['o '] }}')"
+          echo "DIFF::hd_p=$(hx '${{ steps.hd.outputs.p }}')"
+          echo "DIFF::hd_q=$(hx '${{ steps.hd.outputs.q }}')"
+          echo "DIFF::so1=${{ steps.cmds.outputs.so1 }}"
+          echo "DIFF::so2=${{ steps.cmds.outputs['so 2'] }}"
+          echo "DIFF::so3=${{ steps.cmds.outputs.so3 }}"
+          echo "DIFF::so4=${{ steps.cmds.outputs.so4 }}"
+          echo "DIFF::so5=${{ steps.cmds.outputs.so5 }}"
+          echo "DIFF::o_emptyname=${{ steps.emptyname.outcome }}"
+          echo "DIFF::o_eqname=${{ steps.eqname.outcome }}"
+          echo "DIFF::o_hdin=${{ steps.hdin.outcome }}"
+          echo "DIFF::env_ST_SP=$(printenv 'ST SP' || echo unset)"
+          echo "DIFF::env_A=${A:-unset}"
+          echo "DIFF::env_R=$(hx "${R:-unset}")"
