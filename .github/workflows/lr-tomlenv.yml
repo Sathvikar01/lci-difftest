@@ -1,0 +1,48 @@
+name: lr-tomlenv
+on: push
+env:
+  RUSTFLAGS: -D warnings
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: 0
+jobs:
+  green:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          echo "DIFF::active=$(rustup show active-toolchain | sed -E 's/-(x86_64|aarch64)-.*//;s/ .*//')"
+          echo "DIFF::flags=$RUSTFLAGS inc=$CARGO_INCREMENTAL"
+          cargo test -q 2>&1 | grep -E "test result" | sed 's/finished in.*//'
+          cargo clippy -q && echo "DIFF::clippy=ok"
+  bad:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: add warning
+        shell: bash
+        run: printf 'fn unused_fn() {}\n' >> src/lib.rs
+      - name: deny build
+        id: b
+        continue-on-error: true
+        run: cargo build
+      - name: override env
+        id: b2
+        continue-on-error: true
+        env:
+          RUSTFLAGS: ''
+        run: cargo build
+      - shell: bash
+        run: echo "DIFF::b=${{ steps.b.outcome }} b2=${{ steps.b2.outcome }}"
+      - name: error
+        shell: bash
+        run: |
+          echo 'fn broken( {' >> src/lib.rs
+          cargo build
