@@ -1,0 +1,11 @@
+name: rn05
+on: push
+run-name: |
+  rn05 line1
+  line2
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn05=ok"

@@ -1,0 +1,9 @@
+name: rn11
+on: push
+run-name: "rn11|${{ github.workspace }}|${{ github.event_path }}|${{ github.action }}|${{ github.job }}|${{ github.token }}|${{ github.env }}|${{ github.path }}|${{ github.output }}|${{ github.state }}|${{ github.step_summary }}|${{ github.action_path }}|${{ github.action_repository }}|${{ github.action_ref }}|${{ github.action_status }}|end"
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn11=ok"

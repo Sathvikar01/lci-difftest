@@ -1,0 +1,9 @@
+name: rn01
+on: push
+run-name: "  rn01 lead and trail  "
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn01=ok"

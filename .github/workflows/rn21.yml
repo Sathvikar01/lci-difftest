@@ -1,0 +1,9 @@
+name: rn21
+on: push
+run-name: "rn21\u00a0"
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn21=ok"

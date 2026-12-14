@@ -1,0 +1,9 @@
+name: rn32
+on: push
+run-name: "rn32\u0085x"
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn32=ok"

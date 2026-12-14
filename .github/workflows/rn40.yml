@@ -1,0 +1,9 @@
+name: rn40
+on: push
+run-name: rn40 ${{ '' }}   
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn40=ok"

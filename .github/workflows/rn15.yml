@@ -1,0 +1,9 @@
+name: rn15
+on: push
+run-name: ${{ github.event.nothing }}
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn15=ok"

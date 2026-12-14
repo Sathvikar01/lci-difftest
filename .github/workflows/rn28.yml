@@ -1,0 +1,9 @@
+name: rn28
+on: push
+run-name: "rn28 ${{ toJSON('a<b>&c') }}"
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn28=ok"

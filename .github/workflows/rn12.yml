@@ -1,0 +1,9 @@
+name: rn12
+on: push
+run-name: "rn12|${{ github.ref }}|${{ github.ref_name }}|${{ github.ref_type }}|${{ github.event_name }}|${{ github.repository }}|${{ github.server_url }}|${{ github.api_url }}|${{ github.graphql_url }}|${{ github.workflow }}|${{ github.workflow_ref }}|${{ github.base_ref }}|${{ github.head_ref }}|${{ github.ref_protected }}|${{ github.retention_days }}|${{ github.secret_source }}|${{ github.run_attempt }}|end"
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn12=ok"

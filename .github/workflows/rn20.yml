@@ -1,0 +1,7 @@
+on: push
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn20=ok"

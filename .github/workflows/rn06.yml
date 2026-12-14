@@ -1,0 +1,9 @@
+name: rn06
+on: push
+run-name: ${{ format('rn06 a{0}b', fromJSON('"\n"')) }}
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn06=ok"

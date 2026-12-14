@@ -1,0 +1,9 @@
+name: rn10
+on: push
+run-name: "rn10 ${{ 1.50 }} ${{ true }} ${{ null }} ${{ 0x10 }} ${{ 1e21 }} ${{ 1e-7 }} ${{ 123456789012345678 }}"
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn10=ok"

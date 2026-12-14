@@ -1,0 +1,9 @@
+name: rn33
+on: push
+run-name: "\ufeffrn33"
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn33=ok"

@@ -1,0 +1,9 @@
+name: rn26
+on: push
+run-name: "rn26 x\u3000"
+jobs:
+  j:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rn26=ok"
