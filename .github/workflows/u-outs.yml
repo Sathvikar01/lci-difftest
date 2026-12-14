@@ -1,0 +1,34 @@
+name: u-outs
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  u-outs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o: ${{ steps.p.outputs.v }}
+      lit: literal
+    environment:
+      name: rp-u
+      url: ${{ fromJSON('{') }}
+    steps:
+      - id: p
+        run: echo "v=fromstep" >> "$GITHUB_OUTPUT"
+  u-outs-dep:
+    needs: u-outs
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          echo "DIFF::outs_result=${{ needs.u-outs.result }}"
+          echo "DIFF::outs_o=${{ needs.u-outs.outputs.o }}"
+          echo "DIFF::outs_lit=${{ needs.u-outs.outputs.lit }}"

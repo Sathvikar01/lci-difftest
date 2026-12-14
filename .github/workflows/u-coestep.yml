@@ -1,0 +1,20 @@
+name: u-coestep
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  u-coestep:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-u
+      url: ${{ (job.status == 'success' && steps.s.outcome == 'failure' && steps.s.conclusion == 'success') && 'https://example.com/c' || fromJSON('{') }}
+    steps:
+      - id: s
+        continue-on-error: true
+        run: exit 3
+      - run: echo "DIFF::coestep=ran"

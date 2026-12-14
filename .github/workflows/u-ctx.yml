@@ -1,0 +1,17 @@
+name: u-ctx
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  u-ctx:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-u
+      url: ${{ (runner.os != '' && strategy.job-total == 2 && github.job == 'u-ctx' && matrix.os != '') && 'https://example.com/x' || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::ctx=ran"

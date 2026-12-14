@@ -1,0 +1,27 @@
+name: u-coejob
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  u-coejob:
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-u
+      url: ${{ fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::coejob=ran"
+  u-coejob-dep:
+    needs: u-coejob
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::coejob_dep=${{ needs.u-coejob.result }}"
