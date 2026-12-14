@@ -1,0 +1,33 @@
+name: caller
+on: push
+jobs:
+  call_l:
+    uses: ./.github/workflows/callee.yml
+    with:
+      os: ubuntu-latest
+  call_w:
+    uses: ./.github/workflows/callee.yml
+    with:
+      os: windows-latest
+  cons_l:
+    needs: call_l
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::res=${{ needs.call_l.result }}"
+          echo "DIFF::one_end=${{ endsWith(needs.call_l.outputs.one, 'XZ') }}"
+          echo "DIFF::two_end=${{ endsWith(needs.call_l.outputs.two, 'YZ') }}"
+          echo "DIFF::small=${{ needs.call_l.outputs.small }}"
+  cons_w:
+    needs: call_w
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::res=${{ needs.call_w.result }}"
+          echo "DIFF::one_end=${{ endsWith(needs.call_w.outputs.one, 'XZ') }}"
+          echo "DIFF::two_end=${{ endsWith(needs.call_w.outputs.two, 'YZ') }}"
+          echo "DIFF::small=${{ needs.call_w.outputs.small }}"
