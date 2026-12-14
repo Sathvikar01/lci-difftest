@@ -1,0 +1,67 @@
+name: which
+on: push
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: make shells
+        run: |
+          t="$RUNNER_TEMP/ri"
+          mkdir -p "$t/a" "$t/b" "$t/d/rishd" "$t/e"
+          for n in rish bash python sh; do
+            printf '#!/bin/sh\necho "DIFF::ran_%s=a"\nexit 0\n' "$n" > "$t/a/$n"
+            chmod 644 "$t/a/$n"
+          done
+          printf '#!/bin/sh\necho "DIFF::ran_rish=b"\nexec /bin/sh "$@"\n' > "$t/b/rish"
+          chmod 755 "$t/b/rish"
+          printf '#!/bin/sh\necho "DIFF::ran_rishd=e"\nexec /bin/sh "$@"\n' > "$t/e/rishd"
+          chmod 755 "$t/e/rishd"
+          ln -s "$t/b/rish" "$t/d/rishl-dangling-target"
+          ln -s "$t/nonexistent" "$t/d/rishl"
+          printf '#!/bin/sh\necho "DIFF::ran_rishl=e"\nexec /bin/sh "$@"\n' > "$t/e/rishl"
+          chmod 755 "$t/e/rishl"
+          # GITHUB_PATH prepends: the last line is first on PATH.
+          echo "$t/e" >> "$GITHUB_PATH"
+          echo "$t/b" >> "$GITHUB_PATH"
+          echo "$t/d" >> "$GITHUB_PATH"
+          echo "$t/a" >> "$GITHUB_PATH"
+      - name: custom shell, non-exec file first
+        id: rish
+        continue-on-error: true
+        shell: rish {0}
+        run: echo "DIFF::body_rish=ran"
+      - name: custom shell, directory first
+        id: rishd
+        continue-on-error: true
+        shell: rishd {0}
+        run: echo "DIFF::body_rishd=ran"
+      - name: custom shell, dangling symlink first
+        id: rishl
+        continue-on-error: true
+        shell: rishl {0}
+        run: echo "DIFF::body_rishl=ran"
+      - name: bash, non-exec bash first
+        id: bash
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::body_bash=$BASH"
+      - name: sh, non-exec sh first
+        id: sh
+        continue-on-error: true
+        shell: sh
+        run: echo "DIFF::body_sh=ran"
+      - name: python, non-exec python first
+        id: py
+        continue-on-error: true
+        shell: python
+        run: print("DIFF::body_py=ran")
+      - name: report
+        if: always()
+        shell: /usr/bin/bash -e {0}
+        run: |
+          echo "DIFF::o_rish=${{ steps.rish.outcome }}"
+          echo "DIFF::o_rishd=${{ steps.rishd.outcome }}"
+          echo "DIFF::o_rishl=${{ steps.rishl.outcome }}"
+          echo "DIFF::o_bash=${{ steps.bash.outcome }}"
+          echo "DIFF::o_sh=${{ steps.sh.outcome }}"
+          echo "DIFF::o_py=${{ steps.py.outcome }}"
