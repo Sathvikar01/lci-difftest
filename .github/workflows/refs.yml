@@ -1,0 +1,99 @@
+name: rb refs
+on:
+  push:
+    branches: ['fx/**']
+jobs:
+  co:
+    name: ${{ matrix.cfg.id }}-${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        cfg: [{"id": "c01"}, {"id": "c02", "v": "v5"}, {"id": "c03", "ref": "fx/rb-iso-refs"}, {"id": "c04", "ref": "refs/heads/fx/rb-iso-refs"}, {"id": "c05", "ref": "@sha"}, {"id": "c06", "ref": " fx/rb-iso-refs "}, {"id": "c07", "ref": "fxtag-rb-iso-refs"}, {"id": "c08", "ref": "refs/tags/fxtag-rb-iso-refs"}, {"id": "c09", "depth": "2"}, {"id": "c10", "depth": "0"}, {"id": "c11", "tags": "true"}, {"id": "c12", "tags": "true", "v": "v5"}, {"id": "c13", "filter": "blob:none"}, {"id": "c14", "sparse": "a"}, {"id": "c15", "sparse": "a/*", "cone": "false"}, {"id": "c16", "persist": "false"}, {"id": "c17", "repo": "SANKALPHS/LCI-DIFFTEST"}, {"id": "c18", "path": "sub/dir", "dir": "sub/dir"}, {"id": "c19", "path": "x/../y", "dir": "y"}, {"id": "c20", "path": "../outside", "dir": "../outside"}, {"id": "c21", "path": "@temp", "dir": "."}, {"id": "c22", "ref": "no-such-rb-ref"}, {"id": "c23", "repo": "foo"}, {"id": "c24", "repo": "sankalphs/lci-difftest.git"}, {"id": "c25", "depth": "0", "ref": "fx/rb-iso-refs"}, {"id": "c26", "depth": "2", "ref": "fxtag-rb-iso-refs"}]
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c4
+        if: matrix.cfg.v != 'v5'
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.cfg.repo || github.repository }}
+          ref: ${{ matrix.cfg.ref == '@sha' && github.sha || matrix.cfg.ref }}
+          path: ${{ matrix.cfg.path == '@temp' && runner.temp || matrix.cfg.path }}
+          fetch-depth: ${{ matrix.cfg.depth || '1' }}
+          fetch-tags: ${{ matrix.cfg.tags || 'false' }}
+          filter: ${{ matrix.cfg.filter }}
+          sparse-checkout: ${{ matrix.cfg.sparse }}
+          sparse-checkout-cone-mode: ${{ matrix.cfg.cone || 'true' }}
+          persist-credentials: ${{ matrix.cfg.persist || 'true' }}
+      - id: c5
+        if: matrix.cfg.v == 'v5'
+        continue-on-error: true
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ matrix.cfg.repo || github.repository }}
+          ref: ${{ matrix.cfg.ref == '@sha' && github.sha || matrix.cfg.ref }}
+          path: ${{ matrix.cfg.path == '@temp' && runner.temp || matrix.cfg.path }}
+          fetch-depth: ${{ matrix.cfg.depth || '1' }}
+          fetch-tags: ${{ matrix.cfg.tags || 'false' }}
+          filter: ${{ matrix.cfg.filter }}
+          sparse-checkout: ${{ matrix.cfg.sparse }}
+          sparse-checkout-cone-mode: ${{ matrix.cfg.cone || 'true' }}
+          persist-credentials: ${{ matrix.cfg.persist || 'true' }}
+      - name: report
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.c4.outcome || steps.c5.outcome }}
+          OREF: ${{ steps.c4.outputs.ref || steps.c5.outputs.ref }}
+          OCOMMIT: ${{ steps.c4.outputs.commit || steps.c5.outputs.commit }}
+          DIR: ${{ matrix.cfg.dir || '.' }}
+          DEPTH: ${{ matrix.cfg.depth || '1' }}
+        run: bash "$RUNNER_TEMP/report.sh" "$DIR" "$OUTCOME" "$OREF" "$OCOMMIT" "$DEPTH"
