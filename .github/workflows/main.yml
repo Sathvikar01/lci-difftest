@@ -1,0 +1,32 @@
+name: sv-str
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-str.yml
+    with:
+      s01: |
+        a
+        b
+      s02: >-
+        a
+        b
+      s03: '  x  '
+      s04: "tab\thereé"
+      s05: "${{ 'a' }}  "
+      s06: ' ${{ 1 }} '
+      s07: x${{ null }}y
+      s08: ${{ true }}
+      s09: ''
+      s10: |+
+        keep
+
+      s11: ${{ 'it''s' }}
+      s12: ${{ format('{0}{1}', 1.50, true) }}
+      s13: 'a: b # not a comment'
+      s14: x # a comment
+      s15: ${{ 0.30000000000000004 }}
+      s16: ${{ 1e21 }}
+      s17: ${{ -0.0 }}
+      s18: ${{ 0x1F }}
+      s19: 12345678901234567890
+      s20: ${{ fromJSON('[1,2]')[1] }}

@@ -1,0 +1,77 @@
+name: c-str
+on:
+  workflow_call:
+    inputs:
+      s01:
+        type: string
+      s02:
+        type: string
+      s03:
+        type: string
+      s04:
+        type: string
+      s05:
+        type: string
+      s06:
+        type: string
+      s07:
+        type: string
+      s08:
+        type: string
+      s09:
+        type: string
+      s10:
+        type: string
+      s11:
+        type: string
+      s12:
+        type: string
+      s13:
+        type: string
+      s14:
+        type: string
+      s15:
+        type: string
+      s16:
+        type: string
+      s17:
+        type: string
+      s18:
+        type: string
+      s19:
+        type: string
+      s20:
+        type: string
+jobs:
+  show:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          S01: ${{ toJSON(inputs.s01) }}
+          S02: ${{ toJSON(inputs.s02) }}
+          S03: ${{ toJSON(inputs.s03) }}
+          S04: ${{ toJSON(inputs.s04) }}
+          S05: ${{ toJSON(inputs.s05) }}
+          S06: ${{ toJSON(inputs.s06) }}
+          S07: ${{ toJSON(inputs.s07) }}
+          S08: ${{ toJSON(inputs.s08) }}
+          S09: ${{ toJSON(inputs.s09) }}
+          S10: ${{ toJSON(inputs.s10) }}
+          S11: ${{ toJSON(inputs.s11) }}
+          S12: ${{ toJSON(inputs.s12) }}
+          S13: ${{ toJSON(inputs.s13) }}
+          S14: ${{ toJSON(inputs.s14) }}
+          S15: ${{ toJSON(inputs.s15) }}
+          S16: ${{ toJSON(inputs.s16) }}
+          S17: ${{ toJSON(inputs.s17) }}
+          S18: ${{ toJSON(inputs.s18) }}
+          S19: ${{ toJSON(inputs.s19) }}
+          S20: ${{ toJSON(inputs.s20) }}
+        run: |
+          for v in S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20; do
+            echo "DIFF::$v=${!v}"
+          done
