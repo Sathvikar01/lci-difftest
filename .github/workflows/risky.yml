@@ -1,0 +1,258 @@
+name: risky
+on: push
+env:
+  NUM: "5"
+jobs:
+  risky:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: sr000
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R000=[$v]"
+      - id: sr001
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON(' ') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R001=[$v]"
+      - id: sr002
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('01') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R002=[$v]"
+      - id: sr003
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('[1,]') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R003=[$v]"
+      - id: sr004
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('{a:1}') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R004=[$v]"
+      - id: sr005
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('''a''') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R005=[$v]"
+      - id: sr006
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('TRUE') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R006=[$v]"
+      - id: sr007
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('True') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R007=[$v]"
+      - id: sr008
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('nul') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R008=[$v]"
+      - id: sr009
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('1 2') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R009=[$v]"
+      - id: sr010
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('[1] x') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R010=[$v]"
+      - id: sr011
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('\"\\x\"') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R011=[$v]"
+      - id: sr012
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('1.') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R012=[$v]"
+      - id: sr013
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('-') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R013=[$v]"
+      - id: sr014
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('\"a') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R014=[$v]"
+      - id: sr015
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('{\"a\":1}}') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R015=[$v]"
+      - id: sr016
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('1e') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R016=[$v]"
+      - id: sr017
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('--1') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R017=[$v]"
+      - id: sr018
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('[') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R018=[$v]"
+      - id: sr019
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON(null) }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R019=[$v]"
+      - id: sr020
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('{\"a\" 1}') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R020=[$v]"
+      - id: sr021
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('[1]') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R021=[$v]"
+      - id: sr022
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('{\"a\":1}') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R022=[$v]"
+      - id: sr023
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('[]') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R023=[$v]"
+      - id: sr024
+        continue-on-error: true
+        env:
+          V: "${{ github.event.commits }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R024=[$v]"
+      - id: sr025
+        continue-on-error: true
+        env:
+          V: "${{ github }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R025=[$v]"
+      - id: sr026
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('[[1]]').* }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R026=[$v]"
+      - id: sr027
+        continue-on-error: true
+        env:
+          V: "${{ format('{0}', fromJSON('[1]')) }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R027=[$v]"
+      - id: sr028
+        continue-on-error: true
+        env:
+          V: "${{ format('{0}', fromJSON('{}')) }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R028=[$v]"
+      - id: sr029
+        continue-on-error: true
+        env:
+          V: "${{ join(fromJSON('[[1],[2]]')) }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R029=[$v]"
+      - id: sr030
+        continue-on-error: true
+        env:
+          V: "${{ '' || fromJSON('[1]') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R030=[$v]"
+      - id: sr031
+        continue-on-error: true
+        env:
+          V: "${{ hashFiles(1) }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R031=[$v]"
+      - id: sr032
+        continue-on-error: true
+        env:
+          V: "${{ hashFiles('[') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R032=[$v]"
+      - id: sr033
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('\"\\u12\"') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R033=[$v]"
+      - id: sr034
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('0x10') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R034=[$v]"
+      - id: sr035
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('Infinity') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R035=[$v]"
+      - id: sr036
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('NaN') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R036=[$v]"
+      - id: sr037
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('+1') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R037=[$v]"
+      - id: sr038
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('.5') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R038=[$v]"
+      - id: sr039
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('1e400') }}"
+        run: k=V; v="$V"; v="${v//$'\n'/\\n}"; echo "DIFF::R039=[$v]"
+      - name: outcomes
+        if: always()
+        run: |
+          echo "DIFF::R000.o=${{ steps.sr000.outcome }}"
+          echo "DIFF::R001.o=${{ steps.sr001.outcome }}"
+          echo "DIFF::R002.o=${{ steps.sr002.outcome }}"
+          echo "DIFF::R003.o=${{ steps.sr003.outcome }}"
+          echo "DIFF::R004.o=${{ steps.sr004.outcome }}"
+          echo "DIFF::R005.o=${{ steps.sr005.outcome }}"
+          echo "DIFF::R006.o=${{ steps.sr006.outcome }}"
+          echo "DIFF::R007.o=${{ steps.sr007.outcome }}"
+          echo "DIFF::R008.o=${{ steps.sr008.outcome }}"
+          echo "DIFF::R009.o=${{ steps.sr009.outcome }}"
+          echo "DIFF::R010.o=${{ steps.sr010.outcome }}"
+          echo "DIFF::R011.o=${{ steps.sr011.outcome }}"
+          echo "DIFF::R012.o=${{ steps.sr012.outcome }}"
+          echo "DIFF::R013.o=${{ steps.sr013.outcome }}"
+          echo "DIFF::R014.o=${{ steps.sr014.outcome }}"
+          echo "DIFF::R015.o=${{ steps.sr015.outcome }}"
+          echo "DIFF::R016.o=${{ steps.sr016.outcome }}"
+          echo "DIFF::R017.o=${{ steps.sr017.outcome }}"
+          echo "DIFF::R018.o=${{ steps.sr018.outcome }}"
+          echo "DIFF::R019.o=${{ steps.sr019.outcome }}"
+          echo "DIFF::R020.o=${{ steps.sr020.outcome }}"
+          echo "DIFF::R021.o=${{ steps.sr021.outcome }}"
+          echo "DIFF::R022.o=${{ steps.sr022.outcome }}"
+          echo "DIFF::R023.o=${{ steps.sr023.outcome }}"
+          echo "DIFF::R024.o=${{ steps.sr024.outcome }}"
+          echo "DIFF::R025.o=${{ steps.sr025.outcome }}"
+          echo "DIFF::R026.o=${{ steps.sr026.outcome }}"
+          echo "DIFF::R027.o=${{ steps.sr027.outcome }}"
+          echo "DIFF::R028.o=${{ steps.sr028.outcome }}"
+          echo "DIFF::R029.o=${{ steps.sr029.outcome }}"
+          echo "DIFF::R030.o=${{ steps.sr030.outcome }}"
+          echo "DIFF::R031.o=${{ steps.sr031.outcome }}"
+          echo "DIFF::R032.o=${{ steps.sr032.outcome }}"
+          echo "DIFF::R033.o=${{ steps.sr033.outcome }}"
+          echo "DIFF::R034.o=${{ steps.sr034.outcome }}"
+          echo "DIFF::R035.o=${{ steps.sr035.outcome }}"
+          echo "DIFF::R036.o=${{ steps.sr036.outcome }}"
+          echo "DIFF::R037.o=${{ steps.sr037.outcome }}"
+          echo "DIFF::R038.o=${{ steps.sr038.outcome }}"
+          echo "DIFF::R039.o=${{ steps.sr039.outcome }}"
