@@ -1,0 +1,15 @@
+name: sg-min-selfref2 stepform
+on: push
+jobs:
+  step:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: h
+        uses: $/.github/actions/hello
+        with:
+          who: world
+      - if: always()
+        run: |
+          echo "DIFF::step_outcome=${{ steps.h.outcome }}"
+          echo "DIFF::step_out=${{ steps.h.outputs.greeting }}"
