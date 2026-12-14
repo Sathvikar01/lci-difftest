@@ -1,0 +1,71 @@
+name: rl-comp2
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  ok:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - run: echo "DIFF::ok=ran"
+
+  # outer composite step if: always() (after a failure); its default-if inner step runs across the job timeout
+  outeralways:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 1
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - run: exit 1
+      - id: c
+        if: always()
+        uses: ./.github/actions/ca
+      - name: report
+        if: always()
+        env:
+          OC: ${{ steps.c.outcome }}/${{ steps.c.conclusion }}
+          JS: ${{ job.status }}
+          X1: ${{ steps.c.outputs.o }}
+        run: python scripts/report.py oa
+
+  # default-if composite step; an inner always() step after an inner failure runs across the job timeout
+  inneralways:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 1
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: ./.github/actions/cb
+      - name: report
+        if: always()
+        env:
+          OC: ${{ steps.c.outcome }}/${{ steps.c.conclusion }}
+          JS: ${{ job.status }}
+          X1: ${{ steps.c.outputs.o }}
+        run: python scripts/report.py ia
+
+  # a node action inside a composite has a long post; the job timeout passes during it
+  comppost:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 1
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/sig       # its post runs last and reports
+        with:
+          tag: cr
+          st: ${{ job.status }}
+      - uses: ./.github/actions/cc
