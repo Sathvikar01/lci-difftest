@@ -1,0 +1,94 @@
+name: dv
+on: push
+jobs:
+  dv:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: defaults
+        shell: bash
+        run: bash scripts/dv.sh a_
+      - name: step-env-override
+        env:
+          CI: swx
+          GITHUB_ACTIONS: swx
+          GITHUB_SHA: swx
+          GITHUB_REF: swx
+          GITHUB_JOB: swx
+          GITHUB_ACTION: swx
+          GITHUB_WORKSPACE: swx
+          GITHUB_STEP_SUMMARY: swx
+          GITHUB_OUTPUT: swx
+          GITHUB_RETENTION_DAYS: swx
+          GITHUB_REF_PROTECTED: swx
+          GITHUB_RUN_ATTEMPT: swx
+          GITHUB_ACTOR: swx
+          GITHUB_TOKEN: swx
+          GITHUB_EVENT_PATH: swx
+          GITHUB_HEAD_REF: swx
+          GITHUB_SERVER_URL: swx
+          GITHUB_FOO: swx
+          RUNNER_OS: swx
+          RUNNER_ARCH: swx
+          RUNNER_TEMP: swx
+          RUNNER_TOOL_CACHE: swx
+          RUNNER_NAME: swx
+          RUNNER_ENVIRONMENT: swx
+          RUNNER_WORKSPACE: swx
+          RUNNER_DEBUG: swx
+          RUNNER_FOO: swx
+          ImageOS: swx
+          ACTIONS_RUNTIME_URL: swx
+          ACTIONS_CACHE_URL: swx
+        shell: bash
+        run: |
+          for n in CI GITHUB_ACTIONS GITHUB_SHA GITHUB_REF GITHUB_JOB GITHUB_ACTION GITHUB_WORKSPACE GITHUB_STEP_SUMMARY \
+            GITHUB_OUTPUT GITHUB_RETENTION_DAYS GITHUB_REF_PROTECTED GITHUB_RUN_ATTEMPT GITHUB_ACTOR GITHUB_TOKEN \
+            GITHUB_EVENT_PATH GITHUB_HEAD_REF GITHUB_SERVER_URL GITHUB_FOO RUNNER_OS RUNNER_ARCH RUNNER_TEMP \
+            RUNNER_TOOL_CACHE RUNNER_NAME RUNNER_ENVIRONMENT RUNNER_WORKSPACE RUNNER_DEBUG RUNNER_FOO ImageOS \
+            ACTIONS_RUNTIME_URL ACTIONS_CACHE_URL; do
+            if [ "${!n-}" = swx ]; then r=step; elif [ -z "${!n+x}" ]; then r=unset; else r=runner; fi
+            echo "DIFF::ov_$n=$r"
+          done
+      - name: lower-override
+        if: runner.os == 'Windows'
+        env:
+          ci: swl
+          github_sha: swl
+          runner_os: swl
+        shell: bash
+        run: |
+          echo "DIFF::low_CI=$CI"
+          echo "DIFF::low_sha_is_swl=$([ "$GITHUB_SHA" = swl ] && echo yes || echo no)"
+          echo "DIFF::low_os_is_swl=$([ "$RUNNER_OS" = swl ] && echo yes || echo no)"
+      - name: env-file-override
+        shell: bash
+        run: |
+          for n in CI GITHUB_ACTIONS GITHUB_SHA GITHUB_REF GITHUB_JOB GITHUB_WORKSPACE GITHUB_RETENTION_DAYS GITHUB_REF_PROTECTED \
+            GITHUB_RUN_ATTEMPT GITHUB_ACTOR GITHUB_HEAD_REF GITHUB_FOO RUNNER_OS RUNNER_TEMP RUNNER_NAME RUNNER_ENVIRONMENT \
+            RUNNER_DEBUG RUNNER_FOO ImageOS; do echo "$n=swf" >> "$GITHUB_ENV"; done
+      - name: env-file-read
+        shell: bash
+        run: |
+          for n in CI GITHUB_ACTIONS GITHUB_SHA GITHUB_REF GITHUB_JOB GITHUB_WORKSPACE GITHUB_RETENTION_DAYS GITHUB_REF_PROTECTED \
+            GITHUB_RUN_ATTEMPT GITHUB_ACTOR GITHUB_HEAD_REF GITHUB_FOO RUNNER_OS RUNNER_TEMP RUNNER_NAME RUNNER_ENVIRONMENT \
+            RUNNER_DEBUG RUNNER_FOO ImageOS; do
+            if [ "${!n-}" = swf ]; then r=file; elif [ -z "${!n+x}" ]; then r=unset; else r=runner; fi
+            echo "DIFF::ef_$n=$r"
+          done
+          echo "DIFF::ef_ctx_sha_is_swf=${{ env.GITHUB_SHA == 'swf' }}"
+          echo "DIFF::ef_ctx_github_sha_is_swf=${{ github.sha == 'swf' }}"
+          echo "DIFF::ef_ctx_runner_os=${{ runner.os == 'swf' }}"
+      - name: pwsh-view
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          foreach ($n in 'CI','GITHUB_ACTIONS','GITHUB_RETENTION_DAYS','GITHUB_REF_PROTECTED','RUNNER_ENVIRONMENT','GITHUB_STEP_SUMMARY') {
+            $v = [Environment]::GetEnvironmentVariable($n)
+            if ($null -eq $v) { $r = 'unset' } elseif ($v -eq 'swf') { $r = 'file' } else { $r = 'other' }
+            Write-Output "DIFF::pw_$n=$r"
+          }
