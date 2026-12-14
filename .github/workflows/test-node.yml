@@ -1,0 +1,30 @@
+# Upstream: https://github.com/jsr-core/asyncutil .github/workflows/test-node.yml at 7fae845c (MIT).
+# PLANTED BUGS: wait_group.ts resolves at count 1 (tests fail); mod.ts has a double space (deno fmt --check fails).
+# Changes for the difftest fixture: on: push without the branch filter (pull_request, workflow_dispatch
+# dropped); npm_config_cache under runner.temp (no writes to the real home on lci, ADR 0087); DIFF:: lines.
+name: Test (Node)
+
+on:
+  push:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        id: node
+        with:
+          node-version: 22.x
+      - name: npm cache under runner.temp
+        run: |
+          echo "npm_config_cache=$RUNNER_TEMP/npm-cache" >> "$GITHUB_ENV"
+          echo "DIFF::node_major=$(node --version | cut -d. -f1)"
+          echo "DIFF::node_output_major=$(echo '${{ steps.node.outputs.node-version }}' | cut -d. -f1)"
+      - name: Install deps
+        run: |
+          npx jsr install
+      - name: Test
+        run: |
+          npx --yes tsx --test *_test.ts
+        timeout-minutes: 5
