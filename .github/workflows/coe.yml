@@ -1,0 +1,32 @@
+name: ss-coe
+on: push
+jobs:
+  # The only failures are continue-on-error legs: the run is green on GitHub.
+  m:
+    name: m-${{ matrix.x }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.x == 'a' }}
+    strategy:
+      matrix:
+        x: [a, b]
+    steps:
+      - shell: bash
+        run: '[ "${{ matrix.x }}" = b ]'
+  solo:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - shell: bash
+        run: exit 3
+  skipped:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: exit 1
+  after:
+    needs: [m, solo]
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo 'DIFF::after=${{ needs.m.result }}/${{ needs.solo.result }}'
