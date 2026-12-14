@@ -1,0 +1,151 @@
+name: lb-shell
+on: push
+env:
+  NODE_OPTIONS: --network-family-autoselection-attempt-timeout=5000
+  RUBYLIB: ${{ github.workspace }}/lib
+  RUBYOPT: -W0
+jobs:
+  rubyshell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: env
+        shell: ruby {0}
+        env:
+          MY_VAR: 'a b "c" $d'
+          EMPTY:
+        run: |
+          $stdout.sync = true
+          puts "DIFF::env.ci=#{ENV['CI']}"
+          puts "DIFF::env.ga=#{ENV['GITHUB_ACTIONS']}"
+          puts "DIFF::env.myvar=#{ENV['MY_VAR']}"
+          puts "DIFF::env.empty_key=#{ENV.key?('EMPTY')}"
+          puts "DIFF::env.empty_val=#{ENV['EMPTY'].inspect}"
+          puts "DIFF::env.rubyopt=#{ENV['RUBYOPT']}"
+          puts "DIFF::env.rubylib_in_path=#{$LOAD_PATH.include?(ENV['RUBYLIB'])}"
+          require 'greet'
+          puts "DIFF::env.greet=#{Greet.hi}"
+          puts "DIFF::env.enc_ext=#{Encoding.default_external}"
+          puts "DIFF::env.enc_int=#{Encoding.default_internal.inspect}"
+          puts "DIFF::env.argv=#{ARGV.inspect}"
+          puts "DIFF::env.stdout_tty=#{$stdout.tty?}"
+          puts "DIFF::env.stdin_tty=#{$stdin.tty?}"
+          puts "DIFF::env.verbose=#{$VERBOSE.inspect}"
+          puts "DIFF::env.progname_ext=#{File.extname($0).inspect}"
+          puts "DIFF::env.cwd=#{File.basename(Dir.pwd)}"
+          puts "DIFF::env.has_gemrc_env=#{ENV.key?('GEM_HOME')}"
+          puts "DIFF::env.lang=#{ENV['LANG'].inspect}"
+      - id: exit3
+        continue-on-error: true
+        shell: ruby {0}
+        run: |
+          puts "before"
+          exit 3
+      - id: abort
+        continue-on-error: true
+        shell: ruby {0}
+        run: |
+          abort "ABORT_MSG"
+      - id: raise
+        continue-on-error: true
+        shell: ruby {0}
+        run: |
+          raise ArgumentError, "RAISE_MSG"
+      - id: exitfalse
+        continue-on-error: true
+        shell: ruby {0}
+        run: exit false
+      - id: exitneg
+        continue-on-error: true
+        shell: ruby {0}
+        run: exit(-1)
+      - id: exit256
+        continue-on-error: true
+        shell: ruby {0}
+        run: exit(256)
+      - id: exitbang
+        continue-on-error: true
+        shell: ruby {0}
+        run: |
+          at_exit { puts "AT_EXIT_RAN" }
+          exit!(4)
+      - id: syntax
+        continue-on-error: true
+        shell: ruby {0}
+        run: |
+          puts "never"
+          def (
+      - id: atexit
+        continue-on-error: true
+        shell: ruby {0}
+        run: |
+          at_exit { puts "AT_EXIT_RAN"; exit 9 }
+          puts "main"
+      - id: warn
+        continue-on-error: true
+        shell: ruby -w {0}
+        run: |
+          x = 1
+          $stderr.puts "ERR_LINE"
+          warn "WARN_LINE"
+          puts "DIFF::warn.done=1"
+      - id: stdin
+        shell: ruby {0}
+        run: |
+          data = $stdin.read
+          puts "DIFF::stdin.len=#{data.to_s.length}"
+          puts "DIFF::stdin.eof=#{$stdin.eof?}" rescue puts "DIFF::stdin.eof=err"
+      - id: gh
+        shell: ruby {0}
+        run: |
+          File.open(ENV['GITHUB_OUTPUT'], 'a') { |f| f.puts "rv=#{RUBY_VERSION.split('.').first(2).join('.')}"; f.puts "multi<<EOT\nl1\nl2\nEOT" }
+          File.open(ENV['GITHUB_ENV'], 'a') { |f| f.puts "FROM_RUBY=yes" }
+          puts "::notice file=lib/greet.rb,line=2::ruby notice"
+          puts "::warning::ruby warning"
+          puts "::error title=T::ruby error"
+          puts "::add-mask::SECRETVAL"
+          puts "val SECRETVAL end"
+      - id: wd
+        shell: ruby {0}
+        working-directory: lib
+        run: |
+          puts "DIFF::wd.cwd=#{File.basename(Dir.pwd)}"
+          puts "DIFF::wd.file=#{File.exist?('greet.rb')}"
+      - id: unicode
+        shell: ruby {0}
+        run: |
+          s = "café ✓"
+          puts "DIFF::uni.len=#{s.length}"
+          puts "DIFF::uni.bytes=#{s.bytesize}"
+          puts "DIFF::uni.enc=#{s.encoding}"
+          puts "DIFF::uni.src_enc=#{__ENCODING__}"
+          puts s
+      - id: dollar
+        shell: ruby {0}
+        run: |
+          puts "DIFF::dollar.pid_pos=#{$$ > 0}"
+          puts "DIFF::dollar.file=#{File.basename(__FILE__).empty?}"
+          puts "DIFF::dollar.lines=#{File.read(__FILE__).lines.count}"
+          puts "DIFF::dollar.shebang_free=#{!File.read(__FILE__).start_with?('#!')}"
+      - id: report
+        if: always()
+        shell: bash
+        env:
+          FR: ${{ env.FROM_RUBY }}
+          RV: ${{ steps.gh.outputs.rv }}
+          MU: ${{ steps.gh.outputs.multi }}
+        run: |
+          echo "DIFF::o.exit3=${{ steps.exit3.outcome }}"
+          echo "DIFF::o.abort=${{ steps.abort.outcome }}"
+          echo "DIFF::o.raise=${{ steps.raise.outcome }}"
+          echo "DIFF::o.exitfalse=${{ steps.exitfalse.outcome }}"
+          echo "DIFF::o.exitneg=${{ steps.exitneg.outcome }}"
+          echo "DIFF::o.exit256=${{ steps.exit256.outcome }}"
+          echo "DIFF::o.exitbang=${{ steps.exitbang.outcome }}"
+          echo "DIFF::o.syntax=${{ steps.syntax.outcome }}"
+          echo "DIFF::o.atexit=${{ steps.atexit.outcome }}"
+          echo "DIFF::o.warn=${{ steps.warn.outcome }}"
+          echo "DIFF::o.fromruby=$FR"
+          echo "DIFF::o.rv=$RV"
+          echo "DIFF::o.multi=$(printf %s "$MU" | tr '\n' '|')"

@@ -1,0 +1,30 @@
+name: lr-min-pwsh-stderrcmd
+on: push
+jobs:
+  green:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::green=ok"
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: pwsh native stderr command
+        id: a
+        shell: pwsh
+        run: |
+          python -c "import sys; print('::set-output name=viaerr::yes', file=sys.stderr); print('::notice::from native stderr', file=sys.stderr)" 2>&1
+          python -c "print('::set-output name=viaout::yes'); print('::notice::from native stdout')"
+          Write-Error "::notice::from write-error" -ErrorAction Continue
+      - name: bash native stderr command
+        id: b
+        shell: bash
+        run: |
+          python -c "import sys; print('::set-output name=viaerr::yes', file=sys.stderr); print('::notice::from bash stderr', file=sys.stderr)" 2>&1
+      - name: show
+        shell: bash
+        run: |
+          echo "DIFF::pwsh_err=${{ steps.a.outputs.viaerr }} pwsh_out=${{ steps.a.outputs.viaout }} bash_err=${{ steps.b.outputs.viaerr }}"

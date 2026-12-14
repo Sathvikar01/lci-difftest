@@ -16,9 +16,19 @@ the orchestrator dedupes and files. You write findings.
   origin/fx/<name>), as before a real `lci push`. The repo default branch is `main` (harness only).
 - WSL was RESET on 2026-12-10 (fresh Ubuntu-26.04). It now has only: python3 (= python, venv), git, gcc/make
   (build-essential), unzip, zip, jq, curl, uv (~/.local/bin; lci needs it for setup-python). No cargo, Java, dotnet, pwsh, bun, node, go. lci downloads
-  node/go/python/java for setup-* (ADR 0073). Other tools: install user-local (~/.local, ~/.cargo) only if
+  node/go/python for setup-* (ADR 0073). It does NOT download Java (setup-java uses the host JDK on PATH
+  only, sankalphs/lci#771): install a JDK on both hosts before a Java fixture, else the leg fails with
+  env.tool_missing. That is an lci gap, not an environment gap to rule out. Rust (dtolnay/rust-toolchain)
+  and setup-dotnet have no shim (#772): they run only with remote_actions: true; else they are gaps. Other tools: install user-local (~/.local, ~/.cargo) only if
   your area needs them, or apt as root (`wsl -d Ubuntu-26.04 -u root apt-get install -y <pkg>`); note what you added. Windows has python, go, node, java, dotnet, bun, cargo (msvc,
   added to PATH by the harness).
+- Second host (laptop, 2026-12-14): checkout `C:\Users\arsat\lci-difftest`, lci source `C:\Users\arsat\lci`,
+  WSL distro `Ubuntu` (24.04): set `DIFFTEST_DISTRO=Ubuntu`. WSL has python3, uv, git, gcc, jq, zip, node, cargo,
+  openjdk-21, maven 3.8, dotnet-sdk-8.0, ruby 3.2 (apt). Windows has python, go, node, Temurin JDK 21 (scoop),
+  maven, dotnet SDK 10, cargo (msvc; VS Build Tools + Windows SDK), no ruby. Git Bash's /usr/bin/link.exe can
+  shadow the MSVC linker.
+  Harness env: DIFFTEST_REPO=Sathvikar01/lci-difftest (Sathvikar01 cannot push to sankalphs). WSL changes by LB: apt bundler;
+  /opt/hostedtoolcache is world-writable with Ruby/ owned by the user (setup-ruby with remote_actions).
 - lci source: `D:\Coding\lci` (read only; do not switch branches there). ADR index: `docs/DECISIONS.md`.
 
 ## Fixture rules
@@ -300,6 +310,8 @@ TQ (fix verification #166-#232 on main 4b225af1: 60 fixed, partly #196 (comment 
 TS (fix verification #578-#618 on main be10d2c9: 39 fixed, partly #612 (effect tracked in #639, comment posted there), #614 not runnable (branches deleted); 0 new regressions; notes not filed: ${{ -Infinity }} refused by lci, head_commit.author gets an empty username).
 #642 (TP, fix verification #32-#165 on main 4b225af1: 115 fixed, 3 fixed as reported gap (#50/#77/#141), partly #36/#55/#59/#70/#71/#89/#104/#121/#129 (comments posted); regression #642 toolkit cache version differs per-job RUNNER_TEMP, from 045e0a76 (#161 fix), zi-min-toolkit-cache; #143 not checked (writes %ProgramFiles%\Git); notes not filed: snapshot: on ubuntu-latest, toJSON(inputs) key order). CAMPAIGN STOPPED 2026-12-09 by the user.
 #88 now also covers pwsh.exe/cmd.exe/path custom shells (fix-ups); #99 now also covers shim errors/warnings without annotations; #57 also covers pipenv/dotnet/java post-step cache checks.
+#771 setup-java has no JDK download (enh), #772 no shims for rust-toolchain / setup-dotnet (enh), #777 setup-java does not put JAVA_HOME/bin on PATH and a java from GITHUB_PATH fails the step (LJ, fixtures lj-min-javapath, lj-min-javafake). Language batch on the laptop host (2026-12-14, lci 138b83f2, runs on fork Sathvikar01/lci-difftest): LJ Java 9 fixtures, LR Rust 10 (Windows legs with MSVC now covered), LN .NET 7, LB Ruby 6 (Linux only): no other new bugs. Not tested: Gradle (no local gradle), Ruby on Windows, setup-ruby with --hosted.
+Notes: GitHub's default .NET SDK is 11; pwsh `2>&1` order is random on GitHub too; unset NO_COLOR/FORCE_COLOR before the harness (they reach the steps and change pwsh stderr colouring). findings/o_annot_cmp.py now reads DIFFTEST_REPO/DIFFTEST_DISTRO and drops "Process completed with exit code" on both sides.
 Environment: host Git 2.55 (MINGW64) vs GitHub Git 2.56.1 (UCRT64): MSYSTEM/PATH diffs are environment. Do not run
 fixtures that write into %ProgramFiles%\Git.
 Tool cache note: ZA added go 1.19.4/1.20.13/1.21.4/1.22rc1, node 16.20.2/18.16.0/18.17.1, python 3.10.8 to both hosts' caches.

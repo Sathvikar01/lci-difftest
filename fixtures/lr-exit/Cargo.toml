@@ -1,0 +1,7 @@
+[package]
+name = "lrexit"
+version = "0.1.0"
+edition = "2021"
+[[bin]]
+name = "lrexit"
+path = "src/main.rs"

@@ -1,0 +1,139 @@
+name: ci
+on: push
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+jobs:
+  multi:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: install into temp dir
+        run: echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/lndotnet" >> "$GITHUB_ENV"
+      - id: sd
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - run: |
+          echo "DIFF::out_version_major=$(echo '${{ steps.sd.outputs.dotnet-version }}' | cut -d. -f1-2)"
+          echo "DIFF::sdks=$(dotnet --list-sdks | awk '{print $1}' | cut -d. -f1-2 | sort -u | tr '\n' ' ' | grep -oE '(8.0|9.0)' | tr '\n' ' ')"
+          echo "DIFF::default_major=$(dotnet --version | cut -d. -f1)"
+          echo "DIFF::dotnet_root_set=${DOTNET_ROOT:+yes}"
+          echo "DIFF::dotnet_root_is_install=$(case "$DOTNET_ROOT" in *lndotnet*) echo yes;; *) echo no;; esac)"
+          echo "DIFF::dotnet_in_install_dir=$(case "$(command -v dotnet)" in *lndotnet*) echo yes;; *) echo no;; esac)"
+          echo "DIFF::multilevel=${DOTNET_MULTILEVEL_LOOKUP:-unset}"
+          echo "DIFF::telemetry=${DOTNET_CLI_TELEMETRY_OPTOUT:-unset}"
+
+  globaljson:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: install into temp dir
+        run: echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/lndotnet" >> "$GITHUB_ENV"
+      - id: sd
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+      - run: |
+          echo "DIFF::cache_hit_is=${{ steps.sd.outputs.cache-hit }}"
+          echo "DIFF::gj_major=$(dotnet --version | cut -d. -f1)"
+          dotnet restore app >/dev/null
+          dotnet build app --no-restore -tl:off -v:q
+          echo "DIFF::run=$(dotnet run --project app --no-build)"
+          echo "DIFF::lock_exists=$([ -f app/packages.lock.json ] && echo yes || echo no)"
+
+  bad:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: install into temp dir
+        run: echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/lndotnet" >> "$GITHUB_ENV"
+      - id: sd
+        continue-on-error: true
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.99999'
+      - id: sd2
+        continue-on-error: true
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: nonexistent.json
+      - id: sd3
+        continue-on-error: true
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 'abc'
+      - id: sd4
+        continue-on-error: true
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-quality: 'ga'
+          dotnet-version: '8.0'
+      - if: always()
+        run: |
+          echo "DIFF::sd=${{ steps.sd.outcome }}"
+          echo "DIFF::sd2=${{ steps.sd2.outcome }}"
+          echo "DIFF::sd3=${{ steps.sd3.outcome }}"
+          echo "DIFF::sd4=${{ steps.sd4.outcome }}"
+
+  nuget:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: install into temp dir
+        run: echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/lndotnet" >> "$GITHUB_ENV"
+      - uses: actions/setup-dotnet@v4
+        env:
+          NUGET_AUTH_TOKEN: dummy-token
+        with:
+          dotnet-version: 8.0.x
+          source-url: https://api.nuget.org/v3/index.json
+      - run: |
+          cfg=$(ls nuget.config NuGet.Config NuGet.config 2>/dev/null | head -1)
+          echo "DIFF::cfg_in_workspace=${cfg:+yes}"
+          echo "DIFF::cfg_has_source=$(cat "$cfg" 2>/dev/null | grep -c 'api.nuget.org')"
+          echo "DIFF::cfg_has_token=$(cat "$cfg" 2>/dev/null | grep -c 'NUGET_AUTH_TOKEN')"
+  ok:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: echo "DIFF::ok=1"

@@ -1,0 +1,103 @@
+name: ci
+on: push
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+jobs:
+  failing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: t
+        continue-on-error: true
+        run: dotnet test tests/T --filter "Category=ok|Category=bad" --logger "trx;LogFileName=r.trx" --logger "console;verbosity=normal" --results-directory TestResults 2>&1 | tee t.log; exit ${PIPESTATUS[0]}
+      - id: after
+        if: always()
+        run: |
+          echo "DIFF::t_outcome=${{ steps.t.outcome }}"
+          echo "DIFF::t_conclusion=${{ steps.t.conclusion }}"
+          echo "DIFF::summary=$(grep -oE 'Failed! +- Failed: +[0-9]+, Passed: +[0-9]+, Skipped: +[0-9]+, Total: +[0-9]+' t.log | tr -s ' ')"
+          echo "DIFF::failed_lines=$(grep -cE '^ +Failed ' t.log)"
+          echo "DIFF::passed_lines=$(grep -cE '^ +Passed ' t.log)"
+          echo "DIFF::skipped_lines=$(grep -cE '^ +Skipped ' t.log)"
+          echo "DIFF::trx_files=$(find TestResults -name '*.trx' | wc -l | tr -d ' ')"
+          echo "DIFF::trx_counters=$(grep -oE '<Counters [^>]*>' TestResults/r.trx | sed -E 's/ (inconclusive|disconnected|warning|timeout|aborted|inProgress|pending|completed|notExecuted|notRunnable)="[0-9]+"//g')"
+          echo "DIFF::trx_names=$(grep -oE 'testName=\"[A-Za-z.()0-9,]*\"' TestResults/r.trx | sort -u | tr '\n' ' ')"
+          echo "DIFF::trx_outcome=$(grep -oE '<ResultSummary outcome=\"[A-Za-z]+\"' TestResults/r.trx)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trx-${{ matrix.os }}
+          path: TestResults/*.trx
+          if-no-files-found: error
+      - name: summary
+        if: always()
+        run: |
+          { echo "## Tests on ${{ matrix.os }}"; grep -E '^(Failed|Passed)!' t.log || true; } >> "$GITHUB_STEP_SUMMARY"
+
+  checkart:
+    needs: failing
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trx-*
+          path: arts
+      - run: |
+          echo "DIFF::dl_files=$(cd arts && find . -type f | sed 's#^\./##' | sort | tr '\n' ' ')"
+          echo "DIFF::failing_result=${{ needs.failing.result }}"
+
+  blame:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: b
+        continue-on-error: true
+        run: dotnet test tests/T --filter "Category=crash" --blame --results-directory Blame 2>&1 | tee b.log; exit ${PIPESTATUS[0]}
+      - if: always()
+        run: |
+          echo "DIFF::b_outcome=${{ steps.b.outcome }}"
+          echo "DIFF::aborted_msg=$(grep -c 'test host process crashed\|The active test run was aborted' b.log)"
+          echo "DIFF::seq_files=$(find Blame -name 'Sequence_*.xml' | wc -l | tr -d ' ')"
+          echo "DIFF::stderr_seen=$(grep -c 'about to crash' b.log)"
+          echo "DIFF::last_exit_hint=$(grep -oE 'exit code .?[0-9-]+' b.log | head -1)"
+
+  passing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: dotnet test tests/T --filter "Category=ok" 2>&1 | tee p.log
+      - run: |
+          echo "DIFF::p_outcome=${{ steps.p.outcome }}"
+          echo "DIFF::p_summary=$(grep -oE 'Passed! +- Failed: +[0-9]+, Passed: +[0-9]+, Skipped: +[0-9]+, Total: +[0-9]+' p.log | tr -s ' ')"

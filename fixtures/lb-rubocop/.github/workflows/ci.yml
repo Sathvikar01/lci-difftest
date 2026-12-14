@@ -1,0 +1,49 @@
+name: lb-rubocop
+on: push
+env:
+  NODE_OPTIONS: --network-family-autoselection-attempt-timeout=5000
+defaults:
+  run:
+    shell: bash
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: install rubocop
+        run: |
+          mkdir -p "$RUNNER_TEMP/gems"
+          echo "GEM_HOME=$RUNNER_TEMP/gems" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/gems/bin" >> "$GITHUB_PATH"
+          GEM_HOME="$RUNNER_TEMP/gems" gem install rubocop -v 1.69.2 --no-document --silent
+          echo "DIFF::install.rc=$?"
+      - name: rubocop good file passes
+        run: rubocop lib/good.rb
+      - name: rubocop github format annotations then fail
+        id: bad
+        continue-on-error: true
+        run: |
+          rubocop --format github lib/bad.rb
+          echo "DIFF::bad.never=1"
+      - name: rubocop json
+        id: json
+        continue-on-error: true
+        run: |
+          rubocop --format json lib/bad.rb > "$RUNNER_TEMP/r.json"; rc=$?
+          echo "DIFF::json.rc=$rc"
+          ruby -rjson -e 'j = JSON.parse(File.read(ARGV[0])); puts "DIFF::json.offenses=#{j["summary"]["offense_count"]}"; puts "DIFF::json.cops=#{j["files"][0]["offenses"].map { |o| o["cop_name"] }.sort.uniq.join("+")}"' "$RUNNER_TEMP/r.json"
+      - name: autocorrect exit code
+        id: auto
+        continue-on-error: true
+        run: |
+          cp -r lib "$RUNNER_TEMP/libcopy"
+          rubocop -a --format simple "$RUNNER_TEMP/libcopy/bad.rb" --config .rubocop.yml; echo "DIFF::auto.rc=$?"
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::o.bad=${{ steps.bad.outcome }}"
+          echo "DIFF::o.json=${{ steps.json.outcome }}"
+          echo "DIFF::o.auto=${{ steps.auto.outcome }}"
+      - name: final planted failure
+        run: rubocop lib

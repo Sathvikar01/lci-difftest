@@ -1,0 +1,168 @@
+name: lj-ver
+on: push
+jobs:
+  ver:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: form 0
+        id: s0
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: form 1
+        id: s1
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21.0'
+      - name: form 2
+        id: s2
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21.x'
+      - name: form 3
+        id: s3
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21.0.x'
+      - name: form 4
+        id: s4
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '~21'
+      - name: form 5
+        id: s5
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '^21'
+      - name: form 6
+        id: s6
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '>=21'
+      - name: form 7
+        id: s7
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '<22'
+      - name: form 8
+        id: s8
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 'x'
+      - name: form 9
+        id: s9
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21 '
+      - name: form 10
+        id: s10
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ' 21'
+      - name: form 11
+        id: s11
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 'v21'
+      - name: form 12
+        id: s12
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 'jdk-21'
+      - name: form 13
+        id: s13
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21.*'
+      - name: form 14
+        id: s14
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21.0.x '
+      - name: form 15
+        id: s15
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21,0'
+      - name: form 16
+        id: s16
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21.0.99'
+      - name: form 17
+        id: s17
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.x'
+      - name: results
+        shell: bash
+        run: |
+          echo "DIFF::f0=${{ steps.s0.outcome }}/$(echo '${{ steps.s0.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f1=${{ steps.s1.outcome }}/$(echo '${{ steps.s1.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f2=${{ steps.s2.outcome }}/$(echo '${{ steps.s2.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f3=${{ steps.s3.outcome }}/$(echo '${{ steps.s3.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f4=${{ steps.s4.outcome }}/$(echo '${{ steps.s4.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f5=${{ steps.s5.outcome }}/$(echo '${{ steps.s5.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f6=${{ steps.s6.outcome }}/$(echo '${{ steps.s6.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f7=${{ steps.s7.outcome }}/$(echo '${{ steps.s7.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f8=${{ steps.s8.outcome }}/$(echo '${{ steps.s8.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f9=${{ steps.s9.outcome }}/$(echo '${{ steps.s9.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f10=${{ steps.s10.outcome }}/$(echo '${{ steps.s10.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f11=${{ steps.s11.outcome }}/$(echo '${{ steps.s11.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f12=${{ steps.s12.outcome }}/$(echo '${{ steps.s12.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f13=${{ steps.s13.outcome }}/$(echo '${{ steps.s13.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f14=${{ steps.s14.outcome }}/$(echo '${{ steps.s14.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f15=${{ steps.s15.outcome }}/$(echo '${{ steps.s15.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f16=${{ steps.s16.outcome }}/$(echo '${{ steps.s16.outputs.version }}' | cut -d. -f1)"
+          echo "DIFF::f17=${{ steps.s17.outcome }}/$(echo '${{ steps.s17.outputs.version }}' | cut -d. -f1)"
+  planted:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 'twenty-one'

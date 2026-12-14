@@ -1,0 +1,70 @@
+name: lr-exit
+on: push
+jobs:
+  green:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build -q
+        shell: bash
+      - run: echo "DIFF::green=ok"
+        shell: bash
+  exits:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build -q
+        shell: bash
+      - name: test fail bash
+        id: t1
+        continue-on-error: true
+        shell: bash
+        run: cargo test 2>&1 | grep -E "^(test |running|test result)" | sed 's/finished in.*//' ; exit ${PIPESTATUS[0]}
+      - run: echo "DIFF::t1=${{ steps.t1.outcome }}/${{ steps.t1.conclusion }}"
+        shell: bash
+      - name: test fail pwsh
+        id: t2
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          cargo test -- --nocapture 2>&1 | Select-String "NOCAPTURE-MARK|planted" | ForEach-Object { Write-Output ("DIFF::t2line=" + $_.Line.Trim()) }
+          Write-Output "DIFF::t2_lastexit=$LASTEXITCODE"
+          exit $LASTEXITCODE
+      - name: exit codes
+        shell: bash
+        run: |
+          for m in exit7 panic abort crlf ok; do
+            set +e
+            out=$(cargo run -q -- $m 2>/dev/null | od -c | head -2 | tr -s ' ' | tr -d '\n')
+            cargo run -q -- $m >/dev/null 2>&1
+            echo "DIFF::run_$m=$? $out"
+          done
+      - name: exit codes pwsh
+        shell: pwsh
+        run: |
+          foreach ($m in 'exit7','panic','crlf') {
+            cargo run -q -- $m *> $null
+            Write-Output "DIFF::pwsh_run_$m=$LASTEXITCODE"
+          }
+      - name: step exit via pwsh fail
+        id: t3
+        continue-on-error: true
+        shell: pwsh
+        run: cargo run -q -- exit7
+      - name: step exit via cmd
+        id: t4
+        continue-on-error: true
+        shell: cmd
+        run: cargo run -q -- panic
+      - run: echo "DIFF::t3=${{ steps.t3.outcome }} t4=${{ steps.t4.outcome }}"
+        shell: bash
+      - name: final fail
+        run: cargo test --no-run -q && cargo test -q -- good
+        shell: bash

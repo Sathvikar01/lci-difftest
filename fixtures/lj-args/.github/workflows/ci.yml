@@ -1,0 +1,64 @@
+name: lj-args
+on: push
+jobs:
+  args:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: bash args
+        shell: bash
+        run: |
+          mkdir out; javac -d out src/Args.java
+          echo "DIFF::section=bash"
+          java -cp out Args 'a b' "c\"d" '*' '' 'x=y' '-Dfoo=bar' '%PATH%' '$HOME' 'ü€' '\' 'tr\' 'a\\b' "it's"
+      - name: bash argfile and options
+        shell: bash
+        env:
+          JDK_JAVA_OPTIONS: -Dlj.jdk=1
+          JAVA_TOOL_OPTIONS: -Dlj.tool=2
+        run: |
+          printf 'a\n"b c"\n' > args.txt
+          java -cp out Args @args.txt 2>/dev/null
+          echo "DIFF::jdk_note=$(java -cp out Args 2>&1 >/dev/null | grep -c 'JDK_JAVA_OPTIONS')"
+          echo "DIFF::tool_note=$(java -cp out Args 2>&1 >/dev/null | grep -c 'JAVA_TOOL_OPTIONS')"
+      - name: pwsh args
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::section=pwsh"
+          java -cp out Args 'a b' 'c"d' '*' '' 'x=y' '-Dfoo=bar' '%PATH%' '$HOME' 'ü€' '\' 'tr\' 'a\\b' "it's"
+      - name: cmd args
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          echo DIFF::section=cmd
+          java -cp out Args "a b" "c\"d" * x=y -Dfoo=bar %%PATH%% "tr\\" a\\b
+      - name: python args
+        shell: python
+        run: |
+          import subprocess
+          print("DIFF::section=python")
+          subprocess.run(["java","-cp","out","Args","a b",'c"d',"*","","ü€","tr\\"], check=True)
+      - name: wildcard in cwd
+        shell: bash
+        run: |
+          mkdir -p wc && cd wc && touch f1.txt f2.txt
+          java -cp ../out Args '*' 'f*.txt' | head -3
+          java -cp "../out;." Args | head -1
+      - name: mvn config files
+        shell: bash
+        run: |
+          mkdir -p mv/src/main/java && cd mv
+          printf '<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>x</groupId><artifactId>x</artifactId><version>1</version><packaging>pom</packaging></project>' > pom.xml
+          mkdir .mvn; echo "-q" > .mvn/maven.config; echo "-Dlj.cfg=fromcfg -Xmx256m" > .mvn/jvm.config
+          out=$(mvn -B -ntp help:evaluate -Dexpression=lj.cfg -DforceStdout 2>&1); echo "DIFF::mvn_cfg_rc=$?"
+          echo "DIFF::mvn_cfg=$(echo "$out" | tr -d '\r' | tail -1)"
+          MAVEN_ARGS="-Dlj.cfg=fromargs" mvn -B -ntp help:evaluate -Dexpression=lj.cfg -DforceStdout 2>&1 | tr -d '\r' | tail -1 | sed 's/^/DIFF::mvn_args=/'
+      - name: planted bad class
+        run: java -cp out NoSuchMain

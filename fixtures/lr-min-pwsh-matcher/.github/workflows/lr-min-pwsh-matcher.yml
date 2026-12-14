@@ -1,0 +1,48 @@
+name: lr-min-pwsh-matcher
+on: push
+jobs:
+  green:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::green=ok"
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "::add-matcher::.github/rust-matcher.json"
+        shell: bash
+      - name: bash echo
+        shell: bash
+        run: |
+          echo "warning: from bash"
+          echo " --> bash.rs:1:1"
+      - name: pwsh Write-Output
+        shell: pwsh
+        run: |
+          Write-Output "warning: from write-output"
+          Write-Output " --> wo.rs:2:1"
+      - name: pwsh Write-Host
+        shell: pwsh
+        run: |
+          Write-Host "warning: from write-host"
+          Write-Host " --> wh.rs:3:1"
+      - name: pwsh Out-Host
+        shell: pwsh
+        run: |
+          "warning: from out-host", " --> oh.rs:4:1" | Out-Host
+      - name: pwsh native stderr 2>&1
+        shell: pwsh
+        run: |
+          python -c "import sys; print('warning: from native', file=sys.stderr); print(' --> nat.rs:5:1', file=sys.stderr)" 2>&1
+      - name: pwsh native stdout
+        shell: pwsh
+        run: |
+          python -c "print('warning: from native-out'); print(' --> natout.rs:6:1')"
+      - name: pwsh native 2>&1 Out-Host
+        shell: pwsh
+        run: |
+          python -c "import sys; print('warning: from native-oh', file=sys.stderr); print(' --> natoh.rs:7:1', file=sys.stderr)" 2>&1 | Out-Host

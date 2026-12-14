@@ -1,0 +1,48 @@
+name: lb-remote
+on: push
+env:
+  NODE_OPTIONS: --network-family-autoselection-attempt-timeout=5000
+  ImageOS: ubuntu24
+jobs:
+  rubyshell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - id: rb
+        continue-on-error: true
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          rubygems: default
+          bundler: none
+      - id: ver
+        continue-on-error: true
+        shell: ruby {0}
+        run: |
+          puts "DIFF::sr.minor=#{RUBY_VERSION[/\A\d+\.\d+/]}"
+          puts "DIFF::sr.prefix_match=#{RbConfig::CONFIG["prefix"] == ENV["RUBY_PREFIX_OUT"]}"
+          puts "DIFF::sr.from_hostedcache=#{RbConfig::CONFIG["prefix"].include?("hostedtoolcache") || RbConfig::CONFIG["prefix"].include?("toolcache")}"
+        env:
+          RUBY_PREFIX_OUT: ${{ steps.rb.outputs.ruby-prefix }}
+      - id: fail
+        continue-on-error: true
+        shell: ruby {0}
+        run: |
+          exit 5
+      - id: boom
+        continue-on-error: true
+        run: rake boom
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o.rb=${{ steps.rb.outcome }}"
+          echo "DIFF::o.ver=${{ steps.ver.outcome }}"
+          echo "DIFF::o.fail=${{ steps.fail.outcome }}"
+          echo "DIFF::o.boom=${{ steps.boom.outcome }}"
+          echo "DIFF::o.ruby_on_path=$(ruby -e 'puts RUBY_VERSION[/\A\d+\.\d+/]')"
+      - name: planted failure
+        shell: ruby {0}
+        run: |
+          abort "FINAL_ABORT"

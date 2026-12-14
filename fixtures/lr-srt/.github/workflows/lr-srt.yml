@@ -1,0 +1,51 @@
+name: lr-srt
+on: push
+jobs:
+  green:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::green=ok"
+        shell: bash
+  srt:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: isolate rustup home
+        shell: bash
+        run: |
+          echo "RUSTUP_HOME=$RUNNER_TEMP/rustup" >> "$GITHUB_ENV"
+          echo "CARGO_HOME=$RUNNER_TEMP/cargo" >> "$GITHUB_ENV"
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          cache: false
+          components: clippy
+      - shell: bash
+        run: |
+          echo "DIFF::RUSTFLAGS=$RUSTFLAGS"
+          echo "DIFF::CARGO_INCREMENTAL=$CARGO_INCREMENTAL"
+          echo "DIFF::TERM_COLOR=$CARGO_TERM_COLOR"
+          echo "DIFF::RUST_BACKTRACE=$RUST_BACKTRACE"
+      - name: build with default -D warnings (matcher on)
+        id: b
+        continue-on-error: true
+        shell: bash
+        run: cargo build
+      - name: clippy
+        id: c
+        continue-on-error: true
+        shell: bash
+        run: cargo clippy --all-targets
+      - name: no-deny
+        shell: bash
+        env:
+          RUSTFLAGS: ''
+        run: cargo build 2>&1 | grep -c "unused variable" | sed 's/^/DIFF::cnt=/'
+      - shell: bash
+        run: echo "DIFF::b=${{ steps.b.outcome }} c=${{ steps.c.outcome }}"

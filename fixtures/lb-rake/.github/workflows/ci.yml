@@ -1,0 +1,89 @@
+name: lb-rake
+on: push
+env:
+  NODE_OPTIONS: --network-family-autoselection-attempt-timeout=5000
+  RUBYOPT: -W:no-deprecated
+  RUBYLIB: ${{ github.workspace }}/lib
+  TESTOPTS: --verbose
+defaults:
+  run:
+    shell: bash
+jobs:
+  markers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: ruby facts
+        run: |
+          ruby -e 'puts "DIFF::rb.ci=#{ENV["CI"]}"
+          puts "DIFF::rb.ga=#{ENV["GITHUB_ACTIONS"]}"
+          puts "DIFF::rb.minor=#{RUBY_VERSION[/\A\d+\.\d+/]}"
+          puts "DIFF::rb.ext=#{Encoding.default_external}"
+          puts "DIFF::rb.int=#{Encoding.default_internal.inspect}"
+          puts "DIFF::rb.rubyopt=#{ENV["RUBYOPT"]}"
+          puts "DIFF::rb.lib=#{$LOAD_PATH.include?(ENV["RUBYLIB"])}"
+          puts "DIFF::rb.gemhome_set=#{ENV.key?("GEM_HOME")}"
+          puts "DIFF::rb.gempath_set=#{ENV.key?("GEM_PATH")}"
+          puts "DIFF::rb.bundle_vars=#{ENV.keys.grep(/^BUNDLE_/).sort.join("+")}"
+          puts "DIFF::rb.rubyshell=#{ENV.key?("RUBYSHELL")}"
+          puts "DIFF::rb.stdout_tty=#{$stdout.tty?}"
+          puts "DIFF::rb.stderr_tty=#{$stderr.tty?}"
+          puts "DIFF::rb.locale=#{Encoding.find("locale")}"
+          puts "DIFF::rb.fs=#{Encoding.find("filesystem")}"
+          puts "DIFF::rb.lang=#{ENV["LANG"].inspect}"
+          puts "DIFF::rb.lc_all=#{ENV["LC_ALL"].inspect}"
+          puts "DIFF::rb.platform=#{RUBY_PLATFORM.split("-").last.sub(/-gnu/, "")}"
+          puts "DIFF::rb.tz=#{ENV["TZ"].inspect}"
+          puts "DIFF::rb.home_set=#{ENV.key?("HOME")}"
+          puts "DIFF::rb.runner_os=#{ENV["RUNNER_OS"]}"
+          puts "DIFF::rb.nproc_pos=#{Etc.nprocessors > 0}" if require "etc"'
+      - name: gem env
+        run: |
+          echo "DIFF::gem.rubygems_major=$(gem -v | cut -d. -f1)"
+          echo "DIFF::gem.which_ruby=$(basename "$(command -v ruby)")"
+          echo "DIFF::gem.rake_present=$(command -v rake >/dev/null && echo yes || echo no)"
+          echo "DIFF::gem.gemrc_global=$([ -f /etc/gemrc ] && echo yes || echo no)"
+  passing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: rake good
+      - run: rake
+      - run: ruby test/calc_test.rb -n test_add
+      - run: echo "DIFF::pass.done=1"
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: statuses
+        run: |
+          . ./t.sh
+          t rake_test 'Failure|FAIL' rake test
+          t rake_err 'TEST_ERR' rake err
+          t rake_missing "Don't know how" rake nosuchtask
+          t rake_prereq 'x' rake -P
+          t ruby_syntax 'syntax' ruby -e 'def ('
+          t ruby_nofile 'No such file' ruby nosuchfile.rb
+          t ruby_exit7 'x' ruby -e 'exit 7'
+          t ruby_signal 'x' ruby -e 'Process.kill("KILL", $$)'
+          t ruby_interrupt 'x' ruby -e 'Process.kill("INT", $$); sleep 2'
+          t ruby_term 'x' ruby -e 'Process.kill("TERM", $$); sleep 2'
+          t ruby_w_warn 'x' ruby -w -e 'x = 1'
+          t ruby_pipe 'x' bash -c 'ruby -e "100000.times { puts 1 }" | head -1'
+          t ruby_epipe 'Broken pipe|EPIPE' bash -c 'ruby -e "100000.times { puts 1 }" | head -1; exit ${PIPESTATUS[0]}'
+          t minitest_seed 'seed' ruby -Ilib test/calc_test.rb --seed 1
+          t minitest_fail_exit 'FAIL|Failure' ruby -Ilib test/calc_test.rb
+          t gem_missing 'ERROR' gem install nosuchgem_lb_xyz_123 --no-document
+          t gem_list 'rake' gem list rake
+          t gem_which 'x' gem which nosuch_lb_lib
+          t req_missing 'cannot load such file' ruby -e 'require "nosuch_lb_lib"'
+      - name: planted failing test
+        run: rake test
+      - name: unreachable
+        run: echo "DIFF::unreachable=1"
+      - name: always report
+        if: always()
+        run: echo "DIFF::always.ran=1"

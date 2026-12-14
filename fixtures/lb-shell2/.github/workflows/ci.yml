@@ -1,0 +1,64 @@
+name: lb-shell2
+on: push
+env:
+  NODE_OPTIONS: --network-family-autoselection-attempt-timeout=5000
+jobs:
+  forms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: args after template
+        shell: ruby {0} one 'two words' $HOME
+        env: {K: a1}
+        run: puts "DIFF::a1.argc=#{ARGV.length}"; puts "DIFF::a1.argv0=#{ARGV[0]}"; puts "DIFF::a1.argv1=#{ARGV[1]}"
+      - name: ruby -s switch
+        shell: ruby -s {0} -foo=bar -baz
+        run: puts "DIFF::s.foo=#{$foo.inspect}"; puts "DIFF::s.baz=#{$baz.inspect}"
+      - name: extra spaces and tab
+        shell: "ruby   -W0\t{0}"
+        run: puts "DIFF::sp.ok=1"
+      - name: require flag
+        shell: ruby -rjson -rset {0}
+        run: puts "DIFF::rq.json=#{defined?(JSON).inspect}"; puts "DIFF::rq.set=#{defined?(Set).inspect}"
+      - name: eval flag shell
+        id: ev
+        continue-on-error: true
+        shell: ruby -e 'puts 1' {0}
+        run: puts "DIFF::ev.script_ran=1"
+      - name: path shell absolute
+        shell: /usr/bin/ruby {0}
+        run: puts "DIFF::abs.ok=#{RUBY_VERSION.split('.').first}"
+      - name: env shell
+        shell: /usr/bin/env ruby {0}
+        run: puts "DIFF::envsh.ok=1"
+      - name: double template
+        id: dbl
+        continue-on-error: true
+        shell: ruby {0} {0}
+        run: puts "DIFF::dbl.argv=#{ARGV.length}"
+      - name: no template
+        id: nt
+        continue-on-error: true
+        shell: ruby
+        run: puts "DIFF::nt.ran=1"
+      - name: heredoc script
+        shell: ruby {0}
+        run: |
+          text = <<~EOS
+            line one
+              indented ${{ github.event_name }}
+          EOS
+          puts "DIFF::hd.lines=#{text.lines.count}"
+          puts "DIFF::hd.event=#{text[/push/]}"
+          puts "DIFF::hd.tabs=#{"a\tb".inspect}"
+      - name: last step reports
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o.ev=${{ steps.ev.outcome }}"
+          echo "DIFF::o.dbl=${{ steps.dbl.outcome }}"
+          echo "DIFF::o.nt=${{ steps.nt.outcome }}"
+      - name: planted
+        shell: ruby {0}
+        run: raise "PLANTED"

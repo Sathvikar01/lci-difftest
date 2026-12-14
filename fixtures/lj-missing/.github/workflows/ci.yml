@@ -1,0 +1,35 @@
+name: lj-missing
+on: push
+jobs:
+  missing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: jdk 17
+        id: j17
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: after 17
+        shell: bash
+        run: |
+          echo "DIFF::j17=${{ steps.j17.outcome }}"
+          echo "DIFF::j17_major=$(java -version 2>&1 | head -1 | sed -E 's/.*"([0-9]+).*/\1/')"
+          echo "DIFF::home17_set=$([ -n "$JAVA_HOME_17_X64" ] && echo y || echo n)"
+      - name: jdk 8
+        id: j8
+        continue-on-error: true
+        uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '8'}
+      - name: after 8
+        shell: bash
+        run: |
+          echo "DIFF::j8=${{ steps.j8.outcome }}"
+          echo "DIFF::j8_major=$(java -version 2>&1 | head -1 | sed -E 's/.*"(1\.)?([0-9]+).*/\2/')"
+      - name: planted use 17 for compile release 17
+        run: |
+          javac --release 17 -version
+          echo "DIFF::reached_javac=1"

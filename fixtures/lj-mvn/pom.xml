@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>lj</groupId>
+  <artifactId>lj-app</artifactId>
+  <version>1.0</version>
+  <packaging>jar</packaging>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <lj.fail></lj.fail>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.10.2</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <finalName>lj-app</finalName>
+    <plugins>
+      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version>
+        <configuration><systemPropertyVariables><lj.fail>${lj.fail}</lj.fail></systemPropertyVariables></configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId><version>3.4.1</version>
+        <configuration><archive><manifest><mainClass>lj.App</mainClass></manifest></archive></configuration>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <profile>
+      <id>enforce</id>
+      <build><plugins><plugin>
+        <artifactId>maven-enforcer-plugin</artifactId><version>3.5.0</version>
+        <executions><execution><id>e</id><phase>validate</phase><goals><goal>enforce</goal></goals>
+          <configuration><rules><requireJavaVersion><version>[99,)</version></requireJavaVersion></rules></configuration>
+        </execution></executions>
+      </plugin></plugins></build>
+    </profile>
+  </profiles>
+</project>

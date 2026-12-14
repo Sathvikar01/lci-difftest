@@ -6,7 +6,7 @@ Writes out/<fixture>/annotations.md and prints it.
 import glob, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = 'sankalphs/lci-difftest'
+REPO = os.environ.get('DIFFTEST_REPO', 'sankalphs/lci-difftest')
 LEVEL = {'failure': 'error', 'warning': 'warning', 'notice': 'notice'}
 NOISE = re.compile(r'^Process completed with exit code')
 
@@ -31,7 +31,7 @@ def lci_result(side, work):
     if side == 'windows':
         fs = glob.glob(os.path.join(work, '.git', 'lci', 'runs', '*', 'result.json'))
         return json.load(open(fs[0], encoding='utf-8')) if fs else {}
-    out = subprocess.run(['wsl', '-d', 'Ubuntu-26.04', '-e', 'bash', '-c',
+    out = subprocess.run(['wsl', '-d', os.environ.get('DIFFTEST_DISTRO', 'Ubuntu-26.04'), '-e', 'bash', '-c',
                           f"cat {work}/.git/lci/runs/*/result.json"], capture_output=True, text=True,
                          encoding='utf-8', env=dict(os.environ, MSYS_NO_PATHCONV='1')).stdout
     return json.loads(out) if out.strip() else {}
@@ -46,6 +46,8 @@ def lci_ann(res):
             names.setdefault((job['id'], leg.get('index', i)), wf + '/' + leg.get('name', job['id']))
     by = {}
     for a in res.get('annotations', []):
+        if NOISE.match(a.get('message') or ''):
+            continue
         k = names.get((a['job'], a['leg'])) or f"{a['job']}#{a['leg']}"
         line, el = a.get('line', 0), a.get('end_line', 0)
         if line and not el:

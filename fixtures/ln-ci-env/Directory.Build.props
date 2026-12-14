@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <CiMarker>github</CiMarker>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <CiFlag>ci-true</CiFlag>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SourceRevisionId>$(GITHUB_SHA)</SourceRevisionId>
+    <Version>1.2.3</Version>
+  </PropertyGroup>
+</Project>

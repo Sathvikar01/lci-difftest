@@ -21,9 +21,9 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = 'sankalphs/lci-difftest'
+REPO = os.environ.get('DIFFTEST_REPO', 'sankalphs/lci-difftest')
 URL = 'https://github.com/' + REPO + '.git'
-DISTRO = 'Ubuntu-26.04'
+DISTRO = os.environ.get('DIFFTEST_DISTRO', 'Ubuntu-26.04')
 MARK = re.compile(r'^DIFF::([A-Za-z0-9_.\-]+)=(.*)$')
 TS = re.compile(r'^﻿?\d{4}-\d\d-\d\dT[\d:.]+Z ')
 ANSI = re.compile(r'\[[0-9;]*[A-Za-z]')

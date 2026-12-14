@@ -1,0 +1,87 @@
+name: ci
+on: push
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+jobs:
+  format:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: f1
+        continue-on-error: true
+        run: dotnet format whitespace messy --verify-no-changes 2>&1 | tee f1.log; exit ${PIPESTATUS[0]}
+      - id: f2
+        continue-on-error: true
+        run: dotnet format whitespace neat --verify-no-changes 2>&1 | tee f2.log; exit ${PIPESTATUS[0]}
+      - id: f3
+        continue-on-error: true
+        run: dotnet format whitespace messy 2>&1 | tee f3.log; exit ${PIPESTATUS[0]}
+      - id: f4
+        continue-on-error: true
+        run: dotnet format whitespace messy --verify-no-changes
+      - if: always()
+        run: |
+          echo "DIFF::f1=${{ steps.f1.outcome }}"
+          echo "DIFF::f2=${{ steps.f2.outcome }}"
+          echo "DIFF::f3=${{ steps.f3.outcome }}"
+          echo "DIFF::f4_after_fix=${{ steps.f4.outcome }}"
+          echo "DIFF::f1_mentions_file=$(grep -c 'Program.cs' f1.log)"
+          echo "DIFF::fixed_content=$(tr -d '\r' < messy/Program.cs | head -c 40 | tr '\n' '|')"
+
+  tool:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet tool restore 2>&1 | tail -n 3 | sed -E 's/\(.*//'
+      - id: l
+        run: echo "DIFF::tool_list=$(dotnet tool list | tail -n +3 | awk '{print $1, $2}' | tr '\n' ';')"
+      - id: c1
+        continue-on-error: true
+        run: dotnet csharpier --check messy 2>&1 | tee c1.log; exit ${PIPESTATUS[0]}
+      - id: c2
+        continue-on-error: true
+        run: dotnet csharpier --check neat 2>&1 | tee c2.log; exit ${PIPESTATUS[0]}
+      - if: always()
+        run: |
+          echo "DIFF::c1=${{ steps.c1.outcome }}"
+          echo "DIFF::c2=${{ steps.c2.outcome }}"
+      - name: dotnet new
+        run: |
+          mkdir -p gen && cd gen
+          dotnet new console -n Gen -o Gen --no-restore >/dev/null
+          dotnet new gitignore >/dev/null
+          dotnet new globaljson --sdk-version 8.0.100 --roll-forward latestMajor >/dev/null
+          dotnet new editorconfig >/dev/null
+          echo "DIFF::new_files=$(find . -type f | sed 's#^\./##' | sort | tr '\n' ' ')"
+          echo "DIFF::new_gitignore_has_bin=$(grep -c '^\[Bb\]in/' .gitignore)"
+          echo "DIFF::new_run=$(dotnet run --project Gen 2>&1 | tr -d '\r' | tail -1)"
+
+  ok:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet build neat -tl:off -v:q
+      - run: echo "DIFF::ok=$(dotnet run --project neat --no-build)"

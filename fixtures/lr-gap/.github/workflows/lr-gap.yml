@@ -1,0 +1,38 @@
+name: lr-gap
+on: push
+jobs:
+  green:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::green=ok"
+        shell: bash
+  gap:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        id: tc
+        with:
+          components: clippy
+      - run: echo "DIFF::after_gap=ran name=${{ steps.tc.outputs.name }} outcome=${{ steps.tc.outcome }}"
+        shell: bash
+      - id: t
+        continue-on-error: true
+        run: cargo test -q
+      - run: echo "DIFF::t=${{ steps.t.outcome }}"
+        shell: bash
+      - uses: dtolnay/rust-toolchain@stable
+        continue-on-error: true
+        id: tc2
+        with:
+          toolchain: nightly
+      - run: echo "DIFF::tc2=${{ steps.tc2.outcome }}/${{ steps.tc2.conclusion }}"
+        if: always()
+        shell: bash
