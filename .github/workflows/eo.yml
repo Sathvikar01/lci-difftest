@@ -1,0 +1,28 @@
+name: eo
+on: push
+env:
+  ZW: zw
+  AW: aw
+jobs:
+  eo:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      MJ: mj
+      BJ: bj
+    steps:
+      - shell: bash
+        run: |
+          echo "YF=yf" >> "$GITHUB_ENV"
+          echo "CF=cf" >> "$GITHUB_ENV"
+      - env:
+          QS: qs
+          DS: ds
+          STAR: ${{ join(env.*, ',') }}
+        shell: bash
+        run: |
+          echo "DIFF::star_before_step=$STAR"
+          echo "DIFF::star=${{ join(env.*, ',') }}"
