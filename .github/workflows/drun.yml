@@ -1,0 +1,14 @@
+name: drun
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rc-nodeploy
+      deployment: ${{ github.run_number }}
+    steps:
+      - run: echo "DIFF::drun=ran"
+        shell: bash
