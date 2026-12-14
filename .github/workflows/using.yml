@@ -1,0 +1,18 @@
+name: so-min-using
+on: push
+jobs:
+  node22:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::before=1"
+      - uses: sankalphs/lci-difftest/u-node22@fx/so-act
+      - if: always()
+        run: echo "DIFF::after=1"
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::pass=1"
