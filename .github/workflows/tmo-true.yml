@@ -1,0 +1,17 @@
+name: tmo-true
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: s
+        timeout-minutes: ${{ true }}
+        shell: bash
+        run: echo ran
+      - if: always()
+        shell: bash
+        run: echo "DIFF::s=${{ steps.s.outcome }}/${{ steps.s.conclusion }}"

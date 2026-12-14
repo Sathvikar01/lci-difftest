@@ -1,0 +1,136 @@
+name: tmo
+on: push
+env:
+  TSTR: '1'
+jobs:
+  forms:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        t: [0.05]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        timeout-minutes: 0.05
+        continue-on-error: true
+        shell: bash
+        run: sleep 6; echo a-done
+      - id: b
+        timeout-minutes: ${{ 0.05 }}
+        continue-on-error: true
+        shell: bash
+        run: sleep 6; echo b-done
+      - id: c
+        if: always()
+        timeout-minutes: 0
+        shell: bash
+        run: sleep 1
+      - id: e
+        if: always()
+        timeout-minutes: ${{ env.TSTR }}
+        shell: bash
+        run: echo e-ran
+      - id: f
+        if: always()
+        timeout-minutes: ${{ fromJSON('x') }}
+        shell: bash
+        run: echo f-ran
+      - id: h
+        if: always()
+        timeout-minutes: ${{ matrix.t }}
+        continue-on-error: true
+        shell: bash
+        run: sleep 6; echo h-done
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::a=${{ steps.a.outcome }}/${{ steps.a.conclusion }}"
+          echo "DIFF::b=${{ steps.b.outcome }}/${{ steps.b.conclusion }}"
+          echo "DIFF::c=${{ steps.c.outcome }}/${{ steps.c.conclusion }}"
+          echo "DIFF::e=${{ steps.e.outcome }}/${{ steps.e.conclusion }}"
+          echo "DIFF::f=${{ steps.f.outcome }}/${{ steps.f.conclusion }}"
+          echo "DIFF::h=${{ steps.h.outcome }}/${{ steps.h.conclusion }}"
+          echo "DIFF::job=${{ job.status }}"
+  real:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - id: t
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: bash
+        run: sleep 75; echo t-done
+      - id: u
+        timeout-minutes: 1.9
+        continue-on-error: true
+        shell: bash
+        run: sleep 70; echo u-done
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::t=${{ steps.t.outcome }}/${{ steps.t.conclusion }}"
+          echo "DIFF::u=${{ steps.u.outcome }}/${{ steps.u.conclusion }}"
+          echo "DIFF::job=${{ job.status }}"
+  realc:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: c
+        uses: ./.github/actions/slow
+        timeout-minutes: 1
+        continue-on-error: true
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::c=${{ steps.c.outcome }}/${{ steps.c.conclusion }}"
+          echo "DIFF::job=${{ job.status }}"
+  jobtmo:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 1
+    steps:
+      - id: s1
+        timeout-minutes: 5
+        continue-on-error: true
+        shell: bash
+        run: sleep 80; echo s1-done
+      - id: s2
+        shell: bash
+        run: echo s2
+      - id: s3
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::s1=${{ steps.s1.outcome }}/${{ steps.s1.conclusion }}"
+          echo "DIFF::s2=${{ steps.s2.outcome }}/${{ steps.s2.conclusion }}"
+          echo "DIFF::job=${{ job.status }}"
+  inner:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: c
+        uses: ./.github/actions/innertmo
+        continue-on-error: true
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::c=${{ steps.c.outcome }}/${{ steps.c.conclusion }}"
+          echo "DIFF::cout=${{ steps.c.outputs.r }}"
