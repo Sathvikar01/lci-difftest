@@ -1,0 +1,866 @@
+on: push
+jobs:
+  hash:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      RD_P: |
+        t/b.txt
+
+          # a comment
+        !t/b.txt
+          t/a.txt  
+        t/sub/**
+        !t/sub/d/**
+      RD_P2: "t/a.txt\n\t t/b.txt \n#x\n"
+    steps:
+      - uses: actions/checkout@v4
+      - name: mk
+        run: python mk.py
+      - name: links
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p lk lc pf bsn "$RUNNER_TEMP/rdun/x" "$RUNNER_TEMP/rdout"
+          echo out > "$RUNNER_TEMP/rdout/a.txt"
+          ln -s ../t/a.txt lk/fa
+          ln -s ../t lk/dt
+          ln -s "$RUNNER_TEMP/rdout/a.txt" lk/out
+          ln -s "$RUNNER_TEMP/rdout" lk/outd
+          echo A > lc/Ab.txt; echo a > lc/ab.txt
+          echo s > pf/secret.txt; chmod 000 pf/secret.txt
+          echo f > "$RUNNER_TEMP/rdun/x/f"; chmod 000 "$RUNNER_TEMP/rdun/x"
+          printf 'b\n' > 'bsn/a\b.txt'
+      - name: drv
+        id: drv
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            d="${GITHUB_WORKSPACE:0:2}"
+            echo "d=$d" >> "$GITHUB_OUTPUT"
+            echo "dl=$(printf %s "$d" | tr A-Z a-z)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: composite
+        id: comp
+        continue-on-error: true
+        uses: ./act
+      - name: abs_up_star
+        id: abs_up_star
+        continue-on-error: true
+        run: |
+          echo "DIFF::abs_up_star=${{ hashFiles(format('{0}/*/abs-{1}.txt', runner.workspace, github.sha)) }}"
+      - name: abs_up_dstar
+        id: abs_up_dstar
+        continue-on-error: true
+        run: |
+          echo "DIFF::abs_up_dstar=${{ hashFiles(format('{0}/*/**/abs-{1}.txt', runner.workspace, github.sha)) }}"
+      - name: abs_up_neg
+        id: abs_up_neg
+        continue-on-error: true
+        run: |
+          echo "DIFF::abs_up_neg=${{ hashFiles('t/a.txt', 'abs-*.txt', format('!{0}/*/abs-{1}.txt', runner.workspace, github.sha)) }}"
+      - name: abs_ws_glob
+        id: abs_ws_glob
+        continue-on-error: true
+        run: |
+          echo "DIFF::abs_ws_glob=${{ hashFiles(format('{0}*/abs-{1}.txt', github.workspace, github.sha)) }}"
+      - name: abs_ws
+        id: abs_ws
+        continue-on-error: true
+        run: |
+          echo "DIFF::abs_ws=${{ hashFiles(format('{0}/t/a.txt', github.workspace)) }}"
+      - name: abs_ws_slash
+        id: abs_ws_slash
+        continue-on-error: true
+        run: |
+          echo "DIFF::abs_ws_slash=${{ hashFiles(format('{0}/', github.workspace)) == hashFiles('.') }}"
+      - name: abs_ws_dstar
+        id: abs_ws_dstar
+        continue-on-error: true
+        run: |
+          echo "DIFF::abs_ws_dstar=${{ hashFiles(format('{0}/**/abs-{1}.txt', github.workspace, github.sha)) }}"
+      - name: abs_temp
+        id: abs_temp
+        continue-on-error: true
+        run: |
+          echo "DIFF::abs_temp=${{ hashFiles(format('{0}/rdtmp/a.txt', runner.temp)) }}"
+      - name: abs_temp_ws
+        id: abs_temp_ws
+        continue-on-error: true
+        run: |
+          echo "DIFF::abs_temp_ws=${{ hashFiles(format('{0}/rdtmp/a.txt', runner.temp), 't/a.txt') }}"
+      - name: drv_rel
+        id: drv_rel
+        continue-on-error: true
+        run: |
+          echo "DIFF::drv_rel=${{ hashFiles(format('{0}t/a.txt', steps.drv.outputs.d)) }}"
+      - name: drv_only
+        id: drv_only
+        continue-on-error: true
+        run: |
+          echo "DIFF::drv_only=${{ hashFiles(steps.drv.outputs.d || '.') == hashFiles('.') }}"
+      - name: drv_lower
+        id: drv_lower
+        continue-on-error: true
+        run: |
+          echo "DIFF::drv_lower=${{ hashFiles(format('{0}t/a.txt', steps.drv.outputs.dl)) }}"
+      - name: drv_other
+        id: drv_other
+        continue-on-error: true
+        run: |
+          echo "DIFF::drv_other=${{ hashFiles('Q:t/a.txt') }}"
+      - name: rooted
+        id: rooted
+        continue-on-error: true
+        run: |
+          echo "DIFF::rooted=${{ hashFiles('/t/a.txt') }}"
+      - name: unc_glob
+        id: unc_glob
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        run: |
+          echo "DIFF::unc_glob=${{ hashFiles('//*/rdshare/x.txt') }}"
+      - name: bslash
+        id: bslash
+        continue-on-error: true
+        run: |
+          echo "DIFF::bslash=${{ hashFiles('t\a.txt') }}"
+      - name: wdot
+        id: wdot
+        continue-on-error: true
+        run: |
+          echo "DIFF::wdot=${{ hashFiles('t/a.txt.') }}"
+      - name: wdotdir
+        id: wdotdir
+        continue-on-error: true
+        run: |
+          echo "DIFF::wdotdir=${{ hashFiles('t./a.txt') }}"
+      - name: wads
+        id: wads
+        continue-on-error: true
+        run: |
+          echo "DIFF::wads=${{ hashFiles('t/a.txt::$DATA') }}"
+      - name: wdots2
+        id: wdots2
+        continue-on-error: true
+        run: |
+          echo "DIFF::wdots2=${{ hashFiles('t/a.txt..') }}"
+      - name: cls_inv
+        id: cls_inv
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_inv=${{ hashFiles('cls/x[z-a].txt') }}"
+      - name: cls_invAZ
+        id: cls_invAZ
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_invAZ=${{ hashFiles('cls/[a-Z].txt') }}"
+      - name: cls_Az
+        id: cls_Az
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_Az=${{ hashFiles('cls/x[A-z].txt') }}"
+      - name: cls_posix
+        id: cls_posix
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_posix=${{ hashFiles('cls/x[[:digit:]].txt') }}"
+      - name: cls_posix2
+        id: cls_posix2
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_posix2=${{ hashFiles('cls/x[[:alpha:]]*') }}"
+      - name: cls_neg
+        id: cls_neg
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_neg=${{ hashFiles('cls/x[!a-z].txt') }}"
+      - name: cls_caret
+        id: cls_caret
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_caret=${{ hashFiles('cls/x[^a].txt') }}"
+      - name: cls_dash
+        id: cls_dash
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_dash=${{ hashFiles('cls/x[-_].txt') }}"
+      - name: cls_dash2
+        id: cls_dash2
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_dash2=${{ hashFiles('cls/x[_-].txt') }}"
+      - name: cls_slash
+        id: cls_slash
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_slash=${{ hashFiles('cls/x[a/b].txt') }}"
+      - name: cls_esc
+        id: cls_esc
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_esc=${{ hashFiles('cls/x\[z-a\].txt') }}"
+      - name: cls_open
+        id: cls_open
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_open=${{ hashFiles('cls/x[.txt') }}"
+      - name: cls_uni
+        id: cls_uni
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_uni=${{ hashFiles('cls/x[é].txt') }}"
+      - name: cls_unirange
+        id: cls_unirange
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_unirange=${{ hashFiles('cls/x[à-ÿ].txt') }}"
+      - name: cls_upper
+        id: cls_upper
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_upper=${{ hashFiles('cls/x[Z].txt') }}"
+      - name: cls_q
+        id: cls_q
+        continue-on-error: true
+        run: |
+          echo "DIFF::cls_q=${{ hashFiles('cls/x?.txt') }}"
+      - name: st_ab
+        id: st_ab
+        continue-on-error: true
+        run: |
+          echo "DIFF::st_ab=${{ hashFiles('star/a**b.txt') }}"
+      - name: st_dstxt
+        id: st_dstxt
+        continue-on-error: true
+        run: |
+          echo "DIFF::st_dstxt=${{ hashFiles('star/**.txt') }}"
+      - name: st_pre
+        id: st_pre
+        continue-on-error: true
+        run: |
+          echo "DIFF::st_pre=${{ hashFiles('s**/x/ab.txt') }}"
+      - name: st_tri
+        id: st_tri
+        continue-on-error: true
+        run: |
+          echo "DIFF::st_tri=${{ hashFiles('star/***') }}"
+      - name: st_tri2
+        id: st_tri2
+        continue-on-error: true
+        run: |
+          echo "DIFF::st_tri2=${{ hashFiles('star/***/ab.txt') }}"
+      - name: st_mid
+        id: st_mid
+        continue-on-error: true
+        run: |
+          echo "DIFF::st_mid=${{ hashFiles('star/**/ab.txt') }}"
+      - name: st_end
+        id: st_end
+        continue-on-error: true
+        run: |
+          echo "DIFF::st_end=${{ hashFiles('star/x/**') }}"
+      - name: st_two
+        id: st_two
+        continue-on-error: true
+        run: |
+          echo "DIFF::st_two=${{ hashFiles('star/**/**/ab.txt') }}"
+      - name: st_dsq
+        id: st_dsq
+        continue-on-error: true
+        run: |
+          echo "DIFF::st_dsq=${{ hashFiles('star/**/?b.txt') }}"
+      - name: fil_ds
+        id: fil_ds
+        continue-on-error: true
+        run: |
+          echo "DIFF::fil_ds=${{ hashFiles('fil.txt/**') }}"
+      - name: fil_slash
+        id: fil_slash
+        continue-on-error: true
+        run: |
+          echo "DIFF::fil_slash=${{ hashFiles('fil.txt/') }}"
+      - name: fil_dsx
+        id: fil_dsx
+        continue-on-error: true
+        run: |
+          echo "DIFF::fil_dsx=${{ hashFiles('fil.txt/**/x') }}"
+      - name: fil_star
+        id: fil_star
+        continue-on-error: true
+        run: |
+          echo "DIFF::fil_star=${{ hashFiles('fil.txt/*') }}"
+      - name: dir_slash
+        id: dir_slash
+        continue-on-error: true
+        run: |
+          echo "DIFF::dir_slash=${{ hashFiles('t/sub/') }}"
+      - name: dir_starslash
+        id: dir_starslash
+        continue-on-error: true
+        run: |
+          echo "DIFF::dir_starslash=${{ hashFiles('t/*/') }}"
+      - name: dir_dsslash
+        id: dir_dsslash
+        continue-on-error: true
+        run: |
+          echo "DIFF::dir_dsslash=${{ hashFiles('t/**/') }}"
+      - name: dir_plain
+        id: dir_plain
+        continue-on-error: true
+        run: |
+          echo "DIFF::dir_plain=${{ hashFiles('t/sub') }}"
+      - name: ord_all
+        id: ord_all
+        continue-on-error: true
+        run: |
+          echo "DIFF::ord_all=${{ hashFiles('o/**') }}"
+      - name: ord_star
+        id: ord_star
+        continue-on-error: true
+        run: |
+          echo "DIFF::ord_star=${{ hashFiles('o/*') }}"
+      - name: ord_list
+        id: ord_list
+        continue-on-error: true
+        run: |
+          echo "DIFF::ord_list=${{ hashFiles('o/b0', 'o/a.b', 'o/B') }}"
+      - name: ord_two
+        id: ord_two
+        continue-on-error: true
+        run: |
+          echo "DIFF::ord_two=${{ hashFiles('o/a*', 'o/**') }}"
+      - name: ord_neg
+        id: ord_neg
+        continue-on-error: true
+        run: |
+          echo "DIFF::ord_neg=${{ hashFiles('o/**', '!o/a*', 'o/a.b') }}"
+      - name: neg_back
+        id: neg_back
+        continue-on-error: true
+        run: |
+          echo "DIFF::neg_back=${{ hashFiles('t/**', '!t/sub/**', 't/sub/c.txt') }}"
+      - name: neg_first
+        id: neg_first
+        continue-on-error: true
+        run: |
+          echo "DIFF::neg_first=${{ hashFiles('!t/a.txt', 't/a.txt') }}"
+      - name: neg_dirslash
+        id: neg_dirslash
+        continue-on-error: true
+        run: |
+          echo "DIFF::neg_dirslash=${{ hashFiles('t/**', '!t/sub/') }}"
+      - name: neg_fileslash
+        id: neg_fileslash
+        continue-on-error: true
+        run: |
+          echo "DIFF::neg_fileslash=${{ hashFiles('t/**', '!t/a.txt/') }}"
+      - name: neg_only
+        id: neg_only
+        continue-on-error: true
+        run: |
+          echo "DIFF::neg_only=${{ hashFiles('!t/a.txt') }}"
+      - name: neg_dir
+        id: neg_dir
+        continue-on-error: true
+        run: |
+          echo "DIFF::neg_dir=${{ hashFiles('t/**', '!t/sub') }}"
+      - name: neg_star
+        id: neg_star
+        continue-on-error: true
+        run: |
+          echo "DIFF::neg_star=${{ hashFiles('t/**', '!*') }}"
+      - name: neg_dstar_all
+        id: neg_dstar_all
+        continue-on-error: true
+        run: |
+          echo "DIFF::neg_dstar_all=${{ hashFiles('t/a.txt', '!**') }}"
+      - name: neg_abs
+        id: neg_abs
+        continue-on-error: true
+        run: |
+          echo "DIFF::neg_abs=${{ hashFiles('t/**', format('!{0}/t/sub/**', github.workspace)) }}"
+      - name: cmt
+        id: cmt
+        continue-on-error: true
+        run: |
+          echo "DIFF::cmt=${{ hashFiles('#t/a.txt') }}"
+      - name: cmt_inline
+        id: cmt_inline
+        continue-on-error: true
+        run: |
+          echo "DIFF::cmt_inline=${{ hashFiles('t/a.txt #c') }}"
+      - name: cmt_neg
+        id: cmt_neg
+        continue-on-error: true
+        run: |
+          echo "DIFF::cmt_neg=${{ hashFiles('!#t/a.txt', 't/a.txt') }}"
+      - name: sp_lead
+        id: sp_lead
+        continue-on-error: true
+        run: |
+          echo "DIFF::sp_lead=${{ hashFiles('  t/a.txt  ') }}"
+      - name: ml_env
+        id: ml_env
+        continue-on-error: true
+        run: |
+          echo "DIFF::ml_env=${{ hashFiles(env.RD_P) }}"
+      - name: ml_env2
+        id: ml_env2
+        continue-on-error: true
+        run: |
+          echo "DIFF::ml_env2=${{ hashFiles(env.RD_P2) }}"
+      - name: ml_args
+        id: ml_args
+        continue-on-error: true
+        run: |
+          echo "DIFF::ml_args=${{ hashFiles('t/b.txt', '', 't/a.txt') }}"
+      - name: dot_git
+        id: dot_git
+        continue-on-error: true
+        run: |
+          echo "DIFF::dot_git=${{ hashFiles('**') == hashFiles('**', '!.git/**') }}"
+      - name: dot_githead
+        id: dot_githead
+        continue-on-error: true
+        run: |
+          echo "DIFF::dot_githead=${{ hashFiles('.git/HEAD') != '' }}"
+      - name: dot_gitstar
+        id: dot_gitstar
+        continue-on-error: true
+        run: |
+          echo "DIFF::dot_gitstar=${{ hashFiles('*/HEAD') != '' }}"
+      - name: dot_hid
+        id: dot_hid
+        continue-on-error: true
+        run: |
+          echo "DIFF::dot_hid=${{ hashFiles('*/x.txt') }}"
+      - name: dot_q
+        id: dot_q
+        continue-on-error: true
+        run: |
+          echo "DIFF::dot_q=${{ hashFiles('?hidden/x.txt') }}"
+      - name: dot_file
+        id: dot_file
+        continue-on-error: true
+        run: |
+          echo "DIFF::dot_file=${{ hashFiles('*dotfile') }}"
+      - name: dot_root
+        id: dot_root
+        continue-on-error: true
+        run: |
+          echo "DIFF::dot_root=${{ hashFiles('.*') }}"
+      - name: dot_dot1
+        id: dot_dot1
+        continue-on-error: true
+        run: |
+          echo "DIFF::dot_dot1=${{ hashFiles('./t/a.txt') }}"
+      - name: dot_dotslash
+        id: dot_dotslash
+        continue-on-error: true
+        run: |
+          echo "DIFF::dot_dotslash=${{ hashFiles('./') == hashFiles('.') }}"
+      - name: nm_space
+        id: nm_space
+        continue-on-error: true
+        run: |
+          echo "DIFF::nm_space=${{ hashFiles('sp/a b.txt') }}"
+      - name: nm_space_q
+        id: nm_space_q
+        continue-on-error: true
+        run: |
+          echo "DIFF::nm_space_q=${{ hashFiles('sp/a?b.txt') }}"
+      - name: nm_uni
+        id: nm_uni
+        continue-on-error: true
+        run: |
+          echo "DIFF::nm_uni=${{ hashFiles('uni/é.txt') }}"
+      - name: nm_uni_q
+        id: nm_uni_q
+        continue-on-error: true
+        run: |
+          echo "DIFF::nm_uni_q=${{ hashFiles('uni/?.txt') }}"
+      - name: nm_br
+        id: nm_br
+        continue-on-error: true
+        run: |
+          echo "DIFF::nm_br=${{ hashFiles('br/[x].txt') }}"
+      - name: nm_br2
+        id: nm_br2
+        continue-on-error: true
+        run: |
+          echo "DIFF::nm_br2=${{ hashFiles('br/[[]x].txt') }}"
+      - name: nm_empty
+        id: nm_empty
+        continue-on-error: true
+        run: |
+          echo "DIFF::nm_empty=${{ hashFiles('t/empty.txt') }}"
+      - name: case_upper
+        id: case_upper
+        continue-on-error: true
+        run: |
+          echo "DIFF::case_upper=${{ hashFiles('T/A.TXT') }}"
+      - name: case_cls
+        id: case_cls
+        continue-on-error: true
+        run: |
+          echo "DIFF::case_cls=${{ hashFiles('t/[A]*') }}"
+      - name: arg_empty
+        id: arg_empty
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_empty=${{ hashFiles('') }}"
+      - name: arg_empty2
+        id: arg_empty2
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_empty2=${{ hashFiles('', 't/a.txt') }}"
+      - name: arg_null
+        id: arg_null
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_null=${{ hashFiles(null, 't/a.txt') }}"
+      - name: arg_follow_only
+        id: arg_follow_only
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_follow_only=${{ hashFiles('--follow-symbolic-links') }}"
+      - name: arg_follow_2nd
+        id: arg_follow_2nd
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_follow_2nd=${{ hashFiles('t/a.txt', '--follow-symbolic-links') }}"
+      - name: arg_follow_dup
+        id: arg_follow_dup
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_follow_dup=${{ hashFiles('--follow-symbolic-links', '--follow-symbolic-links', 't/a.txt') }}"
+      - name: arg_follow_sp
+        id: arg_follow_sp
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_follow_sp=${{ hashFiles(' --follow-symbolic-links', 't/a.txt') }}"
+      - name: arg_follow_eq
+        id: arg_follow_eq
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_follow_eq=${{ hashFiles('--follow-symbolic-links=true', 't/a.txt') }}"
+      - name: arg_bad2nd
+        id: arg_bad2nd
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_bad2nd=${{ hashFiles('t/a.txt', '--x') }}"
+      - name: arg_dash1
+        id: arg_dash1
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_dash1=${{ hashFiles('-x', 't/a.txt') }}"
+      - name: arg_num
+        id: arg_num
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_num=${{ hashFiles(1.50) }}"
+      - name: arg_true
+        id: arg_true
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_true=${{ hashFiles(true, 't/a.txt') }}"
+      - name: arg_many
+        id: arg_many
+        continue-on-error: true
+        run: |
+          echo "DIFF::arg_many=${{ hashFiles('t/a.txt', 't/b.txt', 't/sub/c.txt', 't/x.dat', 'fil.txt', 'o/B', 'o/Z', 'o/0', 'o/9z', 'o/b0', 't/a.txt') }}"
+      - name: cmp_hash
+        id: cmp_hash
+        continue-on-error: true
+        run: |
+          echo "DIFF::cmp_hash=${{ hashFiles('t/a.txt') == hashFiles('T/a.txt') }}"
+      - name: fn_case
+        id: fn_case
+        continue-on-error: true
+        run: |
+          echo "DIFF::fn_case=${{ HASHFILES('t/a.txt') }}"
+      - name: ln_file
+        id: ln_file
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_file=${{ hashFiles('lk/fa') }}"
+      - name: ln_dirlit
+        id: ln_dirlit
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_dirlit=${{ hashFiles('lk/dt/a.txt') }}"
+      - name: ln_dirds
+        id: ln_dirds
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_dirds=${{ hashFiles('lk/dt/**') }}"
+      - name: ln_dir
+        id: ln_dir
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_dir=${{ hashFiles('lk/dt') }}"
+      - name: ln_dirf
+        id: ln_dirf
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_dirf=${{ hashFiles('--follow-symbolic-links', 'lk/dt/**') }}"
+      - name: ln_all
+        id: ln_all
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_all=${{ hashFiles('lk/**') }}"
+      - name: ln_allf
+        id: ln_allf
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_allf=${{ hashFiles('--follow-symbolic-links', 'lk/**') }}"
+      - name: ln_both
+        id: ln_both
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_both=${{ hashFiles('lk/fa', 't/a.txt') }}"
+      - name: ln_star
+        id: ln_star
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_star=${{ hashFiles('lk/*') }}"
+      - name: ln_out
+        id: ln_out
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_out=${{ hashFiles('lk/out') }}"
+      - name: ln_outdir
+        id: ln_outdir
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_outdir=${{ hashFiles('--follow-symbolic-links', 'lk/outd/**') }}"
+      - name: ln_outdir_nf
+        id: ln_outdir_nf
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_outdir_nf=${{ hashFiles('lk/outd/a.txt') }}"
+      - name: ln_negtarget
+        id: ln_negtarget
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_negtarget=${{ hashFiles('lk/fa', '!t/a.txt') }}"
+      - name: ln_neglink
+        id: ln_neglink
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::ln_neglink=${{ hashFiles('--follow-symbolic-links', 'lk/**', '!lk/dt') }}"
+      - name: lcase_lower
+        id: lcase_lower
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::lcase_lower=${{ hashFiles('lc/ab.txt') }}"
+      - name: lcase_both
+        id: lcase_both
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::lcase_both=${{ hashFiles('lc/*') }}"
+      - name: lcase_cls
+        id: lcase_cls
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::lcase_cls=${{ hashFiles('lc/[a]b.txt') }}"
+      - name: perm_out
+        id: perm_out
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::perm_out=${{ hashFiles(format('{0}/rdun/**', runner.temp)) }}"
+      - name: perm_out2
+        id: perm_out2
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::perm_out2=${{ hashFiles('t/a.txt', format('{0}/rdun/x/f', runner.temp)) }}"
+      - name: perm_file
+        id: perm_file
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::perm_file=${{ hashFiles('pf/secret.txt') }}"
+      - name: bs_name
+        id: bs_name
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          echo "DIFF::bs_name=${{ hashFiles('bsn/a\\b.txt') }}"
+      - name: wd
+        id: wd
+        continue-on-error: true
+        working-directory: t
+        run: |
+          echo "DIFF::wd_rel=${{ hashFiles('a.txt') }}"
+          echo "DIFF::wd_full=${{ hashFiles('t/a.txt') }}"
+      - name: stepif
+        id: stepif
+        continue-on-error: true
+        if: hashFiles('t/a.txt') != ''
+        run: echo "DIFF::stepif=ran"
+      - name: hf ${{ hashFiles('nope-x') == '' }}
+        id: stepname
+        continue-on-error: true
+        timeout-minutes: ${{ hashFiles('t/a.txt') != '' && 5 || 6 }}
+        run: echo "DIFF::stepname=ran"
+      - name: outcomes
+        if: always()
+        run: |
+          echo "DIFF::o.abs_up_star=${{ steps.abs_up_star.outcome }}"
+          echo "DIFF::o.abs_up_dstar=${{ steps.abs_up_dstar.outcome }}"
+          echo "DIFF::o.abs_up_neg=${{ steps.abs_up_neg.outcome }}"
+          echo "DIFF::o.abs_ws_glob=${{ steps.abs_ws_glob.outcome }}"
+          echo "DIFF::o.abs_ws=${{ steps.abs_ws.outcome }}"
+          echo "DIFF::o.abs_ws_slash=${{ steps.abs_ws_slash.outcome }}"
+          echo "DIFF::o.abs_ws_dstar=${{ steps.abs_ws_dstar.outcome }}"
+          echo "DIFF::o.abs_temp=${{ steps.abs_temp.outcome }}"
+          echo "DIFF::o.abs_temp_ws=${{ steps.abs_temp_ws.outcome }}"
+          echo "DIFF::o.drv_rel=${{ steps.drv_rel.outcome }}"
+          echo "DIFF::o.drv_only=${{ steps.drv_only.outcome }}"
+          echo "DIFF::o.drv_lower=${{ steps.drv_lower.outcome }}"
+          echo "DIFF::o.drv_other=${{ steps.drv_other.outcome }}"
+          echo "DIFF::o.rooted=${{ steps.rooted.outcome }}"
+          echo "DIFF::o.unc_glob=${{ steps.unc_glob.outcome }}"
+          echo "DIFF::o.bslash=${{ steps.bslash.outcome }}"
+          echo "DIFF::o.wdot=${{ steps.wdot.outcome }}"
+          echo "DIFF::o.wdotdir=${{ steps.wdotdir.outcome }}"
+          echo "DIFF::o.wads=${{ steps.wads.outcome }}"
+          echo "DIFF::o.wdots2=${{ steps.wdots2.outcome }}"
+          echo "DIFF::o.cls_inv=${{ steps.cls_inv.outcome }}"
+          echo "DIFF::o.cls_invAZ=${{ steps.cls_invAZ.outcome }}"
+          echo "DIFF::o.cls_Az=${{ steps.cls_Az.outcome }}"
+          echo "DIFF::o.cls_posix=${{ steps.cls_posix.outcome }}"
+          echo "DIFF::o.cls_posix2=${{ steps.cls_posix2.outcome }}"
+          echo "DIFF::o.cls_neg=${{ steps.cls_neg.outcome }}"
+          echo "DIFF::o.cls_caret=${{ steps.cls_caret.outcome }}"
+          echo "DIFF::o.cls_dash=${{ steps.cls_dash.outcome }}"
+          echo "DIFF::o.cls_dash2=${{ steps.cls_dash2.outcome }}"
+          echo "DIFF::o.cls_slash=${{ steps.cls_slash.outcome }}"
+          echo "DIFF::o.cls_esc=${{ steps.cls_esc.outcome }}"
+          echo "DIFF::o.cls_open=${{ steps.cls_open.outcome }}"
+          echo "DIFF::o.cls_uni=${{ steps.cls_uni.outcome }}"
+          echo "DIFF::o.cls_unirange=${{ steps.cls_unirange.outcome }}"
+          echo "DIFF::o.cls_upper=${{ steps.cls_upper.outcome }}"
+          echo "DIFF::o.cls_q=${{ steps.cls_q.outcome }}"
+          echo "DIFF::o.st_ab=${{ steps.st_ab.outcome }}"
+          echo "DIFF::o.st_dstxt=${{ steps.st_dstxt.outcome }}"
+          echo "DIFF::o.st_pre=${{ steps.st_pre.outcome }}"
+          echo "DIFF::o.st_tri=${{ steps.st_tri.outcome }}"
+          echo "DIFF::o.st_tri2=${{ steps.st_tri2.outcome }}"
+          echo "DIFF::o.st_mid=${{ steps.st_mid.outcome }}"
+          echo "DIFF::o.st_end=${{ steps.st_end.outcome }}"
+          echo "DIFF::o.st_two=${{ steps.st_two.outcome }}"
+          echo "DIFF::o.st_dsq=${{ steps.st_dsq.outcome }}"
+          echo "DIFF::o.fil_ds=${{ steps.fil_ds.outcome }}"
+          echo "DIFF::o.fil_slash=${{ steps.fil_slash.outcome }}"
+          echo "DIFF::o.fil_dsx=${{ steps.fil_dsx.outcome }}"
+          echo "DIFF::o.fil_star=${{ steps.fil_star.outcome }}"
+          echo "DIFF::o.dir_slash=${{ steps.dir_slash.outcome }}"
+          echo "DIFF::o.dir_starslash=${{ steps.dir_starslash.outcome }}"
+          echo "DIFF::o.dir_dsslash=${{ steps.dir_dsslash.outcome }}"
+          echo "DIFF::o.dir_plain=${{ steps.dir_plain.outcome }}"
+          echo "DIFF::o.ord_all=${{ steps.ord_all.outcome }}"
+          echo "DIFF::o.ord_star=${{ steps.ord_star.outcome }}"
+          echo "DIFF::o.ord_list=${{ steps.ord_list.outcome }}"
+          echo "DIFF::o.ord_two=${{ steps.ord_two.outcome }}"
+          echo "DIFF::o.ord_neg=${{ steps.ord_neg.outcome }}"
+          echo "DIFF::o.neg_back=${{ steps.neg_back.outcome }}"
+          echo "DIFF::o.neg_first=${{ steps.neg_first.outcome }}"
+          echo "DIFF::o.neg_dirslash=${{ steps.neg_dirslash.outcome }}"
+          echo "DIFF::o.neg_fileslash=${{ steps.neg_fileslash.outcome }}"
+          echo "DIFF::o.neg_only=${{ steps.neg_only.outcome }}"
+          echo "DIFF::o.neg_dir=${{ steps.neg_dir.outcome }}"
+          echo "DIFF::o.neg_star=${{ steps.neg_star.outcome }}"
+          echo "DIFF::o.neg_dstar_all=${{ steps.neg_dstar_all.outcome }}"
+          echo "DIFF::o.neg_abs=${{ steps.neg_abs.outcome }}"
+          echo "DIFF::o.cmt=${{ steps.cmt.outcome }}"
+          echo "DIFF::o.cmt_inline=${{ steps.cmt_inline.outcome }}"
+          echo "DIFF::o.cmt_neg=${{ steps.cmt_neg.outcome }}"
+          echo "DIFF::o.sp_lead=${{ steps.sp_lead.outcome }}"
+          echo "DIFF::o.ml_env=${{ steps.ml_env.outcome }}"
+          echo "DIFF::o.ml_env2=${{ steps.ml_env2.outcome }}"
+          echo "DIFF::o.ml_args=${{ steps.ml_args.outcome }}"
+          echo "DIFF::o.dot_git=${{ steps.dot_git.outcome }}"
+          echo "DIFF::o.dot_githead=${{ steps.dot_githead.outcome }}"
+          echo "DIFF::o.dot_gitstar=${{ steps.dot_gitstar.outcome }}"
+          echo "DIFF::o.dot_hid=${{ steps.dot_hid.outcome }}"
+          echo "DIFF::o.dot_q=${{ steps.dot_q.outcome }}"
+          echo "DIFF::o.dot_file=${{ steps.dot_file.outcome }}"
+          echo "DIFF::o.dot_root=${{ steps.dot_root.outcome }}"
+          echo "DIFF::o.dot_dot1=${{ steps.dot_dot1.outcome }}"
+          echo "DIFF::o.dot_dotslash=${{ steps.dot_dotslash.outcome }}"
+          echo "DIFF::o.nm_space=${{ steps.nm_space.outcome }}"
+          echo "DIFF::o.nm_space_q=${{ steps.nm_space_q.outcome }}"
+          echo "DIFF::o.nm_uni=${{ steps.nm_uni.outcome }}"
+          echo "DIFF::o.nm_uni_q=${{ steps.nm_uni_q.outcome }}"
+          echo "DIFF::o.nm_br=${{ steps.nm_br.outcome }}"
+          echo "DIFF::o.nm_br2=${{ steps.nm_br2.outcome }}"
+          echo "DIFF::o.nm_empty=${{ steps.nm_empty.outcome }}"
+          echo "DIFF::o.case_upper=${{ steps.case_upper.outcome }}"
+          echo "DIFF::o.case_cls=${{ steps.case_cls.outcome }}"
+          echo "DIFF::o.arg_empty=${{ steps.arg_empty.outcome }}"
+          echo "DIFF::o.arg_empty2=${{ steps.arg_empty2.outcome }}"
+          echo "DIFF::o.arg_null=${{ steps.arg_null.outcome }}"
+          echo "DIFF::o.arg_follow_only=${{ steps.arg_follow_only.outcome }}"
+          echo "DIFF::o.arg_follow_2nd=${{ steps.arg_follow_2nd.outcome }}"
+          echo "DIFF::o.arg_follow_dup=${{ steps.arg_follow_dup.outcome }}"
+          echo "DIFF::o.arg_follow_sp=${{ steps.arg_follow_sp.outcome }}"
+          echo "DIFF::o.arg_follow_eq=${{ steps.arg_follow_eq.outcome }}"
+          echo "DIFF::o.arg_bad2nd=${{ steps.arg_bad2nd.outcome }}"
+          echo "DIFF::o.arg_dash1=${{ steps.arg_dash1.outcome }}"
+          echo "DIFF::o.arg_num=${{ steps.arg_num.outcome }}"
+          echo "DIFF::o.arg_true=${{ steps.arg_true.outcome }}"
+          echo "DIFF::o.arg_many=${{ steps.arg_many.outcome }}"
+          echo "DIFF::o.cmp_hash=${{ steps.cmp_hash.outcome }}"
+          echo "DIFF::o.fn_case=${{ steps.fn_case.outcome }}"
+          echo "DIFF::o.ln_file=${{ steps.ln_file.outcome }}"
+          echo "DIFF::o.ln_dirlit=${{ steps.ln_dirlit.outcome }}"
+          echo "DIFF::o.ln_dirds=${{ steps.ln_dirds.outcome }}"
+          echo "DIFF::o.ln_dir=${{ steps.ln_dir.outcome }}"
+          echo "DIFF::o.ln_dirf=${{ steps.ln_dirf.outcome }}"
+          echo "DIFF::o.ln_all=${{ steps.ln_all.outcome }}"
+          echo "DIFF::o.ln_allf=${{ steps.ln_allf.outcome }}"
+          echo "DIFF::o.ln_both=${{ steps.ln_both.outcome }}"
+          echo "DIFF::o.ln_star=${{ steps.ln_star.outcome }}"
+          echo "DIFF::o.ln_out=${{ steps.ln_out.outcome }}"
+          echo "DIFF::o.ln_outdir=${{ steps.ln_outdir.outcome }}"
+          echo "DIFF::o.ln_outdir_nf=${{ steps.ln_outdir_nf.outcome }}"
+          echo "DIFF::o.ln_negtarget=${{ steps.ln_negtarget.outcome }}"
+          echo "DIFF::o.ln_neglink=${{ steps.ln_neglink.outcome }}"
+          echo "DIFF::o.lcase_lower=${{ steps.lcase_lower.outcome }}"
+          echo "DIFF::o.lcase_both=${{ steps.lcase_both.outcome }}"
+          echo "DIFF::o.lcase_cls=${{ steps.lcase_cls.outcome }}"
+          echo "DIFF::o.perm_out=${{ steps.perm_out.outcome }}"
+          echo "DIFF::o.perm_out2=${{ steps.perm_out2.outcome }}"
+          echo "DIFF::o.perm_file=${{ steps.perm_file.outcome }}"
+          echo "DIFF::o.bs_name=${{ steps.bs_name.outcome }}"
+          echo "DIFF::o.comp=${{ steps.comp.outcome }}"
+          echo "DIFF::o.wd=${{ steps.wd.outcome }}"
+          echo "DIFF::o.stepif=${{ steps.stepif.outcome }}"
+          echo "DIFF::o.stepname=${{ steps.stepname.outcome }}"
+          echo "DIFF::comp_out=${{ steps.comp.outputs.o }}"
+          chmod 700 "$RUNNER_TEMP/rdun/x" pf/secret.txt 2>/dev/null || true
