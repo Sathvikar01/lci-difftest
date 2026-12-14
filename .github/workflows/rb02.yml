@@ -1,0 +1,8 @@
+name: rb02
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-boolean.yml
+    with:
+      v: on
+

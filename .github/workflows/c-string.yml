@@ -1,0 +1,24 @@
+name: c-string
+on:
+  workflow_call:
+    inputs:
+      v:
+        type: string
+
+jobs:
+  show:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - env:
+          J: ${{ toJSON(inputs.v) }}
+          R: ${{ inputs.v }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_v_json=$J"
+          echo "DIFF::${{ github.workflow }}_v_raw=$R"
+
