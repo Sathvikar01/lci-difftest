@@ -1,0 +1,35 @@
+name: needscase
+on: push
+jobs:
+  p:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    outputs:
+      Out: ${{ steps.s.outputs.V }}
+      lower: ${{ steps.s.outputs.v }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo "v=first" >> "$GITHUB_OUTPUT"
+          echo "V=second" >> "$GITHUB_OUTPUT"
+  c:
+    needs: P
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - shell: bash
+        env:
+          J: ${{ toJSON(needs.p.outputs) }}
+        run: |
+          echo "DIFF::out_l=${{ needs.p.outputs.out }}"
+          echo "DIFF::out_u=${{ needs.P.outputs.OUT }}"
+          echo "DIFF::lower=${{ needs.p.outputs.LOWER }}"
+          echo "DIFF::cjson=$(printf '%s' "$J" | tr -d ' \r\n')"
+          echo "DIFF::res=${{ needs.P.result }}"

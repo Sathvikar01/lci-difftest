@@ -1,0 +1,20 @@
+name: callsplit
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/callee-split.yml
+  side:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "DIFF::split_side=ok"
+  cons:
+    needs: [call, side]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "DIFF::split_res=${{ needs.call.result }}"
+          echo "DIFF::split_one_end=${{ endsWith(needs.call.outputs.one, 'XZ') }}"
+          echo "DIFF::split_two_end=${{ endsWith(needs.call.outputs.two, 'YZ') }}"

@@ -1,0 +1,20 @@
+name: callone
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/callee-one.yml
+  side:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "DIFF::one_side=ok"
+  cons:
+    needs: [call, side]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "DIFF::one_res=${{ needs.call.result }}"
+          echo "DIFF::one_one_end=${{ endsWith(needs.call.outputs.one, 'XZ') }}"
+          echo "DIFF::one_small=${{ needs.call.outputs.small }}"

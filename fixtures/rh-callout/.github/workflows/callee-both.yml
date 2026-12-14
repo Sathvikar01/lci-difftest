@@ -1,0 +1,31 @@
+name: callee-both
+on:
+  workflow_call:
+    outputs:
+      both:
+        value: ${{ jobs.a.outputs.x }}${{ jobs.b.outputs.y }}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      x: ${{ steps.s.outputs.x }}
+    steps:
+      - id: s
+        shell: python
+        run: |
+          import os
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8', newline='\n') as f:
+              f.write('x=' + 'A' * 400000 + 'XZ\n')
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      y: ${{ steps.s.outputs.y }}
+    steps:
+      - id: s
+        shell: python
+        run: |
+          import os
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8', newline='\n') as f:
+              f.write('y=' + 'B' * 400000 + 'YZ\n')

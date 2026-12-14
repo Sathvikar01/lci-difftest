@@ -1,0 +1,23 @@
+name: dup
+on: push
+jobs:
+  p:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 5
+    outputs:
+      A: upper-a
+      a: lower-a
+    steps:
+      - run: echo "DIFF::dup_p=ran"
+  c:
+    needs: p
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 5
+    steps:
+      - run: echo "DIFF::dup_a=${{ needs.p.outputs.a }}"

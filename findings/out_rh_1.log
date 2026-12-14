@@ -1,0 +1,35 @@
+# rh-min-callout evidence (GitHub run https://github.com/sankalphs/lci-difftest/actions/runs/49239644076)
+## GitHub jobs
+call_l / a	success
+call_l / b	success
+call_w / a	success
+call_w / b	success
+cons_l	success
+cons_w	success
+## GitHub cons_l / cons_w markers
+caller.yml/call_l / a success {}
+caller.yml/call_l / b success {}
+caller.yml/call_w / a success {}
+caller.yml/call_w / b success {}
+caller.yml/cons_l success {'res': 'success', 'one_end': 'false', 'two_end': 'false', 'small': ''}
+caller.yml/cons_w success {'res': 'success', 'one_end': 'false', 'two_end': 'false', 'small': ''}
+## lci windows
+exit 1 error {"code": "run.job_failed", "message": "1 of 8 jobs failed", "hint": "read result.failures (job, step, code, error, tail, hint: the logs command, or the workflow field to fix when step is 0), fix the cause, then run: lci run --json", "details": {"jobs_failed": 1, "run_id": "20261214T075747Z-0400"}}
+caller.yml/call_l / a skipped skip:os-mismatch None {}
+caller.yml/call_l / b skipped skip:os-mismatch None {}
+caller.yml/call_l skipped skip:needs-skipped None {}
+caller.yml/call_w / a success   {}
+caller.yml/call_w / b success   {}
+caller.yml/call_w failure  job outputs exceed 1,048,576 bytes {}
+caller.yml/cons_l skipped skip:needs-skipped None {}
+caller.yml/cons_w skipped skip:needs-failed  {}
+## lci linux
+exit 1 error {"code": "run.job_failed", "message": "1 of 8 jobs failed", "hint": "read result.failures (job, step, code, error, tail, hint: the logs command, or the workflow field to fix when step is 0), fix the cause, then run: lci run --json", "details": {"jobs_failed": 1, "run_id": "20261214T075748Z-78dc"}}
+caller.yml/call_l / a success   {}
+caller.yml/call_l / b success   {}
+caller.yml/call_l failure  job outputs exceed 1,048,576 bytes {}
+caller.yml/call_w / a skipped skip:os-mismatch None {}
+caller.yml/call_w / b skipped skip:os-mismatch None {}
+caller.yml/call_w skipped skip:needs-skipped None {}
+caller.yml/cons_l skipped skip:needs-failed  {}
+caller.yml/cons_w skipped skip:needs-skipped None {}
