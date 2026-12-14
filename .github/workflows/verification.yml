@@ -1,0 +1,354 @@
+name: "Pull Request Verification"
+# SG fixture of dorny/paths-filter pull-request-verification.yml (upstream f3360c56). Changes: on push (not
+# pull_request) with the same paths-ignore; test-container-without-token dropped (container: jobs, ADR 0002) and
+# test-wd-without-token dropped (checkout path:); DIFF:: marker steps added.
+on:
+  push:
+    paths-ignore: [ '*.md' ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: sg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        cache: 'npm'
+    - run: |
+        npm install
+        npm run all
+    - name: Check dist is up to date
+      run: |
+        if [ -n "$(git diff --name-only dist/)" ]; then
+          echo "::error::dist/index.js is out of date. Run 'npm run all' and commit the result."
+          git diff --stat dist/
+          exit 1
+        fi
+    - if: always()
+      run: echo "DIFF::build=${{ steps.filter.outcome }}|${{ steps.filter.outputs.changes }}"
+
+  test-inline:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+    - name: sg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v6
+    - uses: ./
+      id: filter
+      with:
+        filters: |
+          error:
+            - not_existing_path/**/*
+          any:
+            - "**/*"
+    - name: filter-test
+      if: steps.filter.outputs.any != 'true' || steps.filter.outputs.error == 'true'
+      run: exit 1
+    - name: changes-test
+      if: contains(fromJSON(steps.filter.outputs.changes), 'error') || !contains(fromJSON(steps.filter.outputs.changes), 'any')
+      run: exit 1
+    - if: always()
+      run: echo "DIFF::inline=${{ steps.filter.outcome }}|${{ steps.filter.outputs.changes }}"
+
+  test-external:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+    - name: sg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v6
+    - uses: ./
+      id: filter
+      with:
+        filters: '.github/filters.yml'
+    - name: filter-test
+      if: steps.filter.outputs.any != 'true' || steps.filter.outputs.error == 'true'
+      run: exit 1
+    - if: always()
+      run: echo "DIFF::external=${{ steps.filter.outcome }}|${{ steps.filter.outputs.changes }}"
+
+  test-without-token:
+    runs-on: ubuntu-latest
+    steps:
+    - name: sg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v6
+    - uses: ./
+      id: filter
+      with:
+        token: ''
+        filters: '.github/filters.yml'
+    - name: filter-test
+      if: steps.filter.outputs.any != 'true' || steps.filter.outputs.error == 'true'
+      run: exit 1
+    - if: always()
+      run: echo "DIFF::without-token=${{ steps.filter.outcome }}|${{ steps.filter.outputs.changes }}"
+
+  test-local-changes:
+    runs-on: ubuntu-latest
+    steps:
+    - name: sg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v6
+    - run: echo "NEW FILE" > local
+    - run: git add local
+    - uses: ./
+      id: filter
+      with:
+        base: HEAD
+        filters: |
+          local:
+            - local
+    - name: filter-test
+      if: steps.filter.outputs.local != 'true'
+      run: exit 1
+    - name: count-test
+      if: steps.filter.outputs.local_count != 1
+      run: exit 1
+    - if: always()
+      run: echo "DIFF::local-changes=${{ steps.filter.outcome }}|${{ steps.filter.outputs.changes }}"
+
+  test-predicate-quantifier-some-with-excludes:
+    runs-on: ubuntu-latest
+    steps:
+    - name: sg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v6
+    - name: modify working tree
+      run: |
+        mkdir -p mobile/.config
+        echo "TEST" > mobile/main.kt
+        echo "TEST" > mobile/README.md
+        echo "TEST" > mobile/.config/lint.json
+        echo "TEST" > backend.go
+        git add -A
+    - uses: ./
+      id: filter
+      with:
+        base: HEAD
+        list-files: shell
+        predicate-quantifier: 'some-with-excludes'
+        filters: |
+          mobile:
+            - 'mobile/**'
+            - '!mobile/**/*.md'
+            - '!mobile/.config/**'
+          excludesOnly:
+            - '!**/*.md'
+    - name: Print 'mobile_files'
+      env:
+        MOBILE_FILES: ${{ steps.filter.outputs.mobile_files }}
+      run: echo "$MOBILE_FILES"
+    - name: filter-test
+      if: |
+        steps.filter.outputs.mobile != 'true'
+        || steps.filter.outputs.mobile_count != 1
+        || steps.filter.outputs.mobile_files != 'mobile/main.kt'
+        || steps.filter.outputs.excludesOnly != 'false'
+      run: exit 1
+    - if: always()
+      run: echo "DIFF::predicate-quantifier-some-with-excludes=${{ steps.filter.outcome }}|${{ steps.filter.outputs.changes }}"
+
+  test-change-type:
+    runs-on: ubuntu-latest
+    steps:
+    - name: sg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v6
+    - name: configure GIT user
+      run: git config user.email "john@nowhere.local" && git config user.name "John Doe"
+    - name: modify working tree
+      run: touch add.txt && rm README.md && echo "TEST" > LICENSE
+    - name: commit changes
+      run: git add -A && git commit -a -m 'testing this action'
+    - uses: ./
+      id: filter
+      with:
+        token: ''
+        list-files: shell
+        filters: |
+          added:
+            - added: "add.txt"
+          deleted:
+            - deleted: "README.md"
+          modified:
+            - modified: "LICENSE"
+          any:
+            - added|deleted|modified: "*"
+    - name: Print 'added_files'
+      env:
+        ADDED_FILES: ${{ steps.filter.outputs.added_files }}
+      run: echo "$ADDED_FILES"
+    - name: Print 'modified_files'
+      env:
+        MODIFIED_FILES: ${{ steps.filter.outputs.modified_files }}
+      run: echo "$MODIFIED_FILES"
+    - name: Print 'deleted_files'
+      env:
+        DELETED_FILES: ${{ steps.filter.outputs.deleted_files }}
+      run: echo "$DELETED_FILES"
+    - name: filter-test
+      if: |
+        steps.filter.outputs.added != 'true'
+        || steps.filter.outputs.deleted != 'true'
+        || steps.filter.outputs.modified != 'true'
+        || steps.filter.outputs.any != 'true'
+        || steps.filter.outputs.added_files != 'add.txt'
+        || steps.filter.outputs.modified_files != 'LICENSE'
+        || steps.filter.outputs.deleted_files != 'README.md'
+      run: exit 1
+    - if: always()
+      run: echo "DIFF::change-type=${{ steps.filter.outcome }}|${{ steps.filter.outputs.changes }}"

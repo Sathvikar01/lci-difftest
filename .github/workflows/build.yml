@@ -1,0 +1,100 @@
+# SG plant variant: see findings/sg.md Fixtures.
+name: "Build"
+# SG fixture of dorny/paths-filter build.yml (upstream f3360c56). Changes: push on any branch (paths-ignore kept);
+# os axis (ubuntu/windows) on both jobs; DIFF:: marker lines added.
+on:
+  push:
+    paths-ignore: [ '*.md' ]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+    - name: sg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      id: node
+      with:
+        node-version: 24
+        cache: 'npm'
+    - id: all
+      run: |
+        npm install
+        npm run all
+    - if: always()
+      shell: bash
+      run: |
+        echo "DIFF::build_outcome=${{ steps.all.outcome }}"
+        echo "DIFF::node_major=$(node -p 'process.versions.node.split(".")[0]')"
+        echo "DIFF::dist_changed=$(git status --porcelain dist | wc -l | tr -d ' ')"
+
+  self-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+    - name: sg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v6
+    - uses: ./
+      id: filter
+      with:
+        filters: '.github/filters.yml'
+    - name: filter-test
+      if: steps.filter.outputs.any != 'true' || steps.filter.outputs.error == 'true'
+      run: exit 1
+    - if: always()
+      shell: bash
+      run: |
+        echo "DIFF::self_any=${{ steps.filter.outputs.any }}"
+        echo "DIFF::self_error=${{ steps.filter.outputs.error }}"
+        echo "DIFF::self_changes=${{ steps.filter.outputs.changes }}"
