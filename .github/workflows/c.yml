@@ -1,0 +1,11 @@
+name: mp-c
+on: push
+jobs:
+  m:
+    strategy:
+      max-parallel: ${{ 5000000000 }}
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mp_c=${{ strategy.max-parallel }}"
