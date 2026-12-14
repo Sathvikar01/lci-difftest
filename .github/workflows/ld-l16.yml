@@ -1,0 +1,15 @@
+name: ld-l16
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        continue-on-error: true
+        env:
+          V: "${{ fromJSON('{\"Ä\":1}').ä }}"
+        run: "v=${V-unset}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::l16=%s\\n' \"$v\"\u000a"
