@@ -1,3 +1,4 @@
+# SG plant variant (tests/core/test_sg_plant.py fails; test matrix cut to 3.14 on ubuntu only for time).
 # SG fixture of tox-dev/filelock check.yaml (upstream e0146e84). Changes: push on any branch (tags-ignore kept);
 # push branches main -> "**"; test matrix cut to py 3.14/3.13/pypy3.11 x ubuntu-latest/windows-latest with the exclude expression rewritten for
 # these values; -24.04/-2025 labels -> -latest; check (remote reusable; its callee uses wait:, finding 1) dropped;
@@ -29,13 +30,11 @@ jobs:
       matrix:
         py:
           - "3.14"
-          - "3.13"
-          - "pypy3.11"
         os:
           - ubuntu-latest
           - windows-latest
         # macOS keeps 3.15 and 3.15t on every event; the rest run only on the Monday cron.
-        exclude: ${{ fromJSON(github.event.schedule == '51 11 * * 1' && '[{"os":"windows-latest","py":"pypy3.11"}]' || '[{"os":"windows-latest","py":"pypy3.11"},{"os":"windows-latest","py":"3.13"}]') }}
+        exclude: ${{ fromJSON(github.event.schedule == '51 11 * * 1' && '[]' || '[{"os":"windows-latest","py":"3.14"}]') }}
     steps:
       - name: sg caches under runner.temp
         shell: bash

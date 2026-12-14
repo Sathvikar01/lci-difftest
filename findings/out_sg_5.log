@@ -2,3 +2,86 @@ published sg-min-wspath 39481ba701
 published sg-filelock2 a0be0d87a1
 published sg-stamina3 d5692287e4
 win sg-min-wspath done
+linux sg-min-wspath done (private tool cache)
+win sg-filelock2 done
+linux sg-filelock2 done (private tool cache)
+win sg-stamina3 done
+linux sg-stamina3 done (private tool cache)
+gh sg-min-wspath 6 jobs
+# sg-min-wspath
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203885168
+
+## windows (lci exit 0, 2.2s, 3 GitHub jobs)
+
+- `ws.yml/b (windows-latest)` marker `jobs_same_ws`: GitHub='yes' lci='no'
+- `ws.yml/b (windows-latest)` marker `legs_same_ws`: GitHub='yes' lci='no'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ws.yml/a", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ws.yml/b", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 3 GitHub jobs)
+
+- `ws.yml/b (ubuntu-latest)` marker `jobs_same_ws`: GitHub='yes' lci='no'
+- `ws.yml/b (ubuntu-latest)` marker `legs_same_ws`: GitHub='yes' lci='no'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ws.yml/a", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ws.yml/b", "reason": "skip:os-mismatch"}]
+
+gh sg-filelock2 9 jobs
+# sg-filelock2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203904721
+
+## windows (lci exit 1, 1999.5s, 1 GitHub jobs)
+
+- `check.yaml/🧪 Test 3.14 - windows-latest`: conclusion GitHub=success lci=failure
+- `check.yaml/🧪 Test 3.14 - windows-latest`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['📥 Check out code', 'success'], ['🐍 Install uv', 'success'], ['📦 Install tox', 'success'], ['🐍 Install Python 3.14', 'success'], ['📦 Set up test suite', 'success'], ['🧪 Run test suite', 'success'], ['📊 Rename coverage report file', 'success'], ['📤 Upload coverage data', 'success'], ['markers', 'success']]
+  - lci:    [['sg caches under runner.temp', 'success', ''], ['📥 Check out code', 'success', ''], ['🐍 Install uv', 'success', ''], ['📦 Install tox', 'success', ''], ['🐍 Install Python 3.14', 'success', ''], ['📦 Set up test suite', 'success', ''], ['🧪 Run test suite', 'failure', ''], ['📊 Rename coverage report file', 'skipped', 'skip:previous-failure'], ['📤 Upload coverage data', 'skipped', 'skip:previous-failure'], ['markers', 'success', '']]
+- `check.yaml/🧪 Test 3.14 - windows-latest`: failing exit codes GitHub=[] lci=[1]
+- `check.yaml/🧪 Test 3.14 - windows-latest` marker `suite_3.14`: GitHub='success' lci='failure'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "check.yaml/test", "reason": "skip:os-mismatch"}, {"id": "version:astral-sh/setup-uv", "kind": "version", "job": "check.yaml/test", "reason": "failure:version-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "check.yaml/graalpy", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "check.yaml/coverage", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "check.yaml/capability", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "
+
+## linux (lci exit 1, 4161.3s, 8 GitHub jobs)
+
+- `check.yaml/📊 Combine coverage`: failing exit codes GitHub=[1] lci=[2]
+- `check.yaml/🚦 Non-PR checks pass` marker `gate_needs`: GitHub='success,skipped,failure,success' lci='success,skipped,failure,failure'
+- `check.yaml/🧪 without sqlite3`: conclusion GitHub=success lci=failure
+- `check.yaml/🧪 without sqlite3`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['📥 Check out code', 'success'], ['🐍 Install uv', 'success'], ['🧪 Verify the fallback without sqlite3', 'success']]
+  - lci:    [['sg caches under runner.temp', 'success', ''], ['📥 Check out code', 'success', ''], ['🐍 Install uv', 'success', ''], ['🧪 Verify the fallback without sqlite3', 'failure', '']]
+- `check.yaml/🧪 without sqlite3`: failing exit codes GitHub=[] lci=[2]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "check.yaml/test", "reason": "skip:os-mismatch"}, {"id": "version:astral-sh/setup-uv", "kind": "version", "job": "check.yaml/test", "reason": "failure:version-mismatch"}, {"id": "version:astral-sh/setup-uv", "kind": "version", "job": "check.yaml/coverage", "reason": "failure:version-mismatch"}, {"id": "version:astral-sh/setup-uv", "kind": "version", "job": "check.yaml/capability", "reason": "failure:version-mismatch"}]
+
+gh sg-stamina3 11 jobs
+# sg-stamina3
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203916992
+
+## windows (lci exit 0, 84.6s, 1 GitHub jobs)
+
+- `ci.yml/Tests on ${{ matrix.python-version }}`: only in lci (skipped skip:needs-skipped)
+- `ci.yml/Type-check API on ${{ matrix.python-version }}`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/build-package", "reason": "skip:os-mismatch"}, {"id": "job:ci.yml/tests", "kind": "job", "job": "ci.yml/tests", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/coverage", "reason": "skip:os-mismatch"}, {"id": "job:ci.yml/type-check-api-mypy", "kind": "job", "job": "ci.yml/type-check-api-mypy", "reason": "skip:needs-skipped"}, {"id": "job:ci.yml/typing", "kind": "job", "job": "ci.yml/typing", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "jo
+
+## linux (lci exit 1, 485.4s, 10 GitHub jobs)
+
+- `ci.yml/Combine & check coverage`: conclusion GitHub=success lci=failure
+- `ci.yml/Combine & check coverage`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Run actions/checkout@v7.0.1', 'success'], ['Run hynek/setup-cached-uv@v2.6.0', 'success'], ['Run actions/download-artifact@v8.0.2', 'success'], ["Combine coverage & fail if it's <100%.", 'success'], ['Upload HTML report if check failed.', 'skipped'], ['markers', 'success']]
+  - lci:    [['sg caches under runner.temp', 'success', ''], ['Run actions/checkout@v7.0.1', 'success', ''], ['Run hynek/setup-cached-uv@v2.6.0', 'success', ''], ['Run actions/download-artifact@v8.0.2', 'success', ''], ["Combine coverage & fail if it's <100%.", 'failure', ''], ['Upload HTML report if check failed.', 'success', ''], ['markers', 'success', ''], ['Post Run hynek/setup-cached-uv@v2.6.0', 'success', '']]
+- `ci.yml/Combine & check coverage`: failing exit codes GitHub=[] lci=[2]
+- `ci.yml/Combine & check coverage` marker `cov_combine`: GitHub='success' lci='failure'
+- `ci.yml/Combine & check coverage` marker `summary_rows`: GitHub='3' lci='24'
+- `ci.yml/Ensure everything required is passing for branch protection`: conclusion GitHub=success lci=failure
+- `ci.yml/Ensure everything required is passing for branch protection`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Decide whether the needed jobs succeeded or failed', 'success'], ['markers', 'success']]
+  - lci:    [['sg caches under runner.temp', 'success', ''], ['Decide whether the needed jobs succeeded or failed', 'failure', ''], ['markers', 'success', '']]
+- `ci.yml/Ensure everything required is passing for branch protection`: failing exit codes GitHub=[] lci=[1]
+- `ci.yml/Ensure everything required is passing for branch protection` marker `needs_results`: GitHub='success,success,success,success,success' lci='failure,success,success,success,success'
+- `ci.yml/Tests on 3.14` marker `tests_3.14_covfiles`: GitHub='3' lci='6'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/install-dev", "reason": "skip:os-mismatch"}]
+

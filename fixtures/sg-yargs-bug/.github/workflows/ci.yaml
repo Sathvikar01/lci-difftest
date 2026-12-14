@@ -1,3 +1,4 @@
+# SG plant variant: see findings/sg.md Fixtures.
 # SG fixture of yargs/yargs ci.yaml (upstream 1c05d042). Changes: push on any branch; test matrix node cut to
 # 22/24; first step moves caches under runner.temp; DIFF:: markers added; release-please.yml dropped.
 on:

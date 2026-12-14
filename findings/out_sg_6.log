@@ -1,0 +1,159 @@
+published sg-jwt-bug e86bc31131
+published sg-gover-bug 4ee51a8671
+published sg-pfilter-bug 68702ef9a0
+published sg-yargs-bug 854324d6b8
+published sg-stamina-bug 959ab70ea4
+published sg-filelock-bug 8f3160bcb8
+win sg-jwt-bug done
+linux sg-jwt-bug done (private tool cache)
+win sg-gover-bug done
+linux sg-gover-bug done (private tool cache)
+win sg-pfilter-bug done
+linux sg-pfilter-bug done (private tool cache)
+win sg-yargs-bug done
+linux sg-yargs-bug done (private tool cache)
+win sg-stamina-bug done
+linux sg-stamina-bug done (private tool cache)
+win sg-filelock-bug done
+linux sg-filelock-bug done (private tool cache)
+gh sg-jwt-bug 7 jobs
+# sg-jwt-bug
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49220078813, https://github.com/sankalphs/lci-difftest/actions/runs/49220079082
+
+## windows (lci exit 1, 181.5s, 3 GitHub jobs)
+
+- `lint.yml/lint (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "build.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "build.yml/coverage", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "lint.yml/golangci", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 140.6s, 4 GitHub jobs)
+
+- `lint.yml/lint (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "build.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "lint.yml/golangci", "reason": "skip:os-mismatch"}]
+
+gh sg-gover-bug 4 jobs
+# sg-gover-bug
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49220087799
+
+## windows (lci exit 1, 46.7s, 2 GitHub jobs)
+
+- `go-tests.yml/go-tests (oldstable, windows-latest)`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Setup go', 'success'], ['Checkout code', 'success'], ['Create test directory', 'success'], ['Download go modules', 'success'], ['Cache / restore go modules', 'success'], ['Run gofmt', 'success'], ['Run golangci-lint', 'cancelled'], ['Install gotestsum', 'skipped'], ['Run go tests', 'skipped'], ['Upload and save artifacts', 'skipped'], ['Upload coverage report', 'skipped'], ['Display coverage report', 'skipped'], ['markers', 'success']]
+  - lci:    []
+- `go-tests.yml/go-tests (oldstable, windows-latest)` marker `junit_tests_oldstable`: GitHub='' lci=None
+- `go-tests.yml/go-tests (oldstable, windows-latest)` marker `outcomes_oldstable`: GitHub='success,cancelled,skipped,skipped,skipped' lci=None
+- `go-tests.yml/go-tests (oldstable, windows-latest)` marker `up_ids_set_oldstable`: GitHub='false,false' lci=None
+- `go-tests.yml/go-tests (stable, windows-latest)`: conclusion GitHub=cancelled lci=failure
+- `go-tests.yml/go-tests (stable, windows-latest)`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Setup go', 'success'], ['Checkout code', 'success'], ['Create test directory', 'success'], ['Download go modules', 'success'], ['Cache / restore go modules', 'success'], ['Run gofmt', 'success'], ['Run golangci-lint', 'cancelled'], ['Install gotestsum', 'skipped'], ['Run go tests', 'skipped'], ['Upload and save artifacts', 'skipped'], ['Upload coverage report', 'skipped'], ['Display coverage report', 'skipped'], ['markers', 'success']]
+  - lci:    [['sg caches under runner.temp', 'success', ''], ['Setup go', 'success', ''], ['Checkout code', 'success', ''], ['Create test directory', 'success', ''], ['Download go modules', 'success', ''], ['Cache / restore go modules', 'success', ''], ['Run gofmt', 'success', ''], ['Run golangci-lint', 'success', ''], ['Install gotestsum', 'success', ''], ['Run go tests', 'failure', ''], ['Upload and save artifacts', 'skipped', 'skip:previous-failure'], ['Upload coverage report', 'skipped', 'skip:previous-failure'], ['Display coverage report', 'skipped', 'skip:previous-failure'], ['markers', 'success', ''], ['Post Run golangci-lint', 'success', ''], ['Post Cache / restore go modules', 'skipped', 'skip:if-false']]
+- `go-tests.yml/go-tests (stable, windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `go-tests.yml/go-tests (stable, windows-latest)` marker `junit_tests_stable`: GitHub='' lci='tests="38"'
+- `go-tests.yml/go-tests (stable, windows-latest)` marker `outcomes_stable`: GitHub='success,cancelled,skipped,skipped,skipped' lci='success,success,failure,skipped,skipped'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "go-tests.yml/go-tests", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 62.4s, 2 GitHub jobs)
+
+- `go-tests.yml/go-tests (oldstable, ubuntu-latest)`: conclusion GitHub=failure lci=cancelled cancelled:fail-fast
+- `go-tests.yml/go-tests (oldstable, ubuntu-latest)`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Setup go', 'success'], ['Checkout code', 'success'], ['Create test directory', 'success'], ['Download go modules', 'success'], ['Cache / restore go modules', 'success'], ['Run gofmt', 'success'], ['Run golangci-lint', 'success'], ['Install gotestsum', 'success'], ['Run go tests', 'failure'], ['Upload and save artifacts', 'skipped'], ['Upload coverage report', 'skipped'], ['Display coverage report', 'skipped'], ['markers', 'success']]
+  - lci:    []
+- `go-tests.yml/go-tests (oldstable, ubuntu-latest)`: failing exit codes GitHub=[1] lci=[]
+- `go-tests.yml/go-tests (oldstable, ubuntu-latest)` marker `junit_tests_oldstable`: GitHub='tests="38"' lci=None
+- `go-tests.yml/go-tests (oldstable, ubuntu-latest)` marker `outcomes_oldstable`: GitHub='success,success,failure,skipped,skipped' lci=None
+- `go-tests.yml/go-tests (oldstable, ubuntu-latest)` marker `up_ids_set_oldstable`: GitHub='false,false' lci=None
+- `go-tests.yml/go-tests (stable, ubuntu-latest)`: conclusion GitHub=cancelled lci=failure
+- `go-tests.yml/go-tests (stable, ubuntu-latest)`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Setup go', 'success'], ['Checkout code', 'success'], ['Create test directory', 'success'], ['Download go modules', 'success'], ['Cache / restore go modules', 'success'], ['Run gofmt', 'success'], ['Run golangci-lint', 'success'], ['Install gotestsum', 'success'], ['Run go tests', 'cancelled'], ['Upload and save artifacts', 'skipped'], ['Upload coverage report', 'skipped'], ['Display coverage report', 'skipped'], ['markers', 'success']]
+  - lci:    [['sg caches under runner.temp', 'success', ''], ['Setup go', 'success', ''], ['Checkout code', 'success', ''], ['Create test directory', 'success', ''], ['Download go modules', 'success', ''], ['Cache / restore go modules', 'success', ''], ['Run gofmt', 'success', ''], ['Run golangci-lint', 'success', ''], ['Install gotestsum', 'success', ''], ['Run go tests', 'failure', ''], ['Upload and save artifacts', 'skipped', 'skip:previous-failure'], ['Upload coverage report', 'skipped', 'skip:previous-failure'], ['Display coverage report', 'skipped', 'skip:previous-failure'], ['markers', 'success', ''], ['Post Run golangci-lint', 'success', ''], ['Post Cache / restore go modules', 'skipped', 'skip:if-false']]
+- `go-tests.yml/go-tests (stable, ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `go-tests.yml/go-tests (stable, ubuntu-latest)` marker `outcomes_stable`: GitHub='success,success,cancelled,skipped,skipped' lci='success,success,failure,skipped,skipped'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "go-tests.yml/go-tests", "reason": "skip:os-mismatch"}]
+
+gh sg-pfilter-bug 11 jobs
+# sg-pfilter-bug
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49220103143, https://github.com/sankalphs/lci-difftest/actions/runs/49220103051
+
+## windows (lci exit 1, 230.3s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "build.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "build.yml/self-test", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "verification.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "verification.yml/test-inline", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "verification.yml/test-external", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubun
+
+## linux (lci exit 1, 458.5s, 9 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "build.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "build.yml/self-test", "reason": "skip:os-mismatch"}]
+
+gh sg-yargs-bug 6 jobs
+# sg-yargs-bug
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49220121670
+
+## windows (lci exit 1, 60.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yaml/test", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yaml/test-with-updated-direct-dependencies", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yaml/deno", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yaml/coverage", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 122.6s, 5 GitHub jobs)
+
+- `ci.yaml/test (22)`: conclusion GitHub=cancelled lci=failure
+- `ci.yaml/test (24)`: conclusion GitHub=failure lci=cancelled cancelled:fail-fast
+- `ci.yaml/test (24)`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', 'success'], ['Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1', 'success'], ['Run node --version', 'success'], ['Run npm ci --engine-strict', 'success'], ['Run npm test', 'failure'], ['Run echo "DIFF::test_24=failure"', 'success']]
+  - lci:    []
+- `ci.yaml/test (24)`: failing exit codes GitHub=[13] lci=[]
+- `ci.yaml/test (24)` marker `test_24`: GitHub='failure' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yaml/windows", "reason": "skip:os-mismatch"}]
+
+gh sg-stamina-bug 11 jobs
+# sg-stamina-bug
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49220136199
+
+## windows (lci exit 0, 91.3s, 1 GitHub jobs)
+
+- `ci.yml/Tests on ${{ matrix.python-version }}`: only in lci (skipped skip:needs-skipped)
+- `ci.yml/Type-check API on ${{ matrix.python-version }}`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/build-package", "reason": "skip:os-mismatch"}, {"id": "job:ci.yml/tests", "kind": "job", "job": "ci.yml/tests", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/coverage", "reason": "skip:os-mismatch"}, {"id": "job:ci.yml/type-check-api-mypy", "kind": "job", "job": "ci.yml/type-check-api-mypy", "reason": "skip:needs-skipped"}, {"id": "job:ci.yml/typing", "kind": "job", "job": "ci.yml/typing", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "jo
+
+## linux (lci exit 1, 602.6s, 10 GitHub jobs)
+
+- `ci.yml/Combine & check coverage`: failing exit codes GitHub=[1] lci=[2]
+- `ci.yml/Combine & check coverage` marker `summary_rows`: GitHub=None lci='24'
+- `ci.yml/Tests on 3.14` marker `tests_3.14_covfiles`: GitHub='3' lci='6'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/install-dev", "reason": "skip:os-mismatch"}]
+
+gh sg-filelock-bug 6 jobs
+# sg-filelock-bug
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49220167391
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "check.yaml/test", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "check.yaml/graalpy", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "check.yaml/coverage", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "check.yaml/capability", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "check.yaml/gate", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 1509.5s, 6 GitHub jobs)
+
+- `check.yaml/🚦 Non-PR checks pass` marker `gate_needs`: GitHub='failure,skipped,skipped,success' lci='failure,skipped,skipped,failure'
+- `check.yaml/🧪 without sqlite3`: conclusion GitHub=success lci=failure
+- `check.yaml/🧪 without sqlite3`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['📥 Check out code', 'success'], ['🐍 Install uv', 'success'], ['🧪 Verify the fallback without sqlite3', 'success']]
+  - lci:    [['sg caches under runner.temp', 'success', ''], ['📥 Check out code', 'success', ''], ['🐍 Install uv', 'success', ''], ['🧪 Verify the fallback without sqlite3', 'failure', '']]
+- `check.yaml/🧪 without sqlite3`: failing exit codes GitHub=[] lci=[2]
+
+lci gaps: [{"id": "version:astral-sh/setup-uv", "kind": "version", "job": "check.yaml/test", "reason": "failure:version-mismatch"}, {"id": "version:astral-sh/setup-uv", "kind": "version", "job": "check.yaml/capability", "reason": "failure:version-mismatch"}]
+

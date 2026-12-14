@@ -1,3 +1,4 @@
+# SG plant variant: see findings/sg.md Fixtures.
 name: "Build"
 # SG fixture of dorny/paths-filter build.yml (upstream f3360c56). Changes: push on any branch (paths-ignore kept);
 # os axis (ubuntu/windows) on both jobs; DIFF:: marker lines added.

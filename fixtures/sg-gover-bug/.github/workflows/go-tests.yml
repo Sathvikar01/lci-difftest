@@ -1,3 +1,4 @@
+# SG plant variant: see findings/sg.md Fixtures.
 name: go-tests
 
 # SG fixture of hashicorp/go-version go-tests.yml (upstream 5ca63ba4). Changes: push on any branch; os axis

@@ -1,3 +1,4 @@
+# SG plant variant: see findings/sg.md Fixtures.
 name: build
 
 # SG fixture of golang-jwt/jwt build.yml (upstream commit fbcecfe9). Changes: push on any branch; go matrix cut to
