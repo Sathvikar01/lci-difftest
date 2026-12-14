@@ -1,0 +1,25 @@
+name: sq-js
+on: push
+jobs:
+  js:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: nd
+        uses: sankalphs/lci-difftest/node@fx/sq-actlib-js
+        with:
+          tag: nd
+      - id: wr
+        uses: sankalphs/lci-difftest/wrap@fx/sq-actlib-js
+        with:
+          tag: wr
+      - id: wr2
+        uses: sankalphs/lci-difftest/wrap@fx/sq-actlib-js
+        with:
+          tag: wr2
+      - if: always()
+        shell: bash
+        run: echo "DIFF::js.outs=${{ steps.nd.outputs.lib }},${{ steps.wr.outputs.lib }},${{ steps.wr2.outputs.lib }},${{ steps.nd.outcome }},${{ steps.wr.outcome }}"
