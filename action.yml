@@ -3,5 +3,5 @@ description: prints its version
 runs:
   using: composite
   steps:
-    - run: echo "DIFF::${{ github.workflow }}_actver=A"
+    - run: echo "DIFF::${{ github.workflow }}_actver=B"
       shell: bash
