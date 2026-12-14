@@ -1,0 +1,24 @@
+name: sm-min-rtclean
+on: push
+jobs:
+  clean:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: empty runner.temp
+        run: rm -rf "$RUNNER_TEMP"/_github_home "$RUNNER_TEMP"/*.sh 2>/dev/null; rm -rf "$RUNNER_TEMP"/* 2>/dev/null; true
+      - name: git config --global
+        id: gc
+        continue-on-error: true
+        run: |
+          # safety: in lci never write the user's real global config
+          if [ -n "${LCI_RUN_ID:-}" ] && [ -z "${GIT_CONFIG_GLOBAL:-}" ]; then echo "DIFF::guard=no_gcg"; exit 0; fi
+          git config --global sm.k after
+          echo "DIFF::gc_after=$(git config --global --get sm.k)"
+      - name: report
+        run: echo "DIFF::gc=${{ steps.gc.outcome }}"
