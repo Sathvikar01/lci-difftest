@@ -1,0 +1,41 @@
+name: pct
+on: push
+jobs:
+  pct:
+    runs-on: ubuntu-latest
+    steps:
+      - name: make dirs
+        run: |
+          t="$RUNNER_TEMP/ri"
+          mkdir -p "$t/$LANG" "$t/%LANG%" "$t/%RINOPE%"
+          printf '#!/bin/sh\necho "DIFF::pp_from=expanded"\nexec /bin/sh "$@"\n' > "$t/$LANG/ppsh"
+          printf '#!/bin/sh\necho "DIFF::pp_from=literal"\nexec /bin/sh "$@"\n' > "$t/%LANG%/ppsh"
+          printf '#!/bin/sh\necho "DIFF::pq_from=literal"\nexec /bin/sh "$@"\n' > "$t/%RINOPE%/pqsh"
+          printf '#!/bin/sh\necho "DIFF::pr_from=expanded"\nexec /bin/sh "$@"\n' > "$t/$LANG/prsh"
+          chmod 755 "$t/$LANG/ppsh" "$t/%LANG%/ppsh" "$t/%RINOPE%/pqsh" "$t/$LANG/prsh"
+          echo "DIFF::lang_set=$([ -n "$LANG" ] && echo y || echo n)"
+          echo "$t/%RINOPE%" >> "$GITHUB_PATH"
+          echo "$t/%LANG%" >> "$GITHUB_PATH"
+      - name: literal and expanded both exist
+        id: pp
+        continue-on-error: true
+        shell: ppsh {0}
+        run: echo "DIFF::pp_body=ran"
+      - name: unset name stays literal
+        id: pq
+        continue-on-error: true
+        shell: pqsh {0}
+        run: echo "DIFF::pq_body=ran"
+      - name: only the expanded dir has it
+        id: pr
+        continue-on-error: true
+        shell: prsh {0}
+        run: echo "DIFF::pr_body=ran"
+      - name: report
+        if: always()
+        shell: /usr/bin/bash -e {0}
+        run: |
+          echo "DIFF::o_pp=${{ steps.pp.outcome }}"
+          echo "DIFF::o_pq=${{ steps.pq.outcome }}"
+          echo "DIFF::o_pr=${{ steps.pr.outcome }}"
+          echo "DIFF::bash_sees_pr=$(command -v prsh >/dev/null && echo y || echo n)"
