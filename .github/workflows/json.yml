@@ -1,0 +1,185 @@
+name: j-expr-json
+on: push
+jobs:
+  fj:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: t1
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('NaN')) }}
+        run: echo "DIFF::v1=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t2
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('Infinity')) }}
+        run: echo "DIFF::v2=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t3
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('-Infinity')) }}
+        run: echo "DIFF::v3=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t4
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('{a: 1}')) }}
+        run: echo "DIFF::v4=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t5
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('{"a": 1,}')) }}
+        run: echo "DIFF::v5=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t6
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('[1, 2,]')) }}
+        run: echo "DIFF::v6=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t7
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('{"a": 1} // c')) }}
+        run: echo "DIFF::v7=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t8
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('/* c */ 1')) }}
+        run: echo "DIFF::v8=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t9
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('{''b'': 2}')) }}
+        run: echo "DIFF::v9=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t10
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('''s''')) }}
+        run: echo "DIFF::v10=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t11
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON(' 1 ')) }}
+        run: echo "DIFF::v11=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t12
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('1 2')) }}
+        run: echo "DIFF::v12=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t13
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('{"a":1,"a":2}')) }}
+        run: echo "DIFF::v13=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t14
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('[01]')) }}
+        run: echo "DIFF::v14=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t15
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('0x10')) }}
+        run: echo "DIFF::v15=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t16
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('.5')) }}
+        run: echo "DIFF::v16=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t17
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('"\u00e9"')) }}
+        run: echo "DIFF::v17=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t18
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('{"A":1,"a":2}')) }}
+        run: echo "DIFF::v18=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t19
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('undefined')) }}
+        run: echo "DIFF::v19=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t20
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('null')) }}
+        run: echo "DIFF::v20=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - id: t21
+        continue-on-error: true
+        shell: bash
+        env:
+          V: >-
+            ${{ toJSON(fromJSON('tRue')) }}
+        run: echo "DIFF::v21=$(printf '%s' "$V" | tr -d ' \n\r')"
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o1=${{ steps.t1.outcome }}"
+          echo "DIFF::o2=${{ steps.t2.outcome }}"
+          echo "DIFF::o3=${{ steps.t3.outcome }}"
+          echo "DIFF::o4=${{ steps.t4.outcome }}"
+          echo "DIFF::o5=${{ steps.t5.outcome }}"
+          echo "DIFF::o6=${{ steps.t6.outcome }}"
+          echo "DIFF::o7=${{ steps.t7.outcome }}"
+          echo "DIFF::o8=${{ steps.t8.outcome }}"
+          echo "DIFF::o9=${{ steps.t9.outcome }}"
+          echo "DIFF::o10=${{ steps.t10.outcome }}"
+          echo "DIFF::o11=${{ steps.t11.outcome }}"
+          echo "DIFF::o12=${{ steps.t12.outcome }}"
+          echo "DIFF::o13=${{ steps.t13.outcome }}"
+          echo "DIFF::o14=${{ steps.t14.outcome }}"
+          echo "DIFF::o15=${{ steps.t15.outcome }}"
+          echo "DIFF::o16=${{ steps.t16.outcome }}"
+          echo "DIFF::o17=${{ steps.t17.outcome }}"
+          echo "DIFF::o18=${{ steps.t18.outcome }}"
+          echo "DIFF::o19=${{ steps.t19.outcome }}"
+          echo "DIFF::o20=${{ steps.t20.outcome }}"
+          echo "DIFF::o21=${{ steps.t21.outcome }}"
+      - name: planted failure
+        if: always()
+        shell: bash
+        run: exit 9
