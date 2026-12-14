@@ -1,0 +1,37 @@
+name: sr-min-cachebang
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  save:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf c && mkdir -p c && echo a > c/a.txt && echo s > c/skip.txt
+      - uses: actions/cache/save@v4
+        with:
+          key: sr-bang-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            c/*.txt
+            ! c/skip.txt
+  restore:
+    needs: save
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf c
+      - id: r
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-bang-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            c/*.txt
+            !c/skip.txt
+      - run: |
+          echo "DIFF::hit=[${{ steps.r.outputs.cache-hit }}]"
+          echo "DIFF::files=$(ls c 2>/dev/null | tr '\n' ' ')"
