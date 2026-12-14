@@ -1,0 +1,24 @@
+on: push
+jobs:
+  s:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: ''
+        uses: actions/checkout@v4
+      - name: bad ${{ fromJSON('{') }}
+        uses: actions/checkout@v4
+      - name: "s1\u00a0"
+        run: echo "DIFF::s1=ok"
+      - run: "echo s2   "
+      - run: echo "s3 ${{ job.status }}"
+  g:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "g ${{ fromJSON('{') }}"
