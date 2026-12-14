@@ -1,0 +1,7 @@
+name: a
+description: a
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::comp_${{ runner.os }}=ran"

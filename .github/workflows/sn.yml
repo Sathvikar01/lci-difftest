@@ -1,0 +1,71 @@
+on: push
+jobs:
+  s:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: ''
+        uses: actions/checkout@v4
+      - name: ~
+        uses: actions/checkout@v4
+      - name: ${{ '' }}
+        uses: actions/checkout@v4
+      - name: bad ${{ fromJSON('{') }}
+        uses: actions/checkout@v4
+      - name: ''
+        uses: ./.github/actions/a
+      - name: ${{ fromJSON('{') }}
+        uses: ./.github/actions/a
+      - name: ${{ '' }}
+        uses: ./.github/actions/a
+      - name: ${{ 1e21 }}
+        run: echo "DIFF::n0_${{ runner.os }}=ok"
+      - name: ${{ null }}
+        run: echo "DIFF::n1_${{ runner.os }}=ok"
+      - name: ${{ true }}
+        run: echo "DIFF::n2_${{ runner.os }}=ok"
+      - name: ${{ 123456789012345678 }}
+        run: echo "DIFF::n3_${{ runner.os }}=ok"
+      - name: "s ${{ 1e-7 }} ${{ 1.0 }} ${{ 0x10 }}"
+        run: echo "DIFF::n4_${{ runner.os }}=ok"
+      - name: 007
+        run: echo "DIFF::n5_${{ runner.os }}=ok"
+      - name: 0x1F
+        run: echo "DIFF::n6_${{ runner.os }}=ok"
+      - name: True
+        run: echo "DIFF::n7_${{ runner.os }}=ok"
+      - name: 1e3
+        run: echo "DIFF::n8_${{ runner.os }}=ok"
+      - name: "s16\u00a0"
+        run: echo "DIFF::n9_${{ runner.os }}=ok"
+      - name: "\u00a0s17"
+        run: echo "DIFF::n10_${{ runner.os }}=ok"
+      - name: "s18\u2028tail"
+        run: echo "DIFF::n11_${{ runner.os }}=ok"
+      - name: "s19\u3000"
+        run: echo "DIFF::n12_${{ runner.os }}=ok"
+      - name: "\ufeffs20"
+        run: echo "DIFF::n13_${{ runner.os }}=ok"
+      - name: "s21\u0085tail"
+        run: echo "DIFF::n14_${{ runner.os }}=ok"
+      - name: "s22\f"
+        run: echo "DIFF::n15_${{ runner.os }}=ok"
+      - name: "s23\v"
+        run: echo "DIFF::n16_${{ runner.os }}=ok"
+      - run: "   \t  echo s24"
+      - run: "   \n   echo s25"
+      - run: ${{ format('echo s26a{0}echo s26b', fromJSON('"\n"')) }}
+      - run: "${{ '' }}   echo s27"
+      - run: echo "fromenv=FE" >> "$GITHUB_ENV"; echo "v=OV" >> "$GITHUB_OUTPUT"
+        id: o
+      - run: echo "s28 ${{ steps.o.outputs.v }}"
+      - run: echo "s29 ${{ env.fromenv }}"
+      - run: echo "s30 ${{ job.status }}"
+      - run: "echo s31   "
+      - run: "\techo s32\u00a0"
