@@ -1,0 +1,55 @@
+name: hold
+on: push
+jobs:
+  hold:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PY: ${{ matrix.os == 'windows-latest' && 'python' || 'python3' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      # control: the writer closes the file before the step ends
+      - id: hctl
+        continue-on-error: true
+        run: |
+          "$PY" tools/holder.py append "$GITHUB_ENV" "TH_CTL=1" "$RUNNER_TEMP/r_ctl" 0
+      # control: a background reader holds the file open (read only) past the step end
+      - id: hro
+        continue-on-error: true
+        run: |
+          echo "TH_RO=1" >> "$GITHUB_ENV"
+          "$PY" tools/holder.py read "$GITHUB_ENV" "" "$RUNNER_TEMP/r_ro" 20 </dev/null >/dev/null 2>&1 &
+          bash tools/wait.sh "$RUNNER_TEMP/r_ro"
+      # a background writer holds GITHUB_ENV open (append) past the step end
+      - id: henv
+        continue-on-error: true
+        run: |
+          "$PY" tools/holder.py append "$GITHUB_ENV" "TH_HELD=1" "$RUNNER_TEMP/r_env" 20 </dev/null >/dev/null 2>&1 &
+          bash tools/wait.sh "$RUNNER_TEMP/r_env"
+      - id: hout
+        continue-on-error: true
+        run: |
+          "$PY" tools/holder.py append "$GITHUB_OUTPUT" "held=1" "$RUNNER_TEMP/r_out" 20 </dev/null >/dev/null 2>&1 &
+          bash tools/wait.sh "$RUNNER_TEMP/r_out"
+      - id: hpath
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/th_held_bin"
+          "$PY" tools/holder.py append "$GITHUB_PATH" "$RUNNER_TEMP/th_held_bin" "$RUNNER_TEMP/r_path" 20 </dev/null >/dev/null 2>&1 &
+          bash tools/wait.sh "$RUNNER_TEMP/r_path"
+      - if: always()
+        run: |
+          echo "DIFF::outcomes=${{ steps.hctl.outcome }}-${{ steps.hro.outcome }}-${{ steps.henv.outcome }}-${{ steps.hout.outcome }}-${{ steps.hpath.outcome }}"
+          echo "DIFF::ctl=${TH_CTL:-unset}"
+          echo "DIFF::ro=${TH_RO:-unset}"
+          echo "DIFF::held_env=${TH_HELD:-unset}"
+          echo "DIFF::held_out=${{ steps.hout.outputs.held }}"
+          case "$PATH" in *th_held_bin*) p=yes;; *) p=no;; esac
+          echo "DIFF::held_path=$p"

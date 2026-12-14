@@ -1,0 +1,37 @@
+name: unit
+on: push
+jobs:
+  unit:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ver
+        shell: bash
+        run: |
+          # planted bug: version.txt ends in CRLF; the CR stays in the output on Linux only
+          echo "v=$(cat app/version.txt)" >> "$GITHUB_OUTPUT"
+      - shell: bash
+        env:
+          V: ${{ steps.ver.outputs.v }}
+        run: echo "DIFF::ver_len=${#V}"
+      - id: test
+        continue-on-error: true
+        shell: bash
+        run: |
+          cd app
+          ${{ runner.os == 'Windows' && 'python' || 'python3' }} test_calc.py
+      - shell: bash
+        run: echo "DIFF::test=${{ steps.test.outcome }}"
+  ok:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ok=1"
