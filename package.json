@@ -1,0 +1,25 @@
+{
+	"name": "torntools-extension",
+	"version": "9.5.1",
+	"type": "module",
+	"scripts": {
+		"types": "tsc --noEmit --pretty",
+		"test": "bun test",
+		"format": "oxfmt --check",
+		"format:fix": "oxfmt",
+		"lint": "oxlint",
+		"lint:fix": "oxlint --fix",
+		"check:fix": "oxlint --fix && oxfmt"
+	},
+	"dependencies": {
+		"bowser": "^2.15.1"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.4.5",
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0",
+		"oxlint-tsgolint": "^7.0.2009",
+		"typescript": "~6.0.3",
+		"user-agent-data-types": "^0.4.3"
+	}
+}

@@ -1,0 +1,78 @@
+---
+# PLANTED BUGS: browser.ts misformatted (oxfmt rewrites it, add-and-commit commits); device.ts keeps "NT" in Windows version names (bun test fails).
+# Upstream: https://github.com/mephiles/torntools_extension .github/workflows/code-quality-writing.yml at
+# e627e6dc (GPL-3.0, LICENSE.md kept). The fixture keeps 4 files of src/common/utilities/compatibility and a
+# trimmed package.json (only bowser, oxfmt, oxlint, oxlint-tsgolint, typescript, @types/bun, user-agent-data-types).
+# Changes for the difftest fixture:
+# - on: push without the branch filter; workflow_dispatch dropped.
+# - matrix os [ubuntu-latest, windows-latest] added (upstream: ubuntu-latest) with defaults.run.shell bash.
+# - BUN_INSTALL_CACHE_DIR under runner.temp (no writes to the real home on lci, ADR 0087).
+# - "bun install" without --frozen-lockfile (bun.lock not copied: 197 KB for the full dependency set).
+# - add-and-commit: push: false (never push from a fixture); id added; outputs printed as DIFF:: markers.
+# - .oxfmtrc.json ignorePatterns also list difftest.json and .lci.yml (fixture files).
+name: Code Quality Writing
+
+on:
+    push:
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+    cancel-in-progress: true
+
+jobs:
+    run-lint-write:
+        runs-on: ${{ matrix.os }}
+
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, windows-latest]
+
+        defaults:
+            run:
+                shell: bash
+
+        permissions:
+            contents: write
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: oven-sh/setup-bun@v2
+
+            - name: Bun cache under runner.temp
+              run: echo "BUN_INSTALL_CACHE_DIR=$RUNNER_TEMP/bun-cache" >> "$GITHUB_ENV"
+
+            - name: Install dependencies
+              run: bun install
+
+            - name: Run Oxfmt + Oxlint with fixes
+              id: fix
+              run: bun oxfmt && bun oxlint --fix
+
+            - name: Changed files
+              if: always()
+              run: |
+                  echo "DIFF::changed=$(git status --porcelain --untracked-files=no | sed 's/^...//' | sort | tr '\n' ' ')"
+                  echo "DIFF::head_before=$(git log -1 --format=%an/%s)"
+
+            - name: Add & Commit
+              id: aac
+              uses: EndBug/add-and-commit@v11
+              with:
+                  message: "chore: apply formatting and linting"
+                  default_author: github_actions
+                  push: false
+
+            - name: Report
+              if: always()
+              run: |
+                  echo "DIFF::aac_outcome=${{ steps.aac.outcome }}"
+                  echo "DIFF::committed=${{ steps.aac.outputs.committed }}"
+                  echo "DIFF::pushed=${{ steps.aac.outputs.pushed }}"
+                  echo "DIFF::tagged=${{ steps.aac.outputs.tagged }}"
+                  echo "DIFF::sha_len=$(printf %s '${{ steps.aac.outputs.commit_long_sha }}' | wc -c)"
+                  echo "DIFF::head_after=$(git log -1 --format='%an <%ae>|%cn|%s')"
+                  echo "DIFF::head_is_output=$( [ "$(git rev-parse HEAD)" = '${{ steps.aac.outputs.commit_long_sha }}' ] && echo yes || echo no)"
+                  echo "DIFF::local_user=$(git config --local user.name || echo unset)"
+                  echo "DIFF::status_after=$(git status --porcelain --untracked-files=no | wc -l)"
