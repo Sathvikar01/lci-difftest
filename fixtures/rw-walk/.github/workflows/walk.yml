@@ -1,0 +1,118 @@
+name: rw-walk
+on: push
+jobs:
+  up:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: make tree
+        run: |
+          rm -rf w1 w2 w3
+          mkdir -p w1/t/locked w1/t/sub w2/t w3/t/sub
+          echo a > w1/t/a.txt; echo b > w1/t/sub/b.txt; echo l > w1/t/locked/l.txt
+          echo a > w2/t/a.txt
+          echo a > w3/t/a.txt; echo b > w3/t/sub/b.txt
+      - name: lock (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          chmod 000 w1/t/locked
+          ln -s loop w2/t/loop
+          ln -s ../locked-target w3/t/lnk
+          mkdir -p w3/locked-target && echo x > w3/locked-target/x.txt && chmod 000 w3/locked-target
+      - name: lock (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          icacls w1\t\locked /deny '*S-1-1-0:(OI)(CI)(RD)' | Out-Null
+          New-Item -ItemType Junction -Path w3\t\lnk -Target (Resolve-Path w1\t\locked).Path | Out-Null
+      - name: check lock
+        run: |
+          if ls w1/t/locked >/dev/null 2>&1; then echo "DIFF::locked_ls=readable"; else echo "DIFF::locked_ls=denied"; fi
+      # GitHub does not visit t/locked: no pattern can match below it.
+      - id: u1
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: rw-w1-${{ runner.os }}
+          path: w1/t/*.txt
+      - id: u2
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: rw-w2-${{ runner.os }}
+          path: w2/t/*.txt
+      - id: u3
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: rw-w3-${{ runner.os }}
+          path: w1/t/[as]*
+      - id: u4
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: rw-w4-${{ runner.os }}
+          path: w3/t/s*
+      # Control: the pattern matches below t/locked, both should fail.
+      - id: u5
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: rw-w5-${{ runner.os }}
+          path: w1/t/**/*.txt
+      - id: u6
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: rw-w6-${{ runner.os }}
+          path: |
+            w1/t/sub
+            w1/t/a.txt
+      - name: outcomes
+        run: |
+          echo "DIFF::u1=${{ steps.u1.outcome }}"
+          echo "DIFF::u2=${{ steps.u2.outcome }}"
+          echo "DIFF::u3=${{ steps.u3.outcome }}"
+          echo "DIFF::u4=${{ steps.u4.outcome }}"
+          echo "DIFF::u5=${{ steps.u5.outcome }}"
+          echo "DIFF::u6=${{ steps.u6.outcome }}"
+          echo "DIFF::u1_id=${{ steps.u1.outputs.artifact-id != '' }}"
+          echo "DIFF::u3_id=${{ steps.u3.outputs.artifact-id != '' }}"
+      - name: unlock (Linux)
+        if: always() && runner.os == 'Linux'
+        run: chmod -R u+rwx w1 w3 || true
+      - name: unlock (Windows)
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (Test-Path w3\t\lnk) { cmd /c rmdir w3\t\lnk }
+          icacls w1\t\locked /remove:d '*S-1-1-0' | Out-Null
+          Get-ChildItem w1\t\locked | Measure-Object | ForEach-Object { "unlocked=$($_.Count)" }
+
+  dl:
+    needs: up
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rw-w*-${{ runner.os }}
+          path: dlw
+      - name: list
+        run: |
+          cd dlw || exit 0
+          for d in *; do echo "DIFF::files_${d%-*}=$(cd "$d" && find . -type f | LC_ALL=C sort | tr '\n' ' ')"; done

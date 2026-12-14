@@ -1,0 +1,120 @@
+name: rw-merge-w
+on: push
+jobs:
+  up:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: make sources
+        run: |
+          rm -rf ms && mkdir -p ms/a/.h ms/a/sub ms/b ms/c ms/d ms/dot ms/s2
+          echo a > ms/a/a.txt; echo A > ms/a/same.txt; echo h > ms/a/.h/x.txt; echo hf > ms/a/sub/.hf; echo s > ms/a/sub/s.txt
+          echo b > ms/b/b.txt; echo B > ms/b/same.txt
+          echo c > ms/c/c.txt; echo d > ms/d/d.txt; echo dot > ms/dot/dot.txt; echo s2 > ms/s2/s2.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: a, path: ms/a, include-hidden-files: true}
+      - uses: actions/upload-artifact@v4
+        with: {name: b, path: ms/b}
+      - uses: actions/upload-artifact@v4
+        with: {name: .c, path: ms/dot}
+      - uses: actions/upload-artifact@v4
+        with: {name: d, path: ms/d}
+      - uses: actions/upload-artifact@v4
+        with: {name: self, path: ms/c}
+      - uses: actions/upload-artifact@v4
+        with: {name: sel2, path: ms/s2}
+
+  merge:
+    needs: up
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Defaults: name merged-artifacts, pattern * (Minimatch: not .c), flat, no hidden files.
+      - id: m1
+        uses: actions/upload-artifact/merge@v4
+      - id: m2
+        uses: actions/upload-artifact/merge@v4
+        with: {name: m-sep, pattern: '[ab]', separate-directories: true, include-hidden-files: true}
+      - id: m3
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with: {name: m-dot, pattern: '.c', separate-directories: true}
+      - id: m4
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with: {name: m-dot2, pattern: '.c'}
+      - id: m5
+        uses: actions/upload-artifact/merge@v4
+        with: {name: m-del, pattern: d, delete-merged: true}
+      # The merged name is one of the matched names (uploaded by job up).
+      - id: m6
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with: {name: self, pattern: 'sel*', delete-merged: true}
+      - id: m7
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with: {name: m-ret, pattern: b, retention-days: abc}
+      - id: m8
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with: {name: m-none, pattern: 'zz*'}
+      - name: make e
+        run: rm -rf me && mkdir -p me && echo e > me/e.txt && echo f > me/f.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: e2, path: me/e.txt}
+      - id: m9
+        uses: actions/upload-artifact/merge@v4
+        with: {name: m-e, pattern: e2, delete-merged: true}
+      # e2 was deleted: a new upload of the name in the same job.
+      - id: u10
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: {name: e2, path: me/f.txt}
+      # merged name already uploaded by this job (m-sep): 409.
+      - id: m11
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with: {name: m-sep, pattern: b}
+      - id: m12
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with: {name: m-cl, pattern: b, compression-level: '-1'}
+      - name: outcomes
+        env:
+          D1: ${{ steps.m1.outputs.artifact-digest }}
+          U1: ${{ steps.m1.outputs.artifact-url }}
+        run: |
+          echo "DIFF::m1=${{ steps.m1.outcome }} id=${{ steps.m1.outputs.artifact-id != '' }} dlen=${#D1} url=${{ steps.m1.outputs.artifact-url != '' }}"
+          echo "DIFF::m3=${{ steps.m3.outcome }} id=${{ steps.m3.outputs.artifact-id != '' }}"
+          echo "DIFF::m4=${{ steps.m4.outcome }} id=${{ steps.m4.outputs.artifact-id != '' }}"
+          echo "DIFF::m5=${{ steps.m5.outcome }}"
+          echo "DIFF::m6=${{ steps.m6.outcome }} id=${{ steps.m6.outputs.artifact-id != '' }}"
+          echo "DIFF::m7=${{ steps.m7.outcome }} id=${{ steps.m7.outputs.artifact-id != '' }}"
+          echo "DIFF::m8=${{ steps.m8.outcome }} id=${{ steps.m8.outputs.artifact-id != '' }}"
+          echo "DIFF::m9=${{ steps.m9.outcome }}"
+          echo "DIFF::u10=${{ steps.u10.outcome }}"
+          echo "DIFF::m11=${{ steps.m11.outcome }} id=${{ steps.m11.outputs.artifact-id != '' }}"
+          echo "DIFF::m12=${{ steps.m12.outcome }} id=${{ steps.m12.outputs.artifact-id != '' }}"
+
+  dl:
+    needs: merge
+    if: always()
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: all}
+      - name: list
+        run: |
+          cd all || exit 0
+          echo "DIFF::names=$(ls -A | LC_ALL=C sort | tr '\n' ' ')"
+          for d in $(ls -A | LC_ALL=C sort); do echo "DIFF::files_$d=$(cd "$d" && find . -type f | LC_ALL=C sort | tr '\n' ' ')"; done
+          echo "DIFF::self_c=$(cat self/c.txt 2>/dev/null)"
+          echo "DIFF::e2=$(ls e2 2>/dev/null | tr '\n' ' ')"

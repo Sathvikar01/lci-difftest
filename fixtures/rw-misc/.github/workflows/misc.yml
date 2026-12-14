@@ -1,0 +1,161 @@
+name: rw-misc
+on: push
+jobs:
+  up:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: make tree
+        run: |
+          rm -rf m
+          mkdir -p m/sub m/.rwh/sub m/n m/deep/x/y m/lvl/a m/lvl/b/c
+          echo a > m/a.txt; echo b > m/b.txt; echo c > m/c.txt; echo s > m/sub/s.txt
+          echo h > m/.rwh/h.txt; echo x > m/.rwh/sub/x.txt; echo d > m/deep/x/y/d.txt
+          echo 1 > m/lvl/a/1.txt; echo 2 > m/lvl/b/c/2.txt
+          echo 1 > 'm/n/#a.txt'; echo 2 > 'm/n/%41.txt'; echo 3 > 'm/n/sp ace.txt'
+          echo 4 > 'm/n/ü.txt'; echo 5 > 'm/n/a+b.txt'; echo 6 > 'm/n/[x].txt'; echo 7 > 'm/n/a;b,c=d.txt'
+          echo 8 > 'm/n/~t.txt'; echo 9 > 'm/n/$x.txt'; : > 'm/n/empty.txt'
+      - id: c1
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c1-${{ runner.os }}
+          path: "# only a comment"
+      - id: c2
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c2-${{ runner.os }}
+          path: "!m/a.txt"
+      - id: c3
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c3-${{ runner.os }}
+          path: "m/a.txt   \n   !   m/a.txt\n  m/c.txt  \n\t# c\n  m/sub/s.txt"
+      - id: c4
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c4-${{ runner.os }}
+          path: m/.rwh
+      - id: c5
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c5-${{ runner.os }}
+          path: m/.rwh/sub
+      - id: c6
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c6-${{ runner.os }}
+          path: m/.rwh/sub/*.txt
+      - id: c7
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c7-${{ runner.os }}
+          path: m/n
+      - id: c8
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c8-${{ runner.os }}
+          path: |
+            m/lvl/b/c/2.txt
+            m/lvl/a/1.txt
+            m/deep/x/y/d.txt
+      - id: c9
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c9-${{ runner.os }}
+          path: |
+            m/deep/x/y/d.txt
+            m/deep/x/y/nope.txt
+            m/lvl/a/zz/none/*.txt
+      - id: c10
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-c10-${{ runner.os }}
+          path: |
+            m\sub\*.txt
+            m\lvl/a\1.txt
+      - id: c11
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-%41-${{ runner.os }}
+          path: m/a.txt
+      - id: c12
+        uses: actions/upload-artifact@v4
+        with:
+          name: rw-a%2Fb+c-${{ runner.os }}
+          path: m/b.txt
+      - name: outcomes
+        run: |
+          echo "DIFF::c1_id=${{ steps.c1.outputs.artifact-id != '' }}"
+          echo "DIFF::c2_id=${{ steps.c2.outputs.artifact-id != '' }}"
+          echo "DIFF::c4_id=${{ steps.c4.outputs.artifact-id != '' }}"
+          echo "DIFF::digest_len=${#D}"
+        env:
+          D: ${{ steps.c7.outputs.artifact-digest }}
+
+  dl:
+    needs: up
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rw-*-${{ runner.os }}
+          path: dlm
+      - name: list
+        run: |
+          cd dlm || exit 0
+          for d in *; do echo "DIFF::files_${d%-*}=$(cd "$d" && find . -type f | LC_ALL=C sort | tr '\n' '|')"; done
+          echo "DIFF::n_sum=$(cat rw-c7-*/* | tr -d '\r\n')"
+      - id: p1
+        uses: actions/download-artifact@v4
+        with:
+          name: rw-c3-${{ runner.os }}
+          path: dlp1/
+      - id: p2
+        uses: actions/download-artifact@v4
+        with:
+          name: rw-c3-${{ runner.os }}
+          path: dlp2//x/./y/
+      - id: p3
+        uses: actions/download-artifact@v4
+        with:
+          name: rw-c3-${{ runner.os }}
+          path: dlp3/a/../b
+      - id: p4
+        uses: actions/download-artifact@v4
+        with:
+          name: rw-c3-${{ runner.os }}
+          path: ${{ runner.temp }}/rw-p4/
+      - id: p5
+        uses: actions/download-artifact@v4
+        with:
+          pattern: rw-%*-${{ runner.os }}
+          path: dlp5
+          merge-multiple: true
+      - name: paths
+        env:
+          P1: ${{ steps.p1.outputs.download-path }}
+          P2: ${{ steps.p2.outputs.download-path }}
+          P3: ${{ steps.p3.outputs.download-path }}
+          P4: ${{ steps.p4.outputs.download-path }}
+          P5: ${{ steps.p5.outputs.download-path }}
+          WS: ${{ github.workspace }}
+          RT: ${{ runner.temp }}
+        run: |
+          for v in P1 P2 P3 P5; do x="${!v}"; echo "DIFF::$v=${x#"$WS"}"; done
+          echo "DIFF::P4=${P4#"$RT"}"
+          echo "DIFF::p5_files=$(cd dlp5 && find . -type f | LC_ALL=C sort | tr '\n' '|')"
+          rm -rf "$RT/rw-p4"
