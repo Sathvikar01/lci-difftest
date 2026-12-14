@@ -1,0 +1,15 @@
+name: so req
+description: required, deprecated and unknown inputs
+inputs:
+  need:
+    description: required without default
+    required: true
+  dep:
+    description: deprecated
+    deprecationMessage: use need instead
+  plain:
+    description: plain
+    default: d
+runs:
+  using: node24
+  main: main.js
