@@ -1,0 +1,34 @@
+on: push
+jobs:
+  big:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python mk.py
+      - name: chunk z01..z10
+        id: k00
+        if: always()
+        continue-on-error: true
+        env:
+          XS_Z01: "${{ hashFiles('big/f.bin') }}"
+          XS_Z02: "${{ hashFiles('k5/**') }}"
+          XS_Z03: "${{ hashFiles('k5/*.txt') }}"
+          XS_Z04: "${{ hashFiles('k5/[fF]*') }}"
+          XS_Z05: "${{ hashFiles('**/*.bin') }}"
+          XS_Z06: "${{ hashFiles('k5/**', '!k5/f0*') }}"
+          XS_Z07: "${{ hashFiles('k5/sub/*', 'k5/*') }}"
+          XS_Z08: "${{ hashFiles('k5/*_x.txt') }}"
+          XS_Z09: "${{ hashFiles('k5/**/*.TXT') }}"
+          XS_Z10: "${{ hashFiles('big/**', 'k5/**') }}"
+        run: python pr.py
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 4
