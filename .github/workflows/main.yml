@@ -1,0 +1,11 @@
+name: sv-min-us
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-us.yml
+    with:
+      u1: 1_000
+      u2: 1_0.5
+      u4: 0x_10
+      u5: 2026-10-12
+      u6: -1_0
