@@ -1,0 +1,27 @@
+name: sp-min-envdeploy
+on: push
+jobs:
+  depfalse:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON('{"name":"sp-a","deployment":false}') }}
+    steps:
+      - run: echo "DIFF::depfalse=ran"
+  deptrue:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON('{"name":"sp-a","url":"https://example.com/d","deployment":true}') }}
+    steps:
+      - run: echo "DIFF::deptrue=ran"
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: sp-a
+    steps:
+      - run: echo "DIFF::plain=ran"
