@@ -1,0 +1,14 @@
+name: dexpr
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rc-nodeploy
+      deployment: ${{ 'notbool' }}
+    steps:
+      - run: echo "DIFF::dexpr=ran"
+        shell: bash

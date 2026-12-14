@@ -1,0 +1,14 @@
+name: dnum
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rc-nodeploy
+      deployment: ${{ 1 }}
+    steps:
+      - run: echo "DIFF::dnum=ran"
+        shell: bash
