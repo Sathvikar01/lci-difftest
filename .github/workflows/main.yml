@@ -1,0 +1,33 @@
+name: sv-mx
+on: push
+jobs:
+  call:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: [a, b]
+    uses: ./.github/workflows/c-mx.yml
+    with:
+      os: ${{ matrix.os }}
+      v: ${{ matrix.v }}
+  after:
+    needs: call
+    if: always()
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::after_res=${{ needs.call.result }}"
+          echo "DIFF::after_r1=${{ needs.call.outputs.r1 }}"
+  succ:
+    needs: call
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::succ=ran"

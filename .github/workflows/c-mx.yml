@@ -1,0 +1,48 @@
+name: c-mx
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+      v:
+        type: string
+        required: true
+    outputs:
+      r1:
+        value: ${{ jobs.j1.result }}
+      o2:
+        value: ${{ jobs.j2.outputs.o }}
+jobs:
+  j1:
+    runs-on: ${{ inputs.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::j1_${{ inputs.v }}_${{ runner.os }}=idx${{ strategy.job-index }}/${{ strategy.job-total }}/${{ toJSON(matrix) == '{}' || toJSON(matrix) == 'null' }}"
+          if [ "${{ inputs.v }}" = a ]; then exit 1; fi
+  j2:
+    needs: j1
+    if: always()
+    runs-on: ${{ inputs.os }}
+    outputs:
+      o: ${{ steps.s.outputs.o }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo "DIFF::j2_${{ inputs.v }}_${{ runner.os }}=${{ needs.j1.result }}"
+          echo "o=${{ inputs.v }}-${{ needs.j1.result }}" >> "$GITHUB_OUTPUT"
+  j3:
+    needs: j1
+    runs-on: ${{ inputs.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::j3_${{ inputs.v }}_${{ runner.os }}=ran"
+  j4:
+    needs: [j2, j3]
+    if: ${{ !cancelled() }}
+    runs-on: ${{ inputs.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::j4_${{ inputs.v }}_${{ runner.os }}=${{ needs.j2.result }},${{ needs.j3.result }},${{ needs.j2.outputs.o }}"
