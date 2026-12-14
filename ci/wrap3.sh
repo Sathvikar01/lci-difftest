@@ -1,1 +1,2 @@
-echo "DIFF::wrap3=v1"
+echo "DIFF::wrap3=v2"
+exit 3
