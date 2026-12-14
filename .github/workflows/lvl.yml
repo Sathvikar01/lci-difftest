@@ -1,0 +1,43 @@
+name: sp-envlvl
+on: push
+jobs:
+  inenv:
+    runs-on: ubuntu-latest
+    environment: sp-lvl
+    steps:
+      - name: compare
+        env:
+          V: ${{ vars.SP_V }}
+          VL: ${{ vars.sp_v }}
+          O: ${{ vars.SP_ONLY }}
+          S: ${{ secrets.SP_S }}
+          SL: ${{ secrets.sp_s }}
+        run: |
+          lab() { case "$1" in repoval|Zq81mmA) echo repo;; envval|Zq82mmB) echo env;; onlyval) echo only;; "") echo empty;; *) echo other;; esac; }
+          echo "DIFF::inenv_v=$(lab "$V")"
+          echo "DIFF::inenv_vl=$(lab "$VL")"
+          echo "DIFF::inenv_only=$(lab "$O")"
+          echo "DIFF::inenv_s=$(lab "$S")"
+          echo "DIFF::inenv_sl=$(lab "$SL")"
+  noenv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: compare
+        env:
+          V: ${{ vars.SP_V }}
+          O: ${{ vars.SP_ONLY }}
+          S: ${{ secrets.SP_S }}
+        run: |
+          lab() { case "$1" in repoval|Zq81mmA) echo repo;; envval|Zq82mmB) echo env;; onlyval) echo only;; "") echo empty;; *) echo other;; esac; }
+          echo "DIFF::noenv_v=$(lab "$V")"
+          echo "DIFF::noenv_only=$(lab "$O")"
+          echo "DIFF::noenv_s=$(lab "$S")"
+  ifvar:
+    runs-on: ubuntu-latest
+    environment: sp-lvl
+    if: vars.SP_ONLY == 'onlyval'
+    steps:
+      - run: echo "DIFF::ifvar=ran"
+  call:
+    uses: ./.github/workflows/_callee.yml
+    secrets: inherit
