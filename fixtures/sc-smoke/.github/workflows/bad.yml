@@ -1,0 +1,8 @@
+name: bad
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1_0
+    steps:
+      - run: echo ok

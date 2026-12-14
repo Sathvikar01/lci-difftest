@@ -1,0 +1,451 @@
+name: r-lit
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: lit000
+        id: lit000
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit000
+          V: "${{ 1e21 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit001
+        id: lit001
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit001
+          V: "${{ 1e15 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit002
+        id: lit002
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit002
+          V: "${{ 1e16 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit003
+        id: lit003
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit003
+          V: "${{ 123456789012345678 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit004
+        id: lit004
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit004
+          V: "${{ 0.1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit005
+        id: lit005
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit005
+          V: "${{ 1e-7 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit006
+        id: lit006
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit006
+          V: "${{ -0 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit007
+        id: lit007
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit007
+          V: "${{ -0.0 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit008
+        id: lit008
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit008
+          V: "${{ 0x10 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit009
+        id: lit009
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit009
+          V: "${{ 0xff }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit010
+        id: lit010
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit010
+          V: "${{ 0x7FFFFFFF }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit011
+        id: lit011
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit011
+          V: "${{ 0x80000000 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit012
+        id: lit012
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit012
+          V: "${{ 0xFFFFFFFF }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit013
+        id: lit013
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit013
+          V: "${{ 0o17 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit014
+        id: lit014
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit014
+          V: "${{ 1.5e3 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit015
+        id: lit015
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit015
+          V: "${{ 1E2 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit016
+        id: lit016
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit016
+          V: "${{ -1e-7 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit017
+        id: lit017
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit017
+          V: "${{ 0.000001 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit018
+        id: lit018
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit018
+          V: "${{ 1.0 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit019
+        id: lit019
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit019
+          V: "${{ 2147483648 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit020
+        id: lit020
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit020
+          V: "${{ -2147483649 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit021
+        id: lit021
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit021
+          V: "${{ 4294967296 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit022
+        id: lit022
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit022
+          V: "${{ 1e308 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit023
+        id: lit023
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit023
+          V: "${{ 1.7976931348623157e308 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit024
+        id: lit024
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit024
+          V: "${{ 5e-324 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit025
+        id: lit025
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit025
+          V: "${{ true }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit026
+        id: lit026
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit026
+          V: "${{ null }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit027
+        id: lit027
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit027
+          V: "${{ 'a''b' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit028
+        id: lit028
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit028
+          V: "${{ '' }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit029
+        id: lit029
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit029
+          V: "${{ -1 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit033
+        id: lit033
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit033
+          V: "${{ 0x10 == 16 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit034
+        id: lit034
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit034
+          V: "${{ -0 == 0 }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit036
+        id: lit036
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit036
+          V: "${{ toJSON(-0) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit037
+        id: lit037
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit037
+          V: "${{ toJSON(-0.0) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit038
+        id: lit038
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit038
+          V: "${{ toJSON(0x80000000) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit039
+        id: lit039
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit039
+          V: "${{ toJSON(0xFFFFFFFF) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit040
+        id: lit040
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit040
+          V: "${{ toJSON(1e21) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit041
+        id: lit041
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit041
+          V: "${{ toJSON(1e-7) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit042
+        id: lit042
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit042
+          V: "${{ toJSON(123456789012345678) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit043
+        id: lit043
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit043
+          V: "${{ toJSON(0.1) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit044
+        id: lit044
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit044
+          V: "${{ toJSON(1.0) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit045
+        id: lit045
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit045
+          V: "${{ toJSON(2147483648) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit046
+        id: lit046
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit046
+          V: "${{ format('{0}', 0xFFFFFFFF) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit047
+        id: lit047
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit047
+          V: "${{ format('{0}', -0) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit048
+        id: lit048
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit048
+          V: "${{ format('{0}', 1e-7) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit049
+        id: lit049
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit049
+          V: "${{ format('{0}', 1e21) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit050
+        id: lit050
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit050
+          V: "${{ format('{0}', 0.30000000000000004) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit051
+        id: lit051
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit051
+          V: "${{ format('{0}', 1.23456789012345678) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - name: lit052
+        id: lit052
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          K: lit052
+          V: "${{ format('{0}', 100000000000000000000) }}"
+        run: "v=${V//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

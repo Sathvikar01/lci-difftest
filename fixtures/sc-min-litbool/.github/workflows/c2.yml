@@ -1,0 +1,22 @@
+name: c2
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    concurrency:
+      group: sc-c2-${{ github.sha }}-${{ matrix.os }}
+      cancel-in-progress: ${{ 1 }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"
+  other:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

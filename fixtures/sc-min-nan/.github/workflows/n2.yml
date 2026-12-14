@@ -1,0 +1,12 @@
+name: n2
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        timeout-minutes: .nan
+        run: echo "DIFF::n2=ran"

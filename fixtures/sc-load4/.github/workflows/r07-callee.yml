@@ -1,0 +1,9 @@
+name: callee
+on:
+  workflow_call:
+jobs:
+  cj:
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ 1 }}
+    steps:
+      - run: echo "DIFF::callee=yes"

@@ -1,0 +1,9 @@
+name: t16
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      X: !!float abc
+    steps:
+      - run: echo ok

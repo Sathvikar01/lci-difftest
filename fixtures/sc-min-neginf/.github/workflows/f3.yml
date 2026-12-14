@@ -1,0 +1,13 @@
+name: f3
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      X: ${{ -NaN }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::negnan=${X-UNSET}"

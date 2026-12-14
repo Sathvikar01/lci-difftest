@@ -1,0 +1,36 @@
+published sc-min-mxtyped 2be15733cf
+published sc-min-callin 0f5583fac4
+free commit MB 22318
+mx.yml 0 None  {'mx-ubuntu-latest': ['skipped', 'skip:os-mismatch', ''], 'mx-windows-latest': ['success', '', '']}
+free commit MB 22606
+mx.yml 0 None  {'mx-ubuntu-latest': ['success', '', ''], 'mx-windows-latest': ['skipped', 'skip:os-mismatch', '']}
+free commit MB 22423
+mx.yml 0 None  {'mx-ubuntu-latest': ['skipped', 'skip:os-mismatch', ''], 'mx-windows-latest': ['success', '', '']}
+free commit MB 21406
+c1.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+c2.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+c3.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+c4.yml 2 config.workflow_invalid .github/workflows/c4-callee.yml:6: Expected string got Number (column 15) {}
+c5.yml 2 config.workflow_invalid .github/workflows/c5-callee.yml:6: Expected string got STRING (column 15) {}
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+free commit MB 22379
+c1.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+c2.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+c3.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+c4.yml 2 config.workflow_invalid .github/workflows/c4-callee.yml:6: Expected string got Number (column 15) {}
+c5.yml 2 config.workflow_invalid .github/workflows/c5-callee.yml:6: Expected string got STRING (column 15) {}
+ok.yml 0 None  {'j': ['success', '', '']}
+free commit MB 22257
+c1.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+c2.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+c3.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+c4.yml 2 config.workflow_invalid .github/workflows/c4-callee.yml:6: Expected string got Number (column 15) {}
+c5.yml 2 config.workflow_invalid .github/workflows/c5-callee.yml:6: Expected string got STRING (column 15) {}
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+gh sc-min-mxtyped 2 jobs
+gh sc-min-callin 1 jobs
+c1.yml | (Line: 5, Col: 11): Error from called workflow sankalphs/lci-difftest/.github/workflows/c1-callee.yml@0f5583fac4b020ac5490b5f5332bdf3f62f1203a (Line: 7, Col: 18): Unexpected value '5'
+c2.yml | (Line: 7, Col: 10): Unexpected value '5'
+c3.yml | (Line: 7, Col: 10): Unexpected value '1_0'
+c4.yml | (Line: 7, Col: 10): Unexpected defined type 'Number' when converting input value for 'n'
+c5.yml | (Line: 7, Col: 10): Unexpected defined type 'STRING' when converting input value for 'n'

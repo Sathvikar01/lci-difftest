@@ -1,0 +1,10 @@
+name: b10
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: sc-b10-${{ github.sha }}
+      cancel-in-progress: ${{ 1 }}
+    steps:
+      - run: echo ok

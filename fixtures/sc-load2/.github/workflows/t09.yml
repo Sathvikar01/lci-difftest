@@ -1,0 +1,9 @@
+name: t09
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      X: !<tag:yaml.org,2002:str> x
+    steps:
+      - run: echo ok

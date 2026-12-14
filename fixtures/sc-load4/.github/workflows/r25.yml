@@ -1,0 +1,7 @@
+name: r25
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r25-callee.yml
+    with:
+      n: 1_0

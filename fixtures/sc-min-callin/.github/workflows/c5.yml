@@ -1,0 +1,7 @@
+name: c5
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/c5-callee.yml
+    with:
+      n: 5

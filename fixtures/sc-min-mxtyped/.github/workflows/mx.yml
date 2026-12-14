@@ -1,0 +1,91 @@
+name: mx
+on: push
+jobs:
+  mx:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v00: [0x10]
+        v01: [1.50]
+        v02: [True]
+        v03: [-0]
+        v04: [0o10]
+        v05: [1e3]
+        v09: [0x1p4]
+        v10: [1_0]
+        v11: [+1]
+        v12: [010]
+        v13: [1.0e+3]
+        v14: [yes]
+        v15: [TRUE]
+        v16: [-0.0]
+        v17: [1e-7]
+        v18: [123456789012345678]
+        v19: [0.1e1]
+        v20: [.5]
+        v21: [5.]
+        v22: [+.5]
+        v23: [0o17]
+        v24: [1E+2]
+        v25: [00]
+        v26: [0.0]
+        v27: [+0]
+        v28: [False]
+        v29: [FALSE]
+        v30: [off]
+        v31: [-.5]
+        v37: [4294967296]
+        0x10: [a]
+        1.50: [b]
+        True: [c]
+        1e3: [d]
+        ~x: [e]
+    name: mx-${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          M_v00: ${{ toJSON(matrix.v00) }}
+          M_v01: ${{ toJSON(matrix.v01) }}
+          M_v02: ${{ toJSON(matrix.v02) }}
+          M_v03: ${{ toJSON(matrix.v03) }}
+          M_v04: ${{ toJSON(matrix.v04) }}
+          M_v05: ${{ toJSON(matrix.v05) }}
+          M_v09: ${{ toJSON(matrix.v09) }}
+          M_v10: ${{ toJSON(matrix.v10) }}
+          M_v11: ${{ toJSON(matrix.v11) }}
+          M_v12: ${{ toJSON(matrix.v12) }}
+          M_v13: ${{ toJSON(matrix.v13) }}
+          M_v14: ${{ toJSON(matrix.v14) }}
+          M_v15: ${{ toJSON(matrix.v15) }}
+          M_v16: ${{ toJSON(matrix.v16) }}
+          M_v17: ${{ toJSON(matrix.v17) }}
+          M_v18: ${{ toJSON(matrix.v18) }}
+          M_v19: ${{ toJSON(matrix.v19) }}
+          M_v20: ${{ toJSON(matrix.v20) }}
+          M_v21: ${{ toJSON(matrix.v21) }}
+          M_v22: ${{ toJSON(matrix.v22) }}
+          M_v23: ${{ toJSON(matrix.v23) }}
+          M_v24: ${{ toJSON(matrix.v24) }}
+          M_v25: ${{ toJSON(matrix.v25) }}
+          M_v26: ${{ toJSON(matrix.v26) }}
+          M_v27: ${{ toJSON(matrix.v27) }}
+          M_v28: ${{ toJSON(matrix.v28) }}
+          M_v29: ${{ toJSON(matrix.v29) }}
+          M_v30: ${{ toJSON(matrix.v30) }}
+          M_v31: ${{ toJSON(matrix.v31) }}
+          M_v37: ${{ toJSON(matrix.v37) }}
+          K_0: ${{ matrix['16'] }}
+          K_1: ${{ matrix['0x10'] }}
+          K_2: ${{ matrix['1.5'] }}
+          K_3: ${{ matrix['1.50'] }}
+          K_4: ${{ matrix['true'] }}
+          K_5: ${{ matrix['True'] }}
+          K_6: ${{ matrix['1000'] }}
+          K_7: ${{ matrix['1e3'] }}
+          K_8: ${{ matrix['~x'] }}
+        run: |
+          for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=M_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' mx "$k" "$v"; done
+      - shell: bash
+        run: |
+          for k in $(compgen -e | grep '^K_'); do printf 'DIFF::mk_%s=%s\n' "$k" "${!k}"; done

@@ -1,0 +1,8 @@
+name: n02
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 0X1p4
+    steps:
+      - run: echo ok

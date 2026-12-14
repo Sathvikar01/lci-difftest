@@ -1,0 +1,10 @@
+name: t08
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      X: !!str
+        a: 1
+    steps:
+      - run: echo ok

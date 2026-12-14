@@ -1,0 +1,9 @@
+name: s2
+on: push
+jobs:
+  j:
+    if: fromJSON('Infinity') > 0
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

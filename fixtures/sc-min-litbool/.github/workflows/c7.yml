@@ -1,0 +1,12 @@
+name: c7
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        timeout-minutes: ${{ false }}
+        run: echo "DIFF::c7=ran"

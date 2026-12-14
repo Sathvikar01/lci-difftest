@@ -1,0 +1,10 @@
+name: m08
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    environment:
+      name: sc-m08
+      <<: x
+    steps:
+      - run: echo ok

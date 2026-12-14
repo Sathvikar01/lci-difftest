@@ -1,0 +1,9 @@
+name: x23
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+        env:
+          X: ${{ toJSON(1, 2) }}

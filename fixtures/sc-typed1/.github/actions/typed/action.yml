@@ -1,0 +1,280 @@
+name: typed
+description: typed scalars
+inputs:
+  pfx:
+    description: p
+  v00:
+    description: d
+    default: 0x10
+  v01:
+    description: d
+    default: 1.50
+  v02:
+    description: d
+    default: True
+  v03:
+    description: d
+    default: -0
+  v04:
+    description: d
+    default: 0o10
+  v05:
+    description: d
+    default: 1e3
+  v06:
+    description: d
+    default: .inf
+  v07:
+    description: d
+    default: -.Inf
+  v08:
+    description: d
+    default: .NaN
+  v09:
+    description: d
+    default: 0x1p4
+  v10:
+    description: d
+    default: 1_0
+  v11:
+    description: d
+    default: +1
+  v12:
+    description: d
+    default: 010
+  v13:
+    description: d
+    default: 1.0e+3
+  v14:
+    description: d
+    default: yes
+  v15:
+    description: d
+    default: TRUE
+  v16:
+    description: d
+    default: -0.0
+  v17:
+    description: d
+    default: 1e-7
+  v18:
+    description: d
+    default: 123456789012345678
+  v19:
+    description: d
+    default: 0.1e1
+  v20:
+    description: d
+    default: .5
+  v21:
+    description: d
+    default: 5.
+  v22:
+    description: d
+    default: +.5
+  v23:
+    description: d
+    default: 0o17
+  v24:
+    description: d
+    default: 1E+2
+  v25:
+    description: d
+    default: 00
+  v26:
+    description: d
+    default: 0.0
+  v27:
+    description: d
+    default: +0
+  v28:
+    description: d
+    default: False
+  v29:
+    description: d
+    default: FALSE
+  v30:
+    description: d
+    default: off
+  v31:
+    description: d
+    default: -.5
+  v32:
+    description: d
+    default: +.inf
+  v33:
+    description: d
+    default: .Inf
+  v34:
+    description: d
+    default: .INF
+  v35:
+    description: d
+    default: .NAN
+  v36:
+    description: d
+    default: .nan
+  v37:
+    description: d
+    default: 4294967296
+outputs:
+  v00:
+    description: d
+    value: 0x10
+  v01:
+    description: d
+    value: 1.50
+  v02:
+    description: d
+    value: True
+  v03:
+    description: d
+    value: -0
+  v04:
+    description: d
+    value: 0o10
+  v05:
+    description: d
+    value: 1e3
+  v06:
+    description: d
+    value: .inf
+  v07:
+    description: d
+    value: -.Inf
+  v08:
+    description: d
+    value: .NaN
+  v09:
+    description: d
+    value: 0x1p4
+  v10:
+    description: d
+    value: 1_0
+  v11:
+    description: d
+    value: +1
+  v12:
+    description: d
+    value: 010
+  v13:
+    description: d
+    value: 1.0e+3
+  v14:
+    description: d
+    value: yes
+  v15:
+    description: d
+    value: TRUE
+  v16:
+    description: d
+    value: -0.0
+  v17:
+    description: d
+    value: 1e-7
+  v18:
+    description: d
+    value: 123456789012345678
+  v19:
+    description: d
+    value: 0.1e1
+  v20:
+    description: d
+    value: .5
+  v21:
+    description: d
+    value: 5.
+  v22:
+    description: d
+    value: +.5
+  v23:
+    description: d
+    value: 0o17
+  v24:
+    description: d
+    value: 1E+2
+  v25:
+    description: d
+    value: 00
+  v26:
+    description: d
+    value: 0.0
+  v27:
+    description: d
+    value: +0
+  v28:
+    description: d
+    value: False
+  v29:
+    description: d
+    value: FALSE
+  v30:
+    description: d
+    value: off
+  v31:
+    description: d
+    value: -.5
+  v32:
+    description: d
+    value: +.inf
+  v33:
+    description: d
+    value: .Inf
+  v34:
+    description: d
+    value: .INF
+  v35:
+    description: d
+    value: .NAN
+  v36:
+    description: d
+    value: .nan
+  v37:
+    description: d
+    value: 4294967296
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        I_v00: ${{ inputs.v00 }}
+        I_v01: ${{ inputs.v01 }}
+        I_v02: ${{ inputs.v02 }}
+        I_v03: ${{ inputs.v03 }}
+        I_v04: ${{ inputs.v04 }}
+        I_v05: ${{ inputs.v05 }}
+        I_v06: ${{ inputs.v06 }}
+        I_v07: ${{ inputs.v07 }}
+        I_v08: ${{ inputs.v08 }}
+        I_v09: ${{ inputs.v09 }}
+        I_v10: ${{ inputs.v10 }}
+        I_v11: ${{ inputs.v11 }}
+        I_v12: ${{ inputs.v12 }}
+        I_v13: ${{ inputs.v13 }}
+        I_v14: ${{ inputs.v14 }}
+        I_v15: ${{ inputs.v15 }}
+        I_v16: ${{ inputs.v16 }}
+        I_v17: ${{ inputs.v17 }}
+        I_v18: ${{ inputs.v18 }}
+        I_v19: ${{ inputs.v19 }}
+        I_v20: ${{ inputs.v20 }}
+        I_v21: ${{ inputs.v21 }}
+        I_v22: ${{ inputs.v22 }}
+        I_v23: ${{ inputs.v23 }}
+        I_v24: ${{ inputs.v24 }}
+        I_v25: ${{ inputs.v25 }}
+        I_v26: ${{ inputs.v26 }}
+        I_v27: ${{ inputs.v27 }}
+        I_v28: ${{ inputs.v28 }}
+        I_v29: ${{ inputs.v29 }}
+        I_v30: ${{ inputs.v30 }}
+        I_v31: ${{ inputs.v31 }}
+        I_v32: ${{ inputs.v32 }}
+        I_v33: ${{ inputs.v33 }}
+        I_v34: ${{ inputs.v34 }}
+        I_v35: ${{ inputs.v35 }}
+        I_v36: ${{ inputs.v36 }}
+        I_v37: ${{ inputs.v37 }}
+        PFX: ${{ inputs.pfx }}
+      run: |
+        for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=I_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' "$PFX" "$k" "$v"; done

@@ -1,0 +1,8 @@
+name: ok
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

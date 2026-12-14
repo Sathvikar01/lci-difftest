@@ -1,0 +1,23 @@
+gh sc-expr2 22 jobs
+== r-cmp.yml/r (windows-latest): GitHub success lci success  
+== r-cmpb.yml/r (windows-latest): GitHub success lci success  
+== r-flt.yml/r (windows-latest): GitHub success lci success  
+== r-fn.yml/r (windows-latest): GitHub failure lci failure  
+== r-fnb.yml/r (windows-latest): GitHub failure lci failure  
+== r-lit.yml/r (windows-latest): GitHub success lci success  
+== s-cmp.yml/s-windows-latest: GitHub success lci success  
+== s-cmpb.yml/s-windows-latest: GitHub success lci success  
+  s_cmpb012: GitHub='true' lci='false'   expr: 'K' == 'k'
+== s-lit.yml/s-windows-latest: GitHub success lci success  
+diffs 1
+== r-cmp.yml/r (ubuntu-latest): GitHub success lci success  
+== r-cmpb.yml/r (ubuntu-latest): GitHub success lci success  
+== r-flt.yml/r (ubuntu-latest): GitHub success lci success  
+== r-fn.yml/r (ubuntu-latest): GitHub failure lci failure  
+== r-fnb.yml/r (ubuntu-latest): GitHub failure lci failure  
+== r-lit.yml/r (ubuntu-latest): GitHub success lci success  
+== s-cmp.yml/s-ubuntu-latest: GitHub success lci success  
+== s-cmpb.yml/s-ubuntu-latest: GitHub success lci success  
+  s_cmpb012: GitHub='true' lci='false'   expr: 'K' == 'k'
+== s-lit.yml/s-ubuntu-latest: GitHub success lci success  
+diffs 1

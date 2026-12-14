@@ -1,0 +1,8 @@
+name: b07
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ 1 }}
+    steps:
+      - run: echo ok

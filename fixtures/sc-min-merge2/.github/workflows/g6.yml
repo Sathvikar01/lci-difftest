@@ -1,0 +1,13 @@
+name: g6
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    services:
+      s:
+        image: alpine
+        env:
+          <<: x
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

@@ -1,0 +1,9 @@
+name: t15
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      X: !!int 1_0
+    steps:
+      - run: echo ok

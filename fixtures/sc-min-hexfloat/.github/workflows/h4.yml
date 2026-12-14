@@ -1,0 +1,12 @@
+name: h4
+on: push
+jobs:
+  j:
+    strategy:
+      max-parallel: 0x.8p1
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

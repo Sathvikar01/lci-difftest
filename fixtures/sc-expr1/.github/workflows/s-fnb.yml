@@ -1,0 +1,151 @@
+name: s-fnb
+on: push
+jobs:
+  s:
+    name: s-${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        fnb000: ["${{ toJSON(toJSON(true)) }}"]
+        fnb001: ["${{ toJSON(toJSON('')) }}"]
+        fnb002: ["${{ toJSON(toJSON('\"\\\\')) }}"]
+        fnb003: ["${{ toJSON(toJSON(fromJSON('{\"b\":1,\"a\":[]}'))) }}"]
+        fnb004: ["${{ toJSON(toJSON(fromJSON('[{}]'))) }}"]
+        fnb005: ["${{ toJSON(contains('abc', 'B')) }}"]
+        fnb006: ["${{ toJSON(contains(fromJSON('[1]'), '1')) }}"]
+        fnb007: ["${{ toJSON(contains(fromJSON('[1]'), '01')) }}"]
+        fnb008: ["${{ toJSON(contains(fromJSON('[\"1\"]'), 1)) }}"]
+        fnb009: ["${{ toJSON(contains(fromJSON('[null]'), '')) }}"]
+        fnb010: ["${{ toJSON(contains(fromJSON('[true]'), 'true')) }}"]
+        fnb011: ["${{ toJSON(contains(123, 2)) }}"]
+        fnb012: ["${{ toJSON(contains(true, 'ru')) }}"]
+        fnb013: ["${{ toJSON(contains(null, '')) }}"]
+        fnb014: ["${{ toJSON(contains(fromJSON('{\"a\":1}'), 'a')) }}"]
+        fnb015: ["${{ toJSON(contains('', '')) }}"]
+        fnb016: ["${{ toJSON(contains(1e21, 'E')) }}"]
+        fnb017: ["${{ toJSON(contains(fromJSON('[1.0]'), 1)) }}"]
+        fnb018: ["${{ toJSON(contains(fromJSON('[[1]]'), fromJSON('[1]'))) }}"]
+        fnb019: ["${{ toJSON(contains(fromJSON('[\"A\"]'), 'a')) }}"]
+        fnb020: ["${{ toJSON(contains(fromJSON('[\" 1 \"]'), 1)) }}"]
+        fnb021: ["${{ toJSON(contains(fromJSON('[\"0x1\"]'), 1)) }}"]
+        fnb022: ["${{ toJSON(contains(-0, '-')) }}"]
+        fnb023: ["${{ toJSON(contains(fromJSON('[1]'), true)) }}"]
+        fnb024: ["${{ toJSON(contains(fromJSON('[0]'), '')) }}"]
+        fnb025: ["${{ toJSON(contains(fromJSON('[0]'), null)) }}"]
+        fnb026: ["${{ toJSON(startsWith('Abc', 'a')) }}"]
+        fnb027: ["${{ toJSON(startsWith(10, 1)) }}"]
+        fnb028: ["${{ toJSON(endsWith(1.5, 5)) }}"]
+        fnb029: ["${{ toJSON(startsWith(null, '')) }}"]
+        fnb030: ["${{ toJSON(endsWith('a', null)) }}"]
+        fnb031: ["${{ toJSON(startsWith(true, 'T')) }}"]
+        fnb032: ["${{ toJSON(startsWith('abc', '')) }}"]
+        fnb033: ["${{ toJSON(endsWith(fromJSON('[1]'), '')) }}"]
+        fnb034: ["${{ toJSON(startsWith('ß', 'ss')) }}"]
+        fnb035: ["${{ toJSON(startsWith('İ', 'i')) }}"]
+        fnb036: ["${{ toJSON(endsWith(1e21, '21')) }}"]
+        fnb037: ["${{ toJSON(startsWith(-0, '-')) }}"]
+        fnb038: ["${{ toJSON(endsWith(0.1, '1')) }}"]
+        fnb039: ["${{ toJSON(startsWith(fromJSON('{}'), 'O')) }}"]
+        fnb040: ["${{ toJSON(join(fromJSON('[1,true,null,\"a\"]'), '-')) }}"]
+        fnb041: ["${{ toJSON(join('abc', '-')) }}"]
+        fnb042: ["${{ toJSON(join(fromJSON('[]'), '-')) }}"]
+        fnb043: ["${{ toJSON(join(fromJSON('[1,2]'))) }}"]
+        fnb044: ["${{ toJSON(join(fromJSON('[[1],{}]'), ',')) }}"]
+        fnb045: ["${{ toJSON(join(fromJSON('[1.50,1e21]'), ',')) }}"]
+        fnb046: ["${{ toJSON(join(fromJSON('[1]'), 2)) }}"]
+        fnb047: ["${{ toJSON(join(null, ',')) }}"]
+        fnb048: ["${{ toJSON(join(fromJSON('{\"a\":1}'), ',')) }}"]
+        fnb049: ["${{ toJSON(join(1, ',')) }}"]
+        fnb050: ["${{ toJSON(join(fromJSON('[1,2]'), null)) }}"]
+        fnb051: ["${{ toJSON(join(fromJSON('[1,2]'), fromJSON('[0]'))) }}"]
+        fnb052: ["${{ toJSON(join(true)) }}"]
+        fnb053: ["${{ toJSON(case(true, 'a', 'b')) }}"]
+        fnb054: ["${{ toJSON(case(false, 'a', 'b')) }}"]
+        fnb055: ["${{ toJSON(case(1, 'a', 'b')) }}"]
+        fnb056: ["${{ toJSON(case('true', 'a', 'b')) }}"]
+        fnb057: ["${{ toJSON(case(null, 'a', 'b')) }}"]
+        fnb058: ["${{ toJSON(case(false, 'a', true, 'b', 'c')) }}"]
+        fnb059: ["${{ toJSON(toJSON(case(true, fromJSON('[1]'), 'b'))) }}"]
+        fnb060: ["${{ toJSON(case(0, 'a', 'b')) }}"]
+        fnb061: ["${{ toJSON(case(1 == 1, 'a', 'b')) }}"]
+        fnb062: ["${{ toJSON(case(false, 'a', false, 'b', null)) }}"]
+        fnb063: ["${{ toJSON(toJSON(case(false, 1, 2))) }}"]
+        fnb064: ["${{ toJSON(case(fromJSON('true'), 'a', 'b')) }}"]
+        fnb065: ["${{ toJSON(hashFiles('nomatch')) }}"]
+        fnb066: ["${{ toJSON(hashFiles('**/nomatch', 'nomatch2')) }}"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          S_fnb000: ${{ matrix.fnb000 }}
+          S_fnb001: ${{ matrix.fnb001 }}
+          S_fnb002: ${{ matrix.fnb002 }}
+          S_fnb003: ${{ matrix.fnb003 }}
+          S_fnb004: ${{ matrix.fnb004 }}
+          S_fnb005: ${{ matrix.fnb005 }}
+          S_fnb006: ${{ matrix.fnb006 }}
+          S_fnb007: ${{ matrix.fnb007 }}
+          S_fnb008: ${{ matrix.fnb008 }}
+          S_fnb009: ${{ matrix.fnb009 }}
+          S_fnb010: ${{ matrix.fnb010 }}
+          S_fnb011: ${{ matrix.fnb011 }}
+          S_fnb012: ${{ matrix.fnb012 }}
+          S_fnb013: ${{ matrix.fnb013 }}
+          S_fnb014: ${{ matrix.fnb014 }}
+          S_fnb015: ${{ matrix.fnb015 }}
+          S_fnb016: ${{ matrix.fnb016 }}
+          S_fnb017: ${{ matrix.fnb017 }}
+          S_fnb018: ${{ matrix.fnb018 }}
+          S_fnb019: ${{ matrix.fnb019 }}
+          S_fnb020: ${{ matrix.fnb020 }}
+          S_fnb021: ${{ matrix.fnb021 }}
+          S_fnb022: ${{ matrix.fnb022 }}
+          S_fnb023: ${{ matrix.fnb023 }}
+          S_fnb024: ${{ matrix.fnb024 }}
+          S_fnb025: ${{ matrix.fnb025 }}
+          S_fnb026: ${{ matrix.fnb026 }}
+          S_fnb027: ${{ matrix.fnb027 }}
+          S_fnb028: ${{ matrix.fnb028 }}
+          S_fnb029: ${{ matrix.fnb029 }}
+          S_fnb030: ${{ matrix.fnb030 }}
+          S_fnb031: ${{ matrix.fnb031 }}
+          S_fnb032: ${{ matrix.fnb032 }}
+          S_fnb033: ${{ matrix.fnb033 }}
+          S_fnb034: ${{ matrix.fnb034 }}
+          S_fnb035: ${{ matrix.fnb035 }}
+          S_fnb036: ${{ matrix.fnb036 }}
+          S_fnb037: ${{ matrix.fnb037 }}
+          S_fnb038: ${{ matrix.fnb038 }}
+          S_fnb039: ${{ matrix.fnb039 }}
+          S_fnb040: ${{ matrix.fnb040 }}
+          S_fnb041: ${{ matrix.fnb041 }}
+          S_fnb042: ${{ matrix.fnb042 }}
+          S_fnb043: ${{ matrix.fnb043 }}
+          S_fnb044: ${{ matrix.fnb044 }}
+          S_fnb045: ${{ matrix.fnb045 }}
+          S_fnb046: ${{ matrix.fnb046 }}
+          S_fnb047: ${{ matrix.fnb047 }}
+          S_fnb048: ${{ matrix.fnb048 }}
+          S_fnb049: ${{ matrix.fnb049 }}
+          S_fnb050: ${{ matrix.fnb050 }}
+          S_fnb051: ${{ matrix.fnb051 }}
+          S_fnb052: ${{ matrix.fnb052 }}
+          S_fnb053: ${{ matrix.fnb053 }}
+          S_fnb054: ${{ matrix.fnb054 }}
+          S_fnb055: ${{ matrix.fnb055 }}
+          S_fnb056: ${{ matrix.fnb056 }}
+          S_fnb057: ${{ matrix.fnb057 }}
+          S_fnb058: ${{ matrix.fnb058 }}
+          S_fnb059: ${{ matrix.fnb059 }}
+          S_fnb060: ${{ matrix.fnb060 }}
+          S_fnb061: ${{ matrix.fnb061 }}
+          S_fnb062: ${{ matrix.fnb062 }}
+          S_fnb063: ${{ matrix.fnb063 }}
+          S_fnb064: ${{ matrix.fnb064 }}
+          S_fnb065: ${{ matrix.fnb065 }}
+          S_fnb066: ${{ matrix.fnb066 }}
+        run: |
+          for k in fnb000 fnb001 fnb002 fnb003 fnb004 fnb005 fnb006 fnb007 fnb008 fnb009 fnb010 fnb011 fnb012 fnb013 fnb014 fnb015 fnb016 fnb017 fnb018 fnb019 fnb020 fnb021 fnb022 fnb023 fnb024 fnb025 fnb026 fnb027 fnb028 fnb029 fnb030 fnb031 fnb032 fnb033 fnb034 fnb035 fnb036 fnb037 fnb038 fnb039 fnb040 fnb041 fnb042 fnb043 fnb044 fnb045 fnb046 fnb047 fnb048 fnb049 fnb050 fnb051 fnb052 fnb053 fnb054 fnb055 fnb056 fnb057 fnb058 fnb059 fnb060 fnb061 fnb062 fnb063 fnb064 fnb065 fnb066; do
+            n=S_$k; v=${!n}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}
+            printf 'DIFF::s_%s=%s\n' "$k" "$v"
+          done

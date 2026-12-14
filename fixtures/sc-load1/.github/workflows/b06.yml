@@ -1,0 +1,12 @@
+name: b06
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      x:
+        required: yes
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

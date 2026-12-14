@@ -1,0 +1,11 @@
+name: e1
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        v: ["${{ format('{1}', 'a') }}"]
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

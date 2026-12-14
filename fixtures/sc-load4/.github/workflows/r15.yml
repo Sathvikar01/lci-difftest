@@ -1,0 +1,9 @@
+name: r15
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r15-callee.yml
+    strategy:
+      max-parallel: 0x1p1
+      matrix:
+        a: [1]

@@ -1,0 +1,11 @@
+name: g2
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    services:
+      <<:
+        image: alpine
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

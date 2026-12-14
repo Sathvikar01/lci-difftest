@@ -1,0 +1,7 @@
+name: r21
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r21-callee.yml
+    with:
+      n: .inf

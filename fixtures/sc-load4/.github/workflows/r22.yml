@@ -1,0 +1,7 @@
+name: r22
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r22-callee.yml
+    with:
+      b: True

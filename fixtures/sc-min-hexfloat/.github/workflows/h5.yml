@@ -1,0 +1,13 @@
+name: h5
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      X: -0x1p4
+    steps:
+      - shell: bash
+        run: echo "DIFF::negx=${X-UNSET}"

@@ -1,0 +1,29 @@
+published sc-smoke 4c19e9414d
+free commit MB 24231
+win sc-smoke done
+free commit MB 25027
+linux sc-smoke done
+gh sc-smoke 2 jobs
+# sc-smoke
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49133895060, https://github.com/sankalphs/lci-difftest/actions/runs/49133895005, https://github.com/sankalphs/lci-difftest/actions/runs/49133893471
+
+## windows (lci exit 1, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "fail.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ok.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 2 GitHub jobs)
+
+- MATCH
+
+
+## load table (GitHub | windows | linux)
+
+| bad.yml | INVALID (failure) | INVALID "Unexpected value '1_0'" | INVALID "Unexpected value '1_0'" | https://github.com/sankalphs/lci-difftest/actions/runs/49133893471
+| fail.yml | ok failure (failure) | ok skipped(skip:os-mismatch) | ok failure | https://github.com/sankalphs/lci-difftest/actions/runs/49133895060
+| ok.yml | ok success (success) | ok skipped(skip:os-mismatch) | ok success | https://github.com/sankalphs/lci-difftest/actions/runs/49133895005
+
+windows error: {"code": "run.job_failed", "message": "1 invalid workflow file(s); 0 of 2 jobs failed", "hint": "read result.failures (job, step, code, error, tail, hint: the logs command, or the workflow field to fix when step is 0), fix the cause, then run: lci run --json", "details": {"jobs_failed": 0, "run_id":
+linux error: {"code": "run.job_failed", "message": "1 invalid workflow file(s); 1 of 2 jobs failed", "hint": "read result.failures (job, step, code, error, tail, hint: the logs command, or the workflow field to fix when step is 0), fix the cause, then run: lci run --json", "details": {"jobs_failed": 1, "run_id":

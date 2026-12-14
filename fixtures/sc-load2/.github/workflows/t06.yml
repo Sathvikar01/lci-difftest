@@ -1,0 +1,9 @@
+name: t06
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      X: ! "x"
+    steps:
+      - run: echo ok

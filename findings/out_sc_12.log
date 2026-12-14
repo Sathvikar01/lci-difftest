@@ -1,0 +1,14 @@
+published sc-min-calltype 525410f61b
+free commit MB 24034
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+t1.yml 2 config.workflow_invalid .github/workflows/t1-callee.yml:6: Expected string got Number (column 15) {}
+t2.yml 2 config.workflow_invalid .github/workflows/t2-callee.yml:6: Expected string got STRING (column 15) {}
+free commit MB 24303
+ok.yml 0 None  {'j': ['success', '', '']}
+t1.yml 2 config.workflow_invalid .github/workflows/t1-callee.yml:6: Expected string got Number (column 15) {}
+t2.yml 2 config.workflow_invalid .github/workflows/t2-callee.yml:6: Expected string got STRING (column 15) {}
+free commit MB 24203
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+t1.yml 2 config.workflow_invalid .github/workflows/t1-callee.yml:6: Expected string got Number (column 15) {}
+t2.yml 2 config.workflow_invalid .github/workflows/t2-callee.yml:6: Expected string got STRING (column 15) {}
+gh sc-min-calltype 3 jobs

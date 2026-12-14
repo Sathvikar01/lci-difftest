@@ -1,0 +1,8 @@
+name: i05
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: success() &&
+    steps:
+      - run: echo ok

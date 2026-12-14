@@ -1,0 +1,7 @@
+name: r16
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r16-callee.yml
+    with:
+      n: ${{ '5' }}

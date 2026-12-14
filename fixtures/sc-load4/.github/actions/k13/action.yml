@@ -1,0 +1,11 @@
+name: a
+description: d
+outputs:
+  o:
+    description: d
+    value: ${{ 1 }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::ran=yes"

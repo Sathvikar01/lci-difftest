@@ -1,0 +1,13 @@
+name: s1
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        v: ["${{ fromJSON('NaN') }}"]
+    runs-on: ubuntu-latest
+    env:
+      V: ${{ matrix.v }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::v=${V-UNSET}"

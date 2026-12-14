@@ -1,0 +1,13 @@
+name: g1
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      X: !!int 1_0
+    steps:
+      - shell: bash
+        run: echo "DIFF::int1_0=${X-UNSET}"

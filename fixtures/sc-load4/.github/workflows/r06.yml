@@ -1,0 +1,5 @@
+name: r06
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r06-callee.yml

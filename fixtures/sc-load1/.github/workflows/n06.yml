@@ -1,0 +1,11 @@
+name: n06
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 0x1p1
+      matrix:
+        a: [1]
+    steps:
+      - run: echo ok

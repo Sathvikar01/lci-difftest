@@ -1,0 +1,14 @@
+name: callee
+on:
+  workflow_call:
+    inputs:
+      n:
+        type: STRING
+jobs:
+  cj:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          N: ${{ toJSON(inputs.n) }}
+        run: echo "DIFF::n=$N"

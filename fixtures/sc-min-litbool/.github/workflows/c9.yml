@@ -1,0 +1,12 @@
+name: c9
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ null }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

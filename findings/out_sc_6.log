@@ -1,0 +1,150 @@
+free commit MB 25004
+n-mx.yml 2 config.expression_invalid .github/workflows/n-mx.yml:8: job j: matrix vector 'z4' does not contain any values {}
+n-out.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', ''], 'k': ['skipped', 'skip:needs-skipped', '']}
+n-senv.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+n-wenv.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+n-with.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q00.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q01.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q02.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q03.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q04.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q05.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q06.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q07.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q08.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q09.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q10.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q11.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q12.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q13.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q14.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+q15.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+typed.yml 0 None  {'t (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 't (windows-latest)': ['success', '', ''], 'mx-ubuntu-latest': ['skipped', 'skip:os-mismatch', ''], 'mx-windows-latest': ['success', '', ''], 'n': ['skipped', 'skip:os-mismatch', ''], 'cubuntu / cj': ['skipped', 'skip:os-mismatch', ''], 'cubuntu': ['skipped', 'skip:needs-skipped', ''], 'cnubuntu': ['skipped', 'skip:needs-skipped', ''], 'cwindows / cj': ['success', '', ''], 'cwindows': ['success', '', ''], 'cnwindows': ['success', '', ''], '16': ['skipped', 'skip:os-mismatch', ''], '1.5': ['skipped', 'skip:os-mismatch', ''], 'true': ['skipped', 'skip:os-mismatch', ''], '1000': ['skipped', 'skip:os-mismatch', ''], '0': ['skipped', 'skip:os-mismatch', ''], '8': ['skipped', 'skip:os-mismatch', ''], 'Infinity': ['skipped', 'skip:os-mismatch', ''], 'jn7': ['skipped', 'skip:os-mismatch', '']}
+free commit MB 21788
+n-mx.yml 2 config.expression_invalid .github/workflows/n-mx.yml:8: job j: matrix vector 'z4' does not contain any values {}
+n-out.yml 0 None  {'j': ['success', '', ''], 'k': ['success', '', '']}
+n-senv.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+n-wenv.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+n-with.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q00.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q01.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q02.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q03.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q04.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q05.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+q06.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q07.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q08.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q09.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q10.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q11.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q12.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q13.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q14.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+q15.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+typed.yml 0 None  {'t (ubuntu-latest)': ['success', '', ''], 't (windows-latest)': ['skipped', 'skip:os-mismatch', ''], 'mx-ubuntu-latest': ['success', '', ''], 'mx-windows-latest': ['skipped', 'skip:os-mismatch', ''], 'n': ['success', '', ''], 'cubuntu / cj': ['success', '', ''], 'cubuntu': ['success', '', ''], 'cnubuntu': ['success', '', ''], 'cwindows / cj': ['skipped', 'skip:os-mismatch', ''], 'cwindows': ['skipped', 'skip:needs-skipped', ''], 'cnwindows': ['skipped', 'skip:needs-skipped', ''], '16': ['success', '', ''], '1.5': ['success', '', ''], 'true': ['success', '', ''], '1000': ['success', '', ''], '0': ['success', '', ''], '8': ['success', '', ''], 'Infinity': ['success', '', ''], 'jn7': ['success', '', '']}
+free commit MB 20666
+k01.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k02.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k03.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k04.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k05.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k06.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k07.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k08.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k09.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k10.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k11.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k12.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k13.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k14.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k15.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k16.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k17.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k18.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k19.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k20.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k21.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k22.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k23.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k24.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+k25.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+r01.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r02.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r03.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r04.yml 2 config.workflow_invalid .github/workflows/r04-callee.yml:7: Unexpected value 'true' (column 19) {}
+r05.yml 2 config.workflow_invalid .github/workflows/r05-callee.yml:6: Expected string got Number (column 15) {}
+r06.yml 2 config.workflow_invalid .github/workflows/r06-callee.yml:7: Unknown Property options (column 9) {}
+r07.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r08.yml 2 config.workflow_invalid .github/workflows/r08.yml:4: job c: input b: unexpected value "yes", expected type: boolean {}
+r09.yml 2 config.expression_invalid .github/workflows/r09.yml:4: job c/cj: with.b: Unexpected value '1': the expression gives a number, not a boolean {}
+r10.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r11.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r12.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+r13.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+r14.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r15.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r16.yml 2 config.expression_invalid .github/workflows/r16.yml:4: job c/cj: with.n: Unexpected value '5': the expression gives a string, not a number {}
+r17.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r18.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r19.yml 2 config.workflow_invalid .github/workflows/r19-callee.yml:7: on.workflow_call.inputs.b: default "yes" does not fit type boolean {}
+r20.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r21.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r22.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+r23.yml 2 config.workflow_invalid .github/workflows/r23-callee.yml:7: Unexpected value '0x1P4' {}
+r24.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+r25.yml 0 None  {'c / cj': ['skipped', 'skip:os-mismatch', ''], 'c': ['skipped', 'skip:needs-skipped', '']}
+free commit MB 21940
+k01.yml 0 None  {'j': ['success', '', '']}
+k02.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k03.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k04.yml 0 None  {'j': ['success', '', '']}
+k05.yml 0 None  {'j': ['success', '', '']}
+k06.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k07.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k08.yml 0 None  {'j': ['success', '', '']}
+k09.yml 0 None  {'j': ['success', '', '']}
+k10.yml 0 None  {'j': ['success', '', '']}
+k11.yml 0 None  {'j': ['success', '', '']}
+k12.yml 0 None  {'j': ['success', '', '']}
+k13.yml 0 None  {'j': ['success', '', '']}
+k14.yml 0 None  {'j': ['success', '', '']}
+k15.yml 0 None  {'j': ['success', '', '']}
+k16.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k17.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k18.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k19.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k20.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k21.yml 0 None  {'j': ['success', '', '']}
+k22.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k23.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k24.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+k25.yml 1 run.job_failed 1 of 1 jobs failed {'j': ['failure', '', '']}
+ok.yml 0 None  {'j': ['success', '', '']}
+r01.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r02.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r03.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r04.yml 2 config.workflow_invalid .github/workflows/r04-callee.yml:7: Unexpected value 'true' (column 19) {}
+r05.yml 2 config.workflow_invalid .github/workflows/r05-callee.yml:6: Expected string got Number (column 15) {}
+r06.yml 2 config.workflow_invalid .github/workflows/r06-callee.yml:7: Unknown Property options (column 9) {}
+r07.yml 1 run.job_failed 2 of 2 jobs failed {'c / cj': ['skipped', 'skip:if-false', 'job continue-on-error: the expression gives the number "1", not a boolean'], 'c': ['failure', '', 'a job of the called workflow failed']}
+r08.yml 2 config.workflow_invalid .github/workflows/r08.yml:4: job c: input b: unexpected value "yes", expected type: boolean {}
+r09.yml 2 config.expression_invalid .github/workflows/r09.yml:4: job c/cj: with.b: Unexpected value '1': the expression gives a number, not a boolean {}
+r10.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r11.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r12.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+r13.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+r14.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r15.yml 0 None  {'c (1) / cj': ['success', '', ''], 'c': ['success', '', '']}
+r16.yml 2 config.expression_invalid .github/workflows/r16.yml:4: job c/cj: with.n: Unexpected value '5': the expression gives a string, not a number {}
+r17.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r18.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r19.yml 2 config.workflow_invalid .github/workflows/r19-callee.yml:7: on.workflow_call.inputs.b: default "yes" does not fit type boolean {}
+r20.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r21.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r22.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}
+r23.yml 2 config.workflow_invalid .github/workflows/r23-callee.yml:7: Unexpected value '0x1P4' {}
+r24.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed {}
+r25.yml 0 None  {'c / cj': ['success', '', ''], 'c': ['success', '', '']}

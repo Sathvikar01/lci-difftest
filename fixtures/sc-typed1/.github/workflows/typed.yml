@@ -1,0 +1,528 @@
+name: typed
+on: push
+env:
+  W_v00: 0x10
+  W_v01: 1.50
+  W_v02: True
+  W_v03: -0
+  W_v04: 0o10
+  W_v05: 1e3
+  W_v06: .inf
+  W_v07: -.Inf
+  W_v08: .NaN
+  W_v09: 0x1p4
+  W_v10: 1_0
+  W_v11: +1
+  W_v12: 010
+  W_v13: 1.0e+3
+  W_v14: yes
+  W_v15: TRUE
+  W_v16: -0.0
+  W_v17: 1e-7
+  W_v18: 123456789012345678
+  W_v19: 0.1e1
+  W_v20: .5
+  W_v21: 5.
+  W_v22: +.5
+  W_v23: 0o17
+  W_v24: 1E+2
+  W_v25: 00
+  W_v26: 0.0
+  W_v27: +0
+  W_v28: False
+  W_v29: FALSE
+  W_v30: off
+  W_v31: -.5
+  W_v32: +.inf
+  W_v33: .Inf
+  W_v34: .INF
+  W_v35: .NAN
+  W_v36: .nan
+  W_v37: 4294967296
+jobs:
+  t:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      v00: 0x10
+      v01: 1.50
+      v02: True
+      v03: -0
+      v04: 0o10
+      v05: 1e3
+      v06: .inf
+      v07: -.Inf
+      v08: .NaN
+      v09: 0x1p4
+      v10: 1_0
+      v11: +1
+      v12: 010
+      v13: 1.0e+3
+      v14: yes
+      v15: TRUE
+      v16: -0.0
+      v17: 1e-7
+      v18: 123456789012345678
+      v19: 0.1e1
+      v20: .5
+      v21: 5.
+      v22: +.5
+      v23: 0o17
+      v24: 1E+2
+      v25: 00
+      v26: 0.0
+      v27: +0
+      v28: False
+      v29: FALSE
+      v30: off
+      v31: -.5
+      v32: +.inf
+      v33: .Inf
+      v34: .INF
+      v35: .NAN
+      v36: .nan
+      v37: 4294967296
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=W_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' wenv "$k" "$v"; done
+      - id: a
+        uses: ./.github/actions/typed
+        with:
+          pfx: with
+          v00: 0x10
+          v01: 1.50
+          v02: True
+          v03: -0
+          v04: 0o10
+          v05: 1e3
+          v06: .inf
+          v07: -.Inf
+          v08: .NaN
+          v09: 0x1p4
+          v10: 1_0
+          v11: +1
+          v12: 010
+          v13: 1.0e+3
+          v14: yes
+          v15: TRUE
+          v16: -0.0
+          v17: 1e-7
+          v18: 123456789012345678
+          v19: 0.1e1
+          v20: .5
+          v21: 5.
+          v22: +.5
+          v23: 0o17
+          v24: 1E+2
+          v25: 00
+          v26: 0.0
+          v27: +0
+          v28: False
+          v29: FALSE
+          v30: off
+          v31: -.5
+          v32: +.inf
+          v33: .Inf
+          v34: .INF
+          v35: .NAN
+          v36: .nan
+          v37: 4294967296
+      - id: b
+        uses: ./.github/actions/typed
+        with:
+          pfx: adef
+      - shell: bash
+        env:
+          O_v00: ${{ steps.a.outputs.v00 }}
+          O_v01: ${{ steps.a.outputs.v01 }}
+          O_v02: ${{ steps.a.outputs.v02 }}
+          O_v03: ${{ steps.a.outputs.v03 }}
+          O_v04: ${{ steps.a.outputs.v04 }}
+          O_v05: ${{ steps.a.outputs.v05 }}
+          O_v06: ${{ steps.a.outputs.v06 }}
+          O_v07: ${{ steps.a.outputs.v07 }}
+          O_v08: ${{ steps.a.outputs.v08 }}
+          O_v09: ${{ steps.a.outputs.v09 }}
+          O_v10: ${{ steps.a.outputs.v10 }}
+          O_v11: ${{ steps.a.outputs.v11 }}
+          O_v12: ${{ steps.a.outputs.v12 }}
+          O_v13: ${{ steps.a.outputs.v13 }}
+          O_v14: ${{ steps.a.outputs.v14 }}
+          O_v15: ${{ steps.a.outputs.v15 }}
+          O_v16: ${{ steps.a.outputs.v16 }}
+          O_v17: ${{ steps.a.outputs.v17 }}
+          O_v18: ${{ steps.a.outputs.v18 }}
+          O_v19: ${{ steps.a.outputs.v19 }}
+          O_v20: ${{ steps.a.outputs.v20 }}
+          O_v21: ${{ steps.a.outputs.v21 }}
+          O_v22: ${{ steps.a.outputs.v22 }}
+          O_v23: ${{ steps.a.outputs.v23 }}
+          O_v24: ${{ steps.a.outputs.v24 }}
+          O_v25: ${{ steps.a.outputs.v25 }}
+          O_v26: ${{ steps.a.outputs.v26 }}
+          O_v27: ${{ steps.a.outputs.v27 }}
+          O_v28: ${{ steps.a.outputs.v28 }}
+          O_v29: ${{ steps.a.outputs.v29 }}
+          O_v30: ${{ steps.a.outputs.v30 }}
+          O_v31: ${{ steps.a.outputs.v31 }}
+          O_v32: ${{ steps.a.outputs.v32 }}
+          O_v33: ${{ steps.a.outputs.v33 }}
+          O_v34: ${{ steps.a.outputs.v34 }}
+          O_v35: ${{ steps.a.outputs.v35 }}
+          O_v36: ${{ steps.a.outputs.v36 }}
+          O_v37: ${{ steps.a.outputs.v37 }}
+        run: |
+          for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=O_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' aout "$k" "$v"; done
+      - shell: bash
+        env:
+          S_v00: 0x10
+          S_v01: 1.50
+          S_v02: True
+          S_v03: -0
+          S_v04: 0o10
+          S_v05: 1e3
+          S_v06: .inf
+          S_v07: -.Inf
+          S_v08: .NaN
+          S_v09: 0x1p4
+          S_v10: 1_0
+          S_v11: +1
+          S_v12: 010
+          S_v13: 1.0e+3
+          S_v14: yes
+          S_v15: TRUE
+          S_v16: -0.0
+          S_v17: 1e-7
+          S_v18: 123456789012345678
+          S_v19: 0.1e1
+          S_v20: .5
+          S_v21: 5.
+          S_v22: +.5
+          S_v23: 0o17
+          S_v24: 1E+2
+          S_v25: 00
+          S_v26: 0.0
+          S_v27: +0
+          S_v28: False
+          S_v29: FALSE
+          S_v30: off
+          S_v31: -.5
+          S_v32: +.inf
+          S_v33: .Inf
+          S_v34: .INF
+          S_v35: .NAN
+          S_v36: .nan
+          S_v37: 4294967296
+        run: |
+          for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=S_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' senv "$k" "$v"; done
+      - shell: bash
+        run: mkdir -p 1.50 1.5 0x10 16 1e3 1000 True true '~' 0.5 .5
+      - shell: bash
+        working-directory: 1.50
+        run: echo "DIFF::wd0=$(basename "$PWD")"
+      - shell: bash
+        working-directory: 0x10
+        run: echo "DIFF::wd1=$(basename "$PWD")"
+      - shell: bash
+        working-directory: 1e3
+        run: echo "DIFF::wd2=$(basename "$PWD")"
+      - shell: bash
+        working-directory: True
+        run: echo "DIFF::wd3=$(basename "$PWD")"
+      - shell: bash
+        working-directory: .5
+        run: echo "DIFF::wd4=$(basename "$PWD")"
+  mx:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v00: [0x10]
+        v01: [1.50]
+        v02: [True]
+        v03: [-0]
+        v04: [0o10]
+        v05: [1e3]
+        v06: [.inf]
+        v07: [-.Inf]
+        v08: [.NaN]
+        v09: [0x1p4]
+        v10: [1_0]
+        v11: [+1]
+        v12: [010]
+        v13: [1.0e+3]
+        v14: [yes]
+        v15: [TRUE]
+        v16: [-0.0]
+        v17: [1e-7]
+        v18: [123456789012345678]
+        v19: [0.1e1]
+        v20: [.5]
+        v21: [5.]
+        v22: [+.5]
+        v23: [0o17]
+        v24: [1E+2]
+        v25: [00]
+        v26: [0.0]
+        v27: [+0]
+        v28: [False]
+        v29: [FALSE]
+        v30: [off]
+        v31: [-.5]
+        v32: [+.inf]
+        v33: [.Inf]
+        v34: [.INF]
+        v35: [.NAN]
+        v36: [.nan]
+        v37: [4294967296]
+        0x10: [a]
+        1.50: [b]
+        True: [c]
+        1e3: [d]
+        ~x: [e]
+    name: mx-${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          M_v00: ${{ toJSON(matrix.v00) }}
+          M_v01: ${{ toJSON(matrix.v01) }}
+          M_v02: ${{ toJSON(matrix.v02) }}
+          M_v03: ${{ toJSON(matrix.v03) }}
+          M_v04: ${{ toJSON(matrix.v04) }}
+          M_v05: ${{ toJSON(matrix.v05) }}
+          M_v06: ${{ toJSON(matrix.v06) }}
+          M_v07: ${{ toJSON(matrix.v07) }}
+          M_v08: ${{ toJSON(matrix.v08) }}
+          M_v09: ${{ toJSON(matrix.v09) }}
+          M_v10: ${{ toJSON(matrix.v10) }}
+          M_v11: ${{ toJSON(matrix.v11) }}
+          M_v12: ${{ toJSON(matrix.v12) }}
+          M_v13: ${{ toJSON(matrix.v13) }}
+          M_v14: ${{ toJSON(matrix.v14) }}
+          M_v15: ${{ toJSON(matrix.v15) }}
+          M_v16: ${{ toJSON(matrix.v16) }}
+          M_v17: ${{ toJSON(matrix.v17) }}
+          M_v18: ${{ toJSON(matrix.v18) }}
+          M_v19: ${{ toJSON(matrix.v19) }}
+          M_v20: ${{ toJSON(matrix.v20) }}
+          M_v21: ${{ toJSON(matrix.v21) }}
+          M_v22: ${{ toJSON(matrix.v22) }}
+          M_v23: ${{ toJSON(matrix.v23) }}
+          M_v24: ${{ toJSON(matrix.v24) }}
+          M_v25: ${{ toJSON(matrix.v25) }}
+          M_v26: ${{ toJSON(matrix.v26) }}
+          M_v27: ${{ toJSON(matrix.v27) }}
+          M_v28: ${{ toJSON(matrix.v28) }}
+          M_v29: ${{ toJSON(matrix.v29) }}
+          M_v30: ${{ toJSON(matrix.v30) }}
+          M_v31: ${{ toJSON(matrix.v31) }}
+          M_v32: ${{ toJSON(matrix.v32) }}
+          M_v33: ${{ toJSON(matrix.v33) }}
+          M_v34: ${{ toJSON(matrix.v34) }}
+          M_v35: ${{ toJSON(matrix.v35) }}
+          M_v36: ${{ toJSON(matrix.v36) }}
+          M_v37: ${{ toJSON(matrix.v37) }}
+          K_0: ${{ matrix['16'] }}
+          K_1: ${{ matrix['0x10'] }}
+          K_2: ${{ matrix['1.5'] }}
+          K_3: ${{ matrix['1.50'] }}
+          K_4: ${{ matrix['true'] }}
+          K_5: ${{ matrix['True'] }}
+          K_6: ${{ matrix['1000'] }}
+          K_7: ${{ matrix['1e3'] }}
+          K_8: ${{ matrix['~x'] }}
+        run: |
+          for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=M_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' mx "$k" "$v"; done
+      - shell: bash
+        run: |
+          for k in $(compgen -e | grep '^K_'); do printf 'DIFF::mk_%s=%s\n' "$k" "${!k}"; done
+  n:
+    needs: t
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          N_v00: ${{ needs.t.outputs.v00 }}
+          N_v01: ${{ needs.t.outputs.v01 }}
+          N_v02: ${{ needs.t.outputs.v02 }}
+          N_v03: ${{ needs.t.outputs.v03 }}
+          N_v04: ${{ needs.t.outputs.v04 }}
+          N_v05: ${{ needs.t.outputs.v05 }}
+          N_v06: ${{ needs.t.outputs.v06 }}
+          N_v07: ${{ needs.t.outputs.v07 }}
+          N_v08: ${{ needs.t.outputs.v08 }}
+          N_v09: ${{ needs.t.outputs.v09 }}
+          N_v10: ${{ needs.t.outputs.v10 }}
+          N_v11: ${{ needs.t.outputs.v11 }}
+          N_v12: ${{ needs.t.outputs.v12 }}
+          N_v13: ${{ needs.t.outputs.v13 }}
+          N_v14: ${{ needs.t.outputs.v14 }}
+          N_v15: ${{ needs.t.outputs.v15 }}
+          N_v16: ${{ needs.t.outputs.v16 }}
+          N_v17: ${{ needs.t.outputs.v17 }}
+          N_v18: ${{ needs.t.outputs.v18 }}
+          N_v19: ${{ needs.t.outputs.v19 }}
+          N_v20: ${{ needs.t.outputs.v20 }}
+          N_v21: ${{ needs.t.outputs.v21 }}
+          N_v22: ${{ needs.t.outputs.v22 }}
+          N_v23: ${{ needs.t.outputs.v23 }}
+          N_v24: ${{ needs.t.outputs.v24 }}
+          N_v25: ${{ needs.t.outputs.v25 }}
+          N_v26: ${{ needs.t.outputs.v26 }}
+          N_v27: ${{ needs.t.outputs.v27 }}
+          N_v28: ${{ needs.t.outputs.v28 }}
+          N_v29: ${{ needs.t.outputs.v29 }}
+          N_v30: ${{ needs.t.outputs.v30 }}
+          N_v31: ${{ needs.t.outputs.v31 }}
+          N_v32: ${{ needs.t.outputs.v32 }}
+          N_v33: ${{ needs.t.outputs.v33 }}
+          N_v34: ${{ needs.t.outputs.v34 }}
+          N_v35: ${{ needs.t.outputs.v35 }}
+          N_v36: ${{ needs.t.outputs.v36 }}
+          N_v37: ${{ needs.t.outputs.v37 }}
+        run: |
+          for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=N_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' jout "$k" "$v"; done
+  cubuntu:
+    uses: ./.github/workflows/callee.yml
+    with:
+      os: ubuntu-latest
+  cnubuntu:
+    needs: cubuntu
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          D_v00: ${{ needs.cubuntu.outputs.v00 }}
+          D_v01: ${{ needs.cubuntu.outputs.v01 }}
+          D_v02: ${{ needs.cubuntu.outputs.v02 }}
+          D_v03: ${{ needs.cubuntu.outputs.v03 }}
+          D_v04: ${{ needs.cubuntu.outputs.v04 }}
+          D_v05: ${{ needs.cubuntu.outputs.v05 }}
+          D_v06: ${{ needs.cubuntu.outputs.v06 }}
+          D_v07: ${{ needs.cubuntu.outputs.v07 }}
+          D_v08: ${{ needs.cubuntu.outputs.v08 }}
+          D_v09: ${{ needs.cubuntu.outputs.v09 }}
+          D_v10: ${{ needs.cubuntu.outputs.v10 }}
+          D_v11: ${{ needs.cubuntu.outputs.v11 }}
+          D_v12: ${{ needs.cubuntu.outputs.v12 }}
+          D_v13: ${{ needs.cubuntu.outputs.v13 }}
+          D_v14: ${{ needs.cubuntu.outputs.v14 }}
+          D_v15: ${{ needs.cubuntu.outputs.v15 }}
+          D_v16: ${{ needs.cubuntu.outputs.v16 }}
+          D_v17: ${{ needs.cubuntu.outputs.v17 }}
+          D_v18: ${{ needs.cubuntu.outputs.v18 }}
+          D_v19: ${{ needs.cubuntu.outputs.v19 }}
+          D_v20: ${{ needs.cubuntu.outputs.v20 }}
+          D_v21: ${{ needs.cubuntu.outputs.v21 }}
+          D_v22: ${{ needs.cubuntu.outputs.v22 }}
+          D_v23: ${{ needs.cubuntu.outputs.v23 }}
+          D_v24: ${{ needs.cubuntu.outputs.v24 }}
+          D_v25: ${{ needs.cubuntu.outputs.v25 }}
+          D_v26: ${{ needs.cubuntu.outputs.v26 }}
+          D_v27: ${{ needs.cubuntu.outputs.v27 }}
+          D_v28: ${{ needs.cubuntu.outputs.v28 }}
+          D_v29: ${{ needs.cubuntu.outputs.v29 }}
+          D_v30: ${{ needs.cubuntu.outputs.v30 }}
+          D_v31: ${{ needs.cubuntu.outputs.v31 }}
+          D_v32: ${{ needs.cubuntu.outputs.v32 }}
+          D_v33: ${{ needs.cubuntu.outputs.v33 }}
+          D_v34: ${{ needs.cubuntu.outputs.v34 }}
+          D_v35: ${{ needs.cubuntu.outputs.v35 }}
+          D_v36: ${{ needs.cubuntu.outputs.v36 }}
+          D_v37: ${{ needs.cubuntu.outputs.v37 }}
+        run: |
+          for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=D_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' cout "$k" "$v"; done
+  cwindows:
+    uses: ./.github/workflows/callee.yml
+    with:
+      os: windows-latest
+  cnwindows:
+    needs: cwindows
+    runs-on: windows-latest
+    steps:
+      - shell: bash
+        env:
+          D_v00: ${{ needs.cwindows.outputs.v00 }}
+          D_v01: ${{ needs.cwindows.outputs.v01 }}
+          D_v02: ${{ needs.cwindows.outputs.v02 }}
+          D_v03: ${{ needs.cwindows.outputs.v03 }}
+          D_v04: ${{ needs.cwindows.outputs.v04 }}
+          D_v05: ${{ needs.cwindows.outputs.v05 }}
+          D_v06: ${{ needs.cwindows.outputs.v06 }}
+          D_v07: ${{ needs.cwindows.outputs.v07 }}
+          D_v08: ${{ needs.cwindows.outputs.v08 }}
+          D_v09: ${{ needs.cwindows.outputs.v09 }}
+          D_v10: ${{ needs.cwindows.outputs.v10 }}
+          D_v11: ${{ needs.cwindows.outputs.v11 }}
+          D_v12: ${{ needs.cwindows.outputs.v12 }}
+          D_v13: ${{ needs.cwindows.outputs.v13 }}
+          D_v14: ${{ needs.cwindows.outputs.v14 }}
+          D_v15: ${{ needs.cwindows.outputs.v15 }}
+          D_v16: ${{ needs.cwindows.outputs.v16 }}
+          D_v17: ${{ needs.cwindows.outputs.v17 }}
+          D_v18: ${{ needs.cwindows.outputs.v18 }}
+          D_v19: ${{ needs.cwindows.outputs.v19 }}
+          D_v20: ${{ needs.cwindows.outputs.v20 }}
+          D_v21: ${{ needs.cwindows.outputs.v21 }}
+          D_v22: ${{ needs.cwindows.outputs.v22 }}
+          D_v23: ${{ needs.cwindows.outputs.v23 }}
+          D_v24: ${{ needs.cwindows.outputs.v24 }}
+          D_v25: ${{ needs.cwindows.outputs.v25 }}
+          D_v26: ${{ needs.cwindows.outputs.v26 }}
+          D_v27: ${{ needs.cwindows.outputs.v27 }}
+          D_v28: ${{ needs.cwindows.outputs.v28 }}
+          D_v29: ${{ needs.cwindows.outputs.v29 }}
+          D_v30: ${{ needs.cwindows.outputs.v30 }}
+          D_v31: ${{ needs.cwindows.outputs.v31 }}
+          D_v32: ${{ needs.cwindows.outputs.v32 }}
+          D_v33: ${{ needs.cwindows.outputs.v33 }}
+          D_v34: ${{ needs.cwindows.outputs.v34 }}
+          D_v35: ${{ needs.cwindows.outputs.v35 }}
+          D_v36: ${{ needs.cwindows.outputs.v36 }}
+          D_v37: ${{ needs.cwindows.outputs.v37 }}
+        run: |
+          for k in v00 v01 v02 v03 v04 v05 v06 v07 v08 v09 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 v30 v31 v32 v33 v34 v35 v36 v37; do n=D_$k; v=${!n-UNSET}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}; printf 'DIFF::%s_%s=%s\n' cout "$k" "$v"; done
+  jn0:
+    name: 0x10
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  jn1:
+    name: 1.50
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  jn2:
+    name: True
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  jn3:
+    name: 1e3
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  jn4:
+    name: -0
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  jn5:
+    name: 0o10
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  jn6:
+    name: .inf
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  jn7:
+    name: Null
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

@@ -1,0 +1,11 @@
+name: b09
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: ${{ 'false' }}
+      matrix:
+        a: [1]
+    steps:
+      - run: echo ok

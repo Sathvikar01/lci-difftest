@@ -1,0 +1,8 @@
+name: e01
+on: push
+env: ~
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

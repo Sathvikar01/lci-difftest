@@ -1,0 +1,11 @@
+name: a03
+on: push
+env:
+  A: &k K
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      *k : v
+    steps:
+      - run: echo ok

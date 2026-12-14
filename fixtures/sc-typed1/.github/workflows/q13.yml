@@ -1,0 +1,13 @@
+name: q13
+on: push
+env:
+  Q: 0x1p-2
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::q13=${Q-UNSET}"

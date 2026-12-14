@@ -1,0 +1,8 @@
+name: b11
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+        continue-on-error: ${{ 'true' }}

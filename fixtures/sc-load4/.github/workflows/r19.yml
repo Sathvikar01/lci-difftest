@@ -1,0 +1,5 @@
+name: r19
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r19-callee.yml

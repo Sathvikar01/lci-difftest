@@ -1,0 +1,9 @@
+name: m07
+on: push
+env:
+  <<: v
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

@@ -1,0 +1,8 @@
+name: e10
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: ''
+    steps:
+      - run: echo ok

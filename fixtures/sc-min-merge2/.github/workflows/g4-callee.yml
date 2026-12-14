@@ -1,0 +1,12 @@
+name: g4c
+on:
+  workflow_call:
+    secrets:
+      <<:
+        required: false
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

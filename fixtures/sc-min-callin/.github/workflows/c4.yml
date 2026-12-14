@@ -1,0 +1,7 @@
+name: c4
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/c4-callee.yml
+    with:
+      n: 5

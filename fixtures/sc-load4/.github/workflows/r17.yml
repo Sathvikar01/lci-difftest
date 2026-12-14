@@ -1,0 +1,7 @@
+name: r17
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r17-callee.yml
+    with:
+      s: 0x10

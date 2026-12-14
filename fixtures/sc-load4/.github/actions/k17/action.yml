@@ -1,0 +1,7 @@
+name: a
+description: d
+runs:
+  using: composite
+  steps:
+    - shell: ${{ 1 }}
+      run: echo "DIFF::ran=yes"

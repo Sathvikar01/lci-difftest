@@ -1,0 +1,5 @@
+name: r03
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r03-callee.yml

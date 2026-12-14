@@ -1,0 +1,14 @@
+r-cmp.yml 0 None  {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['success', '', '']}
+r-cmpb.yml 0 None  {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['success', '', '']}
+r-flt.yml 2 config.workflow_invalid .github/workflows/r-flt.yml:128: Unexpected symbol: '['. Located at position 13 within expression: toJSON('abc'[0]) {}
+r-fn.yml 1 run.job_failed 1 of 1 jobs failed {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['failure', '', '']}
+r-fnb.yml 1 run.job_failed 1 of 1 jobs failed {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['failure', '', '']}
+r-lit.yml 2 config.workflow_invalid .github/workflows/r-lit.yml:296: Failed to parse: got unexpected character '+' while lexing expression, expecting 'a'..'z', 'A'..'Z', '_', '0'..'9', ' {}
+r-lit2.yml 2 config.workflow_invalid .github/workflows/r-lit2.yml:152: Unrecognized named-value: 'False' (column 14) {}
+s-cmp.yml 0 None  {'s-ubuntu-latest': ['skipped', 'skip:os-mismatch', ''], 's-windows-latest': ['success', '', '']}
+s-cmpb.yml 0 None  {'s-ubuntu-latest': ['skipped', 'skip:os-mismatch', ''], 's-windows-latest': ['success', '', '']}
+s-flt.yml 2 config.workflow_invalid .github/workflows/s-flt.yml:23: Unexpected symbol: '['. Located at position 20 within expression: toJSON(toJSON('abc'[0])) {}
+s-fn.yml 2 config.expression_invalid .github/workflows/s-fn.yml:8: job s: expression "toJSON(format('{1}', 'a'))": The following format string references more arguments than were supplied {}
+s-fnb.yml 2 config.workflow_invalid .github/workflows/s-fnb.yml:75: Unrecognized function: 'hashFiles' (column 18) {}
+s-lit.yml 2 config.workflow_invalid .github/workflows/s-lit.yml:44: Failed to parse: got unexpected character '+' while lexing expression, expecting 'a'..'z', 'A'..'Z', '_', '0'..'9', '' {}
+s-lit2.yml 2 config.workflow_invalid .github/workflows/s-lit2.yml:26: Unrecognized named-value: 'False' (column 19) {}

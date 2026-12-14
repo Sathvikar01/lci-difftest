@@ -1,0 +1,149 @@
+name: s-fn
+on: push
+jobs:
+  s:
+    name: s-${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        fn000: ["${{ toJSON(format('{0}{1}', 1, 2)) }}"]
+        fn001: ["${{ toJSON(format('{{0}}')) }}"]
+        fn002: ["${{ toJSON(format('{0}', null)) }}"]
+        fn003: ["${{ toJSON(format('{0}', true)) }}"]
+        fn004: ["${{ toJSON(format('{0}', 1.5)) }}"]
+        fn005: ["${{ toJSON(format('{0}', fromJSON('[1]'))) }}"]
+        fn006: ["${{ toJSON(format('{0}', fromJSON('{}'))) }}"]
+        fn007: ["${{ toJSON(format('{1}', 'a')) }}"]
+        fn008: ["${{ toJSON(format('{ 0}', 'a')) }}"]
+        fn009: ["${{ toJSON(format('{0}}', 'a')) }}"]
+        fn010: ["${{ toJSON(format('{00}', 'a')) }}"]
+        fn011: ["${{ toJSON(format('{0:x}', 1)) }}"]
+        fn012: ["${{ toJSON(format('a{', 1)) }}"]
+        fn013: ["${{ toJSON(format('{-1}', 1)) }}"]
+        fn014: ["${{ toJSON(format('}}{{')) }}"]
+        fn015: ["${{ toJSON(format('{0}{0}', 'x')) }}"]
+        fn016: ["${{ toJSON(format('', 1)) }}"]
+        fn017: ["${{ toJSON(format('{0 }', 'a')) }}"]
+        fn018: ["${{ toJSON(format('{+0}', 'a')) }}"]
+        fn019: ["${{ toJSON(format('{0,5}', 'a')) }}"]
+        fn020: ["${{ toJSON(format('{1}{0}', 'a', 'b')) }}"]
+        fn021: ["${{ toJSON(format('{2147483648}', 1)) }}"]
+        fn022: ["${{ toJSON(format('{0}', format('{{'))) }}"]
+        fn023: ["${{ toJSON(fromJSON(' 1 ')) }}"]
+        fn024: ["${{ toJSON(toJSON(fromJSON('1.0'))) }}"]
+        fn025: ["${{ toJSON(toJSON(fromJSON('01'))) }}"]
+        fn026: ["${{ toJSON(toJSON(fromJSON('-0'))) }}"]
+        fn027: ["${{ toJSON(toJSON(fromJSON('1e400'))) }}"]
+        fn028: ["${{ toJSON(toJSON(fromJSON('-1e400'))) }}"]
+        fn029: ["${{ toJSON(toJSON(fromJSON('true '))) }}"]
+        fn030: ["${{ toJSON(toJSON(fromJSON('[1,]'))) }}"]
+        fn031: ["${{ toJSON(toJSON(fromJSON('{a:1}'))) }}"]
+        fn032: ["${{ toJSON(toJSON(fromJSON('''x'''))) }}"]
+        fn033: ["${{ toJSON(toJSON(fromJSON('NaN'))) }}"]
+        fn034: ["${{ toJSON(toJSON(fromJSON('Infinity'))) }}"]
+        fn035: ["${{ toJSON(toJSON(fromJSON('-Infinity'))) }}"]
+        fn036: ["${{ toJSON(toJSON(fromJSON('0x10'))) }}"]
+        fn037: ["${{ toJSON(toJSON(fromJSON('1_0'))) }}"]
+        fn038: ["${{ toJSON(toJSON(fromJSON('+1'))) }}"]
+        fn039: ["${{ toJSON(toJSON(fromJSON('.5'))) }}"]
+        fn040: ["${{ toJSON(toJSON(fromJSON('5.'))) }}"]
+        fn041: ["${{ toJSON(toJSON(fromJSON('/* c */ 1'))) }}"]
+        fn042: ["${{ toJSON(toJSON(fromJSON('undefined'))) }}"]
+        fn043: ["${{ toJSON(toJSON(fromJSON('[1] [2]'))) }}"]
+        fn044: ["${{ toJSON(toJSON(fromJSON('\"\\x41\"'))) }}"]
+        fn045: ["${{ toJSON(toJSON(fromJSON('\"\\u00e9\"'))) }}"]
+        fn046: ["${{ toJSON(toJSON(fromJSON('1e21'))) }}"]
+        fn047: ["${{ toJSON(toJSON(fromJSON('123456789012345678901'))) }}"]
+        fn048: ["${{ toJSON(toJSON(fromJSON('0.1e1'))) }}"]
+        fn049: ["${{ toJSON(toJSON(fromJSON('1E2'))) }}"]
+        fn050: ["${{ toJSON(toJSON(fromJSON('{\"a\":1,\"A\":2}'))) }}"]
+        fn051: ["${{ toJSON(toJSON(fromJSON(''))) }}"]
+        fn052: ["${{ toJSON(toJSON(fromJSON(' '))) }}"]
+        fn053: ["${{ toJSON(toJSON(fromJSON('null'))) }}"]
+        fn054: ["${{ toJSON(toJSON(fromJSON('[]'))) }}"]
+        fn055: ["${{ toJSON(toJSON(fromJSON(null))) }}"]
+        fn056: ["${{ toJSON(toJSON(fromJSON(1))) }}"]
+        fn057: ["${{ toJSON(toJSON(fromJSON(true))) }}"]
+        fn058: ["${{ toJSON(toJSON(fromJSON('\"a\\u0000b\"'))) }}"]
+        fn059: ["${{ toJSON(toJSON('<>&')) }}"]
+        fn060: ["${{ toJSON(toJSON('\u0009')) }}"]
+        fn061: ["${{ toJSON(toJSON('\u0001\u007f')) }}"]
+        fn062: ["${{ toJSON(toJSON('\u2028\u2029')) }}"]
+        fn063: ["${{ toJSON(toJSON('é')) }}"]
+        fn064: ["${{ toJSON(toJSON('😀')) }}"]
+        fn065: ["${{ toJSON(toJSON(null)) }}"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          S_fn000: ${{ matrix.fn000 }}
+          S_fn001: ${{ matrix.fn001 }}
+          S_fn002: ${{ matrix.fn002 }}
+          S_fn003: ${{ matrix.fn003 }}
+          S_fn004: ${{ matrix.fn004 }}
+          S_fn005: ${{ matrix.fn005 }}
+          S_fn006: ${{ matrix.fn006 }}
+          S_fn007: ${{ matrix.fn007 }}
+          S_fn008: ${{ matrix.fn008 }}
+          S_fn009: ${{ matrix.fn009 }}
+          S_fn010: ${{ matrix.fn010 }}
+          S_fn011: ${{ matrix.fn011 }}
+          S_fn012: ${{ matrix.fn012 }}
+          S_fn013: ${{ matrix.fn013 }}
+          S_fn014: ${{ matrix.fn014 }}
+          S_fn015: ${{ matrix.fn015 }}
+          S_fn016: ${{ matrix.fn016 }}
+          S_fn017: ${{ matrix.fn017 }}
+          S_fn018: ${{ matrix.fn018 }}
+          S_fn019: ${{ matrix.fn019 }}
+          S_fn020: ${{ matrix.fn020 }}
+          S_fn021: ${{ matrix.fn021 }}
+          S_fn022: ${{ matrix.fn022 }}
+          S_fn023: ${{ matrix.fn023 }}
+          S_fn024: ${{ matrix.fn024 }}
+          S_fn025: ${{ matrix.fn025 }}
+          S_fn026: ${{ matrix.fn026 }}
+          S_fn027: ${{ matrix.fn027 }}
+          S_fn028: ${{ matrix.fn028 }}
+          S_fn029: ${{ matrix.fn029 }}
+          S_fn030: ${{ matrix.fn030 }}
+          S_fn031: ${{ matrix.fn031 }}
+          S_fn032: ${{ matrix.fn032 }}
+          S_fn033: ${{ matrix.fn033 }}
+          S_fn034: ${{ matrix.fn034 }}
+          S_fn035: ${{ matrix.fn035 }}
+          S_fn036: ${{ matrix.fn036 }}
+          S_fn037: ${{ matrix.fn037 }}
+          S_fn038: ${{ matrix.fn038 }}
+          S_fn039: ${{ matrix.fn039 }}
+          S_fn040: ${{ matrix.fn040 }}
+          S_fn041: ${{ matrix.fn041 }}
+          S_fn042: ${{ matrix.fn042 }}
+          S_fn043: ${{ matrix.fn043 }}
+          S_fn044: ${{ matrix.fn044 }}
+          S_fn045: ${{ matrix.fn045 }}
+          S_fn046: ${{ matrix.fn046 }}
+          S_fn047: ${{ matrix.fn047 }}
+          S_fn048: ${{ matrix.fn048 }}
+          S_fn049: ${{ matrix.fn049 }}
+          S_fn050: ${{ matrix.fn050 }}
+          S_fn051: ${{ matrix.fn051 }}
+          S_fn052: ${{ matrix.fn052 }}
+          S_fn053: ${{ matrix.fn053 }}
+          S_fn054: ${{ matrix.fn054 }}
+          S_fn055: ${{ matrix.fn055 }}
+          S_fn056: ${{ matrix.fn056 }}
+          S_fn057: ${{ matrix.fn057 }}
+          S_fn058: ${{ matrix.fn058 }}
+          S_fn059: ${{ matrix.fn059 }}
+          S_fn060: ${{ matrix.fn060 }}
+          S_fn061: ${{ matrix.fn061 }}
+          S_fn062: ${{ matrix.fn062 }}
+          S_fn063: ${{ matrix.fn063 }}
+          S_fn064: ${{ matrix.fn064 }}
+          S_fn065: ${{ matrix.fn065 }}
+        run: |
+          for k in fn000 fn001 fn002 fn003 fn004 fn005 fn006 fn007 fn008 fn009 fn010 fn011 fn012 fn013 fn014 fn015 fn016 fn017 fn018 fn019 fn020 fn021 fn022 fn023 fn024 fn025 fn026 fn027 fn028 fn029 fn030 fn031 fn032 fn033 fn034 fn035 fn036 fn037 fn038 fn039 fn040 fn041 fn042 fn043 fn044 fn045 fn046 fn047 fn048 fn049 fn050 fn051 fn052 fn053 fn054 fn055 fn056 fn057 fn058 fn059 fn060 fn061 fn062 fn063 fn064 fn065; do
+            n=S_$k; v=${!n}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}
+            printf 'DIFF::s_%s=%s\n' "$k" "$v"
+          done

@@ -1,0 +1,9 @@
+name: t14
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      X: !!bool yes
+    steps:
+      - run: echo ok

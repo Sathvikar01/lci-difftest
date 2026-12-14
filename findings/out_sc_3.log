@@ -1,0 +1,280 @@
+published sc-expr1 168fe4abf8
+published sc-typed1 9690019b76
+published sc-load4 3d1dd5e698
+free commit MB 23812
+win sc-expr1 done
+free commit MB 23902
+linux sc-expr1 done
+free commit MB 24004
+win sc-typed1 done
+free commit MB 24035
+linux sc-typed1 done
+free commit MB 24004
+win sc-load4 done
+free commit MB 23920
+linux sc-load4 done
+gh sc-expr1 12 jobs
+# sc-expr1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135050635, https://github.com/sankalphs/lci-difftest/actions/runs/49135050626, https://github.com/sankalphs/lci-difftest/actions/runs/49135050676, https://github.com/sankalphs/lci-difftest/actions/runs/49135050679, https://github.com/sankalphs/lci-difftest/actions/runs/49135050720, https://github.com/sankalphs/lci-difftest/actions/runs/49135050581, https://github.com/sankalphs/lci-difftest/actions/runs/49135049192, https://github.com/sankalphs/lci-difftest/actions/runs/49135050566, https://github.com/sankalphs/lci-difftest/actions/runs/49135047993, https://github.com/sankalphs/lci-difftest/actions/runs/49135046831, https://github.com/sankalphs/lci-difftest/actions/runs/49135045574, https://github.com/sankalphs/lci-difftest/actions/runs/49135044360, https://github.com/sankalphs/lci-difftest/actions/runs/49135043139, https://github.com/sankalphs/lci-difftest/actions/runs/49135041880
+
+## windows (lci exit 2, 0.5s, 6 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/s-fn.yml:8: job s: expression \"toJSON(format('{1}', 'a'))\": The following format string references more arguments than were supplied: '{1}'", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/s-fn.yml", "job": "s", "line": 8}}
+- `r-cmp.yml/r (windows-latest)`: only on GitHub (success)
+- `r-cmpb.yml/r (windows-latest)`: only on GitHub (success)
+- `r-fn.yml/r (windows-latest)`: only on GitHub (cancelled)
+- `r-fnb.yml/r (windows-latest)`: only on GitHub (cancelled)
+- `s-cmp.yml/s-windows-latest`: only on GitHub (success)
+- `s-cmpb.yml/s-windows-latest`: only on GitHub (success)
+
+## linux (lci exit 2, 0.2s, 6 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/s-fn.yml:8: job s: expression \"toJSON(format('{1}', 'a'))\": The following format string references more arguments than were supplied: '{1}'", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/s-fn.yml", "job": "s", "line": 8}}
+- `r-cmp.yml/r (ubuntu-latest)`: only on GitHub (success)
+- `r-cmpb.yml/r (ubuntu-latest)`: only on GitHub (success)
+- `r-fn.yml/r (ubuntu-latest)`: only on GitHub (failure)
+- `r-fnb.yml/r (ubuntu-latest)`: only on GitHub (failure)
+- `s-cmp.yml/s-ubuntu-latest`: only on GitHub (success)
+- `s-cmpb.yml/s-ubuntu-latest`: only on GitHub (success)
+
+
+## load table (GitHub | windows | linux)
+
+| r-cmp.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135050676
+| r-cmpb.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135050626
+**DIFF** | r-flt.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135046831
+| r-fn.yml | ok cancelled,failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135050720
+| r-fnb.yml | ok cancelled,failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135050581
+**DIFF** | r-lit.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135043139
+**DIFF** | r-lit2.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135045574
+| s-cmp.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135050679
+| s-cmpb.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135050566
+**DIFF** | s-flt.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135044360
+**DIFF** | s-fn.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135050635
+**DIFF** | s-fnb.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135041880
+**DIFF** | s-lit.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135049192
+**DIFF** | s-lit2.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135047993
+
+windows error: {"code": "config.expression_invalid", "message": ".github/workflows/s-fn.yml:8: job s: expression \"toJSON(format('{1}', 'a'))\": The following format string references more arguments than were supplied: '{1}'", "hint": "fix the expression at error.details.file line error.details.line, then run: lci
+linux error: {"code": "config.expression_invalid", "message": ".github/workflows/s-fn.yml:8: job s: expression \"toJSON(format('{1}', 'a'))\": The following format string references more arguments than were supplied: '{1}'", "hint": "fix the expression at error.details.file line error.details.line, then run: lci
+gh sc-typed1 45 jobs
+# sc-typed1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135058828, https://github.com/sankalphs/lci-difftest/actions/runs/49135058756, https://github.com/sankalphs/lci-difftest/actions/runs/49135058769, https://github.com/sankalphs/lci-difftest/actions/runs/49135058794, https://github.com/sankalphs/lci-difftest/actions/runs/49135058824, https://github.com/sankalphs/lci-difftest/actions/runs/49135058783, https://github.com/sankalphs/lci-difftest/actions/runs/49135058811, https://github.com/sankalphs/lci-difftest/actions/runs/49135058758, https://github.com/sankalphs/lci-difftest/actions/runs/49135058841, https://github.com/sankalphs/lci-difftest/actions/runs/49135058800, https://github.com/sankalphs/lci-difftest/actions/runs/49135058866, https://github.com/sankalphs/lci-difftest/actions/runs/49135058873, https://github.com/sankalphs/lci-difftest/actions/runs/49135058765, https://github.com/sankalphs/lci-difftest/actions/runs/49135058857, https://github.com/sankalphs/lci-difftest/actions/runs/49135058770, https://github.com/sankalphs/lci-difftest/actions/runs/49135056588, https://github.com/sankalphs/lci-difftest/actions/runs/49135057469, https://github.com/sankalphs/lci-difftest/actions/runs/49135054622, https://github.com/sankalphs/lci-difftest/actions/runs/49135055672, https://github.com/sankalphs/lci-difftest/actions/runs/49135053226, https://github.com/sankalphs/lci-difftest/actions/runs/49135050639, https://github.com/sankalphs/lci-difftest/actions/runs/49135051972
+
+## windows (lci exit 2, 0.4s, 17 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/n-mx.yml:8: job j: matrix vector 'z4' does not contain any values", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/n-mx.yml", "job": "j", "line": 8}}
+- `n-senv.yml/j (windows-latest)`: only on GitHub (success)
+- `n-wenv.yml/j (windows-latest)`: only on GitHub (success)
+- `n-with.yml/j (windows-latest)`: only on GitHub (success)
+- `q06.yml/j (windows-latest)`: only on GitHub (success)
+- `q07.yml/j (windows-latest)`: only on GitHub (success)
+- `q08.yml/j (windows-latest)`: only on GitHub (success)
+- `q09.yml/j (windows-latest)`: only on GitHub (success)
+- `q10.yml/j (windows-latest)`: only on GitHub (success)
+- `q11.yml/j (windows-latest)`: only on GitHub (success)
+- `q12.yml/j (windows-latest)`: only on GitHub (success)
+- `q13.yml/j (windows-latest)`: only on GitHub (success)
+- `q14.yml/j (windows-latest)`: only on GitHub (success)
+- `q15.yml/j (windows-latest)`: only on GitHub (success)
+- `typed.yml/cnwindows`: only on GitHub (success)
+- `typed.yml/cwindows / cj`: only on GitHub (success)
+- `typed.yml/mx-windows-latest`: only on GitHub (cancelled)
+- `typed.yml/t (windows-latest)`: only on GitHub (success)
+
+## linux (lci exit 2, 0.1s, 28 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/n-mx.yml:8: job j: matrix vector 'z4' does not contain any values", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/n-mx.yml", "job": "j", "line": 8}}
+- `n-out.yml/j`: only on GitHub (success)
+- `n-out.yml/k`: only on GitHub (success)
+- `n-senv.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `n-wenv.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `n-with.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q06.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q07.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q08.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q09.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q10.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q11.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q12.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q13.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q14.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `q15.yml/j (ubuntu-latest)`: only on GitHub (success)
+- `typed.yml/0`: only on GitHub (success)
+- `typed.yml/1.5`: only on GitHub (success)
+- `typed.yml/1000`: only on GitHub (success)
+- `typed.yml/16`: only on GitHub (success)
+- `typed.yml/8`: only on GitHub (success)
+- `typed.yml/Infinity`: only on GitHub (success)
+- `typed.yml/cnubuntu`: only on GitHub (success)
+- `typed.yml/cubuntu / cj`: only on GitHub (success)
+- `typed.yml/jn7`: only on GitHub (success)
+- `typed.yml/mx-ubuntu-latest`: only on GitHub (cancelled)
+- `typed.yml/n`: only on GitHub (success)
+- `typed.yml/t (ubuntu-latest)`: only on GitHub (success)
+- `typed.yml/true`: only on GitHub (success)
+
+
+## load table (GitHub | windows | linux)
+
+**NO RUN** | callee.yml | GitHub has no run |
+**DIFF** | n-mx.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135054622
+| n-out.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058756
+| n-senv.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058765
+| n-wenv.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058758
+| n-with.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058828
+**DIFF** | q00.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135055672
+**DIFF** | q01.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135056588
+**DIFF** | q02.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135057469
+**DIFF** | q03.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135050639
+**DIFF** | q04.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135051972
+**DIFF** | q05.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135053226
+| q06.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058769
+| q07.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058794
+| q08.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058841
+| q09.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058800
+| q10.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058811
+| q11.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058857
+| q12.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058783
+| q13.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058824
+| q14.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058873
+| q15.yml | ok success,success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058866
+| typed.yml | ok cancelled,cancelled,success,success,success,success,success,success,success,success,success,success,success,success,success,success,success (cancelled) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135058770
+
+windows error: {"code": "config.expression_invalid", "message": ".github/workflows/n-mx.yml:8: job j: matrix vector 'z4' does not contain any values", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/n-mx.yml", "job": "j",
+linux error: {"code": "config.expression_invalid", "message": ".github/workflows/n-mx.yml:8: job j: matrix vector 'z4' does not contain any values", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/n-mx.yml", "job": "j",
+gh sc-load4 38 jobs
+# sc-load4
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135066414, https://github.com/sankalphs/lci-difftest/actions/runs/49135066656, https://github.com/sankalphs/lci-difftest/actions/runs/49135066410, https://github.com/sankalphs/lci-difftest/actions/runs/49135066663, https://github.com/sankalphs/lci-difftest/actions/runs/49135066376, https://github.com/sankalphs/lci-difftest/actions/runs/49135066423, https://github.com/sankalphs/lci-difftest/actions/runs/49135066455, https://github.com/sankalphs/lci-difftest/actions/runs/49135066385, https://github.com/sankalphs/lci-difftest/actions/runs/49135066418, https://github.com/sankalphs/lci-difftest/actions/runs/49135066590, https://github.com/sankalphs/lci-difftest/actions/runs/49135066559, https://github.com/sankalphs/lci-difftest/actions/runs/49135066660, https://github.com/sankalphs/lci-difftest/actions/runs/49135066734, https://github.com/sankalphs/lci-difftest/actions/runs/49135066593, https://github.com/sankalphs/lci-difftest/actions/runs/49135066280, https://github.com/sankalphs/lci-difftest/actions/runs/49135066329, https://github.com/sankalphs/lci-difftest/actions/runs/49135065967, https://github.com/sankalphs/lci-difftest/actions/runs/49135066265, https://github.com/sankalphs/lci-difftest/actions/runs/49135066166, https://github.com/sankalphs/lci-difftest/actions/runs/49135066351, https://github.com/sankalphs/lci-difftest/actions/runs/49135066206, https://github.com/sankalphs/lci-difftest/actions/runs/49135066113, https://github.com/sankalphs/lci-difftest/actions/runs/49135066058, https://github.com/sankalphs/lci-difftest/actions/runs/49135066029, https://github.com/sankalphs/lci-difftest/actions/runs/49135066213, https://github.com/sankalphs/lci-difftest/actions/runs/49135066242, https://github.com/sankalphs/lci-difftest/actions/runs/49135066137, https://github.com/sankalphs/lci-difftest/actions/runs/49135066135, https://github.com/sankalphs/lci-difftest/actions/runs/49135066271, https://github.com/sankalphs/lci-difftest/actions/runs/49135066259, https://github.com/sankalphs/lci-difftest/actions/runs/49135066073, https://github.com/sankalphs/lci-difftest/actions/runs/49135066363, https://github.com/sankalphs/lci-difftest/actions/runs/49135066082, https://github.com/sankalphs/lci-difftest/actions/runs/49135066222, https://github.com/sankalphs/lci-difftest/actions/runs/49135066263, https://github.com/sankalphs/lci-difftest/actions/runs/49135066339, https://github.com/sankalphs/lci-difftest/actions/runs/49135064724, https://github.com/sankalphs/lci-difftest/actions/runs/49135065804, https://github.com/sankalphs/lci-difftest/actions/runs/49135066025, https://github.com/sankalphs/lci-difftest/actions/runs/49135066335, https://github.com/sankalphs/lci-difftest/actions/runs/49135066287, https://github.com/sankalphs/lci-difftest/actions/runs/49135066059, https://github.com/sankalphs/lci-difftest/actions/runs/49135066127, https://github.com/sankalphs/lci-difftest/actions/runs/49135065808, https://github.com/sankalphs/lci-difftest/actions/runs/49135066227, https://github.com/sankalphs/lci-difftest/actions/runs/49135066153, https://github.com/sankalphs/lci-difftest/actions/runs/49135066184, https://github.com/sankalphs/lci-difftest/actions/runs/49135066066, https://github.com/sankalphs/lci-difftest/actions/runs/49135066077, https://github.com/sankalphs/lci-difftest/actions/runs/49135063639, https://github.com/sankalphs/lci-difftest/actions/runs/49135061445, https://github.com/sankalphs/lci-difftest/actions/runs/49135062426, https://github.com/sankalphs/lci-difftest/actions/runs/49135060325
+
+## windows (lci exit 2, 0.4s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/r04-callee.yml:7: Unexpected value 'true' (column 19) (and 6 more invalid file(s))", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/r04-callee.yml", "line": 7, "message": "Unexpected value 'true' (column 19)"}, {"file": ".github/work
+
+## linux (lci exit 2, 0.2s, 38 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/r04-callee.yml:7: Unexpected value 'true' (column 19) (and 6 more invalid file(s))", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/r04-callee.yml", "line": 7, "message": "Unexpected value 'true' (column 19)"}, {"file": ".github/work
+- `k01.yml/j`: only on GitHub (success)
+- `k02.yml/j`: only on GitHub (failure)
+- `k03.yml/j`: only on GitHub (failure)
+- `k04.yml/j`: only on GitHub (success)
+- `k05.yml/j`: only on GitHub (success)
+- `k06.yml/j`: only on GitHub (failure)
+- `k07.yml/j`: only on GitHub (failure)
+- `k08.yml/j`: only on GitHub (success)
+- `k09.yml/j`: only on GitHub (success)
+- `k10.yml/j`: only on GitHub (success)
+- `k11.yml/j`: only on GitHub (success)
+- `k12.yml/j`: only on GitHub (success)
+- `k13.yml/j`: only on GitHub (success)
+- `k14.yml/j`: only on GitHub (success)
+- `k15.yml/j`: only on GitHub (success)
+- `k16.yml/j`: only on GitHub (failure)
+- `k17.yml/j`: only on GitHub (failure)
+- `k18.yml/j`: only on GitHub (failure)
+- `k19.yml/j`: only on GitHub (failure)
+- `k20.yml/j`: only on GitHub (failure)
+- `k21.yml/j`: only on GitHub (success)
+- `k22.yml/j`: only on GitHub (failure)
+- `k23.yml/j`: only on GitHub (failure)
+- `k24.yml/j`: only on GitHub (failure)
+- `k25.yml/j`: only on GitHub (failure)
+- `ok.yml/j`: only on GitHub (success)
+- `r01.yml/c / cj`: only on GitHub (success)
+- `r03.yml/c / cj`: only on GitHub (success)
+- `r05.yml/c / cj`: only on GitHub (success)
+- `r11.yml/c / cj`: only on GitHub (success)
+- `r14.yml/c / cj`: only on GitHub (success)
+- `r15.yml/c (1) / cj`: only on GitHub (success)
+- `r17.yml/c / cj`: only on GitHub (success)
+- `r18.yml/c / cj`: only on GitHub (success)
+- `r20.yml/c / cj`: only on GitHub (cancelled)
+- `r21.yml/c / cj`: only on GitHub (cancelled)
+- `r22.yml/c / cj`: only on GitHub (success)
+- `r23.yml/c / cj`: only on GitHub (success)
+
+
+## load table (GitHub | windows | linux)
+
+| k01.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066135
+| k02.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066222
+| k03.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066213
+| k04.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066280
+| k05.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066590
+| k06.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066259
+| k07.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066287
+| k08.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066059
+| k09.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066656
+| k10.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066137
+| k11.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066329
+| k12.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066242
+| k13.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066263
+| k14.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066410
+| k15.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066265
+| k16.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066073
+| k17.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066455
+| k18.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066663
+| k19.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066414
+| k20.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066385
+| k21.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066271
+| k22.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066363
+| k23.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066339
+| k24.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066418
+| k25.yml | ok failure (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066351
+| ok.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066082
+**NO RUN** | r01-callee.yml | GitHub has no run |
+| r01.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066335
+**NO RUN** | r02-callee.yml | GitHub has no run |
+**DIFF** | r02.yml | INVALID (startup_failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135065967
+**NO RUN** | r03-callee.yml | GitHub has no run |
+| r03.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066113
+**DIFF** | r04-callee.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135064724
+**DIFF** | r04.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135065808
+**NO RUN** | r05-callee.yml | GitHub has no run |
+| r05.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066025
+**DIFF** | r06-callee.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135063639
+**DIFF** | r06.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135065804
+**NO RUN** | r07-callee.yml | GitHub has no run |
+**DIFF** | r07.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066660
+**NO RUN** | r08-callee.yml | GitHub has no run |
+**DIFF** | r08.yml | INVALID (startup_failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066423
+**NO RUN** | r09-callee.yml | GitHub has no run |
+**DIFF** | r09.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066734
+**NO RUN** | r10-callee.yml | GitHub has no run |
+**DIFF** | r10.yml | INVALID (startup_failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066058
+**NO RUN** | r11-callee.yml | GitHub has no run |
+| r11.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066127
+**NO RUN** | r12-callee.yml | GitHub has no run |
+**DIFF** | r12.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135060325
+**NO RUN** | r13-callee.yml | GitHub has no run |
+**DIFF** | r13.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135062426
+**NO RUN** | r14-callee.yml | GitHub has no run |
+| r14.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066376
+**NO RUN** | r15-callee.yml | GitHub has no run |
+| r15.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066559
+**NO RUN** | r16-callee.yml | GitHub has no run |
+**DIFF** | r16.yml | INVALID (startup_failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066227
+**NO RUN** | r17-callee.yml | GitHub has no run |
+| r17.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066206
+**NO RUN** | r18-callee.yml | GitHub has no run |
+| r18.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066029
+**NO RUN** | r19-callee.yml | GitHub has no run |
+**DIFF** | r19.yml | INVALID (startup_failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066184
+**NO RUN** | r20-callee.yml | GitHub has no run |
+| r20.yml | ok cancelled (cancelled) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066593
+**NO RUN** | r21-callee.yml | GitHub has no run |
+| r21.yml | ok cancelled (cancelled) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066077
+**NO RUN** | r22-callee.yml | GitHub has no run |
+| r22.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066066
+**NO RUN** | r23-callee.yml | GitHub has no run |
+| r23.yml | ok success (success) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066166
+**NO RUN** | r24-callee.yml | GitHub has no run |
+**DIFF** | r24.yml | INVALID (failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135061445
+**NO RUN** | r25-callee.yml | GitHub has no run |
+**DIFF** | r25.yml | INVALID (startup_failure) | NOTHING | NOTHING | https://github.com/sankalphs/lci-difftest/actions/runs/49135066153
+
+windows error: {"code": "config.workflow_invalid", "message": ".github/workflows/r04-callee.yml:7: Unexpected value 'true' (column 19) (and 6 more invalid file(s))", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/r
+linux error: {"code": "config.workflow_invalid", "message": ".github/workflows/r04-callee.yml:7: Unexpected value 'true' (column 19) (and 6 more invalid file(s))", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/r

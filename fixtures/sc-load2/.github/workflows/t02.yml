@@ -1,0 +1,9 @@
+name: t02
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env: !!map
+      X: a
+    steps:
+      - run: echo ok

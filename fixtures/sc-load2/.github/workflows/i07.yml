@@ -1,0 +1,8 @@
+name: i07
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+        if: 0

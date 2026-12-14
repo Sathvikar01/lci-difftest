@@ -1,0 +1,21 @@
+name: k1
+on: push
+jobs:
+  j:
+    if: "'K' == 'k'"
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"
+  n:
+    name: "n ${{ 'K' == 'k' }} ${{ 'ẞ' == 'ß' }} ${{ 'Å' == 'å' }} ${{ 'Ω' == 'ω' }} ${{ 'ſ' == 's' }} ${{ 'İ' == 'i' }} ${{ 'k' < 'K' }}"
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::step=${{ 'K' == 'k' }},${{ 'ẞ' == 'ß' }},${{ 'Å' == 'å' }},${{ 'Ω' == 'ω' }},${{ 'ſ' == 's' }},${{ 'İ' == 'i' }},${{ 'k' < 'K' }}"

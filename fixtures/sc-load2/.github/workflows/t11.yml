@@ -1,0 +1,10 @@
+name: t11
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      X: !!int |
+        10
+    steps:
+      - run: echo ok

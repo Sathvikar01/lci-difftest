@@ -1,0 +1,9 @@
+name: t13
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      X: !!null
+    steps:
+      - run: echo ok

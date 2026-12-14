@@ -1,0 +1,10 @@
+name: r1
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      V: ${{ fromJSON('NaN') }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::v=${V-UNSET}"

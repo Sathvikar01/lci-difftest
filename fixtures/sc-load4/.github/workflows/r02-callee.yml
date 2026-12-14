@@ -1,0 +1,12 @@
+name: callee
+on:
+  workflow_call:
+    inputs:
+      n:
+        type: number
+        default: '5'
+jobs:
+  cj:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::callee=yes"

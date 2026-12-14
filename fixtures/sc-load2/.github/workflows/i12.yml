@@ -1,0 +1,8 @@
+name: i12
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: format('{0', 1)
+    steps:
+      - run: echo ok

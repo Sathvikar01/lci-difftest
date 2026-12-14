@@ -1,0 +1,31 @@
+published sc-expr2 df2a44e1a1
+free commit MB 23765
+r-cmp.yml 0 None  {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['success', '', '']}
+r-cmpb.yml 0 None  {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['success', '', '']}
+r-flt.yml 0 None  {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['success', '', '']}
+r-fn.yml 1 run.job_failed 1 of 1 jobs failed {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['failure', '', '']}
+r-fnb.yml 1 run.job_failed 1 of 1 jobs failed {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['failure', '', '']}
+r-lit.yml 0 None  {'r (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'r (windows-latest)': ['success', '', '']}
+r-lit2.yml 2 config.workflow_invalid .github/workflows/r-lit2.yml:72: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 14) {}
+s-cmp.yml 0 None  {'s-ubuntu-latest': ['skipped', 'skip:os-mismatch', ''], 's-windows-latest': ['success', '', '']}
+s-cmpb.yml 0 None  {'s-ubuntu-latest': ['skipped', 'skip:os-mismatch', ''], 's-windows-latest': ['success', '', '']}
+s-flt.yml 0 None  {'s-ubuntu-latest': ['skipped', 'skip:os-mismatch', ''], 's-windows-latest': ['success', '', '']}
+s-fn.yml 2 config.expression_invalid .github/workflows/s-fn.yml:9: job s: expression "toJSON(toJSON(fromJSON('1_0')))": Invalid JSON: Unexpected character encountered while parsing number {}
+s-fnb.yml 2 config.expression_invalid .github/workflows/s-fnb.yml:9: job s: expression "toJSON(case(1, 'a', 'b'))": case: the predicate "1" is not a boolean {}
+s-lit.yml 0 None  {'s-ubuntu-latest': ['skipped', 'skip:os-mismatch', ''], 's-windows-latest': ['success', '', '']}
+s-lit2.yml 2 config.workflow_invalid .github/workflows/s-lit2.yml:16: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 19) {}
+free commit MB 24151
+r-cmp.yml 0 None  {'r (ubuntu-latest)': ['success', '', ''], 'r (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+r-cmpb.yml 0 None  {'r (ubuntu-latest)': ['success', '', ''], 'r (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+r-flt.yml 0 None  {'r (ubuntu-latest)': ['success', '', ''], 'r (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+r-fn.yml 1 run.job_failed 1 of 1 jobs failed {'r (ubuntu-latest)': ['failure', '', ''], 'r (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+r-fnb.yml 1 run.job_failed 1 of 1 jobs failed {'r (ubuntu-latest)': ['failure', '', ''], 'r (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+r-lit.yml 0 None  {'r (ubuntu-latest)': ['success', '', ''], 'r (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+r-lit2.yml 2 config.workflow_invalid .github/workflows/r-lit2.yml:72: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 14) {}
+s-cmp.yml 0 None  {'s-ubuntu-latest': ['success', '', ''], 's-windows-latest': ['skipped', 'skip:os-mismatch', '']}
+s-cmpb.yml 0 None  {'s-ubuntu-latest': ['success', '', ''], 's-windows-latest': ['skipped', 'skip:os-mismatch', '']}
+s-flt.yml 0 None  {'s-ubuntu-latest': ['success', '', ''], 's-windows-latest': ['skipped', 'skip:os-mismatch', '']}
+s-fn.yml 2 config.expression_invalid .github/workflows/s-fn.yml:9: job s: expression "toJSON(toJSON(fromJSON('1_0')))": Invalid JSON: Unexpected character encountered while parsing number {}
+s-fnb.yml 2 config.expression_invalid .github/workflows/s-fnb.yml:9: job s: expression "toJSON(case(1, 'a', 'b'))": case: the predicate "1" is not a boolean {}
+s-lit.yml 0 None  {'s-ubuntu-latest': ['success', '', ''], 's-windows-latest': ['skipped', 'skip:os-mismatch', '']}
+s-lit2.yml 2 config.workflow_invalid .github/workflows/s-lit2.yml:16: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 19) {}

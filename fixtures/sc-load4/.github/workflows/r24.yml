@@ -1,0 +1,6 @@
+name: r24
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r24-callee.yml
+    continue-on-error: true

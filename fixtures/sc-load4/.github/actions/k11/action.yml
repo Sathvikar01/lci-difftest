@@ -1,0 +1,13 @@
+name: a
+description: d
+inputs:
+  x:
+    description: d
+    default: ${{ 1 }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::ran=yes"
+      env:
+        X: ${{ inputs.x }}

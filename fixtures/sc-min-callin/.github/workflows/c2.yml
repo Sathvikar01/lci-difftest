@@ -1,0 +1,7 @@
+name: c2
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/c2-callee.yml
+    with:
+      n: '5'

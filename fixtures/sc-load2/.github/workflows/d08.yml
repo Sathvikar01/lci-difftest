@@ -1,0 +1,14 @@
+name: d08
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      x:
+        type: string
+      X:
+        type: string
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

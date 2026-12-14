@@ -1,0 +1,13 @@
+name: g2
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      X: !!float 1_0.5
+    steps:
+      - shell: bash
+        run: echo "DIFF::flt1_0=${X-UNSET}"

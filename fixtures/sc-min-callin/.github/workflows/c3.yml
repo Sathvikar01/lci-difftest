@@ -1,0 +1,7 @@
+name: c3
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/c3-callee.yml
+    with:
+      n: 1_0

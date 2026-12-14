@@ -1,0 +1,7 @@
+name: r08
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r08-callee.yml
+    with:
+      b: yes

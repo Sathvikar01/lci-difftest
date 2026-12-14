@@ -1,0 +1,122 @@
+name: s-flt
+on: push
+jobs:
+  s:
+    name: s-${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        flt000: ["${{ toJSON(toJSON(fromJSON('[{\"a\":1},{\"b\":2},{\"a\":3}]').*.a)) }}"]
+        flt001: ["${{ toJSON(toJSON(fromJSON('{\"x\":{\"a\":1},\"y\":{\"a\":2}}').*.a)) }}"]
+        flt002: ["${{ toJSON(toJSON(fromJSON('[[1,2],[3]]').*[0])) }}"]
+        flt003: ["${{ toJSON(toJSON(fromJSON('[1,2]').*)) }}"]
+        flt004: ["${{ toJSON(toJSON(fromJSON('\"abc\"').*)) }}"]
+        flt005: ["${{ toJSON(toJSON(fromJSON('null').*)) }}"]
+        flt006: ["${{ toJSON(toJSON(fromJSON('[{\"a\":{\"b\":1}}]').*.a.b)) }}"]
+        flt007: ["${{ toJSON(toJSON(fromJSON('[{\"a\":[1,2]},{\"a\":[3]}]').*.a.*)) }}"]
+        flt008: ["${{ toJSON(toJSON(fromJSON('[1,2]')[1.7])) }}"]
+        flt009: ["${{ toJSON(toJSON(fromJSON('[1,2]')['1'])) }}"]
+        flt010: ["${{ toJSON(toJSON(fromJSON('[1,2]')[-1])) }}"]
+        flt011: ["${{ toJSON(toJSON(fromJSON('{\"1\":2}')[1])) }}"]
+        flt012: ["${{ toJSON(toJSON(fromJSON('{\"A\":1}').a)) }}"]
+        flt013: ["${{ toJSON(toJSON(fromJSON('{\"a\":1}')['A'])) }}"]
+        flt015: ["${{ toJSON(toJSON(fromJSON('[1,2]')[true])) }}"]
+        flt016: ["${{ toJSON(toJSON(fromJSON('[1,2]')[null])) }}"]
+        flt017: ["${{ toJSON(toJSON(fromJSON('[1,2]')['0x1'])) }}"]
+        flt018: ["${{ toJSON(toJSON(fromJSON('[1,2,3]')[1e0])) }}"]
+        flt019: ["${{ toJSON(toJSON(fromJSON('[1,2]')[0.5])) }}"]
+        flt020: ["${{ toJSON(toJSON(fromJSON('[1,2]')[2147483648])) }}"]
+        flt021: ["${{ toJSON(toJSON(fromJSON('[{\"a\":1}]')[*].a)) }}"]
+        flt022: ["${{ toJSON(toJSON(fromJSON('{\"a b\":1}')['a b'])) }}"]
+        flt023: ["${{ toJSON(toJSON(fromJSON('{\"\":1}')[''])) }}"]
+        flt024: ["${{ toJSON(toJSON(fromJSON('[1,2]')[' 1 '])) }}"]
+        flt025: ["${{ toJSON(toJSON(fromJSON('[1,2]')[-0])) }}"]
+        flt026: ["${{ toJSON(toJSON(fromJSON('[1,2]')[0xFFFFFFFF])) }}"]
+        flt027: ["${{ toJSON(toJSON(fromJSON('{\"1.0\":2}')[1.0])) }}"]
+        flt028: ["${{ toJSON(toJSON(fromJSON('{\"1\":2}')[1.0])) }}"]
+        flt029: ["${{ toJSON(toJSON(fromJSON('{\"true\":2}')[true])) }}"]
+        flt030: ["${{ toJSON(toJSON(fromJSON('{\"null\":2}')[null])) }}"]
+        flt031: ["${{ toJSON(toJSON(fromJSON('{\"a\":{\"b\":2}}').*.*)) }}"]
+        flt032: ["${{ toJSON(toJSON(fromJSON('[[{\"a\":1}],[{\"a\":2}]]').*.*.a)) }}"]
+        flt033: ["${{ toJSON(toJSON(fromJSON('[1,[2]]').*[0])) }}"]
+        flt034: ["${{ toJSON(toJSON(fromJSON('[{\"a\":null},{\"a\":false}]').*.a)) }}"]
+        flt035: ["${{ toJSON(toJSON(fromJSON('[{\"a\":1}]').*['a'])) }}"]
+        flt036: ["${{ toJSON(toJSON(fromJSON('[{\"a\":1}]').*.A)) }}"]
+        flt037: ["${{ toJSON(toJSON(fromJSON('{\"a\":1}').*)) }}"]
+        flt038: ["${{ toJSON(toJSON(fromJSON('[]').*.a)) }}"]
+        flt039: ["${{ toJSON(toJSON((fromJSON('[{\"a\":1}]').*.a)[0])) }}"]
+        flt040: ["${{ toJSON(toJSON(fromJSON('[{\"a\":1}]').*.a[0])) }}"]
+        flt041: ["${{ toJSON(contains(fromJSON('[{\"a\":\"x\"}]').*.a, 'X')) }}"]
+        flt042: ["${{ toJSON(join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '+')) }}"]
+        flt043: ["${{ toJSON(toJSON(fromJSON('[{\"a\":1}]').*.a.*)) }}"]
+        flt044: ["${{ toJSON(toJSON(fromJSON('1').*)) }}"]
+        flt045: ["${{ toJSON(toJSON(fromJSON('[\"ab\"]').*[0])) }}"]
+        flt046: ["${{ toJSON(toJSON(fromJSON('[1,2]')['*'])) }}"]
+        flt047: ["${{ toJSON(toJSON(fromJSON('{\"*\":1}')['*'])) }}"]
+        flt048: ["${{ toJSON(toJSON(fromJSON('{\"*\":1}').*)) }}"]
+        flt049: ["${{ toJSON(toJSON(fromJSON('[1,2]')[1e21])) }}"]
+        flt050: ["${{ toJSON(toJSON(fromJSON('[1,2]')[fromJSON('NaN')])) }}"]
+        flt051: ["${{ toJSON(toJSON(fromJSON('[1,2]')['1.5'])) }}"]
+        flt052: ["${{ toJSON(toJSON(fromJSON('[1,2]')['1e0'])) }}"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          S_flt000: ${{ matrix.flt000 }}
+          S_flt001: ${{ matrix.flt001 }}
+          S_flt002: ${{ matrix.flt002 }}
+          S_flt003: ${{ matrix.flt003 }}
+          S_flt004: ${{ matrix.flt004 }}
+          S_flt005: ${{ matrix.flt005 }}
+          S_flt006: ${{ matrix.flt006 }}
+          S_flt007: ${{ matrix.flt007 }}
+          S_flt008: ${{ matrix.flt008 }}
+          S_flt009: ${{ matrix.flt009 }}
+          S_flt010: ${{ matrix.flt010 }}
+          S_flt011: ${{ matrix.flt011 }}
+          S_flt012: ${{ matrix.flt012 }}
+          S_flt013: ${{ matrix.flt013 }}
+          S_flt015: ${{ matrix.flt015 }}
+          S_flt016: ${{ matrix.flt016 }}
+          S_flt017: ${{ matrix.flt017 }}
+          S_flt018: ${{ matrix.flt018 }}
+          S_flt019: ${{ matrix.flt019 }}
+          S_flt020: ${{ matrix.flt020 }}
+          S_flt021: ${{ matrix.flt021 }}
+          S_flt022: ${{ matrix.flt022 }}
+          S_flt023: ${{ matrix.flt023 }}
+          S_flt024: ${{ matrix.flt024 }}
+          S_flt025: ${{ matrix.flt025 }}
+          S_flt026: ${{ matrix.flt026 }}
+          S_flt027: ${{ matrix.flt027 }}
+          S_flt028: ${{ matrix.flt028 }}
+          S_flt029: ${{ matrix.flt029 }}
+          S_flt030: ${{ matrix.flt030 }}
+          S_flt031: ${{ matrix.flt031 }}
+          S_flt032: ${{ matrix.flt032 }}
+          S_flt033: ${{ matrix.flt033 }}
+          S_flt034: ${{ matrix.flt034 }}
+          S_flt035: ${{ matrix.flt035 }}
+          S_flt036: ${{ matrix.flt036 }}
+          S_flt037: ${{ matrix.flt037 }}
+          S_flt038: ${{ matrix.flt038 }}
+          S_flt039: ${{ matrix.flt039 }}
+          S_flt040: ${{ matrix.flt040 }}
+          S_flt041: ${{ matrix.flt041 }}
+          S_flt042: ${{ matrix.flt042 }}
+          S_flt043: ${{ matrix.flt043 }}
+          S_flt044: ${{ matrix.flt044 }}
+          S_flt045: ${{ matrix.flt045 }}
+          S_flt046: ${{ matrix.flt046 }}
+          S_flt047: ${{ matrix.flt047 }}
+          S_flt048: ${{ matrix.flt048 }}
+          S_flt049: ${{ matrix.flt049 }}
+          S_flt050: ${{ matrix.flt050 }}
+          S_flt051: ${{ matrix.flt051 }}
+          S_flt052: ${{ matrix.flt052 }}
+        run: |
+          for k in flt000 flt001 flt002 flt003 flt004 flt005 flt006 flt007 flt008 flt009 flt010 flt011 flt012 flt013 flt015 flt016 flt017 flt018 flt019 flt020 flt021 flt022 flt023 flt024 flt025 flt026 flt027 flt028 flt029 flt030 flt031 flt032 flt033 flt034 flt035 flt036 flt037 flt038 flt039 flt040 flt041 flt042 flt043 flt044 flt045 flt046 flt047 flt048 flt049 flt050 flt051 flt052; do
+            n=S_$k; v=${!n}; v=${v//$'\r'/\\r}; v=${v//$'\n'/\\n}
+            printf 'DIFF::s_%s=%s\n' "$k" "$v"
+          done

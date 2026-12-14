@@ -1,0 +1,8 @@
+name: n20
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: !!float 10
+    steps:
+      - run: echo ok

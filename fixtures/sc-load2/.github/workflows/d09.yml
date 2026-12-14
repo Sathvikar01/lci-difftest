@@ -1,0 +1,12 @@
+name: d09
+on: push
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo a
+  j:
+    runs-on: ubuntu-latest
+    needs: [a, A]
+    steps:
+      - run: echo ok

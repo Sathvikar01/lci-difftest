@@ -1,0 +1,8 @@
+name: i01
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: ${{ true }} && ${{ false }}
+    steps:
+      - run: echo ok

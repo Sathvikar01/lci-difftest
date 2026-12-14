@@ -1,0 +1,7 @@
+name: r10
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r10-callee.yml
+    with:
+      n: '5'

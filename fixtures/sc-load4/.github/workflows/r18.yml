@@ -1,0 +1,7 @@
+name: r18
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r18-callee.yml
+    with:
+      s: ${{ 1 }}

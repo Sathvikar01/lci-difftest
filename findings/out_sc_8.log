@@ -1,0 +1,24 @@
+# sc-expr2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49135505249, https://github.com/sankalphs/lci-difftest/actions/runs/49135505181, https://github.com/sankalphs/lci-difftest/actions/runs/49135505110, https://github.com/sankalphs/lci-difftest/actions/runs/49135505224, https://github.com/sankalphs/lci-difftest/actions/runs/49135505237, https://github.com/sankalphs/lci-difftest/actions/runs/49135505155, https://github.com/sankalphs/lci-difftest/actions/runs/49135505073, https://github.com/sankalphs/lci-difftest/actions/runs/49135505055, https://github.com/sankalphs/lci-difftest/actions/runs/49135505126, https://github.com/sankalphs/lci-difftest/actions/runs/49135505070, https://github.com/sankalphs/lci-difftest/actions/runs/49135505060, https://github.com/sankalphs/lci-difftest/actions/runs/49135505264, https://github.com/sankalphs/lci-difftest/actions/runs/49135505178, https://github.com/sankalphs/lci-difftest/actions/runs/49135504973
+
+
+## load table (GitHub | windows | linux)
+
+| r-cmp.yml | ok success,success (success) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505249
+| r-cmpb.yml | ok success,success (success) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135504973
+| r-flt.yml | ok success,success (success) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505110
+| r-fn.yml | ok failure,failure (failure) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505224
+| r-fnb.yml | ok failure,failure (failure) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505070
+| r-lit.yml | ok success,success (success) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505181
+| r-lit2.yml | ok success,success (success) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505155
+| s-cmp.yml | ok success,success (success) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505264
+| s-cmpb.yml | ok success,success (success) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505060
+| s-flt.yml | INVALID (failure) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505073
+| s-fn.yml | INVALID (failure) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505126
+| s-fnb.yml | INVALID (failure) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505055
+| s-lit.yml | ok success,success (success) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505178
+| s-lit2.yml | ok success,success (success) | - | - | https://github.com/sankalphs/lci-difftest/actions/runs/49135505237
+
+windows error: null
+linux error: null

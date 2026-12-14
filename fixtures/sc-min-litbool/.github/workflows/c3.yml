@@ -1,0 +1,12 @@
+name: c3
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: ${{ 1 }}
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ran=yes"

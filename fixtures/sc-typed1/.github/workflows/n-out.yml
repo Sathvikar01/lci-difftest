@@ -1,0 +1,25 @@
+name: n-out
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    outputs:
+      z0: ~
+      z1: Null
+      z2: NULL
+      z3: null
+      z4: 
+    steps:
+      - run: echo ok
+  k:
+    needs: j
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          Z_z0: ${{ toJSON(needs.j.outputs.z0) }}
+          Z_z1: ${{ toJSON(needs.j.outputs.z1) }}
+          Z_z2: ${{ toJSON(needs.j.outputs.z2) }}
+          Z_z3: ${{ toJSON(needs.j.outputs.z3) }}
+          Z_z4: ${{ toJSON(needs.j.outputs.z4) }}
+        run: for k in z0 z1 z2 z3 z4; do n=Z_$k; v=${!n-UNSET}; printf 'DIFF::%s_%s=%s\n' out $k "$v"; done

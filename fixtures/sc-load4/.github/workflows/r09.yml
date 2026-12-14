@@ -1,0 +1,7 @@
+name: r09
+on: push
+jobs:
+  c:
+    uses: ./.github/workflows/r09-callee.yml
+    with:
+      b: ${{ 1 }}

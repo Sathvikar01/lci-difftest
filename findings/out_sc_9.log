@@ -1,0 +1,234 @@
+published sc-min-hexfloat c6a4838575
+published sc-min-nan f2ce75c484
+published sc-min-litbool 9ec9ae46b1
+published sc-min-merge2 6b15b50135
+published sc-min-tagint f7f42a7116
+published sc-min-neginf 4bdcd51f70
+published sc-min-bighex 59921eefd9
+published sc-min-srvfold f8443a2ee4
+published sc-min-negstr 3cf9eab88c
+published sc-min-srverr 2ca721578b
+published sc-min-srvjson 451fb31705
+free commit MB 22011
+h1.yml 2 config.workflow_invalid .github/workflows/h1.yml:9: Unexpected value '0x1P4' {}
+h2.yml 2 config.workflow_invalid .github/workflows/h2.yml:11: Unexpected value '0X1p4' {}
+h3.yml 2 config.workflow_invalid .github/workflows/h3.yml:9: Unexpected value '+0x1p4' {}
+h4.yml 2 config.workflow_invalid .github/workflows/h4.yml:6: Unexpected value '0x.8p1' {}
+h5.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+free commit MB 20851
+h1.yml 2 config.workflow_invalid .github/workflows/h1.yml:9: Unexpected value '0x1P4' {}
+h2.yml 2 config.workflow_invalid .github/workflows/h2.yml:11: Unexpected value '0X1p4' {}
+h3.yml 2 config.workflow_invalid .github/workflows/h3.yml:9: Unexpected value '+0x1p4' {}
+h4.yml 2 config.workflow_invalid .github/workflows/h4.yml:6: Unexpected value '0x.8p1' {}
+h5.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+free commit MB 20797
+h1.yml 2 config.workflow_invalid .github/workflows/h1.yml:9: cannot unmarshal !!str `0x1P4` into float64 {}
+h2.yml 2 config.workflow_invalid .github/workflows/h2.yml:12: Unknown Property run (column 9) {}
+h3.yml 2 config.workflow_invalid .github/workflows/h3.yml:9: cannot unmarshal !!str `+0x1p4` into float64 {}
+h4.yml 2 config.workflow_invalid .github/workflows/h4.yml:6: cannot unmarshal !!str `0x.8p1` into float64 {}
+h5.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+free commit MB 21963
+n1.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', 'job timeout-minutes: "NaN" is not a positive number of minutes']}
+n2.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+n3.yml 2 config.workflow_invalid .github/workflows/n3.yml:9: cannot unmarshal !!str `NaN` into float64 {}
+free commit MB 21929
+n1.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['failure', '', 'job timeout-minutes: "NaN" is not a positive number of minutes'], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+n2.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+n3.yml 2 config.workflow_invalid .github/workflows/n3.yml:9: cannot unmarshal !!str `NaN` into float64 {}
+free commit MB 21953
+n1.yml 2 config.workflow_invalid .github/workflows/n1.yml:9: cannot unmarshal !!str `NaN` into float64 {}
+n2.yml 2 config.workflow_invalid .github/workflows/n2.yml:12: Unknown Property run (column 9) {}
+n3.yml 2 config.workflow_invalid .github/workflows/n3.yml:9: cannot unmarshal !!str `NaN` into float64 {}
+free commit MB 21805
+c1.yml 1 run.job_failed 1 of 2 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', 'job continue-on-error: the expression gives the number "1", not a boolean'], 'j (windows-latest)': ['skipped', 'skip:if-false', 'job continue-on-error: the expression gives the number "1", not a boolean'], 'other (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'other (windows-latest)': ['success', '', '']}
+c10.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', 'job cancel-timeout-minutes: the expression gives the value "true", not a number']}
+c2.yml 1 run.job_failed 1 of 2 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', 'concurrency: cancel-in-progress gives the number "1", not a Boolean; GitHub fails it: Unexpected value \'1\''], 'other (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'other (windows-latest)': ['success', '', '']}
+c3.yml 2 config.expression_invalid .github/workflows/c3.yml:6: job j: fail-fast: Unexpected value '1' {}
+c4.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', '']}
+c5.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', 'job continue-on-error: the expression gives the number "0", not a boolean'], 'j (windows-latest)': ['skipped', 'skip:if-false', 'job continue-on-error: the expression gives the number "0", not a boolean']}
+c6.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', 'job timeout-minutes: the expression gives the value "true", not a number']}
+c7.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+c8.yml 2 config.expression_invalid .github/workflows/c8.yml:6: job j: max-parallel: expression gives a boolean "true", want a number {}
+c9.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', "job continue-on-error: the expression gives null, not a boolean (GitHub: Unexpected value '')"], 'j (windows-latest)': ['skipped', 'skip:if-false', "job continue-on-error: the expression gives null, not a boolean (GitHub: Unexpected value '')"]}
+free commit MB 21320
+c1.yml 1 run.job_failed 1 of 2 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:if-false', 'job continue-on-error: the expression gives the number "1", not a boolean'], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', 'job continue-on-error: the expression gives the number "1", not a boolean'], 'other (ubuntu-latest)': ['success', '', ''], 'other (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+c10.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['failure', '', 'job cancel-timeout-minutes: the expression gives the value "true", not a number'], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+c2.yml 1 run.job_failed 1 of 2 jobs failed {'j (ubuntu-latest)': ['failure', '', 'concurrency: cancel-in-progress gives the number "1", not a Boolean; GitHub fails it: Unexpected value \'1\''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', ''], 'other (ubuntu-latest)': ['success', '', ''], 'other (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+c3.yml 2 config.expression_invalid .github/workflows/c3.yml:6: job j: fail-fast: Unexpected value '1' {}
+c4.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['failure', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+c5.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:if-false', 'job continue-on-error: the expression gives the number "0", not a boolean'], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', 'job continue-on-error: the expression gives the number "0", not a boolean']}
+c6.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['failure', '', 'job timeout-minutes: the expression gives the value "true", not a number'], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+c7.yml 0 None  {'j (ubuntu-latest)': ['success', '', ''], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+c8.yml 2 config.expression_invalid .github/workflows/c8.yml:6: job j: max-parallel: expression gives a boolean "true", want a number {}
+c9.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:if-false', "job continue-on-error: the expression gives null, not a boolean (GitHub: Unexpected value '')"], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', "job continue-on-error: the expression gives null, not a boolean (GitHub: Unexpected value '')"]}
+free commit MB 22264
+c1.yml 1 run.job_failed 1 of 2 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', 'job continue-on-error: the expression gives the number "1", not a boolean'], 'other (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'other (windows-latest)': ['success', '', '']}
+c10.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+c2.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', ''], 'other (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'other (windows-latest)': ['success', '', '']}
+c3.yml 2 config.expression_invalid .github/workflows/c3.yml:6: job j: fail-fast: Unexpected value '1' {}
+c4.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', '']}
+c5.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', 'job continue-on-error: the expression gives the number "0", not a boolean']}
+c6.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', 'job timeout-minutes: the expression gives the value "true", not a number']}
+c7.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+c8.yml 2 config.expression_invalid .github/workflows/c8.yml:6: job j: max-parallel: expression gives a boolean "true", want a number {}
+c9.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+free commit MB 22116
+g1.yml 2 config.workflow_invalid .github/workflows/g1.yml:9: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g2.yml 2 config.workflow_invalid .github/workflows/g2.yml:7: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g3.yml 2 config.workflow_invalid .github/workflows/g3.yml:6: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g4.yml 2 config.workflow_invalid .github/workflows/g4-callee.yml:5: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole va {}
+g5.yml 2 config.workflow_invalid .github/workflows/g5.yml:9: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g6.yml 2 config.workflow_invalid .github/workflows/g6.yml:10: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+free commit MB 22390
+g1.yml 2 config.workflow_invalid .github/workflows/g1.yml:9: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g2.yml 2 config.workflow_invalid .github/workflows/g2.yml:7: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g3.yml 2 config.workflow_invalid .github/workflows/g3.yml:6: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g4.yml 2 config.workflow_invalid .github/workflows/g4-callee.yml:5: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole va {}
+g5.yml 2 config.workflow_invalid .github/workflows/g5.yml:9: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g6.yml 2 config.workflow_invalid .github/workflows/g6.yml:10: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+free commit MB 22346
+g1.yml 2 config.workflow_invalid .github/workflows/g1.yml:9: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g2.yml 2 config.workflow_invalid .github/workflows/g2.yml:7: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g3.yml 2 config.workflow_invalid .github/workflows/g3.yml:6: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g4.yml 2 config.workflow_invalid .github/workflows/g4-callee.yml:5: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole va {}
+g5.yml 2 config.workflow_invalid .github/workflows/g5.yml:9: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+g6.yml 2 config.workflow_invalid .github/workflows/g6.yml:10: Unexpected value '<<': GitHub does not support YAML merge keys; write the keys out or use an alias for the whole value {}
+free commit MB 22239
+g1.yml 2 config.workflow_invalid .github/workflows/g1.yml:10: The value '1_0' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+g2.yml 2 config.workflow_invalid .github/workflows/g2.yml:10: The value '1_0.5' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:float' {}
+g3.yml 2 config.workflow_invalid .github/workflows/g3.yml:10: The value '0x_1F' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+g4.yml 2 config.workflow_invalid .github/workflows/g4.yml:10: The value '+0x10' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+g5.yml 2 config.workflow_invalid .github/workflows/g5.yml:9: The value '1_0' on line 9 and column 22 is invalid for the type 'tag:yaml.org,2002:int' {}
+g6.yml 2 config.workflow_invalid .github/workflows/g6.yml:10: The value '0b10' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+g7.yml 2 config.workflow_invalid .github/workflows/g7.yml:10: The value '1:30' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+free commit MB 21374
+g1.yml 2 config.workflow_invalid .github/workflows/g1.yml:10: The value '1_0' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+g2.yml 2 config.workflow_invalid .github/workflows/g2.yml:10: The value '1_0.5' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:float' {}
+g3.yml 2 config.workflow_invalid .github/workflows/g3.yml:10: The value '0x_1F' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+g4.yml 2 config.workflow_invalid .github/workflows/g4.yml:10: The value '+0x10' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+g5.yml 2 config.workflow_invalid .github/workflows/g5.yml:9: The value '1_0' on line 9 and column 22 is invalid for the type 'tag:yaml.org,2002:int' {}
+g6.yml 2 config.workflow_invalid .github/workflows/g6.yml:10: The value '0b10' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+g7.yml 2 config.workflow_invalid .github/workflows/g7.yml:10: The value '1:30' on line 10 and column 10 is invalid for the type 'tag:yaml.org,2002:int' {}
+free commit MB 22231
+g1.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+g2.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+g3.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+g4.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+g5.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+g6.yml 0 None  {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['success', '', '']}
+g7.yml 2 config.workflow_invalid .github/workflows/g7.yml:10: the value could not be read: yaml: cannot decode !!str `1:30` as a !!int {}
+free commit MB 22135
+f1.yml 2 config.workflow_invalid .github/workflows/f1.yml:11: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+f2.yml 2 config.workflow_invalid .github/workflows/f2.yml:5: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 11) {}
+f3.yml 2 config.workflow_invalid .github/workflows/f3.yml:10: Failed to parse: got unexpected character 'N' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+f4.yml 2 config.workflow_invalid .github/workflows/f4.yml:9: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 9) {}
+free commit MB 22100
+f1.yml 2 config.workflow_invalid .github/workflows/f1.yml:11: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+f2.yml 2 config.workflow_invalid .github/workflows/f2.yml:5: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 11) {}
+f3.yml 2 config.workflow_invalid .github/workflows/f3.yml:10: Failed to parse: got unexpected character 'N' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+f4.yml 2 config.workflow_invalid .github/workflows/f4.yml:9: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 9) {}
+free commit MB 22130
+f1.yml 2 config.workflow_invalid .github/workflows/f1.yml:11: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+f2.yml 2 config.workflow_invalid .github/workflows/f2.yml:5: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 11) {}
+f3.yml 2 config.workflow_invalid .github/workflows/f3.yml:10: Failed to parse: got unexpected character 'N' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+f4.yml 2 config.workflow_invalid .github/workflows/f4.yml:9: Failed to parse: got unexpected character 'I' while lexing integer part of number, expecting '0'..'9' (column 9) {}
+free commit MB 21170
+b1.yml 0 None  {'j': ['skipped', 'skip:if-false', '']}
+b2.yml 1 run.job_failed 1 of 1 jobs failed {'b2 ${{ 0x100000000 }}': ['skipped', 'skip:if-false', 'Error when evaluating \'name\' for job \'j\'. .github/workflows/b2.yml (Line: 4): expression "0x100000000": Unexpected symbol: \'0x100000000\'. Located at position 1 within expression: 0x100000000']}
+b3.yml 1 run.job_failed 1 of 1 jobs failed {'b3 ${{ 0x7FFFFFFFFFFFFFFF }}': ['skipped', 'skip:if-false', 'Error when evaluating \'name\' for job \'j\'. .github/workflows/b3.yml (Line: 4): expression "0x7FFFFFFFFFFFFFFF": Unexpected symbol: \'0x7FFFFFFFFFFFFFFF\'. Located at position 1 within expression: 0x7FFFF']}
+b4.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['skipped', 'skip:os-mismatch', ''], 'j (windows-latest)': ['failure', '', 'job env X: expression "0x100000000": Unexpected symbol: \'0x100000000\'. Located at position 1 within expression: 0x100000000']}
+free commit MB 21095
+b1.yml 0 None  {'j': ['skipped', 'skip:if-false', '']}
+b2.yml 1 run.job_failed 1 of 1 jobs failed {'b2 ${{ 0x100000000 }}': ['skipped', 'skip:os-mismatch', 'Error when evaluating \'name\' for job \'j\'. .github/workflows/b2.yml (Line: 4): expression "0x100000000": Unexpected symbol: \'0x100000000\'. Located at position 1 within expression: 0x100000000']}
+b3.yml 1 run.job_failed 1 of 1 jobs failed {'b3 ${{ 0x7FFFFFFFFFFFFFFF }}': ['skipped', 'skip:os-mismatch', 'Error when evaluating \'name\' for job \'j\'. .github/workflows/b3.yml (Line: 4): expression "0x7FFFFFFFFFFFFFFF": Unexpected symbol: \'0x7FFFFFFFFFFFFFFF\'. Located at position 1 within expression: 0x7FFFF']}
+b4.yml 1 run.job_failed 1 of 1 jobs failed {'j (ubuntu-latest)': ['failure', '', 'job env X: expression "0x100000000": Unexpected symbol: \'0x100000000\'. Located at position 1 within expression: 0x100000000'], 'j (windows-latest)': ['skipped', 'skip:os-mismatch', '']}
+free commit MB 21014
+b1.yml 2 config.workflow_invalid .github/workflows/b1.yml:5: Failed to parse: parsing invalid integer literal "0x100000000": strconv.ParseInt: parsing "0x100000000": value out of rang {}
+b2.yml 2 config.workflow_invalid .github/workflows/b2.yml:5: Failed to parse: parsing invalid integer literal "0x100000000": strconv.ParseInt: parsing "0x100000000": value out of rang {}
+b3.yml 2 config.workflow_invalid .github/workflows/b3.yml:5: Failed to parse: parsing invalid integer literal "0x7FFFFFFFFFFFFFFF": strconv.ParseInt: parsing "0x7FFFFFFFFFFFFFFF": val {}
+b4.yml 2 config.workflow_invalid .github/workflows/b4.yml:10: Failed to parse: parsing invalid integer literal "0x100000000": strconv.ParseInt: parsing "0x100000000": value out of ran {}
+free commit MB 21924
+k1.yml 0 None  {'j': ['skipped', 'skip:if-false', ''], 'n false false false false false false true': ['success', '', '']}
+free commit MB 22024
+k1.yml 0 None  {'j': ['skipped', 'skip:if-false', ''], 'n false false false false false false true': ['skipped', 'skip:os-mismatch', '']}
+free commit MB 22356
+k1.yml 0 None  {'j': ['skipped', 'skip:if-false', ''], 'n false false false false false false true': ['success', '', '']}
+free commit MB 22306
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+u1.yml 2 config.workflow_invalid .github/workflows/u1.yml:7: Failed to parse: got unexpected character '\'' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+u2.yml 2 config.workflow_invalid .github/workflows/u2.yml:7: Failed to parse: got unexpected character 't' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+u3.yml 2 config.workflow_invalid .github/workflows/u3.yml:7: Failed to parse: got unexpected character 'g' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+free commit MB 22248
+ok.yml 0 None  {'j': ['success', '', '']}
+u1.yml 2 config.workflow_invalid .github/workflows/u1.yml:7: Failed to parse: got unexpected character '\'' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+u2.yml 2 config.workflow_invalid .github/workflows/u2.yml:7: Failed to parse: got unexpected character 't' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+u3.yml 2 config.workflow_invalid .github/workflows/u3.yml:7: Failed to parse: got unexpected character 'g' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+free commit MB 22200
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+u1.yml 2 config.workflow_invalid .github/workflows/u1.yml:7: Failed to parse: got unexpected character '\'' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+u2.yml 2 config.workflow_invalid .github/workflows/u2.yml:7: Failed to parse: got unexpected character 't' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+u3.yml 2 config.workflow_invalid .github/workflows/u3.yml:7: Failed to parse: got unexpected character 'g' while lexing integer part of number, expecting '0'..'9' (column 10) {}
+free commit MB 22037
+e1.yml 2 config.expression_invalid .github/workflows/e1.yml:7: job j: expression "format('{1}', 'a')": The following format string references more arguments than were supplied: '{1}' {}
+e2.yml 2 config.expression_invalid .github/workflows/e2.yml:7: job j: expression "case(1, 'a', 'b')": case: the predicate "1" is not a boolean {}
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+free commit MB 22304
+e1.yml 2 config.expression_invalid .github/workflows/e1.yml:7: job j: expression "format('{1}', 'a')": The following format string references more arguments than were supplied: '{1}' {}
+e2.yml 2 config.expression_invalid .github/workflows/e2.yml:7: job j: expression "case(1, 'a', 'b')": case: the predicate "1" is not a boolean {}
+ok.yml 0 None  {'j': ['success', '', '']}
+free commit MB 22385
+e1.yml 2 config.expression_invalid .github/workflows/e1.yml:7: job j: expression "format('{1}', 'a')": The following format string references more arguments than were supplied: '{1}' {}
+e2.yml 2 config.workflow_invalid .github/workflows/e2.yml:7: Unknown Function Call case (column 13) {}
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+free commit MB 22409
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+r1.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+s1.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+s2.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+s3.yml 0 None  {"n-${{ fromJSON('0x10') }}": ['skipped', 'skip:os-mismatch', '']}
+s4.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+free commit MB 22266
+ok.yml 0 None  {'j': ['success', '', '']}
+r1.yml 0 None  {'j': ['success', '', '']}
+s1.yml 0 None  {'j (NaN)': ['success', '', '']}
+s2.yml 0 None  {'j': ['success', '', '']}
+s3.yml 0 None  {'n-16': ['success', '', '']}
+s4.yml 0 None  {'j': ['success', '', '']}
+free commit MB 22405
+ok.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+r1.yml 0 None  {'j': ['skipped', 'skip:os-mismatch', '']}
+s1.yml 2 config.expression_invalid .github/workflows/s1.yml:7: job j: expression "fromJSON('NaN')": Invalid JSON: invalid character 'N' looking for beginning of value {}
+s2.yml 2 config.expression_invalid .github/workflows/s2.yml:4: job j: if: expression "fromJSON('Infinity') > 0": Invalid JSON: invalid character 'I' looking for beginning of value {}
+s3.yml 2 config.expression_invalid .github/workflows/s3.yml:4: job j: expression "fromJSON('0x10')": Invalid JSON: invalid character 'x' after top-level value {}
+s4.yml 2 config.expression_invalid .github/workflows/s4.yml:7: job j: expression "fromJSON('undefined')": Invalid JSON: invalid character 'u' looking for beginning of value {}
+gh sc-min-hexfloat 10 jobs
+gh sc-min-nan 6 jobs
+gh sc-min-litbool 8 jobs
+c10.yml | (Line: 9, Col: 29): Unexpected value 'true'
+c3.yml | (Line: 6, Col: 18): Unexpected value '1'
+c5.yml | (Line: 9, Col: 24): Unexpected value '0'
+c6.yml | (Line: 9, Col: 22): Unexpected value 'true'
+c8.yml | (Line: 6, Col: 21): Unexpected value 'true'
+c9.yml | (Line: 9, Col: 24): Unexpected value ''
+gh sc-min-merge2 7 jobs
+g5.yml | (Line: 9, Col: 13): Matrix exclude key '<<' does not match any key within the matrix
+gh sc-min-tagint 6 jobs
+g3.yml | 
+g4.yml | 
+g6.yml | 
+g7.yml | 
+gh sc-min-neginf 5 jobs
+f3.yml | (Line: 10, Col: 10): Unexpected symbol: '-NaN'. Located at position 1 within expression: -NaN
+gh sc-min-bighex 6 jobs
+gh sc-min-srvfold 3 jobs
+gh sc-min-negstr 1 jobs
+u1.yml | (Line: 7, Col: 10): Unexpected symbol: '-'1''. Located at position 1 within expression: -'1'
+u2.yml | (Line: 7, Col: 10): Unexpected symbol: '-true'. Located at position 1 within expression: -true
+u3.yml | (Line: 7, Col: 10): Unexpected symbol: '-github.sha'. Located at position 1 within expression: -github.sha
+gh sc-min-srverr 1 jobs
+e1.yml | (Line: 7, Col: 13): Error from function 'format': The following format string references more arguments than were supplied: {1}
+e2.yml | (Line: 7, Col: 13): Error from function 'case': case predicate must evaluate to a boolean value
+gh sc-min-srvjson 3 jobs
+s1.yml | (Line: 7, Col: 13): Error from function 'fromJSON': Unexpected symbol: 'NaN'. Located at line 1 position 1 within JSON.
+s3.yml | (Line: 5, Col: 11): Error from function 'fromJSON': Invalid number syntax: '0x10'. Located at line 1 position 1 within JSON.
+s4.yml | (Line: 7, Col: 13): Error from function 'fromJSON': Unexpected symbol: 'undefined'. Located at line 1 position 1 within JSON.
