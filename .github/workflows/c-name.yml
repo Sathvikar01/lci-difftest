@@ -1,0 +1,19 @@
+name: c-name
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  c-name:
+    uses: ./.github/workflows/_callee.yml
+    with:
+      env: '{'
+      url: https://example.com/ok
+  c-name-dep:
+    needs: c-name
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::c_name=${{ needs.c-name.result }}"
+          echo "DIFF::c_name_o=${{ needs.c-name.outputs.o }}"

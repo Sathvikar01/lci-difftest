@@ -1,0 +1,19 @@
+name: c-url
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  c-url:
+    uses: ./.github/workflows/_callee.yml
+    with:
+      env: '"rp-n"'
+      url: '{'
+  c-url-dep:
+    needs: c-url
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::c_url=${{ needs.c-url.result }}"
+          echo "DIFF::c_url_o=${{ needs.c-url.outputs.o }}"

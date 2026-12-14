@@ -1,0 +1,29 @@
+name: n-err
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  n-err:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o: x
+    environment: ${{ fromJSON('[') }}
+    steps:
+      - run: echo "DIFF::err=ran"
+  n-err-dep:
+    needs: n-err
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          echo "DIFF::err_result=${{ needs.n-err.result }}"
+          echo "DIFF::err_o=${{ needs.n-err.outputs.o }}"
