@@ -1,0 +1,7 @@
+name: tags
+description: fails when HEAD has a local tag
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: test -z "$(git tag --points-at HEAD)"
