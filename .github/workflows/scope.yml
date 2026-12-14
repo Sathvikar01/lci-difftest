@@ -1,0 +1,28 @@
+name: sr-scope
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  scope:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf p && mkdir -p p && echo "${{ github.ref_name }}" > p/v.txt
+      - name: restore
+        id: r
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-scope-${{ runner.os }}-20261214b
+          restore-keys: sr-scope-${{ runner.os }}-
+          path: p
+      - name: save on miss
+        if: steps.r.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          key: sr-scope-${{ runner.os }}-20261214b
+          path: p
+      - run: echo "DIFF::hit=[${{ steps.r.outputs.cache-hit }}]/[${{ steps.r.outputs.cache-matched-key }}]/$(cat p/v.txt)"
