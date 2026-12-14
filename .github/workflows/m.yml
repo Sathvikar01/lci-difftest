@@ -1,0 +1,34 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: make files
+        run: |
+          mkdir -p t; echo a > t/a.txt; echo u > "abs-$GITHUB_SHA.txt"
+      - id: u1
+        continue-on-error: true
+        run: echo "DIFF::u1=${{ hashFiles(format('{0}/*/abs-{1}.txt', runner.workspace, github.sha)) }}"
+      - id: u2
+        continue-on-error: true
+        run: echo "DIFF::u2=${{ hashFiles(format('{0}*/abs-{1}.txt', github.workspace, github.sha)) }}"
+      - id: u3
+        continue-on-error: true
+        run: echo "DIFF::u3=${{ hashFiles('t/a.txt', 'abs-*.txt', format('!{0}/*/abs-{1}.txt', runner.workspace, github.sha)) }}"
+      - id: u4
+        continue-on-error: true
+        run: echo "DIFF::u4=${{ hashFiles(format('{0}/abs-{1}.txt', github.workspace, github.sha)) }}"
+      - id: u5
+        continue-on-error: true
+        run: echo "DIFF::u5=${{ hashFiles('t/a.txt') }}"
+      - name: outcomes
+        if: always()
+        run: echo "DIFF::o=${{ steps.u1.outcome }} ${{ steps.u2.outcome }} ${{ steps.u3.outcome }} ${{ steps.u4.outcome }}"
