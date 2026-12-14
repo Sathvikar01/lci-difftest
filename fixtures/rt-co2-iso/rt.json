@@ -1,0 +1,45 @@
+{
+ "hist": 3,
+ "tags": {
+  "c1": [
+   "1",
+   "lw"
+  ],
+  "c2": [
+   "2",
+   "ann"
+  ],
+  "c3": [
+   "3",
+   "lw"
+  ],
+  "c4": [
+   "head",
+   "lw"
+  ],
+  "c4a": [
+   "head",
+   "ann"
+  ]
+ },
+ "submodules": {
+  "lib": {
+   "url": "../lci-difftest.git",
+   "extra": {
+    "branch": "fx/rt-subtgt"
+   }
+  },
+  "nolib": {
+   "url": "../lci-difftest",
+   "extra": {
+    "update": "none"
+   }
+  },
+  "shal": {
+   "url": "../lci-difftest.git",
+   "extra": {
+    "shallow": "true"
+   }
+  }
+ }
+}

@@ -1,0 +1,96 @@
+published rt-min-subnone 1dd972c020 ['refs/heads/fx/rt-min-subnone']
+published rt-min-filt-iso 7ff21b0ac8 ['refs/heads/fx/rt-min-filt-iso']
+memory: free 17501 MB
+win rt-min-subnone done
+memory: free 18183 MB
+win rt-min-filt-iso done
+memory: free 19822 MB
+linux rt-min-subnone done
+memory: free 20019 MB
+linux rt-min-filt-iso done
+gh rt-min-subnone 4 jobs
+# rt-min-subnone
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49280826987
+
+## windows (lci exit 1, 4.2s, 2 GitHub jobs)
+
+- `ci.yml/sub (windows-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run echo "DIFF::outcome=success"', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-submodules'], ['Run echo "DIFF::outcome=skipped"', 'success', '']]
+- `ci.yml/sub (windows-latest)` marker `outcome`: GitHub='success' lci='skipped'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/sub", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/sub", "reason": "unsupported:checkout-submodules"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.3s, 2 GitHub jobs)
+
+- `ci.yml/sub (ubuntu-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run echo "DIFF::outcome=success"', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-submodules'], ['Run echo "DIFF::outcome=skipped"', 'success', '']]
+- `ci.yml/sub (ubuntu-latest)` marker `outcome`: GitHub='success' lci='skipped'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/sub", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/sub", "reason": "unsupported:checkout-submodules"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+# rt-min-subnone
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49280826987
+
+## windows (lci exit 1, 4.2s, 2 GitHub jobs)
+
+- `ci.yml/sub (windows-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run echo "DIFF::outcome=success"', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-submodules'], ['Run echo "DIFF::outcome=skipped"', 'success', '']]
+- `ci.yml/sub (windows-latest)` marker `outcome`: GitHub='success' lci='skipped'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/sub", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/sub", "reason": "unsupported:checkout-submodules"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.3s, 2 GitHub jobs)
+
+- `ci.yml/sub (ubuntu-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run echo "DIFF::outcome=success"', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-submodules'], ['Run echo "DIFF::outcome=skipped"', 'success', '']]
+- `ci.yml/sub (ubuntu-latest)` marker `outcome`: GitHub='success' lci='skipped'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/sub", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/sub", "reason": "unsupported:checkout-submodules"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+gh rt-min-filt-iso 6 jobs
+# rt-min-filt-iso
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49280838474
+
+## windows (lci exit 1, 25.4s, 3 GitHub jobs)
+
+- `ci.yml/f0 (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/f0 (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/ftree (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ftree", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 3.9s, 3 GitHub jobs)
+
+- `ci.yml/f0 (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/f0 (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/ftree (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/ftree", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+# rt-min-filt-iso
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49280838474
+
+## windows (lci exit 1, 25.4s, 3 GitHub jobs)
+
+- `ci.yml/f0 (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/f0 (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/ftree (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/ftree", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 3.9s, 3 GitHub jobs)
+
+- `ci.yml/f0 (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/f0 (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/ftree (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/ftree", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/planted", "reason": "skip:os-mismatch"}]
+

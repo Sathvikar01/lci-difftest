@@ -1,0 +1,206 @@
+win done
+linux done
+# rt-co1-iso-main
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49275259380
+
+## windows (lci exit 0, 57.2s, 23 GitHub jobs)
+
+- `ci.yml/d0t`: only in lci (skipped skip:not-selected)
+- `ci.yml/d0t (windows-latest)`: only on GitHub (success)
+- `ci.yml/d3`: only in lci (skipped skip:not-selected)
+- `ci.yml/d3 (windows-latest)`: only on GitHub (success)
+- `ci.yml/d3t`: only in lci (skipped skip:not-selected)
+- `ci.yml/d3t (windows-latest)`: only on GitHub (success)
+- `ci.yml/f0`: only in lci (skipped skip:not-selected)
+- `ci.yml/f0 (windows-latest)`: only on GitHub (success)
+- `ci.yml/frefetch`: only in lci (skipped skip:not-selected)
+- `ci.yml/frefetch (windows-latest)`: only on GitHub (success)
+- `ci.yml/ftree`: only in lci (skipped skip:not-selected)
+- `ci.yml/ftree (windows-latest)`: only on GitHub (success)
+- `ci.yml/planted`: only in lci (skipped skip:not-selected)
+- `ci.yml/planted (windows-latest)`: only on GitHub (failure)
+- `ci.yml/spclean (windows-latest)` marker `b.miss`: GitHub='2' lci='0'
+- `ci.yml/spclean (windows-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.miss`: GitHub='8' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spsi (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spsi (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spt (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spt (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sspath (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/sspath (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sub`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub (windows-latest)`: only on GitHub (success)
+- `ci.yml/sub0`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub0 (windows-latest)`: only on GitHub (success)
+- `ci.yml/sub1`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub1 (windows-latest)`: only on GitHub (success)
+- `ci.yml/sub3`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub3 (windows-latest)`: only on GitHub (success)
+- `ci.yml/subclean`: only in lci (skipped skip:not-selected)
+- `ci.yml/subclean (windows-latest)`: only on GitHub (failure)
+- `ci.yml/subf`: only in lci (skipped skip:not-selected)
+- `ci.yml/subf (windows-latest)`: only on GitHub (success)
+- `ci.yml/subpath`: only in lci (skipped skip:not-selected)
+- `ci.yml/subpath (windows-latest)`: only on GitHub (success)
+- `ci.yml/subrev`: only in lci (skipped skip:not-selected)
+- `ci.yml/subrev (windows-latest)`: only on GitHub (success)
+- `ci.yml/subsp (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/subsp (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subtwice`: only in lci (skipped skip:not-selected)
+- `ci.yml/subtwice (windows-latest)`: only on GitHub (failure)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/spt", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/subsp", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/sspath", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/spclean", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/spnc", "
+
+## linux (lci exit 0, 5.7s, 23 GitHub jobs)
+
+- `ci.yml/d0t`: only in lci (skipped skip:not-selected)
+- `ci.yml/d0t (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/d3`: only in lci (skipped skip:not-selected)
+- `ci.yml/d3 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/d3t`: only in lci (skipped skip:not-selected)
+- `ci.yml/d3t (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/f0`: only in lci (skipped skip:not-selected)
+- `ci.yml/f0 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/frefetch`: only in lci (skipped skip:not-selected)
+- `ci.yml/frefetch (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/ftree`: only in lci (skipped skip:not-selected)
+- `ci.yml/ftree (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/planted`: only in lci (skipped skip:not-selected)
+- `ci.yml/planted (ubuntu-latest)`: only on GitHub (failure)
+- `ci.yml/spclean (ubuntu-latest)` marker `b.miss`: GitHub='2' lci='0'
+- `ci.yml/spclean (ubuntu-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.miss`: GitHub='8' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spsi (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spsi (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spt (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spt (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sspath (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/sspath (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sub`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/sub0`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub0 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/sub1`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub1 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/sub3`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub3 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/subclean`: only in lci (skipped skip:not-selected)
+- `ci.yml/subclean (ubuntu-latest)`: only on GitHub (failure)
+- `ci.yml/subf`: only in lci (skipped skip:not-selected)
+- `ci.yml/subf (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/subpath`: only in lci (skipped skip:not-selected)
+- `ci.yml/subpath (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/subrev`: only in lci (skipped skip:not-selected)
+- `ci.yml/subrev (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/subsp (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/subsp (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subtwice`: only in lci (skipped skip:not-selected)
+- `ci.yml/subtwice (ubuntu-latest)`: only on GitHub (failure)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/spt", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/subsp", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/sspath", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/spclean", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/sp
+
+# rt-co1-iso-main
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49275259380
+
+## windows (lci exit 0, 57.2s, 23 GitHub jobs)
+
+- `ci.yml/d0t`: only in lci (skipped skip:not-selected)
+- `ci.yml/d0t (windows-latest)`: only on GitHub (success)
+- `ci.yml/d3`: only in lci (skipped skip:not-selected)
+- `ci.yml/d3 (windows-latest)`: only on GitHub (success)
+- `ci.yml/d3t`: only in lci (skipped skip:not-selected)
+- `ci.yml/d3t (windows-latest)`: only on GitHub (success)
+- `ci.yml/f0`: only in lci (skipped skip:not-selected)
+- `ci.yml/f0 (windows-latest)`: only on GitHub (success)
+- `ci.yml/frefetch`: only in lci (skipped skip:not-selected)
+- `ci.yml/frefetch (windows-latest)`: only on GitHub (success)
+- `ci.yml/ftree`: only in lci (skipped skip:not-selected)
+- `ci.yml/ftree (windows-latest)`: only on GitHub (success)
+- `ci.yml/planted`: only in lci (skipped skip:not-selected)
+- `ci.yml/planted (windows-latest)`: only on GitHub (failure)
+- `ci.yml/spclean (windows-latest)` marker `b.miss`: GitHub='2' lci='0'
+- `ci.yml/spclean (windows-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.miss`: GitHub='8' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spsi (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spsi (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spt (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spt (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sspath (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/sspath (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sub`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub (windows-latest)`: only on GitHub (success)
+- `ci.yml/sub0`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub0 (windows-latest)`: only on GitHub (success)
+- `ci.yml/sub1`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub1 (windows-latest)`: only on GitHub (success)
+- `ci.yml/sub3`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub3 (windows-latest)`: only on GitHub (success)
+- `ci.yml/subclean`: only in lci (skipped skip:not-selected)
+- `ci.yml/subclean (windows-latest)`: only on GitHub (failure)
+- `ci.yml/subf`: only in lci (skipped skip:not-selected)
+- `ci.yml/subf (windows-latest)`: only on GitHub (success)
+- `ci.yml/subpath`: only in lci (skipped skip:not-selected)
+- `ci.yml/subpath (windows-latest)`: only on GitHub (success)
+- `ci.yml/subrev`: only in lci (skipped skip:not-selected)
+- `ci.yml/subrev (windows-latest)`: only on GitHub (success)
+- `ci.yml/subsp (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/subsp (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subtwice`: only in lci (skipped skip:not-selected)
+- `ci.yml/subtwice (windows-latest)`: only on GitHub (failure)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/spt", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/subsp", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/sspath", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/spclean", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/spnc", "
+
+## linux (lci exit 0, 5.7s, 23 GitHub jobs)
+
+- `ci.yml/d0t`: only in lci (skipped skip:not-selected)
+- `ci.yml/d0t (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/d3`: only in lci (skipped skip:not-selected)
+- `ci.yml/d3 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/d3t`: only in lci (skipped skip:not-selected)
+- `ci.yml/d3t (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/f0`: only in lci (skipped skip:not-selected)
+- `ci.yml/f0 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/frefetch`: only in lci (skipped skip:not-selected)
+- `ci.yml/frefetch (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/ftree`: only in lci (skipped skip:not-selected)
+- `ci.yml/ftree (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/planted`: only in lci (skipped skip:not-selected)
+- `ci.yml/planted (ubuntu-latest)`: only on GitHub (failure)
+- `ci.yml/spclean (ubuntu-latest)` marker `b.miss`: GitHub='2' lci='0'
+- `ci.yml/spclean (ubuntu-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.miss`: GitHub='8' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spsi (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spsi (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spt (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spt (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sspath (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/sspath (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sub`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/sub0`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub0 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/sub1`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub1 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/sub3`: only in lci (skipped skip:not-selected)
+- `ci.yml/sub3 (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/subclean`: only in lci (skipped skip:not-selected)
+- `ci.yml/subclean (ubuntu-latest)`: only on GitHub (failure)
+- `ci.yml/subf`: only in lci (skipped skip:not-selected)
+- `ci.yml/subf (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/subpath`: only in lci (skipped skip:not-selected)
+- `ci.yml/subpath (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/subrev`: only in lci (skipped skip:not-selected)
+- `ci.yml/subrev (ubuntu-latest)`: only on GitHub (success)
+- `ci.yml/subsp (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/subsp (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subtwice`: only in lci (skipped skip:not-selected)
+- `ci.yml/subtwice (ubuntu-latest)`: only on GitHub (failure)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/spt", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/subsp", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/sspath", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/spclean", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/sp
+

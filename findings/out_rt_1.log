@@ -1,0 +1,192 @@
+published rt-co1-iso d823354805 ['refs/heads/fx/rt-co1-iso', 'refs/tags/fxtag-rt-co1-iso-c1', 'refs/tags/fxtag-rt-co1-iso-c2', 'refs/tags/fxtag-rt-co1-iso-c3', 'refs/tags/fxtag-rt-co1-iso-c4', 'refs/tags/fxtag-rt-co1-iso-c4a']
+published rt-co1 7c74c86fa1 ['refs/heads/fx/rt-co1', 'refs/tags/fxtag-rt-co1-c1', 'refs/tags/fxtag-rt-co1-c2', 'refs/tags/fxtag-rt-co1-c3', 'refs/tags/fxtag-rt-co1-c4', 'refs/tags/fxtag-rt-co1-c4a']
+memory: free 20927 MB
+win rt-co1-iso done
+memory: free 20886 MB
+win rt-co1 done
+memory: free 20172 MB
+linux rt-co1-iso done
+memory: free 20168 MB
+linux rt-co1 done
+gh rt-co1-iso 46 jobs
+# rt-co1-iso
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49275259380
+
+## windows (lci exit 1, 230.1s, 23 GitHub jobs)
+
+- `ci.yml/f0 (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/f0 (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/frefetch (windows-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/ftree (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spclean (windows-latest)` marker `b.miss`: GitHub='2' lci='0'
+- `ci.yml/spclean (windows-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.br`: GitHub='## fx/rt-co1-iso...origin/fx/rt-co1-iso' lci='## No commits yet on main'
+- `ci.yml/spnc (windows-latest)` marker `a.cfg`: GitHub='branch.fx/rt-co1-iso.merge,branch.fx/rt-co1-iso.remote,core.bare,core.filemode,core.logallrefupdates,core.repositoryformatversion,extensions.worktreeconfig,gc.auto,remote.origin.fetch,remote.origin.partialclonefilter,remote.origin.promisor,remote.origin.url,' lci='core.bare,core.filemode,core.logallrefupdates,core.repositoryformatversion,extensions.worktreeconfig,gc.auto,remote.origin.fetch,remote.origin.partialclonefilter,remote.origin.promisor,remote.origin.url,'
+- `ci.yml/spnc (windows-latest)` marker `a.commit_ok`: GitHub='true' lci='false'
+- `ci.yml/spnc (windows-latest)` marker `a.count`: GitHub='1' lci=''
+- `ci.yml/spnc (windows-latest)` marker `a.files`: GitHub='ci,' lci=''
+- `ci.yml/spnc (windows-latest)` marker `a.miss`: GitHub='8' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.outcome`: GitHub='success' lci='failure'
+- `ci.yml/spnc (windows-latest)` marker `a.ref`: GitHub='refs/heads/fx/rt-co1-iso' lci=''
+- `ci.yml/spnc (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.sparse`: GitHub='true/false/9' lci='true/true/0'
+- `ci.yml/spsi (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spsi (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spt (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spt (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sspath (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/sspath (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subf (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subsp (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/subsp (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/d3", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/d3t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/d0t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/spt", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "sk
+
+## linux (lci exit 1, 28.2s, 23 GitHub jobs)
+
+- `ci.yml/f0 (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/f0 (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/frefetch (ubuntu-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/ftree (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spclean (ubuntu-latest)` marker `b.miss`: GitHub='2' lci='0'
+- `ci.yml/spclean (ubuntu-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.br`: GitHub='## fx/rt-co1-iso...origin/fx/rt-co1-iso' lci='## No commits yet on master'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.cfg`: GitHub='branch.fx/rt-co1-iso.merge,branch.fx/rt-co1-iso.remote,core.bare,core.filemode,core.logallrefupdates,core.repositoryformatversion,extensions.worktreeconfig,gc.auto,remote.origin.fetch,remote.origin.partialclonefilter,remote.origin.promisor,remote.origin.url,' lci='core.bare,core.filemode,core.logallrefupdates,core.repositoryformatversion,extensions.worktreeconfig,gc.auto,remote.origin.fetch,remote.origin.partialclonefilter,remote.origin.promisor,remote.origin.url,'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.commit_ok`: GitHub='true' lci='false'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.count`: GitHub='1' lci=''
+- `ci.yml/spnc (ubuntu-latest)` marker `a.files`: GitHub='ci,' lci=''
+- `ci.yml/spnc (ubuntu-latest)` marker `a.miss`: GitHub='8' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.outcome`: GitHub='success' lci='failure'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.ref`: GitHub='refs/heads/fx/rt-co1-iso' lci=''
+- `ci.yml/spnc (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.sparse`: GitHub='true/false/9' lci='true/true/0'
+- `ci.yml/spsi (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spsi (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spt (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spt (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sspath (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/sspath (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subf (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subsp (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/subsp (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/d3", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/d3t", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/d0t", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/spt", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason
+
+# rt-co1-iso
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49275259380
+
+## windows (lci exit 1, 230.1s, 23 GitHub jobs)
+
+- `ci.yml/f0 (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/f0 (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/frefetch (windows-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/ftree (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spclean (windows-latest)` marker `b.miss`: GitHub='2' lci='0'
+- `ci.yml/spclean (windows-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.br`: GitHub='## fx/rt-co1-iso...origin/fx/rt-co1-iso' lci='## No commits yet on main'
+- `ci.yml/spnc (windows-latest)` marker `a.cfg`: GitHub='branch.fx/rt-co1-iso.merge,branch.fx/rt-co1-iso.remote,core.bare,core.filemode,core.logallrefupdates,core.repositoryformatversion,extensions.worktreeconfig,gc.auto,remote.origin.fetch,remote.origin.partialclonefilter,remote.origin.promisor,remote.origin.url,' lci='core.bare,core.filemode,core.logallrefupdates,core.repositoryformatversion,extensions.worktreeconfig,gc.auto,remote.origin.fetch,remote.origin.partialclonefilter,remote.origin.promisor,remote.origin.url,'
+- `ci.yml/spnc (windows-latest)` marker `a.commit_ok`: GitHub='true' lci='false'
+- `ci.yml/spnc (windows-latest)` marker `a.count`: GitHub='1' lci=''
+- `ci.yml/spnc (windows-latest)` marker `a.files`: GitHub='ci,' lci=''
+- `ci.yml/spnc (windows-latest)` marker `a.miss`: GitHub='8' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.outcome`: GitHub='success' lci='failure'
+- `ci.yml/spnc (windows-latest)` marker `a.ref`: GitHub='refs/heads/fx/rt-co1-iso' lci=''
+- `ci.yml/spnc (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (windows-latest)` marker `a.sparse`: GitHub='true/false/9' lci='true/true/0'
+- `ci.yml/spsi (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spsi (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spt (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spt (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sspath (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/sspath (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subf (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subsp (windows-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/subsp (windows-latest)` marker `a.rfv`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/d3", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/d3t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/d0t", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/spt", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "sk
+
+## linux (lci exit 1, 28.2s, 23 GitHub jobs)
+
+- `ci.yml/f0 (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/f0 (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/frefetch (ubuntu-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/ftree (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spclean (ubuntu-latest)` marker `b.miss`: GitHub='2' lci='0'
+- `ci.yml/spclean (ubuntu-latest)` marker `b.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.br`: GitHub='## fx/rt-co1-iso...origin/fx/rt-co1-iso' lci='## No commits yet on master'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.cfg`: GitHub='branch.fx/rt-co1-iso.merge,branch.fx/rt-co1-iso.remote,core.bare,core.filemode,core.logallrefupdates,core.repositoryformatversion,extensions.worktreeconfig,gc.auto,remote.origin.fetch,remote.origin.partialclonefilter,remote.origin.promisor,remote.origin.url,' lci='core.bare,core.filemode,core.logallrefupdates,core.repositoryformatversion,extensions.worktreeconfig,gc.auto,remote.origin.fetch,remote.origin.partialclonefilter,remote.origin.promisor,remote.origin.url,'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.commit_ok`: GitHub='true' lci='false'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.count`: GitHub='1' lci=''
+- `ci.yml/spnc (ubuntu-latest)` marker `a.files`: GitHub='ci,' lci=''
+- `ci.yml/spnc (ubuntu-latest)` marker `a.miss`: GitHub='8' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.outcome`: GitHub='success' lci='failure'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.ref`: GitHub='refs/heads/fx/rt-co1-iso' lci=''
+- `ci.yml/spnc (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spnc (ubuntu-latest)` marker `a.sparse`: GitHub='true/false/9' lci='true/true/0'
+- `ci.yml/spsi (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spsi (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/spt (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/spt (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/sspath (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/sspath (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subf (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+- `ci.yml/subsp (ubuntu-latest)` marker `a.miss`: GitHub='2' lci='0'
+- `ci.yml/subsp (ubuntu-latest)` marker `a.rfv`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/d3", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/d3t", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/d0t", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/spt", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason
+
+gh rt-co1 16 jobs
+# rt-co1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49275285572
+
+## windows (lci exit 1, 28.0s, 8 GitHub jobs)
+
+- `ci.yml/subpath (windows-latest)`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['outcome a', 'success'], ['report a', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['outcome a', 'success', ''], ['report a', 'success', '']]
+- `ci.yml/subpath (windows-latest)` marker `a.commit_ok`: GitHub='true' lci='false'
+- `ci.yml/subpath (windows-latest)` marker `a.outcome`: GitHub='success' lci='skipped'
+- `ci.yml/subpath (windows-latest)` marker `a.ref`: GitHub='refs/heads/fx/rt-co1' lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/d3", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/sub1", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/subpath", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/subpath", "re
+
+## linux (lci exit 1, 2.2s, 8 GitHub jobs)
+
+- `ci.yml/subpath (ubuntu-latest)`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['outcome a', 'success'], ['report a', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['outcome a', 'success', ''], ['report a', 'success', '']]
+- `ci.yml/subpath (ubuntu-latest)` marker `a.commit_ok`: GitHub='true' lci='false'
+- `ci.yml/subpath (ubuntu-latest)` marker `a.outcome`: GitHub='success' lci='skipped'
+- `ci.yml/subpath (ubuntu-latest)` marker `a.ref`: GitHub='refs/heads/fx/rt-co1' lci=''
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/d3", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/sub1", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/subpath", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/subpath"
+
+# rt-co1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49275285572
+
+## windows (lci exit 1, 28.0s, 8 GitHub jobs)
+
+- `ci.yml/subpath (windows-latest)`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['outcome a', 'success'], ['report a', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['outcome a', 'success', ''], ['report a', 'success', '']]
+- `ci.yml/subpath (windows-latest)` marker `a.commit_ok`: GitHub='true' lci='false'
+- `ci.yml/subpath (windows-latest)` marker `a.outcome`: GitHub='success' lci='skipped'
+- `ci.yml/subpath (windows-latest)` marker `a.ref`: GitHub='refs/heads/fx/rt-co1' lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/d3", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/sub1", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/subpath", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/subpath", "re
+
+## linux (lci exit 1, 2.2s, 8 GitHub jobs)
+
+- `ci.yml/subpath (ubuntu-latest)`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['outcome a', 'success'], ['report a', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['outcome a', 'success', ''], ['report a', 'success', '']]
+- `ci.yml/subpath (ubuntu-latest)` marker `a.commit_ok`: GitHub='true' lci='false'
+- `ci.yml/subpath (ubuntu-latest)` marker `a.outcome`: GitHub='success' lci='skipped'
+- `ci.yml/subpath (ubuntu-latest)` marker `a.ref`: GitHub='refs/heads/fx/rt-co1' lci=''
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/d3", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/f0", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/sub1", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/subpath", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "ci.yml/subpath"
+

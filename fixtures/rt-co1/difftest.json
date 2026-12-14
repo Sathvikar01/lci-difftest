@@ -1,0 +1,9 @@
+{
+ "lci_args": [
+  "--parallel",
+  "1"
+ ],
+ "ignore_markers": [
+  "^[ab]\\.(?!outcome$|ref$|commit_ok$)"
+ ]
+}

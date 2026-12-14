@@ -1,0 +1,32 @@
+# shared2.sh (fx/rt-min-subnone): Windows lci abdb238b
+== A: init
+Submodule 'nolib' (https://github.com/sankalphs/lci-difftest.git) registered for path 'nolib'
+Skipping submodule 'nolib'
+-1b1cb28d13071a2cb87c87706e09279733467143 nolib
+A plain exit=0
+ok True error None
+skipped [('ci.yml/sub', 'unsupported:checkout-submodules')]
+== B: control without update = none
+Submodule path 'nolib': checked out '1b1cb28d13071a2cb87c87706e09279733467143'
+Submodule 'inner' (https://github.com/sankalphs/lci-difftest) registered for path 'nolib/inner'
+Submodule path 'nolib/inner': checked out 'fd1a760b27d638477f0f5f74cf0d467280906cc1'
+ 1b1cb28d13071a2cb87c87706e09279733467143 nolib (remotes/origin/fx/rt-subtgt)
+B plain exit=0
+ok True error None
+skipped []
+# WSL lci 6a2dd183
+== A: init
+Submodule 'nolib' (https://github.com/sankalphs/lci-difftest.git) registered for path 'nolib'
+Skipping submodule 'nolib'
+-1b1cb28d13071a2cb87c87706e09279733467143 nolib
+A plain exit=0
+ok True error None
+skipped [('ci.yml/sub', 'unsupported:checkout-submodules')]
+== B: control without update = none
+Submodule path 'nolib': checked out '1b1cb28d13071a2cb87c87706e09279733467143'
+Submodule 'inner' (https://github.com/sankalphs/lci-difftest) registered for path 'nolib/inner'
+Submodule path 'nolib/inner': checked out 'fd1a760b27d638477f0f5f74cf0d467280906cc1'
+ 1b1cb28d13071a2cb87c87706e09279733467143 nolib (remotes/origin/fx/rt-subtgt)
+B plain exit=0
+ok True error None
+skipped []

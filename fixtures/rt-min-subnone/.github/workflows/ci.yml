@@ -1,0 +1,21 @@
+name: rt-min-subnone
+on: {push: {branches: ['fx/**']}}
+jobs:
+  sub:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+        id: co
+        continue-on-error: true
+        with: {submodules: true}
+      - run: |
+          echo "DIFF::outcome=${{ steps.co.outcome }}"
+          echo "DIFF::status=$(git submodule status | cut -c1)"
+          echo "DIFF::nolib=$(ls -A nolib | tr '\n' ,)"
+  planted:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: exit 3
