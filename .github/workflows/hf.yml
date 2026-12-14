@@ -1,0 +1,32 @@
+name: hf
+on: push
+jobs:
+  hf:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          UNDERSCORE: ${{ (hashFiles('nope/**') || '_') < 'a' }}
+          TEXT: ${{ 'hashfiles_' < 'hashfilesa' }}
+          PLAIN: ${{ 'files_' < 'filesa' }}
+          PAREN: ${{ (hashFiles('nope/**') || '(2)') == 2 }}
+          HALF: ${{ (hashFiles('nope/**') || '.5') == 0.5 }}
+          BIG: ${{ toJSON(hashFiles('nope/**') || 1e21) }}
+        run: |
+          echo "DIFF::underscore=$UNDERSCORE"
+          echo "DIFF::text=$TEXT"
+          echo "DIFF::plain=$PLAIN"
+          echo "DIFF::paren=$PAREN"
+          echo "DIFF::half=$HALF"
+          echo "DIFF::big=$BIG"
+      - id: arr
+        continue-on-error: true
+        shell: bash
+        env:
+          ARR: ${{ (hashFiles('nope/**') || fromJSON('[]')) == fromJSON('[]') }}
+        run: echo "DIFF::arr=$ARR"
+      - name: after
+        if: always()
+        shell: bash
+        run: echo "DIFF::arr_outcome=${{ steps.arr.outcome }}"
