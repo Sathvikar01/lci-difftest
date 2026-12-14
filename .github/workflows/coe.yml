@@ -1,0 +1,109 @@
+name: coe
+on: push
+env:
+  WF_T: 'true'
+  WF_ONE: 1
+jobs:
+  mx:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [mbool, mstr, mnum1, mnum0, mfalsestr, mmissing, mempty, mabc]
+        include:
+          - {case: mbool, v: true}
+          - {case: mstr, v: 'true'}
+          - {case: mnum1, v: 1}
+          - {case: mnum0, v: 0}
+          - {case: mfalsestr, v: 'false'}
+          - {case: mempty, v: ''}
+          - {case: mabc, v: abc}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: p
+        continue-on-error: ${{ matrix.v }}
+        shell: bash
+        run: echo pass-step
+      - id: f
+        continue-on-error: ${{ matrix.v }}
+        shell: bash
+        run: exit 3
+      - name: after
+        shell: bash
+        run: echo after
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::p=${{ steps.p.outcome }}/${{ steps.p.conclusion }}"
+          echo "DIFF::f=${{ steps.f.outcome }}/${{ steps.f.conclusion }}"
+          echo "DIFF::job=${{ job.status }}"
+  src:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      JOB_T: 'true'
+    steps:
+      - id: o
+        shell: bash
+        run: echo "v=true" >> "$GITHUB_OUTPUT"
+      - id: e1
+        if: always()
+        continue-on-error: ${{ env.WF_T }}
+        shell: bash
+        run: exit 4
+      - id: e2
+        if: always()
+        continue-on-error: ${{ steps.o.outputs.v }}
+        shell: bash
+        run: exit 5
+      - id: e3
+        if: always()
+        continue-on-error: ${{ fromJSON('true') }}
+        shell: bash
+        run: exit 6
+      - id: e4
+        if: always()
+        continue-on-error: ${{ env.WF_ONE }}
+        shell: bash
+        run: exit 7
+      - id: e5
+        if: always()
+        continue-on-error: ${{ env.STEP_T }}
+        env:
+          STEP_T: 'true'
+        shell: bash
+        run: exit 8
+      - id: e6
+        if: always()
+        continue-on-error: ${{ steps.e5.outcome == 'failure' }}
+        shell: bash
+        run: exit 9
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          for s in e1:${{ steps.e1.outcome }}/${{ steps.e1.conclusion }} e2:${{ steps.e2.outcome }}/${{ steps.e2.conclusion }} e3:${{ steps.e3.outcome }}/${{ steps.e3.conclusion }} e4:${{ steps.e4.outcome }}/${{ steps.e4.conclusion }} e5:${{ steps.e5.outcome }}/${{ steps.e5.conclusion }} e6:${{ steps.e6.outcome }}/${{ steps.e6.conclusion }}; do echo "DIFF::${s%%:*}=${s#*:}"; done
+          echo "DIFF::job=${{ job.status }}"
+  ok:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: s
+        if: false
+        run: echo never
+      - id: c
+        continue-on-error: true
+        shell: bash
+        run: exit 1
+      - name: report
+        shell: bash
+        run: |
+          echo "DIFF::skip=${{ steps.s.outcome }}/${{ steps.s.conclusion }}"
+          echo "DIFF::coe=${{ steps.c.outcome }}/${{ steps.c.conclusion }}"
+          echo "DIFF::missing=${{ steps.nope.outcome }}/${{ steps.nope.conclusion }}"
