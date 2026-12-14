@@ -1,0 +1,79 @@
+name: sf-min-gomodle
+on: push
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [cr6, cr7, ls7]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s1_cr6
+        if: matrix.case == 'cr6'
+        continue-on-error: true
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: "gm/cr/go.mod"
+          cache: "false"
+      - id: s1_cr7
+        if: matrix.case == 'cr7'
+        continue-on-error: true
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: "gm/cr/go.mod"
+          cache: "false"
+      - id: s1_ls7
+        if: matrix.case == 'ls7'
+        continue-on-error: true
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: "gm/ls/go.mod"
+          cache: "false"
+      - name: report
+        if: always()
+        shell: bash
+        env:
+          C: "${{ matrix.case }}"
+          O1: "${{ steps[format('s1_{0}', matrix.case)].outcome }}"
+          X1_node_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['node-version'] }}"
+          X1_python_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['python-version'] }}"
+          X1_python_path: "${{ steps[format('s1_{0}', matrix.case)].outputs['python-path'] }}"
+          X1_go_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['go-version'] }}"
+          X1_cache_hit: "${{ steps[format('s1_{0}', matrix.case)].outputs['cache-hit'] }}"
+          X1_version: "${{ steps[format('s1_{0}', matrix.case)].outputs['version'] }}"
+          X1_distribution: "${{ steps[format('s1_{0}', matrix.case)].outputs['distribution'] }}"
+          X1_path: "${{ steps[format('s1_{0}', matrix.case)].outputs['path'] }}"
+          X1_cache_primary_key: "${{ steps[format('s1_{0}', matrix.case)].outputs['cache-primary-key'] }}"
+          X1_cache_matched_key: "${{ steps[format('s1_{0}', matrix.case)].outputs['cache-matched-key'] }}"
+          X1_ref: "${{ steps[format('s1_{0}', matrix.case)].outputs['ref'] }}"
+          X1_commit: "${{ steps[format('s1_{0}', matrix.case)].outputs['commit'] }}"
+          X1_artifact_id: "${{ steps[format('s1_{0}', matrix.case)].outputs['artifact-id'] }}"
+          X1_artifact_digest: "${{ steps[format('s1_{0}', matrix.case)].outputs['artifact-digest'] }}"
+          X1_artifact_url: "${{ steps[format('s1_{0}', matrix.case)].outputs['artifact-url'] }}"
+          X1_download_path: "${{ steps[format('s1_{0}', matrix.case)].outputs['download-path'] }}"
+          X1_result: "${{ steps[format('s1_{0}', matrix.case)].outputs['result'] }}"
+        run: |
+          [ -n "$O1" ] && echo "DIFF::${C}_s1_outcome=$O1"
+          for o in node_version python_version python_path go_version cache_hit version distribution path cache_primary_key cache_matched_key ref commit artifact_id artifact_digest artifact_url download_path result; do
+            n="X1_$o"; v="${!n}"
+            case $o in python_path|path|artifact_url|download_path|artifact_id|artifact_digest) v=${v:+set};;
+              python_version) v=$(echo "$v" | cut -d. -f1,2);; node_version|version) v=${v%%.*};; esac
+            v="${v//$GITHUB_RUN_ID/RID}"
+            [ -n "$v" ] && echo "DIFF::${C}_s1_$o=$v"
+          done
+          nv=$(node --version 2>/dev/null || echo none); echo "DIFF::${C}_node=${nv%%.*}"
+          na=$(node -p process.arch 2>/dev/null || echo none); echo "DIFF::${C}_nodearch=$na"
+          pv=$(python -c "import sys;print('%d.%d'%sys.version_info[:2])" 2>/dev/null || echo none); echo "DIFF::${C}_py=$pv"
+          pi=$(python -c "import sys;print(sys.implementation.name)" 2>/dev/null || echo none); echo "DIFF::${C}_pyimpl=$pi"
+          gv=$(go env GOVERSION 2>/dev/null || echo none); echo "DIFF::${C}_go=$gv"
+          echo "DIFF::${C}_GOTOOLCHAIN=${GOTOOLCHAIN:-unset}"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3
