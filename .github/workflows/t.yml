@@ -1,0 +1,25 @@
+name: t
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: long
+        run: |
+          x() { head -c "$1" /dev/zero | tr '\0' "${2:-x}"; }
+          echo "::notice::L1-$(x 5000)"
+          echo "::notice::L2-$(x 70000)"
+          echo "::notice title=$(x 300 t)::L4 long title"
+          echo "::notice title=$(x 1100 t)::L5 longer title"
+          echo "::notice file=$(x 300 f).txt,line=1::L6 long file"
+          echo "::notice::L7 line1%0Aline2%0Aline3"
+          echo "::notice::L8-$(x 4093)"
+          echo "::warning::L9-$(x 4094)$(printf '\xc3\xa9')$(x 10)"
+          echo 'DIFF::long=done'
