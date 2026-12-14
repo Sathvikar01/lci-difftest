@@ -1,0 +1,15 @@
+name: co
+inputs:
+  where:
+    required: true
+outputs:
+  commit:
+    value: ${{ steps.c.outputs.commit }}
+runs:
+  using: composite
+  steps:
+    - id: c
+      uses: actions/checkout@v4
+      with:
+        path: ${{ inputs.where }}
+        fetch-depth: 2
