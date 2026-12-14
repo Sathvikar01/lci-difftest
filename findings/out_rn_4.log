@@ -1,0 +1,71 @@
+published rn-min-mprt d6eeb29c49
+published rn-min-jtmnull 1022a7368d
+published rn-min-dshnull 2a3467b437
+win rn-min-mprt done
+win rn-min-jtmnull done
+linux rn-min-mprt done
+linux rn-min-jtmnull done
+win rn-min-dshnull done
+linux rn-min-dshnull done
+gh rn-min-mprt 2 jobs
+gh rn-min-jtmnull 1 jobs
+gh rn-min-dshnull 4 jobs
+# rn-min-mprt
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49253312908
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- `mprt.yml/rt`: only in lci (skipped skip:needs-skipped)
+- `mprt.yml/whole`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mprt.yml/gen", "reason": "skip:os-mismatch"}, {"id": "job:mprt.yml/rt", "kind": "job", "job": "mprt.yml/rt", "reason": "skip:needs-skipped"}, {"id": "job:mprt.yml/whole", "kind": "job", "job": "mprt.yml/whole", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mprt.yml/lit", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mprt.yml/report", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 2 GitHub jobs)
+
+- `mprt.yml/lit (x)`: only in lci (success )
+- `mprt.yml/report` marker `report`: GitHub='failure|failure|failure' lci='success|success|success'
+- `mprt.yml/rt (x)`: only in lci (success )
+- `mprt.yml/whole (x)`: only in lci (success )
+
+# rn-min-jtmnull
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49253323069
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jtm.yml/deploy", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jtm.yml/ctm", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jtm.yml/report", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 1 GitHub jobs)
+
+- `jtm.yml/ctm (a)`: only in lci (failure )
+- `jtm.yml/ctm (b, 5)`: only in lci (success )
+- `jtm.yml/deploy (a)`: only in lci (failure )
+- `jtm.yml/deploy (b, 5)`: only in lci (success )
+
+# rn-min-dshnull
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49253334380
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dsh.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dsh.yml/report", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 4 GitHub jobs)
+
+- `dsh.yml/build (a)`: conclusion GitHub=failure lci=success
+- `dsh.yml/build (a)`: steps differ
+  - GitHub: []
+  - lci:    [['Run echo "DIFF::build_a=ran"', 'success', '']]
+- `dsh.yml/build (a)` marker `build_a`: GitHub=None lci='ran'
+- `dsh.yml/build (c)`: conclusion GitHub=failure lci=success
+- `dsh.yml/build (c)`: steps differ
+  - GitHub: []
+  - lci:    [['Run echo "DIFF::build_c=ran"', 'success', '']]
+- `dsh.yml/build (c)` marker `build_c`: GitHub=None lci='ran'
+- `dsh.yml/report` marker `report`: GitHub='failure' lci='success'
+

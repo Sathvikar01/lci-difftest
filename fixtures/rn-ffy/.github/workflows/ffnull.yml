@@ -1,0 +1,11 @@
+name: ffnull
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: ~
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ffnull=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

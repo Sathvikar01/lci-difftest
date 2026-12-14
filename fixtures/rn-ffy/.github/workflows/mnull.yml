@@ -1,0 +1,9 @@
+name: mnull
+on: push
+jobs:
+  j:
+    strategy:
+      matrix: ~
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mnull=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

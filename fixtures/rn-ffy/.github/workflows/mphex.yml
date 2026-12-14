@@ -1,0 +1,11 @@
+name: mphex
+on: push
+jobs:
+  j:
+    strategy:
+      max-parallel: 0x10
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mphex=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

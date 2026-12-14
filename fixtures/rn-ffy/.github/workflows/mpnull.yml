@@ -1,0 +1,11 @@
+name: mpnull
+on: push
+jobs:
+  j:
+    strategy:
+      max-parallel: ~
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mpnull=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

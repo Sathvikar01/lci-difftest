@@ -1,0 +1,93 @@
+name: nk-a
+on: push
+jobs:
+  jtm:
+    timeout-minutes: ${{ matrix.k }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: 5
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        run: echo "DIFF::jtm_${{ matrix.v }}=ran"
+  jtme:
+    timeout-minutes: ${{ matrix.k }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        run: echo "DIFF::jtme_${{ matrix.v }}=ran"
+  jtms:
+    timeout-minutes: ${{ matrix.k }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: '5'
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        run: echo "DIFF::jtms_${{ matrix.v }}=ran"
+  jctm:
+    cancel-timeout-minutes: ${{ matrix.k }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: 5
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        run: echo "DIFF::jctm_${{ matrix.v }}=ran"
+  stm:
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: 5
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        timeout-minutes: ${{ matrix.k }}
+        run: echo "DIFF::stm_${{ matrix.v }}=ran"
+  stms:
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: '5'
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        timeout-minutes: ${{ matrix.k }}
+        run: echo "DIFF::stms_${{ matrix.v }}=ran"
+  report:
+    needs: [jtm, jtme, jtms, jctm, stm, stms]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::res_jtm=${{ needs.jtm.result }}"
+          echo "DIFF::res_jtme=${{ needs.jtme.result }}"
+          echo "DIFF::res_jtms=${{ needs.jtms.result }}"
+          echo "DIFF::res_jctm=${{ needs.jctm.result }}"
+          echo "DIFF::res_stm=${{ needs.stm.result }}"
+          echo "DIFF::res_stms=${{ needs.stms.result }}"

@@ -1,0 +1,67 @@
+name: nk-b
+on: push
+jobs:
+  scoe:
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: true
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        continue-on-error: ${{ matrix.k }}
+        run: echo "DIFF::scoe_${{ matrix.v }}=ran"; exit 1
+  swd:
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: '.'
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        working-directory: ${{ matrix.k }}
+        run: echo "DIFF::swd_${{ matrix.v }}=$(basename "$PWD")"
+  dsh:
+    defaults:
+      run:
+        shell: ${{ matrix.k }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: bash
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        run: echo "DIFF::dsh_${{ matrix.v }}=ran"
+  jenv:
+    environment: ${{ matrix.k }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            k: dev-unused
+    runs-on: ubuntu-latest
+    steps:
+      - name: s1
+        run: echo "DIFF::jenv_${{ matrix.v }}=ran"
+  report:
+    needs: [scoe, swd, dsh, jenv]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::res_scoe=${{ needs.scoe.result }}"
+          echo "DIFF::res_swd=${{ needs.swd.result }}"
+          echo "DIFF::res_dsh=${{ needs.dsh.result }}"
+          echo "DIFF::res_jenv=${{ needs.jenv.result }}"

@@ -1,0 +1,8 @@
+name: sempty
+on: push
+jobs:
+  j:
+    strategy: {}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::sempty=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

@@ -1,0 +1,39 @@
+published rn-vals dbb420f169
+linux rn-vals done
+win rn-vals done
+gh rn-vals 25 jobs
+# rn-vals
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49251399909, https://github.com/sankalphs/lci-difftest/actions/runs/49251402303, https://github.com/sankalphs/lci-difftest/actions/runs/49251402464, https://github.com/sankalphs/lci-difftest/actions/runs/49251402243, https://github.com/sankalphs/lci-difftest/actions/runs/49251402414, https://github.com/sankalphs/lci-difftest/actions/runs/49251397553
+
+## windows (lci exit 1, 0.6s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dup.yml/dupa", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dup.yml/dupb", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dup.yml/other", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dup.yml/report", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dyn.yml/gen", "reason": "skip:os-mismatch"}, {"id": "job:dyn.yml/d", "kind": "job", "job": "dyn.yml/d", "reason": "sk
+
+## linux (lci exit 1, 0.7s, 25 GitHub jobs)
+
+- `dup.yml/same2`: conclusion GitHub=failure lci=success
+- `dup.yml/same2`: steps differ
+  - GitHub: [['Run echo "DIFF::dupb_2=ran"', 'success'], ['leg 2 fails', 'failure']]
+  - lci:    [['Run echo "DIFF::other=ran"', 'success', '']]
+- `dup.yml/same2`: failing exit codes GitHub=[1] lci=[]
+- `dup.yml/same2` marker `dupb_2`: GitHub='ran' lci=None
+- `dup.yml/same2` marker `other`: GitHub=None lci='ran'
+- `dyn.yml/d (-0)`: only in lci (success )
+- `dyn.yml/d (0)`: only on GitHub (success)
+- `obj.yml/empt` marker `empt_1`: GitHub='{}' lci=None
+- `obj.yml/empt` marker `empt_3`: GitHub=None lci='{'
+- `strat.yml/after`: only in lci (success )
+- `strat.yml/coenull (a)`: only in lci (skipped skip:if-false)
+- `strat.yml/coenull (b, true)`: only in lci (skipped skip:if-false)
+- `strat.yml/mp0 (a)`: only in lci (success )
+- `strat.yml/mp0 (b)`: only in lci (success )
+- `strat.yml/mp19 (a)`: only in lci (success )
+- `strat.yml/mp19 (b)`: only in lci (success )
+- `strat.yml/mpbig (a)`: only in lci (success )
+- `strat.yml/mpexpr (a)`: only in lci (success )
+- `strat.yml/mpneg (a)`: only in lci (success )
+- `strat.yml/mpneg (b)`: only in lci (success )
+

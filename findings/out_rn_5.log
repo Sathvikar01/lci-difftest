@@ -1,0 +1,25 @@
+published rn-str2 87d69c082e
+win rn-str2 done
+linux rn-str2 done
+gh rn-str2 16 jobs
+# rn-str2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49255644386
+
+## windows (lci exit 0, 0.6s, 4 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "str.yml/str", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "str.yml/long", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "str.yml/longlit", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "str.yml/longexpr", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "str.yml/nlname", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "str.yml
+
+## linux (lci exit 0, 0.2s, 12 GitHub jobs)
+
+- `str.yml/`: only in lci (success )
+- `str.yml/	tab`: only in lci (success )
+- `str.yml/  sp  `: only in lci (success )
+- `str.yml/evn`: only on GitHub (success)
+- `str.yml/sp`: only on GitHub (success)
+- `str.yml/tab`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "str.yml/str", "reason": "skip:os-mismatch"}]
+

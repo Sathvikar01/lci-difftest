@@ -1,0 +1,11 @@
+name: ffyes
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: yes
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ffyes=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

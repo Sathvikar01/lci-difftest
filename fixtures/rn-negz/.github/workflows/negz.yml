@@ -1,0 +1,49 @@
+name: negz
+on: push
+jobs:
+  st:
+    strategy:
+      fail-fast: false
+      matrix:
+        x: [-0.0, -0, 0.0]
+        include:
+          - x: 5
+            y: -0.0
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          J: ${{ toJSON(matrix) }}
+        run: echo "DIFF::st_${{ strategy.job-index }}=$(echo "$J" | tr -d ' \n')|${{ matrix.x }}|${{ matrix.y }}"
+  lit:
+    strategy:
+      fail-fast: false
+      matrix:
+        x: ${{ fromJSON('[-0.0, -0, 1]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::lit_${{ strategy.job-index }}=${{ matrix.x }}"
+  gen:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.s.outputs.m }}
+    steps:
+      - id: s
+        run: echo 'm={"x":[-0.0,-0,2],"include":[{"x":2,"y":-0.0}]}' >> "$GITHUB_OUTPUT"
+  dyn:
+    needs: gen
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.m) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::dyn_${{ strategy.job-index }}=${{ matrix.x }}|${{ matrix.y }}"
+  named:
+    needs: gen
+    name: N-${{ matrix.x }}-${{ strategy.job-index }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.m) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::named_${{ strategy.job-index }}=ran"

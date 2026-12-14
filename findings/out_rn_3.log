@@ -1,0 +1,51 @@
+published rn-ffy 0328a2bc1e
+published rn-nullkey 99cc647df3
+linux rn-ffy done
+linux rn-nullkey done
+win rn-nullkey done
+win rn-ffy done
+gh rn-ffy 5 jobs
+gh rn-nullkey 14 jobs
+# rn-ffy
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49252833408, https://github.com/sankalphs/lci-difftest/actions/runs/49252833376, https://github.com/sankalphs/lci-difftest/actions/runs/49252833513, https://github.com/sankalphs/lci-difftest/actions/runs/49252833368, https://github.com/sankalphs/lci-difftest/actions/runs/49252833269, https://github.com/sankalphs/lci-difftest/actions/runs/49252830717, https://github.com/sankalphs/lci-difftest/actions/runs/49252828289, https://github.com/sankalphs/lci-difftest/actions/runs/49252826518, https://github.com/sankalphs/lci-difftest/actions/runs/49252824402, https://github.com/sankalphs/lci-difftest/actions/runs/49252822170, https://github.com/sankalphs/lci-difftest/actions/runs/49252818564, https://github.com/sankalphs/lci-difftest/actions/runs/49252820402, https://github.com/sankalphs/lci-difftest/actions/runs/49252816406, https://github.com/sankalphs/lci-difftest/actions/runs/49252813752, https://github.com/sankalphs/lci-difftest/actions/runs/49252811377
+
+## windows (lci exit 1, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ffT.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mpexp.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mphex.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mpnull.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "noma.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sempty.yml/j", "reason
+
+## linux (lci exit 1, 0.2s, 5 GitHub jobs)
+
+- `mpnull.yml/j (x)`: only in lci (success )
+
+# rn-nullkey
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49252821092, https://github.com/sankalphs/lci-difftest/actions/runs/49252821169
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a.yml/jtm", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a.yml/jtme", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a.yml/jtms", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a.yml/jctm", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a.yml/stm", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a.yml/stms", "reason": "ski
+
+## linux (lci exit 1, 0.4s, 14 GitHub jobs)
+
+- `a.yml/jctm (a)`: only in lci (failure )
+- `a.yml/jctm (b, 5)`: only in lci (success )
+- `a.yml/jtm (a)`: only in lci (failure )
+- `a.yml/jtm (b, 5)`: only in lci (success )
+- `a.yml/jtme (a)`: only in lci (failure )
+- `a.yml/jtme (b)`: only in lci (failure )
+- `a.yml/jtms (a)`: only in lci (failure )
+- `a.yml/jtms (b, 5)`: only in lci (failure )
+- `b.yml/dsh (a)`: conclusion GitHub=failure lci=success
+- `b.yml/dsh (a)`: steps differ
+  - GitHub: []
+  - lci:    [['s1', 'success', '']]
+- `b.yml/dsh (a)` marker `dsh_a`: GitHub=None lci='ran'
+- `b.yml/report` marker `res_dsh`: GitHub='failure' lci='success'
+- `b.yml/swd (a)` marker `swd_a`: GitHub='lci-difftest' lci='fx_rn-nullkey-99cc647d'
+- `b.yml/swd (b, .)` marker `swd_b`: GitHub='lci-difftest' lci='.'
+

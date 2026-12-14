@@ -1,0 +1,11 @@
+name: mpexp
+on: push
+jobs:
+  j:
+    strategy:
+      max-parallel: 1e1
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mpexp=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

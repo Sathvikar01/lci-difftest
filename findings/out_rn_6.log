@@ -1,0 +1,22 @@
+published rn-legerr f658fd9eef
+win rn-legerr done
+linux rn-legerr done
+gh rn-legerr 3 jobs
+# rn-legerr
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49265683997
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "le.yml/conc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "le.yml/jenv", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "le.yml/jtmerr", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "le.yml/report", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 3 GitHub jobs)
+
+- `le.yml/conc (a)`: only in lci (failure )
+- `le.yml/conc (b, rn-legerr-grp-b)`: only in lci (success )
+- `le.yml/jtmerr (5)`: only in lci (success )
+- `le.yml/jtmerr ({)`: only in lci (failure )
+- `le.yml/report` marker `report`: GitHub=None lci='failure|failure|failure'
+

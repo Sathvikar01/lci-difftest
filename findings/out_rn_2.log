@@ -1,0 +1,121 @@
+published rn-mpbig 7d9bc6f72d
+published rn-negz 08a0e258d6
+published rn-strat2 abd8373ad2
+published rn-wstrat 7bb2d06b98
+published rn-dyn2 8ce9429726
+win rn-negz done
+win rn-mpbig done
+linux rn-mpbig done
+linux rn-negz done
+win rn-strat2 done
+linux rn-strat2 done
+gh rn-mpbig 3 jobs
+win rn-wstrat done
+gh rn-negz 10 jobs
+linux rn-wstrat done
+gh rn-strat2 14 jobs
+win rn-dyn2 done
+linux rn-dyn2 done
+gh rn-wstrat 10 jobs
+gh rn-dyn2 20 jobs
+# rn-mpbig
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49252159725, https://github.com/sankalphs/lci-difftest/actions/runs/49252160390, https://github.com/sankalphs/lci-difftest/actions/runs/49252159743, https://github.com/sankalphs/lci-difftest/actions/runs/49252157327, https://github.com/sankalphs/lci-difftest/actions/runs/49252154548, https://github.com/sankalphs/lci-difftest/actions/runs/49252152443, https://github.com/sankalphs/lci-difftest/actions/runs/49252149898, https://github.com/sankalphs/lci-difftest/actions/runs/49252147333
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a.yml/m", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "b.yml/m", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "c.yml/m", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d.yml/m", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "e.yml/m", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "g.yml/m", "reason": "skip:os-mismatch"},
+
+## linux (lci exit 1, 0.2s, 3 GitHub jobs)
+
+- `b.yml/m (x)`: only in lci (success )
+- `c.yml/m (x)`: only in lci (success )
+- `d.yml/m (x)`: only in lci (success )
+- `e.yml/m (x)`: only in lci (success )
+- `g.yml/m (x)`: only in lci (success )
+- `h.yml/m (x)`: only in lci (success )
+
+# rn-negz
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49252158471
+
+## windows (lci exit 0, 0.3s, 0 GitHub jobs)
+
+- `negz.yml/N-${{ matrix.x }}-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `negz.yml/dyn`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "negz.yml/st", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "negz.yml/lit", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "negz.yml/gen", "reason": "skip:os-mismatch"}, {"id": "job:negz.yml/dyn", "kind": "job", "job": "negz.yml/dyn", "reason": "skip:needs-skipped"}, {"id": "job:negz.yml/named", "kind": "job", "job": "negz.yml/named", "reason": "skip:needs-skipped"}]
+
+## linux (lci exit 0, 0.3s, 10 GitHub jobs)
+
+- `negz.yml/dyn (-0)`: only in lci (success )
+- `negz.yml/lit (-0)`: only in lci (success )
+
+# rn-strat2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49252169978
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "strat.yml/mp19", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "strat.yml/mp0", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "strat.yml/mpneg", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "strat.yml/mpexpr", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "strat.yml/coenull", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "
+
+## linux (lci exit 1, 0.3s, 14 GitHub jobs)
+
+- `strat.yml/coenull (a)`: only in lci (skipped skip:if-false)
+- `strat.yml/coenull (b, true)`: only in lci (skipped skip:if-false)
+
+# rn-wstrat
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49252180950
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- `ws.yml/w1`: only in lci (skipped skip:needs-skipped)
+- `ws.yml/w10`: only in lci (skipped skip:needs-skipped)
+- `ws.yml/w11`: only in lci (skipped skip:needs-skipped)
+- `ws.yml/w12`: only in lci (skipped skip:needs-skipped)
+- `ws.yml/w2`: only in lci (skipped skip:needs-skipped)
+- `ws.yml/w5`: only in lci (skipped skip:needs-skipped)
+- `ws.yml/w6`: only in lci (skipped skip:needs-skipped)
+- `ws.yml/w7`: only in lci (skipped skip:needs-skipped)
+- `ws.yml/w8`: only in lci (skipped skip:needs-skipped)
+- `ws.yml/w9`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ws.yml/gen", "reason": "skip:os-mismatch"}, {"id": "job:ws.yml/w1", "kind": "job", "job": "ws.yml/w1", "reason": "skip:needs-skipped"}, {"id": "job:ws.yml/w2", "kind": "job", "job": "ws.yml/w2", "reason": "skip:needs-skipped"}, {"id": "job:ws.yml/w3", "kind": "job", "job": "ws.yml/w3", "reason": "skip:needs-skipped"}, {"id": "job:ws.yml/w4", "kind": "job", "job": "ws.yml/w4", "reason": "skip:needs-skipped"}, {"id": "job:ws.yml/w5", "kind": "job", "job": "ws.yml/w5", "reason": "skip:needs-skipped"}, {"id": "job:ws.yml/w6", "kind": "job
+
+## linux (lci exit 1, 0.3s, 10 GitHub jobs)
+
+- `ws.yml/w1`: only in lci (failure )
+- `ws.yml/w10`: only in lci (failure )
+- `ws.yml/w12`: only in lci (failure )
+- `ws.yml/w2`: only in lci (failure )
+- `ws.yml/w6`: only in lci (failure )
+- `ws.yml/w7`: only in lci (failure )
+- `ws.yml/w8`: only in lci (failure )
+- `ws.yml/w9`: only in lci (failure )
+
+# rn-dyn2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49252192581
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- `dyn2.yml/Lit`: only in lci (skipped skip:needs-skipped)
+- `dyn2.yml/dcase`: only in lci (skipped skip:needs-skipped)
+- `dyn2.yml/ddup`: only in lci (skipped skip:needs-skipped)
+- `dyn2.yml/dexall`: only in lci (skipped skip:needs-skipped)
+- `dyn2.yml/dmp`: only in lci (skipped skip:needs-skipped)
+- `dyn2.yml/dobj`: only in lci (skipped skip:needs-skipped)
+- `dyn2.yml/dstr`: only in lci (skipped skip:needs-skipped)
+- `dyn2.yml/dsub`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dyn2.yml/gen", "reason": "skip:os-mismatch"}, {"id": "job:dyn2.yml/dsub", "kind": "job", "job": "dyn2.yml/dsub", "reason": "skip:needs-skipped"}, {"id": "job:dyn2.yml/dlit", "kind": "job", "job": "dyn2.yml/dlit", "reason": "skip:needs-skipped"}, {"id": "job:dyn2.yml/dobj", "kind": "job", "job": "dyn2.yml/dobj", "reason": "skip:needs-skipped"}, {"id": "job:dyn2.yml/dexall", "kind": "job", "job": "dyn2.yml/dexall", "reason": "skip:needs-skipped"}, {"id": "job:dyn2.yml/ddup", "kind": "job", "job": "dyn2.yml/ddup", "reason": "skip:needs-s
+
+## linux (lci exit 1, 0.5s, 20 GitHub jobs)
+
+- `dyn2.yml/dstr`: only in lci (failure )
+

@@ -1,0 +1,87 @@
+name: obj
+on: push
+jobs:
+  empt:
+    strategy:
+      fail-fast: false
+      matrix:
+        e: [[], {}, [[]], {a: {}}, [{}, 1]]
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          J: ${{ toJSON(matrix.e) }}
+        run: echo "DIFF::empt_${{ strategy.job-index }}=$J"
+  conv:
+    strategy:
+      matrix:
+        node-version: [20]
+        1a: [x]
+        a b: [y]
+        ABC: [z]
+        cfg: [{k: v, n: [1, 2]}]
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          JM: ${{ join(matrix.*, '-') }}
+          TM: ${{ toJSON(matrix.*) }}
+          CM: ${{ contains(matrix.*, 'y') }}
+          JS: ${{ join(strategy.*, ',') }}
+          K1: ${{ matrix.node-version }}
+          K2: ${{ matrix['1a'] }}
+          K3: ${{ matrix['a b'] }}
+          K4: ${{ matrix.abc }}
+          K5: ${{ matrix.ABC }}
+          K6: ${{ matrix.cfg.K }}
+          K7: ${{ matrix.cfg.n[1] }}
+          K9: ${{ join(matrix.cfg.*, '+') }}
+        run: |
+          echo "DIFF::conv_jm=$JM"
+          echo "DIFF::conv_tm=$(echo "$TM" | tr -d ' \n')"
+          echo "DIFF::conv_cm=$CM"
+          echo "DIFF::conv_js=$JS"
+          echo "DIFF::conv_k=$K1|$K2|$K3|$K4|$K5|$K6|$K7|$K9"
+      - name: obj-m
+        continue-on-error: true
+        shell: bash
+        env:
+          V: ${{ matrix }}
+        run: echo "DIFF::conv_m=$(echo "$V" | tr -d ' \n')"
+      - name: obj-s
+        continue-on-error: true
+        shell: bash
+        env:
+          V: ${{ strategy }}
+        run: echo "DIFF::conv_s=$(echo "$V" | tr -d ' \n')"
+      - name: obj-c
+        continue-on-error: true
+        shell: bash
+        env:
+          V: ${{ matrix.cfg }}
+        run: echo "DIFF::conv_c=$(echo "$V" | tr -d ' \n')"
+      - name: obj-n
+        continue-on-error: true
+        shell: bash
+        env:
+          V: ${{ matrix.cfg.n }}
+        run: echo "DIFF::conv_n=$(echo "$V" | tr -d ' \n')"
+      - name: obj-fm
+        continue-on-error: true
+        shell: bash
+        env:
+          V: ${{ format('{0}', matrix.cfg) }}
+        run: echo "DIFF::conv_fm=$(echo "$V" | tr -d ' \n')"
+      - name: obj-k8
+        continue-on-error: true
+        shell: bash
+        env:
+          V: ${{ matrix.cfg.n.* }}
+        run: echo "DIFF::conv_k8=$(echo "$V" | tr -d ' \n')"
+  ro:
+    strategy:
+      matrix:
+        ro: [[ubuntu-latest]]
+    runs-on: ${{ matrix.ro }}
+    steps:
+      - run: echo "DIFF::ro=${{ runner.os }}"

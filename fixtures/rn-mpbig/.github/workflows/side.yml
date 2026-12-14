@@ -1,0 +1,11 @@
+name: side
+on: push
+jobs:
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::side=ran"
+  bad:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 3

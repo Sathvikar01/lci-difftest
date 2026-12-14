@@ -1,0 +1,11 @@
+name: mpinf
+on: push
+jobs:
+  j:
+    strategy:
+      max-parallel: .inf
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mpinf=${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}|${{ matrix.v }}"

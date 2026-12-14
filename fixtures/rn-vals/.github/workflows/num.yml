@@ -1,0 +1,23 @@
+name: num
+on: push
+jobs:
+  num:
+    strategy:
+      fail-fast: false
+      matrix:
+        x: [1.10, 1e3, 1.0e+2, 1e-7, 0.000001, 1e15, 1.5e300, 123456789012, 0.1, 2.50]
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          V: ${{ matrix.x }}
+          J: ${{ toJSON(matrix.x) }}
+          F: ${{ format('{0}', matrix.x) }}
+          A: ${{ matrix.x == 100 }}
+        run: |
+          i=${{ strategy.job-index }}
+          echo "DIFF::num_${i}_v=$V"
+          echo "DIFF::num_${i}_j=$J"
+          echo "DIFF::num_${i}_f=$F"
+          echo "DIFF::num_${i}_eq100=$A"
+          echo "DIFF::num_${i}_tot=${{ strategy.job-total }}"

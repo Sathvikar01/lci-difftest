@@ -1,0 +1,11 @@
+name: mp-d
+on: push
+jobs:
+  m:
+    strategy:
+      max-parallel: -2147483649
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mp_d=${{ strategy.max-parallel }}"
