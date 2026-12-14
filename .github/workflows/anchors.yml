@@ -1,0 +1,37 @@
+name: anchors
+on: push
+env: &wenv
+  A_NUM: 0x10
+  A_FLT: 1.50
+  A_BOOL: True
+  A_STR: &s plain-text
+jobs:
+  base: &job
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      A_NUM: 0x10
+      A_FLT: 1.50
+      A_BOOL: True
+      J_ALIAS: *s
+    steps: &steps
+      - &echo
+        name: echo
+        run: |
+          echo "DIFF::${{ github.job }}_num=$A_NUM"
+          echo "DIFF::${{ github.job }}_flt=$A_FLT"
+          echo "DIFF::${{ github.job }}_bool=$A_BOOL"
+          echo "DIFF::${{ github.job }}_alias=$J_ALIAS"
+          echo "DIFF::${{ github.job }}_with=${{ env.A_STR }}"
+        shell: bash
+  copy: *job
+  steps2:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env: *wenv
+    steps:
+      - *echo
