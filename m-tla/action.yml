@@ -1,0 +1,9 @@
+name: so m-tla
+description: case m-tla
+inputs:
+  tag:
+    description: tag
+    default: m-tla
+runs:
+  using: node24
+  main: main.mjs

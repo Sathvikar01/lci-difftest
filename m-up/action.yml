@@ -1,0 +1,9 @@
+name: so m-up
+description: case m-up
+inputs:
+  tag:
+    description: tag
+    default: m-up
+runs:
+  using: node24
+  main: ../probe/../u-node20/main.js

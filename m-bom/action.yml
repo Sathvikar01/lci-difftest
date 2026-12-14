@@ -1,0 +1,9 @@
+name: so m-bom
+description: case m-bom
+inputs:
+  tag:
+    description: tag
+    default: m-bom
+runs:
+  using: node24
+  main: main.js

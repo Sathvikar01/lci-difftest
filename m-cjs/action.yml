@@ -1,0 +1,9 @@
+name: so m-cjs
+description: case m-cjs
+inputs:
+  tag:
+    description: tag
+    default: m-cjs
+runs:
+  using: node24
+  main: main.cjs

@@ -1,0 +1,9 @@
+name: so m-ts
+description: case m-ts
+inputs:
+  tag:
+    description: tag
+    default: m-ts
+runs:
+  using: node24
+  main: main.ts

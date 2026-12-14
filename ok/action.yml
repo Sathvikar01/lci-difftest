@@ -1,0 +1,10 @@
+name: so ok
+description: post only on success
+inputs:
+  tag:
+    description: marker prefix
+runs:
+  using: node24
+  main: main.js
+  post: post.js
+  post-if: success()

@@ -1,0 +1,9 @@
+name: so m-bs
+description: case m-bs
+inputs:
+  tag:
+    description: tag
+    default: m-bs
+runs:
+  using: node24
+  main: 'dist\index.js'

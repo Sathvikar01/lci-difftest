@@ -1,0 +1,9 @@
+name: so u-node12
+description: case u-node12
+inputs:
+  tag:
+    description: tag
+    default: u-node12
+runs:
+  using: node12
+  main: main.js

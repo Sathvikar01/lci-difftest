@@ -1,0 +1,9 @@
+name: so u-sp
+description: case u-sp
+inputs:
+  tag:
+    description: tag
+    default: u-sp
+runs:
+  using: 'node24 '
+  main: main.js
