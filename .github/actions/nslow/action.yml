@@ -1,0 +1,10 @@
+name: sj slow node
+description: main sleeps past the step timeout
+inputs:
+  id:
+    description: case id
+    required: true
+runs:
+  using: node20
+  main: main.js
+  post: post.js

@@ -1,0 +1,34 @@
+name: sj slow composite
+description: one inner step sleeps past the outer step timeout
+inputs:
+  id:
+    description: case id
+    required: true
+outputs:
+  o:
+    description: written before the sleep
+    value: ${{ steps.first.outputs.o }}
+runs:
+  using: composite
+  steps:
+    - id: first
+      shell: bash
+      run: |
+        echo "o=before" >> "$GITHUB_OUTPUT"
+        echo "DIFF::slow_${{ inputs.id }}_first=${{ job.status }}"
+    - id: sleeper
+      shell: bash
+      run: |
+        sleep 100
+        echo "DIFF::slow_${{ inputs.id }}_sleep_end=1"
+    - shell: bash
+      run: echo "DIFF::slow_${{ inputs.id }}_default=1"
+    - if: always()
+      shell: bash
+      run: echo "DIFF::slow_${{ inputs.id }}_always=${{ job.status }}/${{ steps.sleeper.outcome }}"
+    - if: failure()
+      shell: bash
+      run: echo "DIFF::slow_${{ inputs.id }}_failure=${{ job.status }}"
+    - if: cancelled()
+      shell: bash
+      run: echo "DIFF::slow_${{ inputs.id }}_cancelled=${{ job.status }}"

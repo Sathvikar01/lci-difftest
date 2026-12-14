@@ -1,0 +1,48 @@
+name: sj-tmc
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  tc_l:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/slow
+        with:
+          id: tc_l
+      - if: always()
+        run: echo "DIFF::tc_l_c=${{ job.status }}/${{ steps.c.outcome }}/${{ steps.c.conclusion }}/${{ steps.c.outputs.o }}"
+      - id: n
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/nslow
+        with:
+          id: tc_l
+      - if: always()
+        run: echo "DIFF::tc_l_n=${{ job.status }}/${{ steps.n.outcome }}/${{ steps.n.conclusion }}"
+  tc_w:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/slow
+        with:
+          id: tc_w
+      - if: always()
+        run: echo "DIFF::tc_w_c=${{ job.status }}/${{ steps.c.outcome }}/${{ steps.c.conclusion }}/${{ steps.c.outputs.o }}"
+      - id: n
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/nslow
+        with:
+          id: tc_w
+      - if: always()
+        run: echo "DIFF::tc_w_n=${{ job.status }}/${{ steps.n.outcome }}/${{ steps.n.conclusion }}"
