@@ -1,0 +1,281 @@
+name: rv-java1
+on: push
+# Every job first moves tool homes under RUNNER_TEMP (runner context is not available in job env:):
+# DOTNET_CLI_HOME, NUGET_PACKAGES, MAVEN_OPTS=-Dmaven.repo.local, GRADLE_USER_HOME. Maven files go to
+# settings-path under runner.temp on both sides.
+env:
+  DOTNET_NOLOGO: '1'
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+jobs:
+  maven:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: homes
+        run: |
+          {
+            echo "DOTNET_CLI_HOME=$RUNNER_TEMP/dncli"
+            echo "NUGET_PACKAGES=$RUNNER_TEMP/nupkg"
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = Windows ]; then echo "PY=python" >> "$GITHUB_ENV"; else echo "PY=python3" >> "$GITHUB_ENV"; fi
+      # m1: one call
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/m1'}
+      - run: $PY tools/mx.py m1 "$RUNNER_TEMP/m1"
+      # m2: two calls, same version (same toolchain id)
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/m2'}
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/m2'}
+      - run: $PY tools/mx.py m2 "$RUNNER_TEMP/m2"
+      # m3: two calls, ids first then second (order in the file)
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/m3', mvn-toolchain-id: first}
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/m3', mvn-toolchain-id: second}
+      - run: $PY tools/mx.py m3 "$RUNNER_TEMP/m3"
+      # m4: second call with overwrite-settings false
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/m4'}
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/m4', overwrite-settings: 'false', server-id: other, mvn-toolchain-id: kept2}
+      - run: $PY tools/mx.py m4 "$RUNNER_TEMP/m4"
+      # m5: v6 *-env-var inputs
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/m5', server-id: s5, server-username-env-var: MY_USER, server-password-env-var: MY_PASS, gpg-passphrase-env-var: MY_GPG}
+      - run: $PY tools/mx.py m5 "$RUNNER_TEMP/m5"
+      # m6: deprecated names
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/m6', server-username: OLD_U, server-password: OLD_P, gpg-passphrase: OLD_G}
+      - run: $PY tools/mx.py m6 "$RUNNER_TEMP/m6"
+      # m7: server credentials list and a mirror
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          settings-path: '${{ runner.temp }}/m7'
+          mvn-server-credentials: |
+            a1:U1:P1
+            b1:U2:P2
+          mvn-mirrors: mir1:https://repo.example.invalid/m2:central
+      - run: $PY tools/mx.py m7 "$RUNNER_TEMP/m7"
+      # m8: vendor and a 25.0 request
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25.0', settings-path: '${{ runner.temp }}/m8', mvn-toolchain-vendor: acme}
+      - run: $PY tools/mx.py m8 "$RUNNER_TEMP/m8"
+      # m9: two versions in one call
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          settings-path: '${{ runner.temp }}/m9'
+          java-version: |
+            25
+            25.0
+      - run: $PY tools/mx.py m9 "$RUNNER_TEMP/m9"
+
+  maven-old:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: homes
+        run: |
+          {
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = Windows ]; then echo "PY=python" >> "$GITHUB_ENV"; else echo "PY=python3" >> "$GITHUB_ENV"; fi
+      # v5: same id twice, order, overwrite false
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/o2'}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/o2'}
+      - run: $PY tools/mx.py o2 "$RUNNER_TEMP/o2"
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/o3', mvn-toolchain-id: first}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/o3', mvn-toolchain-id: second, overwrite-settings: 'false'}
+      - run: $PY tools/mx.py o3 "$RUNNER_TEMP/o3"
+      # v4: control (append at end, overwrite gate)
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/f3', mvn-toolchain-id: first}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/f3', mvn-toolchain-id: second}
+      - run: $PY tools/mx.py f3 "$RUNNER_TEMP/f3"
+
+  arch:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: homes
+        run: |
+          {
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+      - id: a1
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', architecture: amd64, settings-path: '${{ runner.temp }}/a'}
+      - env: {P: '${{ steps.a1.outputs.path }}'}
+        run: |
+          echo "DIFF::a1=${{ steps.a1.outcome }}"
+          echo "DIFF::a1_x64=$([ -n "$P" ] && [ "${JAVA_HOME_25_X64:-}" = "$P" ] && echo path || echo other)"
+          echo "DIFF::a1_amd64=$([ -n "${JAVA_HOME_25_AMD64:-}" ] && echo set || echo unset)"
+      - id: a2
+        continue-on-error: true
+        uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25', architecture: amd64, settings-path: '${{ runner.temp }}/a'}
+      - env: {P: '${{ steps.a2.outputs.path }}'}
+        run: |
+          echo "DIFF::a2=${{ steps.a2.outcome }}"
+          echo "DIFF::a2_amd64=$([ -n "$P" ] && [ "${JAVA_HOME_25_AMD64:-}" = "$P" ] && echo path || echo other)"
+      - id: a3
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', architecture: x86_64, settings-path: '${{ runner.temp }}/a'}
+      - run: |
+          echo "DIFF::a3=${{ steps.a3.outcome }}"
+          echo "DIFF::a3_x86_64=$([ -n "${JAVA_HOME_25_X86_64:-}" ] && echo set || echo unset)"
+      - id: a4
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', architecture: 'x 64', settings-path: '${{ runner.temp }}/a'}
+      - run: echo "DIFF::a4=${{ steps.a4.outcome }}"
+      - id: a5
+        continue-on-error: true
+        uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25', architecture: X64, settings-path: '${{ runner.temp }}/a'}
+      - run: echo "DIFF::a5=${{ steps.a5.outcome }}"
+      - id: a6
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', architecture: aarch64, settings-path: '${{ runner.temp }}/a'}
+      - env: {P: '${{ steps.a6.outputs.path }}'}
+        run: |
+          echo "DIFF::a6=${{ steps.a6.outcome }}"
+          echo "DIFF::a6_aarch64=$([ -n "$P" ] && [ "${JAVA_HOME_25_AARCH64:-}" = "$P" ] && echo path || echo other)"
+          echo "DIFF::a6_arm64=$([ -n "${JAVA_HOME_25_ARM64:-}" ] && echo set || echo unset)"
+
+  inputs:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: homes
+        run: |
+          {
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+      - id: i1
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: jdkfile, java-version: '25', settings-path: '${{ runner.temp }}/i'}
+      - id: i2
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: jdkfile, java-version: '25', jdk-file: nosuch-jdk.tar.gz, settings-path: '${{ runner.temp }}/i'}
+      - id: i3
+        continue-on-error: true
+        uses: actions/setup-java@v5
+        with: {distribution: jdkfile, java-version: '25', jdkFile: tools, settings-path: '${{ runner.temp }}/i'}
+      - id: i4
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', verify-signature: maybe, settings-path: '${{ runner.temp }}/i'}
+      - id: i5
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          settings-path: '${{ runner.temp }}/i'
+          mvn-toolchain-id: |
+            x
+            y
+      - id: i6
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', mvn-server-credentials: bad-entry, settings-path: '${{ runner.temp }}/i'}
+      - id: i7
+        continue-on-error: true
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', mvn-mirrors: bad, settings-path: '${{ runner.temp }}/i'}
+      - id: i8
+        continue-on-error: true
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          settings-path: '${{ runner.temp }}/i'
+          mvn-toolchain-id: |
+            x
+            y
+      - run: |
+          echo "DIFF::i1=${{ steps.i1.outcome }}"
+          echo "DIFF::i2=${{ steps.i2.outcome }}"
+          echo "DIFF::i3=${{ steps.i3.outcome }}"
+          echo "DIFF::i4=${{ steps.i4.outcome }}"
+          echo "DIFF::i5=${{ steps.i5.outcome }}"
+          echo "DIFF::i6=${{ steps.i6.outcome }}"
+          echo "DIFF::i7=${{ steps.i7.outcome }}"
+          echo "DIFF::i8=${{ steps.i8.outcome }}"
+          echo "DIFF::i1_dist=${{ steps.i1.outputs.distribution }}"
+
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: homes
+        run: |
+          {
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+      - id: sj
+        uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/b'}
+      - run: |
+          echo "DIFF::b_dist=${{ steps.sj.outputs.distribution }}"
+          echo "DIFF::b_vmajor=$(echo '${{ steps.sj.outputs.version }}' | cut -d. -f1)"
+          java -version 2>&1 | head -1 | sed -E 's/.*"([0-9]+).*/DIFF::b_java=\1/'
+          mkdir -p "$RUNNER_TEMP/cls"
+          javac -d "$RUNNER_TEMP/cls" src/Hello.java
+          java -cp "$RUNNER_TEMP/cls" Hello
+      - name: planted compile error
+        run: javac -d "$RUNNER_TEMP/cls" src/Broken.java
