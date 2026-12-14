@@ -1,0 +1,24 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-dupc",
+      "severity": "notice",
+      "pattern": [
+        {
+          "regexp": "^FE1 (.*)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "RF-DUPC",
+      "severity": "warning",
+      "pattern": [
+        {
+          "regexp": "^FE1 (.*)$",
+          "message": 1
+        }
+      ]
+    }
+  ]
+}

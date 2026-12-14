@@ -1,0 +1,15 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-lstr",
+      "pattern": [
+        {
+          "regexp": "^FX1 (\\d+) (.*)$",
+          "message": 2,
+          "line": "abc"
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

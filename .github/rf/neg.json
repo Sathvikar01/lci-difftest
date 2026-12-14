@@ -1,0 +1,15 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-neg",
+      "pattern": [
+        {
+          "regexp": "^FN1 (.*)$",
+          "message": 1,
+          "line": -1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

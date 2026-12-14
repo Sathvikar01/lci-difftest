@@ -1,0 +1,18 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-lm",
+      "pattern": [
+        {
+          "regexp": "^FL1 (\\S+)$",
+          "message": 1
+        },
+        {
+          "regexp": "^FL1 (\\d+)$",
+          "line": 1,
+          "loop": true
+        }
+      ]
+    }
+  ]
+}

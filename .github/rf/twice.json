@@ -1,0 +1,19 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-twice",
+      "severity": "notice",
+      "pattern": [
+        {
+          "regexp": "^FW1 (\\S+)$",
+          "file": 1
+        },
+        {
+          "regexp": "^FW1 (\\S+) (.*)$",
+          "file": 1,
+          "message": 2
+        }
+      ]
+    }
+  ]
+}

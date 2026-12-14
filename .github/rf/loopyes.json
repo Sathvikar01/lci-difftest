@@ -1,0 +1,19 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-ly",
+      "severity": "notice",
+      "pattern": [
+        {
+          "regexp": "^FY1 FILE (\\S+)$",
+          "file": 1
+        },
+        {
+          "regexp": "^FY1 (.*)$",
+          "message": 1,
+          "loop": "yes"
+        }
+      ]
+    }
+  ]
+}

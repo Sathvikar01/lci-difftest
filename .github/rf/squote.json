@@ -1,0 +1,1 @@
+{'problemMatcher': [{'owner': 'rf-sq', 'severity': 'notice', 'pattern': [{'regexp': '^FQ1 (.*)$', 'message': 1}]}]}

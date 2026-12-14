@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-sevg",
+      "pattern": [
+        {
+          "regexp": "^FG1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "Warning"
+    }
+  ]
+}

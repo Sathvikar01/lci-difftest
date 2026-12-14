@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-range",
+      "pattern": [
+        {
+          "regexp": "^FR1 (.*)$",
+          "message": 5
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

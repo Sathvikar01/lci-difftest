@@ -1,0 +1,16 @@
+// comment
+/* block */
+{
+  "problemMatcher": [
+    {
+      /* c */ "owner": "rf-cmt",
+      "pattern": [
+        {
+          "regexp": "^FC1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

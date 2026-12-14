@@ -1,0 +1,14 @@
+﻿{
+  "problemMatcher": [
+    {
+      "owner": "rf-bom",
+      "pattern": [
+        {
+          "regexp": "^FB1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}
