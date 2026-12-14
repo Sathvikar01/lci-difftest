@@ -1,0 +1,10 @@
+name: annot
+inputs:
+  req: {required: true, description: r}
+  old: {deprecationMessage: use new, description: o}
+  new: {default: n}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::annot_req=[${{ inputs.req }}]"

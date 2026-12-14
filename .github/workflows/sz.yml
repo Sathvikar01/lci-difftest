@@ -1,0 +1,183 @@
+on: push
+jobs:
+  apctx:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - env:
+          APE: ${{ github.action_path }}
+          APK: s0_before
+        run: echo "DIFF::ap_s0=[${APE}]"
+      - uses: ./acts/apenv
+        env:
+          APE: ${{ github.action_path }}
+          APK: s1_own
+      - env:
+          APE: ${{ github.action_path }}
+        run: |
+          s="${APE#"$GITHUB_WORKSPACE"}"
+          echo "DIFF::ap_s2_after=[${s//\\//}]"
+          echo "DIFF::ap_s2_script=[${{ github.action_path == '' }}]"
+      - if: github.action_path != ''
+        run: echo "DIFF::ap_s3_if=ran"
+      - uses: ./acts/apenv
+        if: github.action_path != ''
+        env:
+          APE: ${{ github.action_path }}
+          APK: s4_second
+  ux:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: ux
+        continue-on-error: true
+        uses: ./acts/usesx
+      - if: always()
+        run: echo "DIFF::ux=${{ steps.ux.outcome }}"
+  err:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: e_run
+        continue-on-error: true
+        uses: ./acts/e_run
+      - if: always()
+        run: echo "DIFF::eo_e_run=${{ steps.e_run.outcome }}"
+
+      - id: e_env
+        continue-on-error: true
+        uses: ./acts/e_env
+      - if: always()
+        run: echo "DIFF::eo_e_env=${{ steps.e_env.outcome }}"
+
+      - id: e_name
+        continue-on-error: true
+        uses: ./acts/e_name
+      - if: always()
+        run: echo "DIFF::eo_e_name=${{ steps.e_name.outcome }}"
+
+      - id: e_wd
+        continue-on-error: true
+        uses: ./acts/e_wd
+      - if: always()
+        run: echo "DIFF::eo_e_wd=${{ steps.e_wd.outcome }}"
+
+      - id: e_coe
+        continue-on-error: true
+        uses: ./acts/e_coe
+      - if: always()
+        run: echo "DIFF::eo_e_coe=${{ steps.e_coe.outcome }}"
+
+      - id: e_with
+        continue-on-error: true
+        uses: ./acts/e_with
+      - if: always()
+        run: echo "DIFF::eo_e_with=${{ steps.e_with.outcome }}"
+
+      - id: e_emptyrun
+        continue-on-error: true
+        uses: ./acts/e_emptyrun
+      - if: always()
+        run: echo "DIFF::eo_e_emptyrun=${{ steps.e_emptyrun.outcome }}"
+  wd:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./acts/e_wdempty
+  annot:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: an1
+        uses: ./acts/annot
+        with: {old: x, zzz: 1}
+      - if: always()
+        run: echo "DIFF::annot_o=${{ steps.an1.outcome }}"
+  hfenv:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: hf2
+        continue-on-error: true
+        uses: ./acts/hf2
+      - if: always()
+        run: echo "DIFF::eo_hf2=${{ steps.hf2.outcome }}"
+
+      - id: hfabs
+        continue-on-error: true
+        uses: ./acts/hfabs
+      - if: always()
+        run: echo "DIFF::eo_hfabs=${{ steps.hfabs.outcome }}"
+
+      - id: e_envobj
+        continue-on-error: true
+        uses: ./acts/e_envobj
+      - if: always()
+        run: echo "DIFF::eo_e_envobj=${{ steps.e_envobj.outcome }}"
+
+      - id: e_env2
+        continue-on-error: true
+        uses: ./acts/e_env2
+      - if: always()
+        run: echo "DIFF::eo_e_env2=${{ steps.e_env2.outcome }}"
+
+      - id: innertrim
+        continue-on-error: true
+        uses: ./acts/innertrim
+      - if: always()
+        run: echo "DIFF::eo_innertrim=${{ steps.innertrim.outcome }}"
+
+      - id: jenv
+        continue-on-error: true
+        env: {V: "${{ fromJSON('x') }}", OK: still}
+        run: echo "DIFF::jenv_body=[$V][$OK]"
+      - if: always()
+        run: echo "DIFF::eo_jenv=${{ steps.jenv.outcome }}"

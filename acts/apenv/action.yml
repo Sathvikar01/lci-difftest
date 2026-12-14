@@ -1,0 +1,8 @@
+name: apenv
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        s="${APE#"$GITHUB_WORKSPACE"}"
+        echo "DIFF::apenv_${APK}=[${s//\\//}]"
