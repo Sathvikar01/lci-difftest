@@ -1,0 +1,33 @@
+name: rb min repobad
+on:
+  push:
+    branches: ['fx/**']
+jobs:
+  bad:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        repo: ['foo', 'sankalphs/', 'a/b/c']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+      - run: echo "DIFF::after=ran"
+  good:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "DIFF::good=ok"
+  outside:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ../outside
+      - run: echo "DIFF::after=ran"

@@ -1,0 +1,1466 @@
+published rb-sh-refs2 3a41fe0512 ['refs/heads/fx/rb-sh-refs2', 'refs/tags/fxtag-rb-sh-refs2', 'refs/tags/fxtag-rb-sh-refs2-2', 'refs/heads/fx/rb-sh-refs2-pfx']
+published rb-iso-twice 4945681e1a ['refs/heads/fx/rb-iso-twice']
+win rb-sh-refs2 done
+win rb-iso-twice done
+linux rb-sh-refs2 done
+linux rb-iso-twice done
+gh rb-sh-refs2 50 jobs
+# rb-sh-refs2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49230354497
+
+## windows (lci exit 0, 114.5s, 25 GitHub jobs)
+
+- `refs.yml/c01-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c01-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c01-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c01-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c01-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c01-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c01-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c01-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c01-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c01-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c01-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c02-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c02-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c02-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c02-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c02-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c02-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c02-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c02-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c02-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c02-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c02-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c03-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c03-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c03-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c03-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c03-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c03-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c03-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c03-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c03-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c03-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c03-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c04-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c04-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c04-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c04-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c04-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c04-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c04-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c04-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c04-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c04-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c04-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c05-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c05-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c05-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c05-windows-latest` marker `branches`: GitHub='(HEAD detached at 3a41fe0) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c05-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c05-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c05-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c05-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c05-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c05-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c05-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c05-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c06-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c06-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c06-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c06-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c06-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c06-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c06-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c06-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c06-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c06-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c06-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c07-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c07-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c07-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c07-windows-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c07-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c07-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c07-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c07-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c07-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c07-windows-latest` marker `tagn`: GitHub='2' lci='26'
+- `refs.yml/c07-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c07-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c08-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c08-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c08-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c08-windows-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c08-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c08-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c08-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c08-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c08-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c08-windows-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c08-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c08-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c09-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c09-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c09-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c09-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c09-windows-latest` marker `logn`: GitHub='2' lci='3'
+- `refs.yml/c09-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c09-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c09-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c09-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c09-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c09-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c10-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c10-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c10-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c10-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c10-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx origin/main ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c10-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c10-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c11-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c11-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c11-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c11-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c11-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c11-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c11-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c11-windows-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c11-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c11-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c11-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c12-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c12-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c12-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c12-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c12-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c12-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c12-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c12-windows-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c12-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c12-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c12-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c13-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c13-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c13-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c13-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c13-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c13-windows-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c13-windows-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c13-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c13-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c13-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c13-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c13-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c13-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c14-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c14-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c14-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c14-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c14-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c14-windows-latest` marker `ls`: GitHub='README.md a hist1.txt hist2.txt ' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c14-windows-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c14-windows-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c14-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c14-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c14-windows-latest` marker `sparse`: GitHub='true/true' lci='unset/unset'
+- `refs.yml/c14-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c14-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c14-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c14-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c15-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c15-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c15-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c15-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c15-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c15-windows-latest` marker `ls`: GitHub='a ' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c15-windows-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c15-windows-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c15-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c15-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c15-windows-latest` marker `sparse`: GitHub='true/unset' lci='unset/unset'
+- `refs.yml/c15-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c15-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c15-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c15-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c16-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c16-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c16-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c16-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c16-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c16-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c16-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c16-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c16-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c16-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c17-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c17-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c17-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c17-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c17-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c17-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c17-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c17-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c17-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c17-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c17-windows-latest` marker `url`: GitHub='https://github.com/SANKALPHS/LCI-DIFFTEST' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c18-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c18-windows-latest` marker `abbrev`: GitHub='fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-windows-latest` marker `b_remote`: GitHub='origin' lci=None
+- `refs.yml/c18-windows-latest` marker `branches`: GitHub='fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c18-windows-latest` marker `dir`: GitHub=None lci='missing'
+- `refs.yml/c18-windows-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c18-windows-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c18-windows-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c18-windows-latest` marker `logn`: GitHub='1' lci=None
+- `refs.yml/c18-windows-latest` marker `ls`: GitHub='README.md a b c hist1.txt hist2.txt ' lci=None
+- `refs.yml/c18-windows-latest` marker `out_commit`: GitHub='sha' lci=''
+- `refs.yml/c18-windows-latest` marker `out_ref`: GitHub='refs/heads/fx/rb-sh-refs2' lci=''
+- `refs.yml/c18-windows-latest` marker `outcome`: GitHub='success' lci='skipped'
+- `refs.yml/c18-windows-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c18-windows-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c18-windows-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c18-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c18-windows-latest` marker `shallow`: GitHub='true' lci=None
+- `refs.yml/c18-windows-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c18-windows-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c18-windows-latest` marker `subject`: GitHub='fixture rb-sh-refs2' lci=None
+- `refs.yml/c18-windows-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c18-windows-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c18-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c18-windows-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c19-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c19-windows-latest` marker `abbrev`: GitHub='fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-windows-latest` marker `b_remote`: GitHub='origin' lci=None
+- `refs.yml/c19-windows-latest` marker `branches`: GitHub='fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c19-windows-latest` marker `dir`: GitHub=None lci='missing'
+- `refs.yml/c19-windows-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c19-windows-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c19-windows-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c19-windows-latest` marker `logn`: GitHub='1' lci=None
+- `refs.yml/c19-windows-latest` marker `ls`: GitHub='README.md a b c hist1.txt hist2.txt ' lci=None
+- `refs.yml/c19-windows-latest` marker `out_commit`: GitHub='sha' lci=''
+- `refs.yml/c19-windows-latest` marker `out_ref`: GitHub='refs/heads/fx/rb-sh-refs2' lci=''
+- `refs.yml/c19-windows-latest` marker `outcome`: GitHub='success' lci='skipped'
+- `refs.yml/c19-windows-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c19-windows-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c19-windows-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c19-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c19-windows-latest` marker `shallow`: GitHub='true' lci=None
+- `refs.yml/c19-windows-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c19-windows-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c19-windows-latest` marker `subject`: GitHub='fixture rb-sh-refs2' lci=None
+- `refs.yml/c19-windows-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c19-windows-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c19-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c19-windows-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c20-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c20-windows-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c20-windows-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c22-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-ref'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c22-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c22-windows-latest` marker `branches`: GitHub='' lci='fx/rb-sh-refs2 '
+- `refs.yml/c22-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c22-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c22-windows-latest` marker `logn`: GitHub='0' lci='3'
+- `refs.yml/c22-windows-latest` marker `ls`: GitHub='' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c22-windows-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c22-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c22-windows-latest` marker `subject`: GitHub='' lci='fixture rb-sh-refs2'
+- `refs.yml/c22-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c22-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c22-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c23-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c23-windows-latest` marker `abbrev`: GitHub=None lci='fx/rb-sh-refs2'
+- `refs.yml/c23-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `branches`: GitHub=None lci='fx/rb-sh-refs2 '
+- `refs.yml/c23-windows-latest` marker `extraheader`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `fetchspec`: GitHub=None lci='+refs/heads/*:refs/remotes/origin/* '
+- `refs.yml/c23-windows-latest` marker `gcauto`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `git`: GitHub='none' lci=None
+- `refs.yml/c23-windows-latest` marker `logn`: GitHub=None lci='3'
+- `refs.yml/c23-windows-latest` marker `ls`: GitHub=None lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c23-windows-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c23-windows-latest` marker `pcfilter`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `prefix`: GitHub=None lci=''
+- `refs.yml/c23-windows-latest` marker `promisor`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `remotes`: GitHub=None lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c23-windows-latest` marker `shallow`: GitHub=None lci='false'
+- `refs.yml/c23-windows-latest` marker `sparse`: GitHub=None lci='unset/unset'
+- `refs.yml/c23-windows-latest` marker `status`: GitHub=None lci='0'
+- `refs.yml/c23-windows-latest` marker `subject`: GitHub=None lci='fixture rb-sh-refs2'
+- `refs.yml/c23-windows-latest` marker `tagn`: GitHub=None lci='26'
+- `refs.yml/c23-windows-latest` marker `tags_mine`: GitHub=None lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c23-windows-latest` marker `upstream`: GitHub=None lci='none'
+- `refs.yml/c23-windows-latest` marker `url`: GitHub=None lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c23-windows-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c24-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c24-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c24-windows-latest` marker `branches`: GitHub='' lci='fx/rb-sh-refs2 '
+- `refs.yml/c24-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c24-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c24-windows-latest` marker `logn`: GitHub='0' lci='3'
+- `refs.yml/c24-windows-latest` marker `ls`: GitHub='' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c24-windows-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c24-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c24-windows-latest` marker `subject`: GitHub='' lci='fixture rb-sh-refs2'
+- `refs.yml/c24-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c24-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c25-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c25-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c25-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c25-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c25-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx origin/main ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c25-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c25-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c26-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c26-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c26-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c26-windows-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c26-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c26-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c26-windows-latest` marker `logn`: GitHub='2' lci='3'
+- `refs.yml/c26-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c26-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c26-windows-latest` marker `tagn`: GitHub='2' lci='26'
+- `refs.yml/c26-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c26-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/co", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "refs.yml/co", "reason": "unsupported:checkout-path"}]
+
+## linux (lci exit 0, 6.6s, 25 GitHub jobs)
+
+- `refs.yml/c01-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c01-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c01-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c01-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c01-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c01-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c01-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c01-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c01-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c01-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c01-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c02-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c02-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c02-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c02-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c02-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c02-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c02-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c02-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c02-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c02-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c02-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c03-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c03-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c03-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c03-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c03-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c03-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c03-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c03-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c03-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c03-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c03-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c04-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c04-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c04-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c04-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c04-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c04-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c04-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c04-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c04-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c04-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c04-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c05-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c05-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c05-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c05-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at 3a41fe0) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c05-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c05-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c05-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c05-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c05-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c05-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c05-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c05-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c06-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c06-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c06-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c06-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c06-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c06-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c06-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c06-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c06-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c06-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c06-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c07-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c07-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c07-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c07-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c07-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c07-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c07-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c07-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c07-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c07-ubuntu-latest` marker `tagn`: GitHub='2' lci='26'
+- `refs.yml/c07-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c07-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c08-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c08-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c08-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c08-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c08-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c08-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c08-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c08-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c08-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c08-ubuntu-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c08-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c08-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c09-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c09-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c09-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c09-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c09-ubuntu-latest` marker `logn`: GitHub='2' lci='3'
+- `refs.yml/c09-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c09-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c09-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c09-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c09-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c09-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c10-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c10-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c10-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c10-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c10-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx origin/main ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c10-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c10-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c11-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c11-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c11-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c11-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c11-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c11-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c11-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c11-ubuntu-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c11-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c11-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c11-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c12-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c12-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c12-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c12-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c12-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c12-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c12-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c12-ubuntu-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c12-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c12-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c12-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c13-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c13-ubuntu-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c13-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c13-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c13-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c13-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c13-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c14-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c14-ubuntu-latest` marker `ls`: GitHub='README.md a hist1.txt hist2.txt ' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c14-ubuntu-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c14-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c14-ubuntu-latest` marker `sparse`: GitHub='true/true' lci='unset/unset'
+- `refs.yml/c14-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c14-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c14-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c14-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c15-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c15-ubuntu-latest` marker `ls`: GitHub='a ' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c15-ubuntu-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c15-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c15-ubuntu-latest` marker `sparse`: GitHub='true/unset' lci='unset/unset'
+- `refs.yml/c15-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c15-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c15-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c15-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c16-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c16-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c16-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c16-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c16-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c16-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c16-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c16-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c16-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c16-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c17-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c17-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c17-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c17-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c17-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c17-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c17-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c17-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c17-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c17-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c17-ubuntu-latest` marker `url`: GitHub='https://github.com/SANKALPHS/LCI-DIFFTEST' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c18-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c18-ubuntu-latest` marker `abbrev`: GitHub='fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `b_remote`: GitHub='origin' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `branches`: GitHub='fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `dir`: GitHub=None lci='missing'
+- `refs.yml/c18-ubuntu-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `logn`: GitHub='1' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `ls`: GitHub='README.md a b c hist1.txt hist2.txt ' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `out_commit`: GitHub='sha' lci=''
+- `refs.yml/c18-ubuntu-latest` marker `out_ref`: GitHub='refs/heads/fx/rb-sh-refs2' lci=''
+- `refs.yml/c18-ubuntu-latest` marker `outcome`: GitHub='success' lci='skipped'
+- `refs.yml/c18-ubuntu-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `shallow`: GitHub='true' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `subject`: GitHub='fixture rb-sh-refs2' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c19-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c19-ubuntu-latest` marker `abbrev`: GitHub='fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `b_remote`: GitHub='origin' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `branches`: GitHub='fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `dir`: GitHub=None lci='missing'
+- `refs.yml/c19-ubuntu-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `logn`: GitHub='1' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `ls`: GitHub='README.md a b c hist1.txt hist2.txt ' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `out_commit`: GitHub='sha' lci=''
+- `refs.yml/c19-ubuntu-latest` marker `out_ref`: GitHub='refs/heads/fx/rb-sh-refs2' lci=''
+- `refs.yml/c19-ubuntu-latest` marker `outcome`: GitHub='success' lci='skipped'
+- `refs.yml/c19-ubuntu-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `shallow`: GitHub='true' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `subject`: GitHub='fixture rb-sh-refs2' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c20-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c20-ubuntu-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c20-ubuntu-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c22-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-ref'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c22-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c22-ubuntu-latest` marker `branches`: GitHub='' lci='fx/rb-sh-refs2 '
+- `refs.yml/c22-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c22-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c22-ubuntu-latest` marker `logn`: GitHub='0' lci='3'
+- `refs.yml/c22-ubuntu-latest` marker `ls`: GitHub='' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c22-ubuntu-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c22-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c22-ubuntu-latest` marker `subject`: GitHub='' lci='fixture rb-sh-refs2'
+- `refs.yml/c22-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c22-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c22-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c23-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c23-ubuntu-latest` marker `abbrev`: GitHub=None lci='fx/rb-sh-refs2'
+- `refs.yml/c23-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `branches`: GitHub=None lci='fx/rb-sh-refs2 '
+- `refs.yml/c23-ubuntu-latest` marker `extraheader`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `fetchspec`: GitHub=None lci='+refs/heads/*:refs/remotes/origin/* '
+- `refs.yml/c23-ubuntu-latest` marker `gcauto`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `git`: GitHub='none' lci=None
+- `refs.yml/c23-ubuntu-latest` marker `logn`: GitHub=None lci='3'
+- `refs.yml/c23-ubuntu-latest` marker `ls`: GitHub=None lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c23-ubuntu-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c23-ubuntu-latest` marker `pcfilter`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `prefix`: GitHub=None lci=''
+- `refs.yml/c23-ubuntu-latest` marker `promisor`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `remotes`: GitHub=None lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c23-ubuntu-latest` marker `shallow`: GitHub=None lci='false'
+- `refs.yml/c23-ubuntu-latest` marker `sparse`: GitHub=None lci='unset/unset'
+- `refs.yml/c23-ubuntu-latest` marker `status`: GitHub=None lci='0'
+- `refs.yml/c23-ubuntu-latest` marker `subject`: GitHub=None lci='fixture rb-sh-refs2'
+- `refs.yml/c23-ubuntu-latest` marker `tagn`: GitHub=None lci='26'
+- `refs.yml/c23-ubuntu-latest` marker `tags_mine`: GitHub=None lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c23-ubuntu-latest` marker `upstream`: GitHub=None lci='none'
+- `refs.yml/c23-ubuntu-latest` marker `url`: GitHub=None lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c23-ubuntu-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c24-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c24-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c24-ubuntu-latest` marker `branches`: GitHub='' lci='fx/rb-sh-refs2 '
+- `refs.yml/c24-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c24-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c24-ubuntu-latest` marker `logn`: GitHub='0' lci='3'
+- `refs.yml/c24-ubuntu-latest` marker `ls`: GitHub='' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c24-ubuntu-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c24-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c24-ubuntu-latest` marker `subject`: GitHub='' lci='fixture rb-sh-refs2'
+- `refs.yml/c24-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c24-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c25-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c25-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c25-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c25-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c25-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx origin/main ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c25-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c25-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c26-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c26-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c26-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c26-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c26-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c26-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c26-ubuntu-latest` marker `logn`: GitHub='2' lci='3'
+- `refs.yml/c26-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c26-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c26-ubuntu-latest` marker `tagn`: GitHub='2' lci='26'
+- `refs.yml/c26-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c26-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/co", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "refs.yml/co", "reason": "unsupported:checkout-path"}]
+
+# rb-sh-refs2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49230354497
+
+## windows (lci exit 0, 114.5s, 25 GitHub jobs)
+
+- `refs.yml/c01-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c01-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c01-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c01-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c01-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c01-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c01-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c01-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c01-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c01-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c01-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c02-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c02-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c02-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c02-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c02-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c02-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c02-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c02-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c02-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c02-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c02-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c03-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c03-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c03-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c03-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c03-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c03-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c03-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c03-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c03-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c03-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c03-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c04-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c04-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c04-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c04-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c04-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c04-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c04-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c04-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c04-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c04-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c04-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c05-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c05-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c05-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c05-windows-latest` marker `branches`: GitHub='(HEAD detached at 3a41fe0) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c05-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c05-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c05-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c05-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c05-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c05-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c05-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c05-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c06-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c06-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c06-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c06-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c06-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c06-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c06-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c06-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c06-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c06-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c06-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c07-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c07-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c07-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c07-windows-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c07-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c07-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c07-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c07-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c07-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c07-windows-latest` marker `tagn`: GitHub='2' lci='26'
+- `refs.yml/c07-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c07-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c08-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c08-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c08-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c08-windows-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c08-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c08-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c08-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c08-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c08-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c08-windows-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c08-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c08-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c09-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c09-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c09-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c09-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c09-windows-latest` marker `logn`: GitHub='2' lci='3'
+- `refs.yml/c09-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c09-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c09-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c09-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c09-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c09-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c10-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c10-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c10-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c10-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c10-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx origin/main ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c10-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c10-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c11-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c11-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c11-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c11-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c11-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c11-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c11-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c11-windows-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c11-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c11-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c11-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c12-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c12-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c12-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c12-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c12-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c12-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c12-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c12-windows-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c12-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c12-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c12-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c13-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c13-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c13-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c13-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c13-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c13-windows-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c13-windows-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c13-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c13-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c13-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c13-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c13-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c13-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c14-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c14-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c14-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c14-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c14-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c14-windows-latest` marker `ls`: GitHub='README.md a hist1.txt hist2.txt ' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c14-windows-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c14-windows-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c14-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c14-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c14-windows-latest` marker `sparse`: GitHub='true/true' lci='unset/unset'
+- `refs.yml/c14-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c14-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c14-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c14-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c15-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c15-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c15-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c15-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c15-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c15-windows-latest` marker `ls`: GitHub='a ' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c15-windows-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c15-windows-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c15-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c15-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c15-windows-latest` marker `sparse`: GitHub='true/unset' lci='unset/unset'
+- `refs.yml/c15-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c15-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c15-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c15-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c16-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c16-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c16-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c16-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c16-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c16-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c16-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c16-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c16-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c16-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c17-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c17-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c17-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c17-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c17-windows-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c17-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c17-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c17-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c17-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c17-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c17-windows-latest` marker `url`: GitHub='https://github.com/SANKALPHS/LCI-DIFFTEST' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c18-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c18-windows-latest` marker `abbrev`: GitHub='fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-windows-latest` marker `b_remote`: GitHub='origin' lci=None
+- `refs.yml/c18-windows-latest` marker `branches`: GitHub='fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c18-windows-latest` marker `dir`: GitHub=None lci='missing'
+- `refs.yml/c18-windows-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c18-windows-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c18-windows-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c18-windows-latest` marker `logn`: GitHub='1' lci=None
+- `refs.yml/c18-windows-latest` marker `ls`: GitHub='README.md a b c hist1.txt hist2.txt ' lci=None
+- `refs.yml/c18-windows-latest` marker `out_commit`: GitHub='sha' lci=''
+- `refs.yml/c18-windows-latest` marker `out_ref`: GitHub='refs/heads/fx/rb-sh-refs2' lci=''
+- `refs.yml/c18-windows-latest` marker `outcome`: GitHub='success' lci='skipped'
+- `refs.yml/c18-windows-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c18-windows-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c18-windows-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c18-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c18-windows-latest` marker `shallow`: GitHub='true' lci=None
+- `refs.yml/c18-windows-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c18-windows-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c18-windows-latest` marker `subject`: GitHub='fixture rb-sh-refs2' lci=None
+- `refs.yml/c18-windows-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c18-windows-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c18-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c18-windows-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c19-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c19-windows-latest` marker `abbrev`: GitHub='fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-windows-latest` marker `b_remote`: GitHub='origin' lci=None
+- `refs.yml/c19-windows-latest` marker `branches`: GitHub='fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c19-windows-latest` marker `dir`: GitHub=None lci='missing'
+- `refs.yml/c19-windows-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c19-windows-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c19-windows-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c19-windows-latest` marker `logn`: GitHub='1' lci=None
+- `refs.yml/c19-windows-latest` marker `ls`: GitHub='README.md a b c hist1.txt hist2.txt ' lci=None
+- `refs.yml/c19-windows-latest` marker `out_commit`: GitHub='sha' lci=''
+- `refs.yml/c19-windows-latest` marker `out_ref`: GitHub='refs/heads/fx/rb-sh-refs2' lci=''
+- `refs.yml/c19-windows-latest` marker `outcome`: GitHub='success' lci='skipped'
+- `refs.yml/c19-windows-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c19-windows-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c19-windows-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c19-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c19-windows-latest` marker `shallow`: GitHub='true' lci=None
+- `refs.yml/c19-windows-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c19-windows-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c19-windows-latest` marker `subject`: GitHub='fixture rb-sh-refs2' lci=None
+- `refs.yml/c19-windows-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c19-windows-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c19-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c19-windows-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c20-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c20-windows-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c20-windows-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c22-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-ref'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c22-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c22-windows-latest` marker `branches`: GitHub='' lci='fx/rb-sh-refs2 '
+- `refs.yml/c22-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c22-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c22-windows-latest` marker `logn`: GitHub='0' lci='3'
+- `refs.yml/c22-windows-latest` marker `ls`: GitHub='' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c22-windows-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c22-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c22-windows-latest` marker `subject`: GitHub='' lci='fixture rb-sh-refs2'
+- `refs.yml/c22-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c22-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c22-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c23-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c23-windows-latest` marker `abbrev`: GitHub=None lci='fx/rb-sh-refs2'
+- `refs.yml/c23-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `branches`: GitHub=None lci='fx/rb-sh-refs2 '
+- `refs.yml/c23-windows-latest` marker `extraheader`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `fetchspec`: GitHub=None lci='+refs/heads/*:refs/remotes/origin/* '
+- `refs.yml/c23-windows-latest` marker `gcauto`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `git`: GitHub='none' lci=None
+- `refs.yml/c23-windows-latest` marker `logn`: GitHub=None lci='3'
+- `refs.yml/c23-windows-latest` marker `ls`: GitHub=None lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c23-windows-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c23-windows-latest` marker `pcfilter`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `prefix`: GitHub=None lci=''
+- `refs.yml/c23-windows-latest` marker `promisor`: GitHub=None lci='unset'
+- `refs.yml/c23-windows-latest` marker `remotes`: GitHub=None lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c23-windows-latest` marker `shallow`: GitHub=None lci='false'
+- `refs.yml/c23-windows-latest` marker `sparse`: GitHub=None lci='unset/unset'
+- `refs.yml/c23-windows-latest` marker `status`: GitHub=None lci='0'
+- `refs.yml/c23-windows-latest` marker `subject`: GitHub=None lci='fixture rb-sh-refs2'
+- `refs.yml/c23-windows-latest` marker `tagn`: GitHub=None lci='26'
+- `refs.yml/c23-windows-latest` marker `tags_mine`: GitHub=None lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c23-windows-latest` marker `upstream`: GitHub=None lci='none'
+- `refs.yml/c23-windows-latest` marker `url`: GitHub=None lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c23-windows-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c24-windows-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c24-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c24-windows-latest` marker `branches`: GitHub='' lci='fx/rb-sh-refs2 '
+- `refs.yml/c24-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c24-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c24-windows-latest` marker `logn`: GitHub='0' lci='3'
+- `refs.yml/c24-windows-latest` marker `ls`: GitHub='' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c24-windows-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c24-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c24-windows-latest` marker `subject`: GitHub='' lci='fixture rb-sh-refs2'
+- `refs.yml/c24-windows-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c24-windows-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c25-windows-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c25-windows-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c25-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c25-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c25-windows-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx origin/main ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c25-windows-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c25-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c26-windows-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c26-windows-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c26-windows-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c26-windows-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c26-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c26-windows-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c26-windows-latest` marker `logn`: GitHub='2' lci='3'
+- `refs.yml/c26-windows-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c26-windows-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c26-windows-latest` marker `tagn`: GitHub='2' lci='26'
+- `refs.yml/c26-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c26-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/co", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "refs.yml/co", "reason": "unsupported:checkout-path"}]
+
+## linux (lci exit 0, 6.6s, 25 GitHub jobs)
+
+- `refs.yml/c01-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c01-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c01-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c01-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c01-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c01-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c01-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c01-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c01-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c01-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c01-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c02-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c02-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c02-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c02-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c02-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c02-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c02-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c02-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c02-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c02-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c02-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c03-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c03-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c03-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c03-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c03-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c03-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c03-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c03-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c03-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c03-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c03-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c04-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c04-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c04-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c04-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c04-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c04-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c04-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c04-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c04-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c04-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c04-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c05-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c05-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c05-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c05-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at 3a41fe0) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c05-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c05-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c05-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c05-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c05-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c05-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c05-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c05-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c06-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c06-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c06-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c06-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c06-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c06-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c06-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c06-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c06-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c06-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c06-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c07-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c07-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c07-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c07-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c07-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c07-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c07-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c07-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c07-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c07-ubuntu-latest` marker `tagn`: GitHub='2' lci='26'
+- `refs.yml/c07-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c07-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c08-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c08-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c08-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c08-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c08-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c08-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c08-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c08-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c08-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c08-ubuntu-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c08-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c08-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c09-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c09-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c09-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c09-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c09-ubuntu-latest` marker `logn`: GitHub='2' lci='3'
+- `refs.yml/c09-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c09-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c09-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c09-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c09-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c09-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c10-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c10-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c10-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c10-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c10-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx origin/main ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c10-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c10-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c11-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c11-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c11-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c11-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c11-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c11-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c11-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c11-ubuntu-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c11-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c11-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c11-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c12-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c12-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c12-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c12-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c12-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c12-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c12-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c12-ubuntu-latest` marker `tagn`: GitHub='1' lci='26'
+- `refs.yml/c12-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c12-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c12-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c13-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c13-ubuntu-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c13-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c13-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c13-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c13-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c13-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c13-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c14-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c14-ubuntu-latest` marker `ls`: GitHub='README.md a hist1.txt hist2.txt ' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c14-ubuntu-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c14-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c14-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c14-ubuntu-latest` marker `sparse`: GitHub='true/true' lci='unset/unset'
+- `refs.yml/c14-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c14-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c14-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c14-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c15-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c15-ubuntu-latest` marker `ls`: GitHub='a ' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c15-ubuntu-latest` marker `pcfilter`: GitHub='blob:none' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `promisor`: GitHub='true' lci='unset'
+- `refs.yml/c15-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c15-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c15-ubuntu-latest` marker `sparse`: GitHub='true/unset' lci='unset/unset'
+- `refs.yml/c15-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c15-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c15-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c15-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c16-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c16-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c16-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c16-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c16-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c16-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c16-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c16-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c16-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c16-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c17-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c17-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c17-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c17-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c17-ubuntu-latest` marker `logn`: GitHub='1' lci='3'
+- `refs.yml/c17-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c17-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c17-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c17-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c17-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c17-ubuntu-latest` marker `url`: GitHub='https://github.com/SANKALPHS/LCI-DIFFTEST' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c18-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c18-ubuntu-latest` marker `abbrev`: GitHub='fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `b_remote`: GitHub='origin' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `branches`: GitHub='fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `dir`: GitHub=None lci='missing'
+- `refs.yml/c18-ubuntu-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `logn`: GitHub='1' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `ls`: GitHub='README.md a b c hist1.txt hist2.txt ' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `out_commit`: GitHub='sha' lci=''
+- `refs.yml/c18-ubuntu-latest` marker `out_ref`: GitHub='refs/heads/fx/rb-sh-refs2' lci=''
+- `refs.yml/c18-ubuntu-latest` marker `outcome`: GitHub='success' lci='skipped'
+- `refs.yml/c18-ubuntu-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `shallow`: GitHub='true' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `subject`: GitHub='fixture rb-sh-refs2' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c18-ubuntu-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c19-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c19-ubuntu-latest` marker `abbrev`: GitHub='fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `b_remote`: GitHub='origin' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `branches`: GitHub='fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `dir`: GitHub=None lci='missing'
+- `refs.yml/c19-ubuntu-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `logn`: GitHub='1' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `ls`: GitHub='README.md a b c hist1.txt hist2.txt ' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `out_commit`: GitHub='sha' lci=''
+- `refs.yml/c19-ubuntu-latest` marker `out_ref`: GitHub='refs/heads/fx/rb-sh-refs2' lci=''
+- `refs.yml/c19-ubuntu-latest` marker `outcome`: GitHub='success' lci='skipped'
+- `refs.yml/c19-ubuntu-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 ' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `shallow`: GitHub='true' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `subject`: GitHub='fixture rb-sh-refs2' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c19-ubuntu-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c20-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c20-ubuntu-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c20-ubuntu-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c22-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-ref'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c22-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c22-ubuntu-latest` marker `branches`: GitHub='' lci='fx/rb-sh-refs2 '
+- `refs.yml/c22-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c22-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c22-ubuntu-latest` marker `logn`: GitHub='0' lci='3'
+- `refs.yml/c22-ubuntu-latest` marker `ls`: GitHub='' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c22-ubuntu-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c22-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c22-ubuntu-latest` marker `subject`: GitHub='' lci='fixture rb-sh-refs2'
+- `refs.yml/c22-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c22-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c22-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c23-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c23-ubuntu-latest` marker `abbrev`: GitHub=None lci='fx/rb-sh-refs2'
+- `refs.yml/c23-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `branches`: GitHub=None lci='fx/rb-sh-refs2 '
+- `refs.yml/c23-ubuntu-latest` marker `extraheader`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `fetchspec`: GitHub=None lci='+refs/heads/*:refs/remotes/origin/* '
+- `refs.yml/c23-ubuntu-latest` marker `gcauto`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `git`: GitHub='none' lci=None
+- `refs.yml/c23-ubuntu-latest` marker `logn`: GitHub=None lci='3'
+- `refs.yml/c23-ubuntu-latest` marker `ls`: GitHub=None lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c23-ubuntu-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c23-ubuntu-latest` marker `pcfilter`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `prefix`: GitHub=None lci=''
+- `refs.yml/c23-ubuntu-latest` marker `promisor`: GitHub=None lci='unset'
+- `refs.yml/c23-ubuntu-latest` marker `remotes`: GitHub=None lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c23-ubuntu-latest` marker `shallow`: GitHub=None lci='false'
+- `refs.yml/c23-ubuntu-latest` marker `sparse`: GitHub=None lci='unset/unset'
+- `refs.yml/c23-ubuntu-latest` marker `status`: GitHub=None lci='0'
+- `refs.yml/c23-ubuntu-latest` marker `subject`: GitHub=None lci='fixture rb-sh-refs2'
+- `refs.yml/c23-ubuntu-latest` marker `tagn`: GitHub=None lci='26'
+- `refs.yml/c23-ubuntu-latest` marker `tags_mine`: GitHub=None lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c23-ubuntu-latest` marker `upstream`: GitHub=None lci='none'
+- `refs.yml/c23-ubuntu-latest` marker `url`: GitHub=None lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c23-ubuntu-latest` marker `ws_git`: GitHub='no' lci='true'
+- `refs.yml/c24-ubuntu-latest`: steps differ
+  - GitHub: [['write report', 'success'], ['Run actions/checkout@v4', 'success'], ['Run actions/checkout@v5', 'skipped'], ['report', 'success']]
+  - lci:    [['write report', 'success', ''], ['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run actions/checkout@v5', 'skipped', 'skip:if-false'], ['report', 'success', '']]
+- `refs.yml/c24-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c24-ubuntu-latest` marker `branches`: GitHub='' lci='fx/rb-sh-refs2 '
+- `refs.yml/c24-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c24-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c24-ubuntu-latest` marker `logn`: GitHub='0' lci='3'
+- `refs.yml/c24-ubuntu-latest` marker `ls`: GitHub='' lci='README.md a b c hist1.txt hist2.txt '
+- `refs.yml/c24-ubuntu-latest` marker `outcome`: GitHub='failure' lci='skipped'
+- `refs.yml/c24-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c24-ubuntu-latest` marker `subject`: GitHub='' lci='fixture rb-sh-refs2'
+- `refs.yml/c24-ubuntu-latest` marker `tagn`: GitHub='0' lci='26'
+- `refs.yml/c24-ubuntu-latest` marker `tags_mine`: GitHub='' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c25-ubuntu-latest` marker `b_merge`: GitHub='refs/heads/fx/rb-sh-refs2' lci='unset'
+- `refs.yml/c25-ubuntu-latest` marker `b_remote`: GitHub='origin' lci='unset'
+- `refs.yml/c25-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c25-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c25-ubuntu-latest` marker `remotes`: GitHub='origin/fx/rb-sh-refs2 origin/fx/rb-sh-refs2-pfx origin/main ' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c25-ubuntu-latest` marker `upstream`: GitHub='origin/fx/rb-sh-refs2' lci='none'
+- `refs.yml/c25-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+- `refs.yml/c26-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci='fx/rb-sh-refs2'
+- `refs.yml/c26-ubuntu-latest` marker `b_merge`: GitHub=None lci='unset'
+- `refs.yml/c26-ubuntu-latest` marker `b_remote`: GitHub=None lci='unset'
+- `refs.yml/c26-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-sh-refs2) ' lci='fx/rb-sh-refs2 '
+- `refs.yml/c26-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c26-ubuntu-latest` marker `gcauto`: GitHub='0' lci='unset'
+- `refs.yml/c26-ubuntu-latest` marker `logn`: GitHub='2' lci='3'
+- `refs.yml/c26-ubuntu-latest` marker `remotes`: GitHub='' lci='origin/fx/rb-sh-refs2-pfx origin/main '
+- `refs.yml/c26-ubuntu-latest` marker `shallow`: GitHub='true' lci='false'
+- `refs.yml/c26-ubuntu-latest` marker `tagn`: GitHub='2' lci='26'
+- `refs.yml/c26-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 ' lci='fxtag-rb-iso-refs fxtag-rb-iso-refs-2 fxtag-rb-sh-refs fxtag-rb-sh-refs-2 fxtag-rb-sh-refs2 fxtag-rb-sh-refs2-2 '
+- `refs.yml/c26-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci='https://github.com/sankalphs/lci-difftest.git'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/co", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "refs.yml/co", "reason": "unsupported:checkout-path"}]
+
+gh rb-iso-twice 30 jobs
+# rb-iso-twice
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49230362776
+
+## windows (lci exit 0, 132.9s, 15 GitHub jobs)
+
+- `twice.yml/brsha (windows-latest)` marker `r2.branches`: GitHub='(HEAD detached at 4945681) fx/rb-iso-twice ' lci='(HEAD detached at 4945681) '
+- `twice.yml/brsha (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/clean (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/clean (windows-latest)` marker `r3.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/comp (windows-latest)` marker `rc.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/comproot (windows-latest)` marker `rc.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth01 (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth02 (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth10 (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/rootsub (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/safedir (windows-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/samepath (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/shabr (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/subroot (windows-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/subroot (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/twopaths (windows-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/twopaths (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/v5twice (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/clean", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/cleanno", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/depth10", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/depth01", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/depth02", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", 
+
+## linux (lci exit 0, 17.8s, 15 GitHub jobs)
+
+- `twice.yml/brsha (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/clean (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/clean (ubuntu-latest)` marker `r3.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/comp (ubuntu-latest)` marker `rc.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/comproot (ubuntu-latest)` marker `rc.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth01 (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth02 (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth10 (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/rootsub (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/safedir (ubuntu-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/samepath (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/shabr (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/subroot (ubuntu-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/subroot (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/twopaths (ubuntu-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/twopaths (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/v5twice (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/clean", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/cleanno", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/depth10", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/depth01", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/depth02", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs
+
+# rb-iso-twice
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49230362776
+
+## windows (lci exit 0, 132.9s, 15 GitHub jobs)
+
+- `twice.yml/brsha (windows-latest)` marker `r2.branches`: GitHub='(HEAD detached at 4945681) fx/rb-iso-twice ' lci='(HEAD detached at 4945681) '
+- `twice.yml/brsha (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/clean (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/clean (windows-latest)` marker `r3.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/comp (windows-latest)` marker `rc.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/comproot (windows-latest)` marker `rc.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth01 (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth02 (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth10 (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/rootsub (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/safedir (windows-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/samepath (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/shabr (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/subroot (windows-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/subroot (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/twopaths (windows-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/twopaths (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/v5twice (windows-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/clean", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/cleanno", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/depth10", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/depth01", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "twice.yml/depth02", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", 
+
+## linux (lci exit 0, 17.8s, 15 GitHub jobs)
+
+- `twice.yml/brsha (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/clean (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/clean (ubuntu-latest)` marker `r3.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/comp (ubuntu-latest)` marker `rc.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/comproot (ubuntu-latest)` marker `rc.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth01 (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth02 (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/depth10 (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/rootsub (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/safedir (ubuntu-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/samepath (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/shabr (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/subroot (ubuntu-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/subroot (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/twopaths (ubuntu-latest)` marker `r1.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/twopaths (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+- `twice.yml/v5twice (ubuntu-latest)` marker `r2.extraheader`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/clean", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/cleanno", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/depth10", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/depth01", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "twice.yml/depth02", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs
+

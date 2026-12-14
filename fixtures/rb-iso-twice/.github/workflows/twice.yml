@@ -1,0 +1,1118 @@
+name: rb twice
+on:
+  push:
+    branches: ['fx/**']
+jobs:
+  clean:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - name: dirty
+        shell: bash
+        run: |
+          echo u > u.txt; echo i > x.ign; mkdir -p nd; echo f > nd/f.txt
+          echo changed > a/a.txt; echo s > s.txt; git add s.txt
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          clean: false
+      - name: ls k2
+        shell: bash
+        run: |
+          cd "." || exit 0
+          echo "DIFF::k2.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k2.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k2.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r2./"
+      - id: c3
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - name: ls k3
+        shell: bash
+        run: |
+          cd "." || exit 0
+          echo "DIFF::k3.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k3.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k3.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+      - name: report r3
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c3.outcome }}" "${{ steps.c3.outputs.ref }}" "${{ steps.c3.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r3./"
+  cleanno:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - name: dirty
+        shell: bash
+        run: |
+          echo u > u.txt; echo i > x.ign; mkdir -p nd; echo f > nd/f.txt
+          echo changed > a/a.txt; echo s > s.txt; git add s.txt
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          clean: no
+      - name: ls k2
+        shell: bash
+        run: |
+          cd "." || exit 0
+          echo "DIFF::k2.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k2.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k2.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+  depth10:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "0" | sed "s/^DIFF::/DIFF::r2./"
+  depth01:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r2./"
+  depth02:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r2./"
+  brsha:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r2./"
+  shabr:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r2./"
+  subroot:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          path: sub
+      - name: report r1
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "sub" "${{ steps.c1.outcome }}" "${{ steps.c1.outputs.ref }}" "${{ steps.c1.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r1./"
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - name: ls k2
+        shell: bash
+        run: |
+          cd "." || exit 0
+          echo "DIFF::k2.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k2.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k2.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r2./"
+  rootsub:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          path: sub
+          fetch-depth: 2
+      - name: ls k2
+        shell: bash
+        run: |
+          cd "." || exit 0
+          echo "DIFF::k2.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k2.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k2.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "sub" "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "2" | sed "s/^DIFF::/DIFF::r2./"
+  twopaths:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          path: p1
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v5
+        with:
+          path: p2
+          ref: ${{ github.sha }}
+      - name: report r1
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "p1" "${{ steps.c1.outcome }}" "${{ steps.c1.outputs.ref }}" "${{ steps.c1.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r1./"
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "p2" "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r2./"
+      - name: ls k0
+        shell: bash
+        run: |
+          cd "." || exit 0
+          echo "DIFF::k0.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k0.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k0.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+  samepath:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          path: p
+      - name: dirty p
+        shell: bash
+        run: |
+          echo u > p/u.txt
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          path: p
+          fetch-depth: 2
+          clean: false
+      - name: ls k2
+        shell: bash
+        run: |
+          cd "p" || exit 0
+          echo "DIFF::k2.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k2.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k2.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "p" "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "2" | sed "s/^DIFF::/DIFF::r2./"
+  v5twice:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v5
+      - name: dirty
+        shell: bash
+        run: |
+          echo u > u.txt; echo i > x.ign; mkdir -p nd; echo f > nd/f.txt
+          echo changed > a/a.txt; echo s > s.txt; git add s.txt
+      - id: c2
+        continue-on-error: true
+        uses: actions/checkout@v5
+      - name: ls k2
+        shell: bash
+        run: |
+          cd "." || exit 0
+          echo "DIFF::k2.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k2.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k2.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+      - name: report r2
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c2.outcome }}" "${{ steps.c2.outputs.ref }}" "${{ steps.c2.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r2./"
+  comp:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c0
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - id: cc
+        continue-on-error: true
+        uses: ./.github/actions/co
+        with:
+          where: inner
+      - name: report rc
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "inner" "none" "" "" "1" | sed "s/^DIFF::/DIFF::rc./"
+      - name: outs
+        shell: bash
+        run: |
+          echo "DIFF::comp.out=${{ steps.cc.outputs.commit == github.sha }}"; echo "DIFF::comp.outcome=${{ steps.cc.outcome }}"
+      - name: ls k1
+        shell: bash
+        run: |
+          cd "." || exit 0
+          echo "DIFF::k1.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k1.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k1.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+      - name: ls k2
+        shell: bash
+        run: |
+          cd "inner" || exit 0
+          echo "DIFF::k2.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k2.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k2.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+  comproot:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c0
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - name: dirty
+        shell: bash
+        run: |
+          echo u > u.txt; echo i > x.ign; mkdir -p nd; echo f > nd/f.txt
+          echo changed > a/a.txt; echo s > s.txt; git add s.txt
+      - id: cc
+        continue-on-error: true
+        uses: ./.github/actions/co
+        with:
+          where: .
+      - name: ls k1
+        shell: bash
+        run: |
+          cd "." || exit 0
+          echo "DIFF::k1.files=$(ls -1A | grep -v '^.git$' | sort | tr '\n' ' ')"
+          echo "DIFF::k1.a=$(cat a/a.txt 2>/dev/null || echo none)"
+          echo "DIFF::k1.st=$(git status --porcelain 2>/dev/null | sort | tr '\n' ' ')"
+      - name: report rc
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "none" "" "" "1" | sed "s/^DIFF::/DIFF::rc./"
+      - name: outs
+        shell: bash
+        run: |
+          echo "DIFF::comp.outcome=${{ steps.cc.outcome }}"
+  safedir:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: write report
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/report.sh" <<'RBEOF'
+          #!/usr/bin/env bash
+          # report.sh <dir> <outcome> <out_ref> <out_commit> <depth>
+          d="$1"; outcome="$2"; ref="$3"; commit="$4"; depth="$5"
+          echo "DIFF::outcome=$outcome"
+          [ "$commit" = "$GITHUB_SHA" ] && commit=sha
+          echo "DIFF::out_ref=$ref"
+          echo "DIFF::out_commit=$commit"
+          ws=$(printf '%s' "$GITHUB_WORKSPACE" | tr '\\' '/' | tr 'A-Z' 'a-z')
+          n=0
+          while IFS= read -r v; do
+            v=$(printf '%s' "$v" | tr '\\' '/' | tr 'A-Z' 'a-z')
+            case "$v" in "$ws"|"$ws/"|"*") n=$((n+1));; esac
+          done < <(git config --global --get-all safe.directory 2>/dev/null)
+          echo "DIFF::safedir_ws=$n"
+          cd "$GITHUB_WORKSPACE" || exit 0
+          echo "DIFF::ws_git=$(git rev-parse --is-inside-work-tree 2>/dev/null || echo no)"
+          cd "$d" 2>/dev/null || { echo "DIFF::dir=missing"; exit 0; }
+          if ! git rev-parse --git-dir >/dev/null 2>&1; then echo "DIFF::git=none"; exit 0; fi
+          echo "DIFF::prefix=$(git rev-parse --show-prefix)"
+          echo "DIFF::subject=$(git log -1 --format=%s)"
+          echo "DIFF::abbrev=$(git rev-parse --abbrev-ref HEAD)"
+          echo "DIFF::shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::logn=$(git log --oneline | wc -l | tr -d ' ')"
+          echo "DIFF::branches=$(git branch --format='%(refname:short)' | sort | tr '\n' ' ')"
+          br=${GITHUB_REF_NAME}
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep -E "^origin/(main|${br})" | sort | tr '\n' ' ')"
+          echo "DIFF::tags_mine=$(git tag | grep '^fxtag-rb-' | sort | tr '\n' ' ')"
+          if [ "$depth" != "0" ]; then echo "DIFF::tagn=$(git tag | wc -l | tr -d ' ')"; fi
+          echo "DIFF::url=$(git remote get-url origin 2>/dev/null || echo none)"
+          echo "DIFF::fetchspec=$(git config --get-all remote.origin.fetch | tr '\n' ' ')"
+          echo "DIFF::upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo none)"
+          cur=$(git branch --show-current)
+          if [ -n "$cur" ]; then
+            echo "DIFF::b_remote=$(git config "branch.$cur.remote" || echo unset)"
+            echo "DIFF::b_merge=$(git config "branch.$cur.merge" || echo unset)"
+          fi
+          if git config --local --get-all http.https://github.com/.extraheader >/dev/null; then echo "DIFF::extraheader=set"; else echo "DIFF::extraheader=unset"; fi
+          echo "DIFF::promisor=$(git config --get remote.origin.promisor || echo unset)"
+          echo "DIFF::pcfilter=$(git config --get remote.origin.partialclonefilter || echo unset)"
+          echo "DIFF::sparse=$(git config --get core.sparseCheckout || echo unset)/$(git config --get core.sparseCheckoutCone || echo unset)"
+          echo "DIFF::ls=$(ls -1 | tr '\n' ' ')"
+          echo "DIFF::status=$(git status --porcelain | wc -l | tr -d ' ')"
+          echo "DIFF::gcauto=$(git config --get gc.auto || echo unset)"
+          RBEOF
+      - id: c1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          set-safe-directory: false
+      - name: report r1
+        shell: bash
+        run: bash "$RUNNER_TEMP/report.sh" "." "${{ steps.c1.outcome }}" "${{ steps.c1.outputs.ref }}" "${{ steps.c1.outputs.commit }}" "1" | sed "s/^DIFF::/DIFF::r1./"

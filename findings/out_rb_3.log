@@ -1,0 +1,392 @@
+published rb-min-pfx e76170f399 ['refs/heads/fx/rb-min-pfx', 'refs/tags/fxtag-rb-min-pfx', 'refs/tags/fxtag-rb-min-pfx-2', 'refs/heads/fx/rb-min-pfx-x']
+published rb-min-repocase 0d5daf954f ['refs/heads/fx/rb-min-repocase']
+published rb-min-repobad b3a6d8f42d ['refs/heads/fx/rb-min-repobad']
+published rb-min-brsha 0a825abd61 ['refs/heads/fx/rb-min-brsha']
+published rb-iso-more 50df0ed153 ['refs/heads/fx/rb-iso-more', 'refs/tags/fxtag-rb-iso-more', 'refs/tags/fxtag-rb-iso-more-2', 'refs/heads/fx/rb-iso-more-pfx']
+win rb-min-pfx done
+win rb-min-repocase done
+win rb-min-repobad done
+win rb-min-brsha done
+win rb-iso-more done
+linux rb-min-pfx done
+linux rb-min-repocase done
+linux rb-min-repobad done
+linux rb-min-brsha done
+linux rb-iso-more done
+gh rb-min-pfx 4 jobs
+# rb-min-pfx
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231699722
+
+## windows (lci exit 0, 5.9s, 2 GitHub jobs)
+
+- `pfx.yml/branch (windows-latest)` marker `remotes`: GitHub='origin/fx/rb-min-pfx origin/fx/rb-min-pfx-x ' lci='origin/fx/rb-min-pfx '
+- `pfx.yml/tag (windows-latest)` marker `detached`: GitHub='(HEAD detached at fxtag-rb-min-pfx)' lci='(HEAD detached at <sha>)'
+- `pfx.yml/tag (windows-latest)` marker `status1`: GitHub='HEAD detached at fxtag-rb-min-pfx' lci='HEAD detached at <sha>'
+- `pfx.yml/tag (windows-latest)` marker `tags`: GitHub='fxtag-rb-min-pfx fxtag-rb-min-pfx-2 ' lci='fxtag-rb-min-pfx '
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pfx.yml/branch", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pfx.yml/tag", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.7s, 2 GitHub jobs)
+
+- `pfx.yml/branch (ubuntu-latest)` marker `remotes`: GitHub='origin/fx/rb-min-pfx origin/fx/rb-min-pfx-x ' lci='origin/fx/rb-min-pfx '
+- `pfx.yml/tag (ubuntu-latest)` marker `detached`: GitHub='(HEAD detached at fxtag-rb-min-pfx)' lci='(HEAD detached at <sha>)'
+- `pfx.yml/tag (ubuntu-latest)` marker `status1`: GitHub='HEAD detached at fxtag-rb-min-pfx' lci='HEAD detached at <sha>'
+- `pfx.yml/tag (ubuntu-latest)` marker `tags`: GitHub='fxtag-rb-min-pfx fxtag-rb-min-pfx-2 ' lci='fxtag-rb-min-pfx '
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pfx.yml/branch", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pfx.yml/tag", "reason": "skip:os-mismatch"}]
+
+# rb-min-pfx
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231699722
+
+## windows (lci exit 0, 5.9s, 2 GitHub jobs)
+
+- `pfx.yml/branch (windows-latest)` marker `remotes`: GitHub='origin/fx/rb-min-pfx origin/fx/rb-min-pfx-x ' lci='origin/fx/rb-min-pfx '
+- `pfx.yml/tag (windows-latest)` marker `detached`: GitHub='(HEAD detached at fxtag-rb-min-pfx)' lci='(HEAD detached at <sha>)'
+- `pfx.yml/tag (windows-latest)` marker `status1`: GitHub='HEAD detached at fxtag-rb-min-pfx' lci='HEAD detached at <sha>'
+- `pfx.yml/tag (windows-latest)` marker `tags`: GitHub='fxtag-rb-min-pfx fxtag-rb-min-pfx-2 ' lci='fxtag-rb-min-pfx '
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pfx.yml/branch", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pfx.yml/tag", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.7s, 2 GitHub jobs)
+
+- `pfx.yml/branch (ubuntu-latest)` marker `remotes`: GitHub='origin/fx/rb-min-pfx origin/fx/rb-min-pfx-x ' lci='origin/fx/rb-min-pfx '
+- `pfx.yml/tag (ubuntu-latest)` marker `detached`: GitHub='(HEAD detached at fxtag-rb-min-pfx)' lci='(HEAD detached at <sha>)'
+- `pfx.yml/tag (ubuntu-latest)` marker `status1`: GitHub='HEAD detached at fxtag-rb-min-pfx' lci='HEAD detached at <sha>'
+- `pfx.yml/tag (ubuntu-latest)` marker `tags`: GitHub='fxtag-rb-min-pfx fxtag-rb-min-pfx-2 ' lci='fxtag-rb-min-pfx '
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pfx.yml/branch", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pfx.yml/tag", "reason": "skip:os-mismatch"}]
+
+gh rb-min-repocase 2 jobs
+# rb-min-repocase
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231708382
+
+## windows (lci exit 0, 0.9s, 1 GitHub jobs)
+
+- `repocase.yml/case (windows-latest)` marker `url`: GitHub='https://github.com/SANKALPHS/LCI-DIFFTEST' lci='https://github.com/sankalphs/lci-difftest'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "repocase.yml/case", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `repocase.yml/case (ubuntu-latest)` marker `url`: GitHub='https://github.com/SANKALPHS/LCI-DIFFTEST' lci='https://github.com/sankalphs/lci-difftest'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "repocase.yml/case", "reason": "skip:os-mismatch"}]
+
+# rb-min-repocase
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231708382
+
+## windows (lci exit 0, 0.9s, 1 GitHub jobs)
+
+- `repocase.yml/case (windows-latest)` marker `url`: GitHub='https://github.com/SANKALPHS/LCI-DIFFTEST' lci='https://github.com/sankalphs/lci-difftest'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "repocase.yml/case", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `repocase.yml/case (ubuntu-latest)` marker `url`: GitHub='https://github.com/SANKALPHS/LCI-DIFFTEST' lci='https://github.com/sankalphs/lci-difftest'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "repocase.yml/case", "reason": "skip:os-mismatch"}]
+
+gh rb-min-repobad 9 jobs
+# rb-min-repobad
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231716529
+
+## windows (lci exit 0, 3.6s, 4 GitHub jobs)
+
+- `repobad.yml/bad (windows-latest, a/b/c)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (windows-latest, a/b/c)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (windows-latest, a/b/c)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/bad (windows-latest, foo)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (windows-latest, foo)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (windows-latest, foo)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/bad (windows-latest, sankalphs/)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (windows-latest, sankalphs/)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (windows-latest, sankalphs/)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/outside (windows-latest)`: conclusion GitHub=failure lci=success
+- `repobad.yml/outside (windows-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/outside (windows-latest)` marker `after`: GitHub=None lci='ran'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "repobad.yml/bad", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "repobad.yml/bad", "reason": "unsupported:checkout-other-repo"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "repobad.yml/good", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "repobad.yml/outside", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "repobad.yml/outside", "reason": "unsupported:checkout-path"}]
+
+## linux (lci exit 0, 0.1s, 5 GitHub jobs)
+
+- `repobad.yml/bad (ubuntu-latest, a/b/c)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (ubuntu-latest, a/b/c)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (ubuntu-latest, a/b/c)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/bad (ubuntu-latest, foo)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (ubuntu-latest, foo)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (ubuntu-latest, foo)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/bad (ubuntu-latest, sankalphs/)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (ubuntu-latest, sankalphs/)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (ubuntu-latest, sankalphs/)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/outside (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `repobad.yml/outside (ubuntu-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/outside (ubuntu-latest)` marker `after`: GitHub=None lci='ran'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "repobad.yml/bad", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "repobad.yml/bad", "reason": "unsupported:checkout-other-repo"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "repobad.yml/outside", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "repobad.yml/outside", "reason": "unsupported:checkout-path"}]
+
+# rb-min-repobad
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231716529
+
+## windows (lci exit 0, 3.6s, 4 GitHub jobs)
+
+- `repobad.yml/bad (windows-latest, a/b/c)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (windows-latest, a/b/c)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (windows-latest, a/b/c)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/bad (windows-latest, foo)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (windows-latest, foo)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (windows-latest, foo)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/bad (windows-latest, sankalphs/)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (windows-latest, sankalphs/)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (windows-latest, sankalphs/)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/outside (windows-latest)`: conclusion GitHub=failure lci=success
+- `repobad.yml/outside (windows-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/outside (windows-latest)` marker `after`: GitHub=None lci='ran'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "repobad.yml/bad", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "repobad.yml/bad", "reason": "unsupported:checkout-other-repo"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "repobad.yml/good", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "repobad.yml/outside", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "repobad.yml/outside", "reason": "unsupported:checkout-path"}]
+
+## linux (lci exit 0, 0.1s, 5 GitHub jobs)
+
+- `repobad.yml/bad (ubuntu-latest, a/b/c)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (ubuntu-latest, a/b/c)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (ubuntu-latest, a/b/c)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/bad (ubuntu-latest, foo)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (ubuntu-latest, foo)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (ubuntu-latest, foo)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/bad (ubuntu-latest, sankalphs/)`: conclusion GitHub=failure lci=success
+- `repobad.yml/bad (ubuntu-latest, sankalphs/)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-other-repo'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/bad (ubuntu-latest, sankalphs/)` marker `after`: GitHub=None lci='ran'
+- `repobad.yml/outside (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `repobad.yml/outside (ubuntu-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'failure'], ['Run echo "DIFF::after=ran"', 'skipped']]
+  - lci:    [['Run actions/checkout@v4', 'skipped', 'unsupported:checkout-path'], ['Run echo "DIFF::after=ran"', 'success', '']]
+- `repobad.yml/outside (ubuntu-latest)` marker `after`: GitHub=None lci='ran'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "repobad.yml/bad", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "repobad.yml/bad", "reason": "unsupported:checkout-other-repo"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "repobad.yml/outside", "reason": "skip:os-mismatch"}, {"id": "action:actions/checkout", "kind": "action", "job": "repobad.yml/outside", "reason": "unsupported:checkout-path"}]
+
+gh rb-min-brsha 2 jobs
+# rb-min-brsha
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231723966
+
+## windows (lci exit 0, 1.7s, 1 GitHub jobs)
+
+- `brsha.yml/twice (windows-latest)` marker `branches`: GitHub='(HEAD detached at 0a825ab) refs/heads/fx/rb-min-brsha ' lci='(HEAD detached at 0a825ab) '
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "brsha.yml/twice", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "brsha.yml/twice", "reason": "skip:os-mismatch"}]
+
+# rb-min-brsha
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231723966
+
+## windows (lci exit 0, 1.7s, 1 GitHub jobs)
+
+- `brsha.yml/twice (windows-latest)` marker `branches`: GitHub='(HEAD detached at 0a825ab) refs/heads/fx/rb-min-brsha ' lci='(HEAD detached at 0a825ab) '
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "brsha.yml/twice", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "brsha.yml/twice", "reason": "skip:os-mismatch"}]
+
+gh rb-iso-more 14 jobs
+# rb-iso-more
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231740962
+
+## windows (lci exit 0, 39.5s, 7 GitHub jobs)
+
+- `refs.yml/c01-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c27-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c28-windows-latest` marker `abbrev`: GitHub='HEAD' lci=None
+- `refs.yml/c28-windows-latest` marker `b_merge`: GitHub='unset' lci=None
+- `refs.yml/c28-windows-latest` marker `b_remote`: GitHub='unset' lci=None
+- `refs.yml/c28-windows-latest` marker `branches`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c28-windows-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c28-windows-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c28-windows-latest` marker `git`: GitHub=None lci='none'
+- `refs.yml/c28-windows-latest` marker `logn`: GitHub='0' lci=None
+- `refs.yml/c28-windows-latest` marker `ls`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c28-windows-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c28-windows-latest` marker `remotes`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `shallow`: GitHub='false' lci=None
+- `refs.yml/c28-windows-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c28-windows-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c28-windows-latest` marker `subject`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c28-windows-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `upstream`: GitHub='none' lci=None
+- `refs.yml/c28-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c28-windows-latest` marker `ws_git`: GitHub='true' lci='no'
+- `refs.yml/c29-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c30-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c31-windows-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-iso-more) ' lci='(HEAD detached at 50df0ed) '
+- `refs.yml/c31-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c31-windows-latest` marker `tagn`: GitHub='2' lci='1'
+- `refs.yml/c31-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-iso-more fxtag-rb-iso-more-2 ' lci='fxtag-rb-iso-more '
+- `refs.yml/c32-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/co", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 5.4s, 7 GitHub jobs)
+
+- `refs.yml/c01-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c27-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c28-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `b_merge`: GitHub='unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `b_remote`: GitHub='unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `branches`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `git`: GitHub=None lci='none'
+- `refs.yml/c28-ubuntu-latest` marker `logn`: GitHub='0' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `ls`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `remotes`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `shallow`: GitHub='false' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `subject`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `upstream`: GitHub='none' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `ws_git`: GitHub='true' lci='no'
+- `refs.yml/c29-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c30-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c31-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-iso-more) ' lci='(HEAD detached at 50df0ed) '
+- `refs.yml/c31-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c31-ubuntu-latest` marker `tagn`: GitHub='2' lci='1'
+- `refs.yml/c31-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-iso-more fxtag-rb-iso-more-2 ' lci='fxtag-rb-iso-more '
+- `refs.yml/c32-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/co", "reason": "skip:os-mismatch"}]
+
+# rb-iso-more
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231740962
+
+## windows (lci exit 0, 39.5s, 7 GitHub jobs)
+
+- `refs.yml/c01-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c27-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c28-windows-latest` marker `abbrev`: GitHub='HEAD' lci=None
+- `refs.yml/c28-windows-latest` marker `b_merge`: GitHub='unset' lci=None
+- `refs.yml/c28-windows-latest` marker `b_remote`: GitHub='unset' lci=None
+- `refs.yml/c28-windows-latest` marker `branches`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c28-windows-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c28-windows-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c28-windows-latest` marker `git`: GitHub=None lci='none'
+- `refs.yml/c28-windows-latest` marker `logn`: GitHub='0' lci=None
+- `refs.yml/c28-windows-latest` marker `ls`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c28-windows-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c28-windows-latest` marker `remotes`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `shallow`: GitHub='false' lci=None
+- `refs.yml/c28-windows-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c28-windows-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c28-windows-latest` marker `subject`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c28-windows-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c28-windows-latest` marker `upstream`: GitHub='none' lci=None
+- `refs.yml/c28-windows-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c28-windows-latest` marker `ws_git`: GitHub='true' lci='no'
+- `refs.yml/c29-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c30-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c31-windows-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-iso-more) ' lci='(HEAD detached at 50df0ed) '
+- `refs.yml/c31-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c31-windows-latest` marker `tagn`: GitHub='2' lci='1'
+- `refs.yml/c31-windows-latest` marker `tags_mine`: GitHub='fxtag-rb-iso-more fxtag-rb-iso-more-2 ' lci='fxtag-rb-iso-more '
+- `refs.yml/c32-windows-latest` marker `extraheader`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/co", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 5.4s, 7 GitHub jobs)
+
+- `refs.yml/c01-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c27-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c28-ubuntu-latest` marker `abbrev`: GitHub='HEAD' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `b_merge`: GitHub='unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `b_remote`: GitHub='unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `branches`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `extraheader`: GitHub='set' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `fetchspec`: GitHub='+refs/heads/*:refs/remotes/origin/* ' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `gcauto`: GitHub='0' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `git`: GitHub=None lci='none'
+- `refs.yml/c28-ubuntu-latest` marker `logn`: GitHub='0' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `ls`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `pcfilter`: GitHub='unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `prefix`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `promisor`: GitHub='unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `remotes`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `shallow`: GitHub='false' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `sparse`: GitHub='unset/unset' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `status`: GitHub='0' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `subject`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `tagn`: GitHub='0' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `tags_mine`: GitHub='' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `upstream`: GitHub='none' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `url`: GitHub='https://github.com/sankalphs/lci-difftest' lci=None
+- `refs.yml/c28-ubuntu-latest` marker `ws_git`: GitHub='true' lci='no'
+- `refs.yml/c29-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c30-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c31-ubuntu-latest` marker `branches`: GitHub='(HEAD detached at fxtag-rb-iso-more) ' lci='(HEAD detached at 50df0ed) '
+- `refs.yml/c31-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+- `refs.yml/c31-ubuntu-latest` marker `tagn`: GitHub='2' lci='1'
+- `refs.yml/c31-ubuntu-latest` marker `tags_mine`: GitHub='fxtag-rb-iso-more fxtag-rb-iso-more-2 ' lci='fxtag-rb-iso-more '
+- `refs.yml/c32-ubuntu-latest` marker `extraheader`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/co", "reason": "skip:os-mismatch"}]
+

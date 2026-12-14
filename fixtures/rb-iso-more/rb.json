@@ -1,0 +1,10 @@
+{
+ "commits": 3,
+ "tags": {
+  "fxtag-rb-iso-more": "head",
+  "fxtag-rb-iso-more-2": "root-annotated"
+ },
+ "branches": {
+  "fx/rb-iso-more-pfx": "root"
+ }
+}

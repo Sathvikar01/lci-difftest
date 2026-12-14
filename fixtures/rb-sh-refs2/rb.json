@@ -1,0 +1,10 @@
+{
+ "commits": 3,
+ "tags": {
+  "fxtag-rb-sh-refs2": "head",
+  "fxtag-rb-sh-refs2-2": "root-annotated"
+ },
+ "branches": {
+  "fx/rb-sh-refs2-pfx": "root"
+ }
+}
