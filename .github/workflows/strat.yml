@@ -1,0 +1,62 @@
+name: strat
+on: push
+jobs:
+  mp19:
+    strategy:
+      max-parallel: 1.9
+      matrix:
+        v: [a, b]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mp19_${{ matrix.v }}=${{ strategy.max-parallel }}|${{ strategy.fail-fast }}"
+  mp0:
+    strategy:
+      max-parallel: 0
+      matrix:
+        v: [a, b]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mp0_${{ matrix.v }}=${{ strategy.max-parallel }}"
+  mpneg:
+    strategy:
+      max-parallel: -1
+      matrix:
+        v: [a, b]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mpneg_${{ matrix.v }}=${{ strategy.max-parallel }}"
+  mpexpr:
+    strategy:
+      max-parallel: ${{ 2.7 }}
+      fail-fast: ${{ 'a' == 'A' }}
+      matrix:
+        v: [a]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mpexpr=${{ strategy.max-parallel }}|${{ strategy.fail-fast }}|${{ toJSON(strategy.max-parallel) }}"
+  mpbig:
+    strategy:
+      max-parallel: 5000000000
+      matrix:
+        v: [a]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mpbig=${{ strategy.max-parallel }}"
+  coenull:
+    continue-on-error: ${{ matrix.exp }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            exp: true
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::coenull_${{ matrix.v }}=ran"
+  after:
+    needs: [coenull]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::after_coenull=${{ needs.coenull.result }}"

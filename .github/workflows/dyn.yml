@@ -1,0 +1,26 @@
+name: dyn
+on: push
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.s.outputs.m }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo 'm={"x":[1e-7,1.10,100000000000000000000,0.1,-0.0,"a\nb",{"k":[]}]}' >> "$GITHUB_OUTPUT"
+  d:
+    needs: gen
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.m) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          J: ${{ toJSON(matrix.x) }}
+          F: ${{ format('{0}', matrix.x) }}
+        run: |
+          echo "DIFF::d_${{ strategy.job-index }}_j=$(echo "$J" | tr -d ' \n')"
+          echo "DIFF::d_${{ strategy.job-index }}_f=$F"

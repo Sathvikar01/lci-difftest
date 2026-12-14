@@ -1,0 +1,49 @@
+name: str
+on: push
+jobs:
+  str:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        s: ["a\nb", " pad ", "x\ty", "(p)"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          J: ${{ toJSON(matrix.s) }}
+          L: ${{ length(matrix.s) }}
+        run: |
+          echo "DIFF::str_${{ strategy.job-index }}_j=$J"
+          echo "DIFF::str_${{ strategy.job-index }}_len=$L"
+  long:
+    strategy:
+      matrix:
+        s: ["aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggghhhhhhhhhhiiiiiiiiiijjjjjjjjjjkkkkkkkkkk"]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::long=ran"
+  longlit:
+    name: A name of exactly ninety letters here so that the suffix of the matrix goes past the limit
+    strategy:
+      matrix:
+        s: [abcdefghij]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::longlit=ran"
+  longexpr:
+    name: X-${{ matrix.s }}
+    strategy:
+      matrix:
+        s: ["aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggghhhhhhhhhhiiiiiiiiiijjjjjjjjjjkkkkkkkkkk"]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::longexpr=ran"
+  nlname:
+    name: "nl-${{ matrix.s }}-end"
+    strategy:
+      matrix:
+        s: ["one\ntwo"]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::nlname=ran"

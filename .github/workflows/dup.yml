@@ -1,0 +1,38 @@
+name: dup
+on: push
+jobs:
+  dupa:
+    name: same${{ '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [1, 2]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::dupa_${{ matrix.v }}=ran"
+      - name: leg 1 fails
+        if: matrix.v == 1
+        run: exit 1
+  dupb:
+    name: same2${{ '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [1, 2]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::dupb_${{ matrix.v }}=ran"
+      - name: leg 2 fails
+        if: matrix.v == 2
+        run: exit 1
+  other:
+    name: same2
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::other=ran"
+  report:
+    needs: [dupa, dupb, other]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::report=${{ needs.dupa.result }}|${{ needs.dupb.result }}|${{ needs.other.result }}"
