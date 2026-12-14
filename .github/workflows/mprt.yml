@@ -1,0 +1,39 @@
+name: mprt
+on: push
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    outputs:
+      n: '5000000000'
+      s: '{"matrix":{"v":["x"]},"max-parallel":5000000000}'
+    steps:
+      - run: echo "DIFF::gen=ran"
+  rt:
+    needs: gen
+    strategy:
+      max-parallel: ${{ fromJSON(needs.gen.outputs.n) }}
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::rt=${{ strategy.max-parallel }}"
+  whole:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.s) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::whole=${{ strategy.max-parallel }}"
+  lit:
+    strategy:
+      max-parallel: ${{ 5000000000 }}
+      matrix:
+        v: [x]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::lit=${{ strategy.max-parallel }}"
+  report:
+    needs: [rt, whole, lit]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::report=${{ needs.rt.result }}|${{ needs.whole.result }}|${{ needs.lit.result }}"
