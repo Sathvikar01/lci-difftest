@@ -1,0 +1,38 @@
+name: lr-matcher
+on: push
+jobs:
+  green:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::green=ok"
+        shell: bash
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: add matcher
+        shell: bash
+        run: echo "::add-matcher::.github/rust-matcher.json"
+      - name: build warns
+        shell: bash
+        env:
+          CARGO_TERM_COLOR: never
+        run: cargo build 2>&1
+      - name: clippy
+        shell: pwsh
+        run: cargo clippy 2>&1 | Out-Host
+      - name: cargo:warning lines
+        shell: bash
+        run: |
+          echo "::warning file=src/lib.rs,line=2,col=9,title=lr::explicit"
+          echo "::remove-matcher owner=rustc-lr::"
+          touch src/lib.rs
+          cargo build 2>&1 | tail -3
+          exit 5
