@@ -1,0 +1,8 @@
+name: sk-act
+runs:
+  using: composite
+  steps:
+    - run: echo "DIFF::act=$SK_ACT_V"; test "$SK_ACT_V" = v1
+      shell: bash
+      env:
+        SK_ACT_V: v1
