@@ -1,0 +1,32 @@
+name: sm-probe1-forms2
+on: push
+jobs:
+  forms2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: env bash
+        shell: env bash {0}
+        run: |
+          . .github/sm/lib.sh; info envbash
+      - name: sh -c script
+        id: s8
+        continue-on-error: true
+        shell: sh -c {0}
+        run: |
+          echo "DIFF::shc=ran"
+      - name: script itself
+        id: s9
+        continue-on-error: true
+        shell: '{0}'
+        run: |
+          #!/bin/sh
+          echo "DIFF::self=ran"
+      - name: dot-c
+        shell: bash -c ". {0}"
+        run: |
+          . .github/sm/lib.sh; m dotc.arg0 "$0"; m dotc.flags "$-"
+      - name: report
+        run: |
+          echo "DIFF::s8=${{ steps.s8.outcome }}"
+          echo "DIFF::s9=${{ steps.s9.outcome }}"
