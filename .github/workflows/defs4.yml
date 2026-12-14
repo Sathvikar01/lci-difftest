@@ -1,0 +1,41 @@
+name: sx defs4
+on: push
+defaults:
+  run:
+    shell: bash
+    working-directory: sub
+jobs:
+  dw:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "DIFF::dw_${{ runner.os }}=$(basename "$PWD")"
+  dj:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "DIFF::dj_${{ runner.os }}=$(basename "$PWD")"
+  dwdenv:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        d: [sub]
+    runs-on: ${{ matrix.os }}
+    env:
+      D: sub
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ env.D }}/../${{ matrix.d }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "DIFF::dwdenv_${{ runner.os }}=$(basename "$PWD")"
