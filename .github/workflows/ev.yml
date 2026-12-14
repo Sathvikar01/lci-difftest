@@ -1,0 +1,24 @@
+on: push
+env:
+  WEP: ${{ toJSON(github.event_path != null) }}
+jobs:
+  ev:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      JEP: ${{ toJSON(github.event_path != null) }}
+    steps:
+      - shell: bash
+        env:
+          SEP: ${{ toJSON(github.event_path != null) }}
+          SAP: ${{ toJSON(github.action_path) }}
+          SAC: ${{ toJSON(github.action) }}
+        run: echo "DIFF::s1=$WEP|$JEP|$SEP|${{ github.event_path != null }}|$SAP|$SAC|${{ toJSON(github.action_path) }}"
+      - shell: bash
+        env:
+          SEP: ${{ toJSON(github.event_path != null) }}
+          SAP: ${{ toJSON(github.action_path) }}
+          SAC: ${{ toJSON(github.action) }}
+        run: echo "DIFF::s2=$WEP|$JEP|$SEP|${{ github.event_path != null }}|$SAP|$SAC|${{ toJSON(github.action_path) }}"
