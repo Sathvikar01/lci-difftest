@@ -1,0 +1,52 @@
+on: push
+jobs:
+  rd:
+    if: github.retention_days == '90'
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::rd_${{ runner.os }}=ran"
+        shell: bash
+  ss:
+    if: github.secret_source == 'Actions'
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::ss_${{ runner.os }}=ran"
+        shell: bash
+  acl:
+    if: github.artifact_cache_size_limit == '10'
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::acl_${{ runner.os }}=ran"
+        shell: bash
+  ru:
+    if: github.repositoryUrl != ''
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::ru_${{ runner.os }}=ran"
+        shell: bash
+  st:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - if: github.retention_days == '90'
+        run: echo "DIFF::st_rd_${{ runner.os }}=ran"
+      - if: github.secret_source == 'Actions'
+        run: echo "DIFF::st_ss_${{ runner.os }}=ran"
+      - run: echo "DIFF::st_end_${{ runner.os }}=ok"
