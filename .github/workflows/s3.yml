@@ -1,0 +1,10 @@
+name: s3
+on: push
+jobs:
+  k3:
+    uses: ./.github/workflows/c-sec.yml
+    with:
+      tag: k3
+    secrets:
+      mysec: ''
+      opt: ${{ format('a{0}', 'bc') }}

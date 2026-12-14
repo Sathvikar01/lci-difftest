@@ -1,0 +1,35 @@
+name: c-sec
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+    secrets:
+      mysec:
+        required: true
+      opt:
+        required: false
+jobs:
+  show:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          A: ${{ secrets.mysec }}
+          B: ${{ secrets.MYSEC }}
+          C: ${{ secrets.MySec }}
+          D: ${{ secrets.opt }}
+          T: ${{ inputs.tag }}
+          E: ${{ secrets.mysec == '' }}
+          F: ${{ toJSON(secrets.opt) }}
+        run: |
+          echo "DIFF::${T}_a=${#A}"
+          echo "DIFF::${T}_b=${#B}"
+          echo "DIFF::${T}_c=${#C}"
+          echo "DIFF::${T}_d=${#D}"
+          echo "DIFF::${T}_e=$E"
+          echo "DIFF::${T}_f=${#F}"
