@@ -1,0 +1,5 @@
+name: on07
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_on07.yml

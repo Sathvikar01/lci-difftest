@@ -1,0 +1,5 @@
+name: sn06
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_sn06.yml

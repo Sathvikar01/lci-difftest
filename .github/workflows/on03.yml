@@ -1,0 +1,5 @@
+name: on03
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_on03.yml

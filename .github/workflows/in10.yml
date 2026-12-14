@@ -1,0 +1,5 @@
+name: in10
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_in10.yml

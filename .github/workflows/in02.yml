@@ -1,0 +1,5 @@
+name: in02
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_in02.yml

@@ -1,0 +1,5 @@
+name: in04
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_in04.yml

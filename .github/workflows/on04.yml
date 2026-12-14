@@ -1,0 +1,5 @@
+name: on04
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_on04.yml

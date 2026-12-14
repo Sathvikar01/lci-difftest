@@ -1,0 +1,19 @@
+name: _sn10
+on:
+  workflow_call:
+    inputs:
+      i1:
+        type: string
+        default: d
+    outputs:
+      o1:
+        value: x
+    secrets:
+      'a/b':
+        required: false
+jobs:
+  inner:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "x"

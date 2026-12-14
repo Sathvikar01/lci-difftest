@@ -1,0 +1,5 @@
+name: on05
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_on05.yml

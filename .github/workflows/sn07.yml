@@ -1,0 +1,5 @@
+name: sn07
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_sn07.yml
