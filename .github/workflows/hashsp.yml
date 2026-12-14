@@ -1,0 +1,21 @@
+name: hashsp
+on: push
+jobs:
+  hash:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    defaults: {run: {shell: bash}}
+    steps:
+      - name: a dir that holds only a name with a trailing space (Git Bash keeps it)
+        run: mkdir -p s && echo hi > 's/x ' && ls -A s
+      - id: star
+        continue-on-error: true
+        run: echo "DIFF::h_star=${{ hashFiles('s/*') }}"
+      - id: tree
+        continue-on-error: true
+        run: echo "DIFF::h_tree=${{ hashFiles('s/**') }}"
+      - run: echo "DIFF::o=${{ steps.star.outcome }} ${{ steps.tree.outcome }}"
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::planted=1"; exit 3
