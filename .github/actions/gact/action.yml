@@ -1,0 +1,9 @@
+name: gact
+description: wi gact
+inputs:
+  mode:
+    description: mode
+    default: ""
+runs:
+  using: node24
+  main: index.js

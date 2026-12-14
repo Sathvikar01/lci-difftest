@@ -1,0 +1,9 @@
+name: rm
+description: wi rm
+inputs:
+  mode:
+    description: mode
+    default: ""
+runs:
+  using: node24
+  main: index.js

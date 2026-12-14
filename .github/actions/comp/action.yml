@@ -1,0 +1,22 @@
+name: comp
+description: composite with inner node actions
+inputs:
+  tag:
+    description: tag
+    default: dflt
+outputs:
+  a:
+    description: from inner a
+    value: ${{ steps.a.outputs.g }}
+runs:
+  using: composite
+  steps:
+    - id: a
+      uses: ./.github/actions/gact
+      with:
+        mode: in-comp-${{ inputs.tag }}
+      env:
+        WI_COMP_ENV: comp
+    - uses: ./.github/actions/gact
+      with:
+        mode: in-comp-noid
