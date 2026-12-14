@@ -1,0 +1,10 @@
+on: push
+jobs:
+  tok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::tokset=${{ github.token != '' }}"
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::plain=ok"
