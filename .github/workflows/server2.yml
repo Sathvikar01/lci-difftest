@@ -1,0 +1,778 @@
+name: server2
+on: push
+jobs:
+  s00:
+    name: s00
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON('<&>')) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m00: ${{ matrix.v }}
+          ZD_r00: "${{ toJSON(toJSON('<&>')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i00:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON('<&>')) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if00=ran"
+  s01:
+    name: s01
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON('''')) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m01: ${{ matrix.v }}
+          ZD_r01: "${{ toJSON(toJSON('''')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i01:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON('''')) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if01=ran"
+  s02:
+    name: s02
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(fromJSON('{\"<\":\">\"}'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m02: ${{ matrix.v }}
+          ZD_r02: "${{ toJSON(toJSON(fromJSON('{\"<\":\">\"}'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i02:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(fromJSON('{\"<\":\">\"}'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if02=ran"
+  s03:
+    name: s03
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(fromJSON('[\"&\"]'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m03: ${{ matrix.v }}
+          ZD_r03: "${{ toJSON(toJSON(fromJSON('[\"&\"]'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i03:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(fromJSON('[\"&\"]'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if03=ran"
+  s04:
+    name: s04
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(1e-7)) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m04: ${{ matrix.v }}
+          ZD_r04: "${{ toJSON(toJSON(1e-7)) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i04:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(1e-7)) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if04=ran"
+  s05:
+    name: s05
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(0.1)) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m05: ${{ matrix.v }}
+          ZD_r05: "${{ toJSON(toJSON(0.1)) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i05:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(0.1)) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if05=ran"
+  s06:
+    name: s06
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(format('{0}', 1e21)) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m06: ${{ matrix.v }}
+          ZD_r06: "${{ toJSON(format('{0}', 1e21)) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i06:
+    runs-on: ubuntu-latest
+    if: "toJSON(format('{0}', 1e21)) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if06=ran"
+  s07:
+    name: s07
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(format('{0}', fromJSON('{}'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m07: ${{ matrix.v }}
+          ZD_r07: "${{ toJSON(format('{0}', fromJSON('{}'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i07:
+    runs-on: ubuntu-latest
+    if: "toJSON(format('{0}', fromJSON('{}'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if07=ran"
+  s08:
+    name: s08
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(join(fromJSON('{\"a\":1}'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m08: ${{ matrix.v }}
+          ZD_r08: "${{ toJSON(join(fromJSON('{\"a\":1}'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i08:
+    runs-on: ubuntu-latest
+    if: "toJSON(join(fromJSON('{\"a\":1}'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if08=ran"
+  s09:
+    name: s09
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(startsWith(fromJSON('[1]'), 'Arr')) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m09: ${{ matrix.v }}
+          ZD_r09: "${{ toJSON(startsWith(fromJSON('[1]'), 'Arr')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i09:
+    runs-on: ubuntu-latest
+    if: "toJSON(startsWith(fromJSON('[1]'), 'Arr')) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if09=ran"
+  s10:
+    name: s10
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON('_' < 'a') }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m10: ${{ matrix.v }}
+          ZD_r10: "${{ toJSON('_' < 'a') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i10:
+    runs-on: ubuntu-latest
+    if: "toJSON('_' < 'a') != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if10=ran"
+  s11:
+    name: s11
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(fromJSON('[1,]')[0]) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m11: ${{ matrix.v }}
+          ZD_r11: "${{ toJSON(fromJSON('[1,]')[0]) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i11:
+    runs-on: ubuntu-latest
+    if: "toJSON(fromJSON('[1,]')[0]) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if11=ran"
+  s12:
+    name: s12
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(fromJSON('{\"A\":1,\"a\":2}').A) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m12: ${{ matrix.v }}
+          ZD_r12: "${{ toJSON(fromJSON('{\"A\":1,\"a\":2}').A) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i12:
+    runs-on: ubuntu-latest
+    if: "toJSON(fromJSON('{\"A\":1,\"a\":2}').A) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if12=ran"
+  s13:
+    name: s13
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(fromJSON('{\"a\":1,\"A\":2,\"a\":3}').A) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m13: ${{ matrix.v }}
+          ZD_r13: "${{ toJSON(fromJSON('{\"a\":1,\"A\":2,\"a\":3}').A) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i13:
+    runs-on: ubuntu-latest
+    if: "toJSON(fromJSON('{\"a\":1,\"A\":2,\"a\":3}').A) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if13=ran"
+  s14:
+    name: s14
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-')) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m14: ${{ matrix.v }}
+          ZD_r14: "${{ toJSON(join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i14:
+    runs-on: ubuntu-latest
+    if: "toJSON(join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-')) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if14=ran"
+  s15:
+    name: s15
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(1 == '(1)') }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m15: ${{ matrix.v }}
+          ZD_r15: "${{ toJSON(1 == '(1)') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i15:
+    runs-on: ubuntu-latest
+    if: "toJSON(1 == '(1)') != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if15=ran"
+  s16:
+    name: s16
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(contains(fromJSON('[\"x\"]'), 'X')) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m16: ${{ matrix.v }}
+          ZD_r16: "${{ toJSON(contains(fromJSON('[\"x\"]'), 'X')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i16:
+    runs-on: ubuntu-latest
+    if: "toJSON(contains(fromJSON('[\"x\"]'), 'X')) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if16=ran"
+  s17:
+    name: s17
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(fromJSON('[5,6]')[1.5]) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m17: ${{ matrix.v }}
+          ZD_r17: "${{ toJSON(fromJSON('[5,6]')[1.5]) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i17:
+    runs-on: ubuntu-latest
+    if: "toJSON(fromJSON('[5,6]')[1.5]) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if17=ran"
+  s18:
+    name: s18
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(fromJSON('{\"b\":1,\"a\":2}'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m18: ${{ matrix.v }}
+          ZD_r18: "${{ toJSON(toJSON(fromJSON('{\"b\":1,\"a\":2}'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i18:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(fromJSON('{\"b\":1,\"a\":2}'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if18=ran"
+  s19:
+    name: s19
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(format('{0}', 1)) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m19: ${{ matrix.v }}
+          ZD_r19: "${{ toJSON(format('{0}', 1)) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i19:
+    runs-on: ubuntu-latest
+    if: "toJSON(format('{0}', 1)) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if19=ran"
+  s20:
+    name: s20
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(fromJSON('\"\\u0085\"'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m20: ${{ matrix.v }}
+          ZD_r20: "${{ toJSON(toJSON(fromJSON('\"\\u0085\"'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i20:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(fromJSON('\"\\u0085\"'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if20=ran"
+  s21:
+    name: s21
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(fromJSON('\"\\u2028\"'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m21: ${{ matrix.v }}
+          ZD_r21: "${{ toJSON(toJSON(fromJSON('\"\\u2028\"'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i21:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(fromJSON('\"\\u2028\"'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if21=ran"
+  s22:
+    name: s22
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(contains('Σ', 'ς')) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m22: ${{ matrix.v }}
+          ZD_r22: "${{ toJSON(contains('Σ', 'ς')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i22:
+    runs-on: ubuntu-latest
+    if: "toJSON(contains('Σ', 'ς')) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if22=ran"
+  s23:
+    name: s23
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(fromJSON('18446744073709551615') == 18446744073709551616) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m23: ${{ matrix.v }}
+          ZD_r23: "${{ toJSON(fromJSON('18446744073709551615') == 18446744073709551616) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i23:
+    runs-on: ubuntu-latest
+    if: "toJSON(fromJSON('18446744073709551615') == 18446744073709551616) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if23=ran"
+  s24:
+    name: s24
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(fromJSON('{}'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m24: ${{ matrix.v }}
+          ZD_r24: "${{ toJSON(toJSON(fromJSON('{}'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i24:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(fromJSON('{}'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if24=ran"
+  s25:
+    name: s25
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(fromJSON('[1,[2,{\"a\":[]}]]'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m25: ${{ matrix.v }}
+          ZD_r25: "${{ toJSON(toJSON(fromJSON('[1,[2,{\"a\":[]}]]'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i25:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(fromJSON('[1,[2,{\"a\":[]}]]'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if25=ran"
+  s26:
+    name: s26
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON('\\\"/')) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m26: ${{ matrix.v }}
+          ZD_r26: "${{ toJSON(toJSON('\\\"/')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i26:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON('\\\"/')) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if26=ran"
+  s27:
+    name: s27
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(format('{0}', 0.30000000000000004)) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m27: ${{ matrix.v }}
+          ZD_r27: "${{ toJSON(format('{0}', 0.30000000000000004)) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i27:
+    runs-on: ubuntu-latest
+    if: "toJSON(format('{0}', 0.30000000000000004)) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if27=ran"
+  s28:
+    name: s28
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(fromJSON('1.0'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m28: ${{ matrix.v }}
+          ZD_r28: "${{ toJSON(toJSON(fromJSON('1.0'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i28:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(fromJSON('1.0'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if28=ran"
+  s29:
+    name: s29
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(github.event_name)) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m29: ${{ matrix.v }}
+          ZD_r29: "${{ toJSON(toJSON(github.event_name)) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i29:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(github.event_name)) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if29=ran"
+  s30:
+    name: s30
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ["${{ toJSON(toJSON(fromJSON('\"\\u001f\\u007f\"'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_m30: ${{ matrix.v }}
+          ZD_r30: "${{ toJSON(toJSON(fromJSON('\"\\u001f\\u007f\"'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  i30:
+    runs-on: ubuntu-latest
+    if: "toJSON(toJSON(fromJSON('\"\\u001f\\u007f\"'))) != '~'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::if30=ran"
