@@ -1,0 +1,197 @@
+windows control.yml 0   1 legs
+windows defaults-run-null.yml 2 config.workflow_invalid .github/workflows/defaults-run-null.yml:3: Expected a mapping got scalar (column 8) 0 legs
+windows je-null.yml 2 config.workflow_invalid .github/workflows/je-null.yml:5: Expected a mapping got scalar (column 10) 0 legs
+windows jn-null.yml 0   1 legs
+windows job-null.yml 2 config.workflow_invalid .github/workflows/job-null.yml:3: Expected a mapping got scalar (column 6) 0 legs
+windows perm-null.yml 2 config.workflow_invalid .github/workflows/perm-null.yml:2: Expected a mapping got scalar (column 14) 0 legs
+windows rn-block.yml 0   1 legs
+windows rn-emptystr.yml 0   1 legs
+windows rn-yamlnull.yml 0   1 legs
+windows st-null.yml 2 config.workflow_invalid .github/workflows/st-null.yml:5: Expected a mapping got scalar (column 15) 0 legs
+windows steps-empty.yml 2 config.workflow_invalid .github/workflows/steps-empty.yml:3: No steps defined in `steps` and no workflow called in `uses` for the following jobs: j 0 legs
+windows steps-null.yml 2 config.workflow_invalid .github/workflows/steps-null.yml:5: Expected a sequence got scalar (column 12) 0 legs
+windows we-list.yml 2 config.workflow_invalid .github/workflows/we-list.yml:2: Expected a mapping got sequence (column 6) 0 legs
+windows we-null.yml 2 config.workflow_invalid .github/workflows/we-null.yml:2: Expected a mapping got scalar (column 6) 0 legs
+windows wn-null.yml 0   1 legs
+windows call-rn.yml 0   2 legs
+linux control.yml 0   1 legs
+linux defaults-run-null.yml 2 config.workflow_invalid .github/workflows/defaults-run-null.yml:3: Expected a mapping got scalar (column 8) 0 legs
+linux je-null.yml 2 config.workflow_invalid .github/workflows/je-null.yml:5: Expected a mapping got scalar (column 10) 0 legs
+linux jn-null.yml 0   1 legs
+linux job-null.yml 2 config.workflow_invalid .github/workflows/job-null.yml:3: Expected a mapping got scalar (column 6) 0 legs
+linux perm-null.yml 2 config.workflow_invalid .github/workflows/perm-null.yml:2: Expected a mapping got scalar (column 14) 0 legs
+linux rn-block.yml 0   1 legs
+linux rn-emptystr.yml 0   1 legs
+linux rn-yamlnull.yml 0   1 legs
+linux st-null.yml 2 config.workflow_invalid .github/workflows/st-null.yml:5: Expected a mapping got scalar (column 15) 0 legs
+linux steps-empty.yml 2 config.workflow_invalid .github/workflows/steps-empty.yml:3: No steps defined in `steps` and no workflow called in `uses` for the following jobs: j 0 legs
+linux steps-null.yml 2 config.workflow_invalid .github/workflows/steps-null.yml:5: Expected a sequence got scalar (column 12) 0 legs
+linux we-list.yml 2 config.workflow_invalid .github/workflows/we-list.yml:2: Expected a mapping got sequence (column 6) 0 legs
+linux we-null.yml 2 config.workflow_invalid .github/workflows/we-null.yml:2: Expected a mapping got scalar (column 6) 0 legs
+linux wn-null.yml 0   1 legs
+linux call-rn.yml 0   2 legs
+free commit MB before win sx-vals: 21061
+win sx-vals done
+free commit MB before win sx-vals2: 21085
+win sx-vals2 done
+free commit MB before win sx-vals3: 18948
+win sx-vals3 done
+free commit MB before win sx-vals4: 20813
+win sx-vals4 done
+free commit MB before linux sx-vals: 20640
+linux sx-vals done
+free commit MB before linux sx-vals2: 20526
+linux sx-vals2 done
+free commit MB before linux sx-vals3: 20482
+linux sx-vals3 done
+free commit MB before linux sx-vals4: 19556
+linux sx-vals4 done
+gh sx-vals 19 jobs
+gh sx-vals2 12 jobs
+gh sx-vals3 9 jobs
+gh sx-vals4 6 jobs
+# sx-vals
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49221964944, https://github.com/sankalphs/lci-difftest/actions/runs/49221964958, https://github.com/sankalphs/lci-difftest/actions/runs/49221965152, https://github.com/sankalphs/lci-difftest/actions/runs/49221963462
+
+## windows (lci exit 1, 2.2s, 8 GitHub jobs)
+
+- `defs.yml/dj (windows-latest)` marker `dj_Windows`: GitHub='lci-difftest' lci='fx_sx-vals-2a77f639'
+- `defs.yml/dw (windows-latest)`: conclusion GitHub=failure lci=success
+- `defs.yml/dw (windows-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::dw_Windows=$(basename "$PWD")"', 'failure']]
+  - lci:    [['Run echo "DIFF::dw_Windows=$(basename "$PWD")"', 'success', '']]
+- `defs.yml/dw (windows-latest)` marker `dw_Windows`: GitHub=None lci='sub'
+- `defs.yml/dwd (windows-latest)` marker `dwd_Windows`: GitHub='lci-difftest' lci='fx_sx-vals-2a77f639'
+- `namefail.yml/n ${{ fromJSON('x') }}`: only in lci (skipped skip:if-false)
+- `names.yml/`: only in lci (success )
+- `names.yml/    (windows-latest)`: only on GitHub (success)
+- `names.yml/ (windows-latest)`: only in lci (success )
+- `names.yml/ t windows-latest `: only in lci (success )
+- `names.yml/t windows-latest`: only on GitHub (success)
+- `names.yml/wlit (windows-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "defs.yml/dj", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "defs.yml/dw", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "defs.yml/dwd", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "namefail.yml/nf", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "namefail.yml/nfafter", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "names.
+
+## linux (lci exit 1, 0.3s, 11 GitHub jobs)
+
+- `defs.yml/dj (ubuntu-latest)` marker `dj_Linux`: GitHub='lci-difftest' lci='fx_sx-vals-2a77f639'
+- `defs.yml/dw (ubuntu-latest)`: conclusion GitHub=cancelled lci=success
+- `defs.yml/dw (ubuntu-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::dw_Linux=$(basename "$PWD")"', 'failure']]
+  - lci:    [['Run echo "DIFF::dw_Linux=$(basename "$PWD")"', 'success', '']]
+- `defs.yml/dw (ubuntu-latest)` marker `dw_Linux`: GitHub=None lci='sub'
+- `defs.yml/dwd (ubuntu-latest)` marker `dwd_Linux`: GitHub='lci-difftest' lci='.'
+- `names.yml/    (ubuntu-latest)`: only on GitHub (success)
+- `names.yml/ (ubuntu-latest)`: only in lci (success )
+- `names.yml/ t ubuntu-latest `: only in lci (success )
+- `names.yml/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...`: conclusion GitHub=success lci=skipped skip:os-mismatch
+- `names.yml/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...`: steps differ
+  - GitHub: [['Run echo "DIFF::wemoji_Linux=$GITHUB_JOB"', 'success']]
+  - lci:    []
+- `names.yml/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...` marker `wemoji_Linux`: GitHub='wemoji' lci=None
+- `names.yml/n push`: conclusion GitHub=success lci=skipped skip:os-mismatch
+- `names.yml/n push`: steps differ
+  - GitHub: [['Run echo "DIFF::wnomx_Linux=$GITHUB_JOB"', 'success']]
+  - lci:    []
+- `names.yml/n push` marker `wnomx_Linux`: GitHub='wnomx' lci=None
+- `names.yml/t ubuntu-latest`: only on GitHub (success)
+- `names.yml/wlit (ubuntu-latest)`: only on GitHub (success)
+- `names.yml/wnull`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defs.yml/dj", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defs.yml/dw", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defs.yml/dwd", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "namefail.yml/nf", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "namefail.yml/nfafter", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "
+
+# sx-vals2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49222325494, https://github.com/sankalphs/lci-difftest/actions/runs/49222325419, https://github.com/sankalphs/lci-difftest/actions/runs/49222325283
+
+## windows (lci exit 0, 1.1s, 6 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "defexpr.yml/dwlit", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "defexpr.yml/djenv", "reason": "skip:os-mismatch"}, {"id": "vars:SX_NOPE", "kind": "vars", "job": "names2.yml/vi", "reason": "unsupported:var-not-set"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "names2.yml/vi", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "names2.yml/Up_Case-1", "reason": "skip:os-mismatch"}, {"id": "vars:SX_NOPE", "kind": "vars", "job": "vals.yml/Gen
+
+## linux (lci exit 0, 0.2s, 6 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defexpr.yml/dwlit", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defexpr.yml/djenv", "reason": "skip:os-mismatch"}, {"id": "vars:SX_NOPE", "kind": "vars", "job": "names2.yml/vi", "reason": "unsupported:var-not-set"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "names2.yml/vi", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "names2.yml/Up_Case-1", "reason": "skip:os-mismatch"}, {"id": "vars:SX_NOPE", "kind": "vars", "job": "vals.yml
+
+# sx-vals3
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49222741576, https://github.com/sankalphs/lci-difftest/actions/runs/49222741489, https://github.com/sankalphs/lci-difftest/actions/runs/49222741608
+
+## windows (lci exit 0, 0.8s, 4 GitHub jobs)
+
+- `jn-misc.yml/dwdenv (windows-latest)`: conclusion GitHub=failure lci=success
+- `jn-misc.yml/dwdenv (windows-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::dwdenv_Windows=$(basename "$PWD")"', 'failure']]
+  - lci:    [['Run echo "DIFF::dwdenv_Windows=$(basename "$PWD")"', 'success', '']]
+- `jn-misc.yml/dwdenv (windows-latest)` marker `dwdenv_Windows`: GitHub=None lci='sub'
+- `jn-whole.yml/{"a":1}`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jn-misc.yml/nnum", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jn-misc.yml/ntot", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jn-misc.yml/dwdenv", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jn-obj.yml/nobj", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jn-obj.yml/narr", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "jo
+
+## linux (lci exit 0, 0.2s, 5 GitHub jobs)
+
+- `jn-misc.yml/dwdenv (ubuntu-latest)`: conclusion GitHub=cancelled lci=success
+- `jn-misc.yml/dwdenv (ubuntu-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::dwdenv_Linux=$(basename "$PWD")"', 'failure']]
+  - lci:    [['Run echo "DIFF::dwdenv_Linux=$(basename "$PWD")"', 'success', '']]
+- `jn-misc.yml/dwdenv (ubuntu-latest)` marker `dwdenv_Linux`: GitHub=None lci='sub'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jn-misc.yml/nnum", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jn-misc.yml/dwdenv", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jn-obj.yml/nobj", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jn-obj.yml/narr", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jn-whole.yml/nwhole", "reason": "skip:os-mismatch"}]
+
+# sx-vals4
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49224454299
+
+## windows (lci exit 0, 0.7s, 3 GitHub jobs)
+
+- `defs4.yml/dj (windows-latest)` marker `dj_Windows`: GitHub='lci-difftest' lci='fx_sx-vals4-cad55159'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "defs4.yml/dw", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "defs4.yml/dj", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "defs4.yml/dwdenv", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 3 GitHub jobs)
+
+- `defs4.yml/dj (ubuntu-latest)` marker `dj_Linux`: GitHub='lci-difftest' lci='fx_sx-vals4-cad55159'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defs4.yml/dw", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defs4.yml/dj", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defs4.yml/dwdenv", "reason": "skip:os-mismatch"}]
+
+win sx-vals done
+win sx-vals2 done
+win sx-vals3 done
+win sx-vals4 done
+windows control.yml 0   1 legs
+windows defaults-run-null.yml 2 config.workflow_invalid .github/workflows/defaults-run-null.yml:3: Expected a mapping got scalar (column 8) 0 legs
+windows je-null.yml 2 config.workflow_invalid .github/workflows/je-null.yml:5: Expected a mapping got scalar (column 10) 0 legs
+windows jn-null.yml 0   1 legs
+windows job-null.yml 2 config.workflow_invalid .github/workflows/job-null.yml:3: Expected a mapping got scalar (column 6) 0 legs
+windows perm-null.yml 2 config.workflow_invalid .github/workflows/perm-null.yml:2: Expected a mapping got scalar (column 14) 0 legs
+windows rn-block.yml 0   1 legs
+windows rn-emptystr.yml 0   1 legs
+windows rn-yamlnull.yml 0   1 legs
+windows st-null.yml 2 config.workflow_invalid .github/workflows/st-null.yml:5: Expected a mapping got scalar (column 15) 0 legs
+windows steps-empty.yml 2 config.workflow_invalid .github/workflows/steps-empty.yml:3: No steps defined in `steps` and no workflow called in `uses` for the following jobs: j 0 legs
+windows steps-null.yml 2 config.workflow_invalid .github/workflows/steps-null.yml:5: Expected a sequence got scalar (column 12) 0 legs
+windows we-list.yml 2 config.workflow_invalid .github/workflows/we-list.yml:2: Expected a mapping got sequence (column 6) 0 legs
+windows we-null.yml 2 config.workflow_invalid .github/workflows/we-null.yml:2: Expected a mapping got scalar (column 6) 0 legs
+windows wn-null.yml 0   1 legs
+windows call-rn.yml 0   2 legs
+linux control.yml 0   1 legs
+linux defaults-run-null.yml 2 config.workflow_invalid .github/workflows/defaults-run-null.yml:3: Expected a mapping got scalar (column 8) 0 legs
+linux je-null.yml 2 config.workflow_invalid .github/workflows/je-null.yml:5: Expected a mapping got scalar (column 10) 0 legs
+linux jn-null.yml 0   1 legs
+linux job-null.yml 2 config.workflow_invalid .github/workflows/job-null.yml:3: Expected a mapping got scalar (column 6) 0 legs
+linux perm-null.yml 2 config.workflow_invalid .github/workflows/perm-null.yml:2: Expected a mapping got scalar (column 14) 0 legs
+linux rn-block.yml 0   1 legs
+linux rn-emptystr.yml 0   1 legs
+linux rn-yamlnull.yml 0   1 legs
+linux st-null.yml 2 config.workflow_invalid .github/workflows/st-null.yml:5: Expected a mapping got scalar (column 15) 0 legs
+linux steps-empty.yml 2 config.workflow_invalid .github/workflows/steps-empty.yml:3: No steps defined in `steps` and no workflow called in `uses` for the following jobs: j 0 legs
+linux steps-null.yml 2 config.workflow_invalid .github/workflows/steps-null.yml:5: Expected a sequence got scalar (column 12) 0 legs
+linux we-list.yml 2 config.workflow_invalid .github/workflows/we-list.yml:2: Expected a mapping got sequence (column 6) 0 legs
+linux we-null.yml 2 config.workflow_invalid .github/workflows/we-null.yml:2: Expected a mapping got scalar (column 6) 0 legs
+linux wn-null.yml 0   1 legs
+linux call-rn.yml 0   2 legs
+ALLDONE

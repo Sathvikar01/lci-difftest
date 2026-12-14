@@ -1,0 +1,7 @@
+on: push
+jobs:
+  j: ~
+  k:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::c=ok"

@@ -1,0 +1,55 @@
+free commit MB before win sx-min-jnobj: 19206
+win sx-min-jnobj done
+free commit MB before win sx-min-pwd: 17909
+win sx-min-pwd done
+free commit MB before linux sx-min-jnobj: 19001
+linux sx-min-jnobj done
+free commit MB before linux sx-min-pwd: 18928
+linux sx-min-pwd done
+gh sx-min-jnobj 4 jobs
+gh sx-min-pwd 2 jobs
+# sx-min-jnobj
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49225377517
+
+## windows (lci exit 0, 0.8s, 2 GitHub jobs)
+
+- `jnobj.yml/[1]`: only in lci (success )
+- `jnobj.yml/after (windows-latest)` marker `after_Windows`: GitHub='failure-failure-failure' lci='success-success-success'
+- `jnobj.yml/{"a":1}`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jnobj.yml/nobj", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jnobj.yml/narr", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jnobj.yml/nmx", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jnobj.yml/after", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jnobj.yml/sobj", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 2 GitHub jobs)
+
+- `jnobj.yml/after (ubuntu-latest)` marker `after_Linux`: GitHub='failure-failure-failure' lci='success-success-success'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jnobj.yml/nobj", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jnobj.yml/narr", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jnobj.yml/nmx", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jnobj.yml/after", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jnobj.yml/sobj", "reason": "skip:os-mismatch"}]
+
+# sx-min-pwd
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49225516734
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pwd.yml/pwd", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pwd.yml/pwddef", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 2 GitHub jobs)
+
+- `pwd.yml/pwd` marker `abs`: GitHub='/sub' lci='/sub/'
+- `pwd.yml/pwd` marker `dot`: GitHub='' lci='/.'
+- `pwd.yml/pwd` marker `dotsub`: GitHub='/sub' lci='/./sub'
+- `pwd.yml/pwd` marker `lnk`: GitHub='/sub' lci='/lnk'
+- `pwd.yml/pwd` marker `subdot`: GitHub='/sub' lci='/sub/.'
+- `pwd.yml/pwd` marker `subslash`: GitHub='/sub' lci='/sub/'
+- `pwd.yml/pwd` marker `subslash2`: GitHub='/sub' lci='/sub//'
+- `pwd.yml/pwddef` marker `def`: GitHub='' lci='/./'
+- `pwd.yml/pwddef` marker `defsh`: GitHub='' lci='/./'
+
+win sx-min-jnobj done
+win sx-min-pwd done
+linux jnobj.yml 0   10 legs
+linux pwd.yml 0   2 legs
+ALLDONE

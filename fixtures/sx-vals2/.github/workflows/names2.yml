@@ -1,0 +1,22 @@
+name: sx names2
+on: push
+jobs:
+  vi:
+    name: v ${{ vars.SX_NOPE }}|${{ inputs.x }}|${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::vi_${{ runner.os }}=$GITHUB_JOB"
+  Up_Case-1:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      G: ${{ github.job }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::up_${{ runner.os }}=$GITHUB_JOB|$G|${{ github.job }}"

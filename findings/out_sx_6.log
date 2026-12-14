@@ -1,0 +1,132 @@
+windows control.yml 0   1 legs
+windows id-dashmid.yml 0   1 legs
+windows id-dupcase.yml 2 config.workflow_invalid .github/workflows/id-dupcase.yml:7: 'A' is already defined 0 legs
+windows id-len100.yml 2 config.workflow_invalid .github/workflows/id-len100.yml:3: The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is inva 0 legs
+windows id-len101.yml 2 config.workflow_invalid .github/workflows/id-len101.yml:3: The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is inv 0 legs
+windows id-under.yml 0   1 legs
+windows id-unicode.yml 2 config.workflow_invalid .github/workflows/id-unicode.yml:3: The identifier 'éx' is invalid. IDs may only contain alphanumeric characters, '_', and '-'. IDs must start with a letter or  0 legs
+windows id-upper.yml 0   1 legs
+windows perm-badlevel.yml 2 config.workflow_invalid .github/workflows/perm-badlevel.yml:3: Expected read got admin (column 13) 0 legs
+windows perm-caselevel.yml 2 config.workflow_invalid .github/workflows/perm-caselevel.yml:3: Expected read got Read (column 13) 0 legs
+windows perm-casescope.yml 2 config.workflow_invalid .github/workflows/perm-casescope.yml:3: Unknown Property Contents (column 3) 0 legs
+windows perm-empty.yml 0   1 legs
+windows perm-expr.yml 0   1 legs
+windows perm-exprlevel.yml 0   1 legs
+windows perm-idtokenread.yml 2 config.workflow_invalid .github/workflows/perm-idtokenread.yml:3: Expected write got read (column 13) 0 legs
+windows perm-jobbad.yml 2 config.workflow_invalid .github/workflows/perm-jobbad.yml:6: Expected read got admin (column 17) 0 legs
+windows perm-jobexpr.yml 0   1 legs
+windows perm-jobunk.yml 2 config.workflow_invalid .github/workflows/perm-jobunk.yml:6: Unknown Property foo (column 7) 0 legs
+windows perm-list.yml 2 config.workflow_invalid .github/workflows/perm-list.yml:2: Expected a mapping got sequence (column 14) 0 legs
+windows perm-models.yml 0   1 legs
+windows perm-numlevel.yml 2 config.workflow_invalid .github/workflows/perm-numlevel.yml:3: Expected read got 1 (column 13) 0 legs
+windows perm-readall.yml 0   1 legs
+windows perm-strbad.yml 2 config.workflow_invalid .github/workflows/perm-strbad.yml:2: Expected a mapping got scalar (column 14) 0 legs
+windows perm-strnone.yml 2 config.workflow_invalid .github/workflows/perm-strnone.yml:2: Expected a mapping got scalar (column 14) 0 legs
+windows perm-unkscope.yml 2 config.workflow_invalid .github/workflows/perm-unkscope.yml:3: Unknown Property foo (column 3) 0 legs
+windows perm-writeall.yml 0   1 legs
+linux control.yml 0   1 legs
+linux id-dashmid.yml 0   1 legs
+linux id-dupcase.yml 2 config.workflow_invalid .github/workflows/id-dupcase.yml:7: 'A' is already defined 0 legs
+linux id-len100.yml 2 config.workflow_invalid .github/workflows/id-len100.yml:3: The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is inva 0 legs
+linux id-len101.yml 2 config.workflow_invalid .github/workflows/id-len101.yml:3: The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is inv 0 legs
+linux id-under.yml 0   1 legs
+linux id-unicode.yml 2 config.workflow_invalid .github/workflows/id-unicode.yml:3: The identifier 'éx' is invalid. IDs may only contain alphanumeric characters, '_', and '-'. IDs must start with a letter or  0 legs
+linux id-upper.yml 0   1 legs
+linux perm-badlevel.yml 2 config.workflow_invalid .github/workflows/perm-badlevel.yml:3: Expected read got admin (column 13) 0 legs
+linux perm-caselevel.yml 2 config.workflow_invalid .github/workflows/perm-caselevel.yml:3: Expected read got Read (column 13) 0 legs
+linux perm-casescope.yml 2 config.workflow_invalid .github/workflows/perm-casescope.yml:3: Unknown Property Contents (column 3) 0 legs
+linux perm-empty.yml 0   1 legs
+linux perm-expr.yml 0   1 legs
+linux perm-exprlevel.yml 0   1 legs
+linux perm-idtokenread.yml 2 config.workflow_invalid .github/workflows/perm-idtokenread.yml:3: Expected write got read (column 13) 0 legs
+linux perm-jobbad.yml 2 config.workflow_invalid .github/workflows/perm-jobbad.yml:6: Expected read got admin (column 17) 0 legs
+linux perm-jobexpr.yml 0   1 legs
+linux perm-jobunk.yml 2 config.workflow_invalid .github/workflows/perm-jobunk.yml:6: Unknown Property foo (column 7) 0 legs
+linux perm-list.yml 2 config.workflow_invalid .github/workflows/perm-list.yml:2: Expected a mapping got sequence (column 14) 0 legs
+linux perm-models.yml 0   1 legs
+linux perm-numlevel.yml 2 config.workflow_invalid .github/workflows/perm-numlevel.yml:3: Expected read got 1 (column 13) 0 legs
+linux perm-readall.yml 0   1 legs
+linux perm-strbad.yml 2 config.workflow_invalid .github/workflows/perm-strbad.yml:2: Expected a mapping got scalar (column 14) 0 legs
+linux perm-strnone.yml 2 config.workflow_invalid .github/workflows/perm-strnone.yml:2: Expected a mapping got scalar (column 14) 0 legs
+linux perm-unkscope.yml 2 config.workflow_invalid .github/workflows/perm-unkscope.yml:3: Unknown Property foo (column 3) 0 legs
+linux perm-writeall.yml 0   1 legs
+windows control.yml 0   1 legs
+windows id-dashmid.yml 0   1 legs
+windows id-dupcase.yml 2 config.workflow_invalid .github/workflows/id-dupcase.yml:7: 'A' is already defined 0 legs
+windows id-len100.yml 2 config.workflow_invalid .github/workflows/id-len100.yml:3: The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is inva 0 legs
+windows id-len101.yml 2 config.workflow_invalid .github/workflows/id-len101.yml:3: The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is inv 0 legs
+windows id-under.yml 0   1 legs
+windows id-unicode.yml 2 config.workflow_invalid .github/workflows/id-unicode.yml:3: The identifier 'éx' is invalid. IDs may only contain alphanumeric characters, '_', and '-'. IDs must start with a letter or  0 legs
+windows id-upper.yml 0   1 legs
+windows perm-badlevel.yml 2 config.workflow_invalid .github/workflows/perm-badlevel.yml:3: Expected read got admin (column 13) 0 legs
+windows perm-caselevel.yml 2 config.workflow_invalid .github/workflows/perm-caselevel.yml:3: Expected read got Read (column 13) 0 legs
+windows perm-casescope.yml 2 config.workflow_invalid .github/workflows/perm-casescope.yml:3: Unknown Property Contents (column 3) 0 legs
+windows perm-empty.yml 0   1 legs
+windows perm-expr.yml 0   1 legs
+windows perm-exprlevel.yml 0   1 legs
+windows perm-idtokenread.yml 2 config.workflow_invalid .github/workflows/perm-idtokenread.yml:3: Expected write got read (column 13) 0 legs
+windows perm-jobbad.yml 2 config.workflow_invalid .github/workflows/perm-jobbad.yml:6: Expected read got admin (column 17) 0 legs
+windows perm-jobexpr.yml 0   1 legs
+windows perm-jobunk.yml 2 config.workflow_invalid .github/workflows/perm-jobunk.yml:6: Unknown Property foo (column 7) 0 legs
+windows perm-list.yml 2 config.workflow_invalid .github/workflows/perm-list.yml:2: Expected a mapping got sequence (column 14) 0 legs
+windows perm-models.yml 0   1 legs
+windows perm-numlevel.yml 2 config.workflow_invalid .github/workflows/perm-numlevel.yml:3: Expected read got 1 (column 13) 0 legs
+windows perm-readall.yml 0   1 legs
+windows perm-strbad.yml 2 config.workflow_invalid .github/workflows/perm-strbad.yml:2: Expected a mapping got scalar (column 14) 0 legs
+windows perm-strnone.yml 2 config.workflow_invalid .github/workflows/perm-strnone.yml:2: Expected a mapping got scalar (column 14) 0 legs
+windows perm-unkscope.yml 2 config.workflow_invalid .github/workflows/perm-unkscope.yml:3: Unknown Property foo (column 3) 0 legs
+windows perm-writeall.yml 0   1 legs
+linux control.yml 0   1 legs
+linux id-dashmid.yml 0   1 legs
+linux id-dupcase.yml 2 config.workflow_invalid .github/workflows/id-dupcase.yml:7: 'A' is already defined 0 legs
+linux id-len100.yml 2 config.workflow_invalid .github/workflows/id-len100.yml:3: The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is inva 0 legs
+linux id-len101.yml 2 config.workflow_invalid .github/workflows/id-len101.yml:3: The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is inv 0 legs
+linux id-under.yml 0   1 legs
+linux id-unicode.yml 2 config.workflow_invalid .github/workflows/id-unicode.yml:3: The identifier 'éx' is invalid. IDs may only contain alphanumeric characters, '_', and '-'. IDs must start with a letter or  0 legs
+linux id-upper.yml 0   1 legs
+linux perm-badlevel.yml 2 config.workflow_invalid .github/workflows/perm-badlevel.yml:3: Expected read got admin (column 13) 0 legs
+linux perm-caselevel.yml 2 config.workflow_invalid .github/workflows/perm-caselevel.yml:3: Expected read got Read (column 13) 0 legs
+linux perm-casescope.yml 2 config.workflow_invalid .github/workflows/perm-casescope.yml:3: Unknown Property Contents (column 3) 0 legs
+linux perm-empty.yml 0   1 legs
+linux perm-expr.yml 0   1 legs
+linux perm-exprlevel.yml 0   1 legs
+linux perm-idtokenread.yml 2 config.workflow_invalid .github/workflows/perm-idtokenread.yml:3: Expected write got read (column 13) 0 legs
+linux perm-jobbad.yml 2 config.workflow_invalid .github/workflows/perm-jobbad.yml:6: Expected read got admin (column 17) 0 legs
+linux perm-jobexpr.yml 0   1 legs
+linux perm-jobunk.yml 2 config.workflow_invalid .github/workflows/perm-jobunk.yml:6: Unknown Property foo (column 7) 0 legs
+linux perm-list.yml 2 config.workflow_invalid .github/workflows/perm-list.yml:2: Expected a mapping got sequence (column 14) 0 legs
+linux perm-models.yml 0   1 legs
+linux perm-numlevel.yml 2 config.workflow_invalid .github/workflows/perm-numlevel.yml:3: Expected read got 1 (column 13) 0 legs
+linux perm-readall.yml 0   1 legs
+linux perm-strbad.yml 2 config.workflow_invalid .github/workflows/perm-strbad.yml:2: Expected a mapping got scalar (column 14) 0 legs
+linux perm-strnone.yml 2 config.workflow_invalid .github/workflows/perm-strnone.yml:2: Expected a mapping got scalar (column 14) 0 legs
+linux perm-unkscope.yml 2 config.workflow_invalid .github/workflows/perm-unkscope.yml:3: Unknown Property foo (column 3) 0 legs
+linux perm-writeall.yml 0   1 legs
+control.yml success 
+id-dashmid.yml success 
+id-dupcase.yml failure (Line: 7, Col: 3): 'A' is already defined
+id-len100.yml failure (Line: 3, Col: 3): The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is invalid. IDs may onl
+id-len101.yml failure (Line: 3, Col: 3): The identifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is invalid. IDs may on
+id-under.yml success 
+id-unicode.yml failure (Line: 3, Col: 3): The identifier 'éx' is invalid. IDs may only contain alphanumeric characters, '_', and '-'. IDs must start with a letter or '_' and must be l
+id-upper.yml success 
+perm-badlevel.yml failure (Line: 3, Col: 13): Unexpected value 'admin'
+perm-caselevel.yml failure 
+perm-casescope.yml failure (Line: 3, Col: 3): Unexpected value 'Contents'
+perm-empty.yml success 
+perm-expr.yml success 
+perm-exprlevel.yml success 
+perm-idtokenread.yml failure (Line: 3, Col: 13): Unexpected value 'read'
+perm-jobbad.yml failure (Line: 6, Col: 17): Unexpected value 'admin'
+perm-jobexpr.yml success 
+perm-jobunk.yml failure (Line: 6, Col: 7): Unexpected value 'foo'
+perm-list.yml failure (Line: 2, Col: 14): A sequence was not expected
+perm-models.yml success 
+perm-numlevel.yml failure (Line: 3, Col: 13): Unexpected value '1'
+perm-readall.yml success 
+perm-strbad.yml failure (Line: 2, Col: 14): Unexpected value 'read'
+perm-strnone.yml failure (Line: 2, Col: 14): Unexpected value 'none'
+perm-unkscope.yml failure (Line: 3, Col: 3): Unexpected value 'foo'
+perm-writeall.yml success 
+gh sx-load4 11 jobs in 26 runs
+ALLDONE

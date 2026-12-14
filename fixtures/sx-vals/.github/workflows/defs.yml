@@ -1,0 +1,33 @@
+on: push
+defaults:
+  run:
+    shell: bash
+    working-directory: sub
+jobs:
+  dj:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: echo "DIFF::dj_${{ runner.os }}=$(basename "$PWD")"
+  dw:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::dw_${{ runner.os }}=$(basename "$PWD")"
+  dwd:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - run: echo "DIFF::dwd_${{ runner.os }}=$(basename "$PWD")"

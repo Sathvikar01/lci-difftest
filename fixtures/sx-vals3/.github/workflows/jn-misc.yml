@@ -1,0 +1,31 @@
+name: sx jn-misc
+on: push
+jobs:
+  nnum:
+    name: n ${{ fromJSON('1.50') }} ${{ 0x10 }} ${{ true }} ${{ null }}| ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::nnum_${{ runner.os }}=ran"
+  ntot:
+    name: t ${{ strategy.job-index }}/${{ strategy.job-total }}/${{ strategy.fail-fast }}/${{ strategy.max-parallel }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ntot=ran"
+  dwdenv:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      D: sub
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ env.D }}
+    steps:
+      - run: echo "DIFF::dwdenv_${{ runner.os }}=$(basename "$PWD")"

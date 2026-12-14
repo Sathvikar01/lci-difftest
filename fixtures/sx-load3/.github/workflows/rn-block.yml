@@ -1,0 +1,9 @@
+on: push
+run-name: |
+  a ${{ github.event_name }}
+  b
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::c=ok"

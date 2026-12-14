@@ -47,7 +47,7 @@ if cc:
     parts = re.split(r'\n- \*\*#(\d+)\*\* ', '\n' + md[cc.end():end])
     for j in range(1, len(parts), 2):
         n, t = parts[j], re.sub(r'\n  ', '\n', parts[j + 1]).strip()
-        t = re.sub(r'^\(checked on main (\w+)\):\s*(.)', lambda m: f'Checked on main {m.group(1)}: ' + m.group(2).upper(), t)
+        t = re.sub(r'^\(checked on ([^)]*)\):\s*(.)', lambda m: f'Checked on {m.group(1)}: ' + m.group(2).upper(), t)
         t += ('\n\nFound by differential testing (lci on Windows 11 and WSL Ubuntu 26.04 against GitHub-hosted runners); '
               'fixtures are branches `fx/<fixture>` of sankalphs/lci-difftest.\n')
         open(os.path.join(HERE, f'{p}_c{n}.md'), 'w', encoding='utf-8').write(t)

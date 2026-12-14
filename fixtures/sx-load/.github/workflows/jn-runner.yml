@@ -1,0 +1,7 @@
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    name: n ${{ runner.os }}
+    steps:
+      - run: echo "DIFF::c=ok"

@@ -1,0 +1,65 @@
+on: push
+jobs:
+  ws:
+    name: ${{ '   ' }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ws_${{ runner.os }}=$GITHUB_JOB"
+  wnull:
+    name: ${{ matrix.none }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::wnull_${{ runner.os }}=$GITHUB_JOB"
+  wlit:
+    name: "   "
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::wlit_${{ runner.os }}=$GITHUB_JOB"
+  wlong:
+    name: ${{ format('{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}-{1}', 'abcdefghij', matrix.os) }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::wlong_${{ runner.os }}=$GITHUB_JOB"
+  wemoji:
+    name: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀"
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::wemoji_${{ runner.os }}=$GITHUB_JOB"
+  wtrim:
+    name: " t ${{ matrix.os }} "
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::wtrim_${{ runner.os }}=$GITHUB_JOB"
+  wnomx:
+    name: n ${{ github.event_name }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::wnomx_${{ runner.os }}=$GITHUB_JOB"

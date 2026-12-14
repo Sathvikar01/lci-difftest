@@ -1,0 +1,6 @@
+on: push
+jobs:
+  j:
+    runs-on: {}
+    steps:
+      - run: echo "DIFF::c=ok"

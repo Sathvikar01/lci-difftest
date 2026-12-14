@@ -1,0 +1,27 @@
+name: sx defexpr
+on: push
+defaults:
+  run:
+    shell: ${{ 'python' }}
+jobs:
+  dwlit:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          import platform
+          print("DIFF::dwlit_" + platform.system() + "=python")
+  djenv:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      S: bash
+    defaults:
+      run:
+        shell: ${{ env.S }}
+    steps:
+      - run: echo "DIFF::djenv_${{ runner.os }}=$(basename "$BASH")"

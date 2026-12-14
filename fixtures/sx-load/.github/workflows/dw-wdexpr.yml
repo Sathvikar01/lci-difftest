@@ -1,0 +1,9 @@
+on: push
+defaults:
+  run:
+    working-directory: ${{ github.workspace }}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::c=ok"

@@ -1,0 +1,53 @@
+name: sx jnobj
+on: push
+jobs:
+  nobj:
+    name: ${{ fromJSON('{"a":1}') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::nobj_${{ runner.os }}=ran"
+  narr:
+    name: ${{ fromJSON('[1]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::narr_${{ runner.os }}=ran"
+  nmx:
+    name: ${{ matrix.cfg }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        cfg: [{a: 1}]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::nmx_${{ runner.os }}=ran"
+  after:
+    needs: [nobj, narr, nmx]
+    if: always()
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::after_${{ runner.os }}=${{ needs.nobj.result }}-${{ needs.narr.result }}-${{ needs.nmx.result }}"
+  sobj:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: ${{ fromJSON('{"a":1}') }}
+        shell: bash
+        run: echo "DIFF::sobj_${{ runner.os }}=ran"

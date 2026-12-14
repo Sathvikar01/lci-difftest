@@ -1,0 +1,37 @@
+name: sx pwd
+on: push
+jobs:
+  pwd:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: ln -s sub lnk
+      - working-directory: .
+        run: echo "DIFF::dot=${PWD#"$GITHUB_WORKSPACE"}"
+      - working-directory: ./sub
+        run: echo "DIFF::dotsub=${PWD#"$GITHUB_WORKSPACE"}"
+      - working-directory: sub/
+        run: echo "DIFF::subslash=${PWD#"$GITHUB_WORKSPACE"}"
+      - working-directory: sub/.
+        run: echo "DIFF::subdot=${PWD#"$GITHUB_WORKSPACE"}"
+      - working-directory: sub//
+        run: echo "DIFF::subslash2=${PWD#"$GITHUB_WORKSPACE"}"
+      - working-directory: lnk
+        run: echo "DIFF::lnk=${PWD#"$GITHUB_WORKSPACE"}"
+      - working-directory: ${{ github.workspace }}/sub/
+        run: echo "DIFF::abs=${PWD#"$GITHUB_WORKSPACE"}"
+      - run: echo "DIFF::plain=${PWD#"$GITHUB_WORKSPACE"}|$(pwd)" | sed "s|$GITHUB_WORKSPACE|WS|"
+  pwddef:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: ./
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "DIFF::def=${PWD#"$GITHUB_WORKSPACE"}"
+      - shell: sh
+        run: echo "DIFF::defsh=${PWD#"$GITHUB_WORKSPACE"}"

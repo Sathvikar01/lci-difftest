@@ -1,0 +1,12 @@
+name: sx jn-whole
+on: push
+jobs:
+  nwhole:
+    name: ${{ fromJSON('{"a":1}') }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::nwhole_${{ runner.os }}=ran"
