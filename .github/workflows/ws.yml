@@ -1,0 +1,166 @@
+name: ws
+on: push
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    outputs:
+      w1: ${{ steps.s.outputs.w1 }}
+      w2: ${{ steps.s.outputs.w2 }}
+      w3: ${{ steps.s.outputs.w3 }}
+      w4: ${{ steps.s.outputs.w4 }}
+      w5: ${{ steps.s.outputs.w5 }}
+      w6: ${{ steps.s.outputs.w6 }}
+      w7: ${{ steps.s.outputs.w7 }}
+      w8: ${{ steps.s.outputs.w8 }}
+      w9: ${{ steps.s.outputs.w9 }}
+      w10: ${{ steps.s.outputs.w10 }}
+      w11: ${{ steps.s.outputs.w11 }}
+      w12: ${{ steps.s.outputs.w12 }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo 'w1={"Matrix":{"x":[1]}}' >> "$GITHUB_OUTPUT"
+          echo 'w2={"matrix":null}' >> "$GITHUB_OUTPUT"
+          echo 'w3={}' >> "$GITHUB_OUTPUT"
+          echo 'w4={"fail-fast":false}' >> "$GITHUB_OUTPUT"
+          echo 'w5={"matrix":{"x":[1,2]},"max-parallel":1.5}' >> "$GITHUB_OUTPUT"
+          echo 'w6={"matrix":{"x":[1]},"fail-fast":"false"}' >> "$GITHUB_OUTPUT"
+          echo 'w7={"matrix":{"x":[1]},"max-parallel":"2"}' >> "$GITHUB_OUTPUT"
+          echo 'w8={"matrix":{"x":[1]},"max-parallel":null}' >> "$GITHUB_OUTPUT"
+          echo 'w9={"matrix":{"x":[1]},"fail-fast":null}' >> "$GITHUB_OUTPUT"
+          echo 'w10={"matrix":{"x":[1]},"other":1}' >> "$GITHUB_OUTPUT"
+          echo 'w11={"matrix":{"x":[1],"include":[{"x":2,"y":3}]},"max-parallel":0}' >> "$GITHUB_OUTPUT"
+          echo 'w12={"matrix":[]}' >> "$GITHUB_OUTPUT"
+  w1:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w1) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w1_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w2:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w2) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w2_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w3:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w3) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w3_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w4:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w4) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w4_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w5:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w5) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w5_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w6:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w6) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w6_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w7:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w7) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w7_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w8:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w8) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w8_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w9:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w9) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w9_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w10:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w10) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w10_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w11:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w11) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w11_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  w12:
+    needs: gen
+    strategy: ${{ fromJSON(needs.gen.outputs.w12) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::w12_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.fail-fast }}|${{ strategy.max-parallel }}|${{ strategy.job-total }}"
+  lit:
+    strategy: ${{ fromJSON('{"matrix":{"x":[1,2]},"max-parallel":1,"fail-fast":false}') }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::lit_${{ matrix.x }}=${{ strategy.max-parallel }}|${{ strategy.fail-fast }}|${{ strategy.job-total }}"
+  report:
+    needs: [w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, lit]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::res_w1=${{ needs.w1.result }}"
+          echo "DIFF::res_w2=${{ needs.w2.result }}"
+          echo "DIFF::res_w3=${{ needs.w3.result }}"
+          echo "DIFF::res_w4=${{ needs.w4.result }}"
+          echo "DIFF::res_w5=${{ needs.w5.result }}"
+          echo "DIFF::res_w6=${{ needs.w6.result }}"
+          echo "DIFF::res_w7=${{ needs.w7.result }}"
+          echo "DIFF::res_w8=${{ needs.w8.result }}"
+          echo "DIFF::res_w9=${{ needs.w9.result }}"
+          echo "DIFF::res_w10=${{ needs.w10.result }}"
+          echo "DIFF::res_w11=${{ needs.w11.result }}"
+          echo "DIFF::res_w12=${{ needs.w12.result }}"
+          echo "DIFF::res_lit=${{ needs.lit.result }}"
