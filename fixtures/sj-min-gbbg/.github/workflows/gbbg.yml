@@ -1,0 +1,25 @@
+name: sj-min-gbbg
+on: push
+jobs:
+  gbbg:
+    runs-on: windows-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: start a Git bash background job (output not redirected)
+        shell: bash
+        run: |
+          python tools/sjbg.py run 60 - sjbg_mplain &
+          sleep 120 &
+          echo started
+      - name: check
+        shell: pwsh
+        run: |
+          ./tools/alive.ps1 gbbg mplain
+          $s = [int][bool](Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'sleep(\.exe)?"? 120' })
+          Write-Output "DIFF::gbbg_sleep=$s"
+  ok:
+    runs-on: windows-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ok=1"

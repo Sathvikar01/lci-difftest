@@ -1,0 +1,16 @@
+name: sj composite
+description: prints job.status inside a composite
+inputs:
+  id:
+    description: case id
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::comp_${{ inputs.id }}_first=${{ job.status }}"
+    - if: always()
+      shell: bash
+      run: echo "DIFF::comp_${{ inputs.id }}_always=${{ job.status }}"
+    - shell: bash
+      run: echo "DIFF::comp_${{ inputs.id }}_default=1"

@@ -1,0 +1,50 @@
+published sj-gbvar cff40360b3
+== sj-gbvar free commit MB: 21927
+win sj-gbvar done
+== sj-gbvar Windows leftovers (sjbg_):
+== sj-gbvar free commit MB: 18720
+linux sj-gbvar done
+== sj-gbvar WSL leftovers (sjbg_):
+(end of WSL list)
+gh sj-gbvar 2 jobs
+# sj-gbvar
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49199061696
+
+## windows (lci exit 0, 39.4s, 1 GitHub jobs)
+
+- `gbvar.yml/gbvar` marker `gbvar_vcomp`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_vcustom`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_verr`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_vnode`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_vout`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_vsub`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "gbvar.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "gbvar.yml/gbvar", "reason": "skip:os-mismatch"}]
+
+# sj-gbvar
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49199061696
+
+## windows (lci exit 0, 39.4s, 1 GitHub jobs)
+
+- `gbvar.yml/gbvar` marker `gbvar_vcomp`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_vcustom`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_verr`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_vnode`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_vout`: GitHub='1' lci='0'
+- `gbvar.yml/gbvar` marker `gbvar_vsub`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "gbvar.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "gbvar.yml/gbvar", "reason": "skip:os-mismatch"}]

@@ -1,0 +1,472 @@
+name: sj-exit
+on: push
+jobs:
+  ex_l:
+    runs-on: ubuntu-latest
+    steps:
+      - id: b256
+        continue-on-error: true
+        shell: bash
+        run: |
+          exit 256
+      - id: bm1
+        continue-on-error: true
+        shell: bash
+        run: |
+          exit -1
+      - id: b300
+        continue-on-error: true
+        shell: bash
+        run: |
+          exit 300
+      - id: sh256
+        continue-on-error: true
+        shell: sh
+        run: |
+          exit 256
+      - id: shm1
+        continue-on-error: true
+        shell: sh
+        run: |
+          exit -1
+      - id: bterm
+        continue-on-error: true
+        shell: bash
+        run: |
+          kill -TERM $$
+      - id: shterm
+        continue-on-error: true
+        shell: sh
+        run: |
+          kill -TERM $$
+      - id: bint
+        continue-on-error: true
+        shell: bash
+        run: |
+          kill -INT $$; sleep 1
+      - id: bkill
+        continue-on-error: true
+        shell: bash
+        run: |
+          kill -KILL $$
+      - id: bhup
+        continue-on-error: true
+        shell: bash
+        run: |
+          kill -HUP $$
+      - id: pyexit
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          sys.exit("sj text")
+      - id: py300
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          sys.exit(300)
+      - id: pyterm
+        continue-on-error: true
+        shell: python
+        run: |
+          import os, signal
+          os.kill(os.getpid(), signal.SIGTERM)
+      - id: pyneg
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          sys.exit(-2)
+      - id: pexit2g
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          exit 2147483648
+      - id: pm1
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          exit -1
+      - id: p256
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          exit 256
+      - id: pthrow
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          throw "sj boom"
+      - id: pnative
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          bash -c 'exit 7'
+          Write-Output "DIFF::ex_l_pnative_after=1"
+      - id: plast
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $global:LASTEXITCODE = 9
+          Write-Output "DIFF::ex_l_plast_after=1"
+      - id: pwerr
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Write-Error "sj err"
+          Write-Output "DIFF::ex_l_pwerr_after=1"
+      - id: pgi
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Get-Item /nosuch_sj | Out-Null
+          Write-Output "DIFF::ex_l_pgi_after=1"
+      - id: peap
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::ex_l_peap=$ErrorActionPreference/$PSNativeCommandUseErrorActionPreference"
+      - id: defpipe
+        continue-on-error: true
+        run: |
+          false | true
+          echo "DIFF::ex_l_defpipe_after=1"
+      - id: bashpipe
+        continue-on-error: true
+        shell: bash
+        run: |
+          false | true
+          echo "DIFF::ex_l_bashpipe_after=1"
+      - id: shpipe
+        continue-on-error: true
+        shell: sh
+        run: |
+          false | true
+          echo "DIFF::ex_l_shpipe_after=1"
+      - id: defe
+        continue-on-error: true
+        run: |
+          false
+          echo "DIFF::ex_l_defe_after=1"
+      - id: she
+        continue-on-error: true
+        shell: sh
+        run: |
+          false
+          echo "DIFF::ex_l_she_after=1"
+      - id: deffunc
+        continue-on-error: true
+        run: |
+          f() { false; echo "DIFF::ex_l_deffunc_in=1"; }
+          if f; then echo "DIFF::ex_l_deffunc_if=1"; fi
+      - id: stderronly
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo only-err >&2
+      - id: closeout
+        continue-on-error: true
+        shell: bash
+        run: |
+          exec 1>&-
+          echo to-err >&2
+      - id: closeoutecho
+        continue-on-error: true
+        shell: bash
+        run: |
+          exec 1>&-
+          echo x
+      - id: closeerr
+        continue-on-error: true
+        shell: bash
+        run: |
+          exec 2>&-
+          echo "DIFF::ex_l_closeerr_out=1"
+      - id: closeboth
+        continue-on-error: true
+        shell: bash
+        run: |
+          exec 1>&- 2>&-
+          true
+      - id: yeshead
+        continue-on-error: true
+        shell: bash
+        run: |
+          yes | head -n1
+      - id: custom
+        continue-on-error: true
+        shell: bash -e {0}
+        run: |
+          false | true
+          echo "DIFF::ex_l_custom_after=1"
+      - id: customnoe
+        continue-on-error: true
+        shell: bash {0}
+        run: |
+          false
+          echo "DIFF::ex_l_customnoe_after=1"
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::ex_l_b256=${{ steps.b256.outcome }}"
+          echo "DIFF::ex_l_bm1=${{ steps.bm1.outcome }}"
+          echo "DIFF::ex_l_b300=${{ steps.b300.outcome }}"
+          echo "DIFF::ex_l_sh256=${{ steps.sh256.outcome }}"
+          echo "DIFF::ex_l_shm1=${{ steps.shm1.outcome }}"
+          echo "DIFF::ex_l_bterm=${{ steps.bterm.outcome }}"
+          echo "DIFF::ex_l_shterm=${{ steps.shterm.outcome }}"
+          echo "DIFF::ex_l_bint=${{ steps.bint.outcome }}"
+          echo "DIFF::ex_l_bkill=${{ steps.bkill.outcome }}"
+          echo "DIFF::ex_l_bhup=${{ steps.bhup.outcome }}"
+          echo "DIFF::ex_l_pyexit=${{ steps.pyexit.outcome }}"
+          echo "DIFF::ex_l_py300=${{ steps.py300.outcome }}"
+          echo "DIFF::ex_l_pyterm=${{ steps.pyterm.outcome }}"
+          echo "DIFF::ex_l_pyneg=${{ steps.pyneg.outcome }}"
+          echo "DIFF::ex_l_pexit2g=${{ steps.pexit2g.outcome }}"
+          echo "DIFF::ex_l_pm1=${{ steps.pm1.outcome }}"
+          echo "DIFF::ex_l_p256=${{ steps.p256.outcome }}"
+          echo "DIFF::ex_l_pthrow=${{ steps.pthrow.outcome }}"
+          echo "DIFF::ex_l_pnative=${{ steps.pnative.outcome }}"
+          echo "DIFF::ex_l_plast=${{ steps.plast.outcome }}"
+          echo "DIFF::ex_l_pwerr=${{ steps.pwerr.outcome }}"
+          echo "DIFF::ex_l_pgi=${{ steps.pgi.outcome }}"
+          echo "DIFF::ex_l_peap=${{ steps.peap.outcome }}"
+          echo "DIFF::ex_l_defpipe=${{ steps.defpipe.outcome }}"
+          echo "DIFF::ex_l_bashpipe=${{ steps.bashpipe.outcome }}"
+          echo "DIFF::ex_l_shpipe=${{ steps.shpipe.outcome }}"
+          echo "DIFF::ex_l_defe=${{ steps.defe.outcome }}"
+          echo "DIFF::ex_l_she=${{ steps.she.outcome }}"
+          echo "DIFF::ex_l_deffunc=${{ steps.deffunc.outcome }}"
+          echo "DIFF::ex_l_stderronly=${{ steps.stderronly.outcome }}"
+          echo "DIFF::ex_l_closeout=${{ steps.closeout.outcome }}"
+          echo "DIFF::ex_l_closeoutecho=${{ steps.closeoutecho.outcome }}"
+          echo "DIFF::ex_l_closeerr=${{ steps.closeerr.outcome }}"
+          echo "DIFF::ex_l_closeboth=${{ steps.closeboth.outcome }}"
+          echo "DIFF::ex_l_yeshead=${{ steps.yeshead.outcome }}"
+          echo "DIFF::ex_l_custom=${{ steps.custom.outcome }}"
+          echo "DIFF::ex_l_customnoe=${{ steps.customnoe.outcome }}"
+  ex_w:
+    runs-on: windows-latest
+    steps:
+      - id: pexit2g
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          exit 2147483648
+      - id: pm1
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          exit -1
+      - id: p256
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          exit 256
+      - id: p4g
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          exit 4294967295
+      - id: pthrow
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          throw "sj boom"
+      - id: pnative
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          cmd /c exit 7
+          Write-Output "DIFF::ex_w_pnative_after=1"
+      - id: plast
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $global:LASTEXITCODE = 9
+          Write-Output "DIFF::ex_w_plast_after=1"
+      - id: pwerr
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Write-Error "sj err"
+          Write-Output "DIFF::ex_w_pwerr_after=1"
+      - id: pgi
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Get-Item C:\nosuch_sj | Out-Null
+          Write-Output "DIFF::ex_w_pgi_after=1"
+      - id: peap
+        continue-on-error: true
+        run: |
+          Write-Output "DIFF::ex_w_peap=$ErrorActionPreference/$PSNativeCommandUseErrorActionPreference"
+      - id: ps3
+        continue-on-error: true
+        shell: powershell
+        run: |
+          exit 3
+      - id: psm1
+        continue-on-error: true
+        shell: powershell
+        run: |
+          exit -1
+      - id: psthrow
+        continue-on-error: true
+        shell: powershell
+        run: |
+          throw "sj boom"
+      - id: psnative
+        continue-on-error: true
+        shell: powershell
+        run: |
+          cmd /c exit 6
+          Write-Output "DIFF::ex_w_psnative_after=1"
+      - id: pseap
+        continue-on-error: true
+        shell: powershell
+        run: |
+          Write-Output "DIFF::ex_w_pseap=$ErrorActionPreference"
+      - id: cexitb3
+        continue-on-error: true
+        shell: cmd
+        run: |
+          exit /b 3
+      - id: cexit4
+        continue-on-error: true
+        shell: cmd
+        run: |
+          exit 4
+      - id: cexitbm1
+        continue-on-error: true
+        shell: cmd
+        run: |
+          exit /b -1
+      - id: cdir
+        continue-on-error: true
+        shell: cmd
+        run: |
+          dir C:\nosuch_sj
+      - id: cmid
+        continue-on-error: true
+        shell: cmd
+        run: |
+          cmd /c exit 5
+          echo DIFF::ex_w_cmid_after=1
+      - id: cmidok
+        continue-on-error: true
+        shell: cmd
+        run: |
+          cmd /c exit 5
+          ver > nul
+          echo DIFF::ex_w_cmidok_after=1
+      - id: pyexit
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          sys.exit("sj text")
+      - id: py300
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          sys.exit(300)
+      - id: pyterm
+        continue-on-error: true
+        shell: python
+        run: |
+          import os, signal
+          os.kill(os.getpid(), signal.SIGTERM)
+      - id: pyneg
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys
+          sys.exit(-2)
+      - id: b256
+        continue-on-error: true
+        shell: bash
+        run: |
+          exit 256
+      - id: bm1
+        continue-on-error: true
+        shell: bash
+        run: |
+          exit -1
+      - id: bterm
+        continue-on-error: true
+        shell: bash
+        run: |
+          kill -TERM $$
+      - id: bashpipe
+        continue-on-error: true
+        shell: bash
+        run: |
+          false | true
+          echo "DIFF::ex_w_bashpipe_after=1"
+      - id: yeshead
+        continue-on-error: true
+        shell: bash
+        run: |
+          yes | head -n1
+      - id: shpipe
+        continue-on-error: true
+        shell: sh
+        run: |
+          false | true
+          echo "DIFF::ex_w_shpipe_after=1"
+      - id: sh256
+        continue-on-error: true
+        shell: sh
+        run: |
+          exit 256
+      - id: stderronly
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          [Console]::Error.WriteLine("only-err")
+      - id: pwerrstream
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $host.UI.WriteErrorLine("sj errline")
+          Write-Output "DIFF::ex_w_pwerrstream_after=1"
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::ex_w_pexit2g=${{ steps.pexit2g.outcome }}"
+          echo "DIFF::ex_w_pm1=${{ steps.pm1.outcome }}"
+          echo "DIFF::ex_w_p256=${{ steps.p256.outcome }}"
+          echo "DIFF::ex_w_p4g=${{ steps.p4g.outcome }}"
+          echo "DIFF::ex_w_pthrow=${{ steps.pthrow.outcome }}"
+          echo "DIFF::ex_w_pnative=${{ steps.pnative.outcome }}"
+          echo "DIFF::ex_w_plast=${{ steps.plast.outcome }}"
+          echo "DIFF::ex_w_pwerr=${{ steps.pwerr.outcome }}"
+          echo "DIFF::ex_w_pgi=${{ steps.pgi.outcome }}"
+          echo "DIFF::ex_w_peap=${{ steps.peap.outcome }}"
+          echo "DIFF::ex_w_ps3=${{ steps.ps3.outcome }}"
+          echo "DIFF::ex_w_psm1=${{ steps.psm1.outcome }}"
+          echo "DIFF::ex_w_psthrow=${{ steps.psthrow.outcome }}"
+          echo "DIFF::ex_w_psnative=${{ steps.psnative.outcome }}"
+          echo "DIFF::ex_w_pseap=${{ steps.pseap.outcome }}"
+          echo "DIFF::ex_w_cexitb3=${{ steps.cexitb3.outcome }}"
+          echo "DIFF::ex_w_cexit4=${{ steps.cexit4.outcome }}"
+          echo "DIFF::ex_w_cexitbm1=${{ steps.cexitbm1.outcome }}"
+          echo "DIFF::ex_w_cdir=${{ steps.cdir.outcome }}"
+          echo "DIFF::ex_w_cmid=${{ steps.cmid.outcome }}"
+          echo "DIFF::ex_w_cmidok=${{ steps.cmidok.outcome }}"
+          echo "DIFF::ex_w_pyexit=${{ steps.pyexit.outcome }}"
+          echo "DIFF::ex_w_py300=${{ steps.py300.outcome }}"
+          echo "DIFF::ex_w_pyterm=${{ steps.pyterm.outcome }}"
+          echo "DIFF::ex_w_pyneg=${{ steps.pyneg.outcome }}"
+          echo "DIFF::ex_w_b256=${{ steps.b256.outcome }}"
+          echo "DIFF::ex_w_bm1=${{ steps.bm1.outcome }}"
+          echo "DIFF::ex_w_bterm=${{ steps.bterm.outcome }}"
+          echo "DIFF::ex_w_bashpipe=${{ steps.bashpipe.outcome }}"
+          echo "DIFF::ex_w_yeshead=${{ steps.yeshead.outcome }}"
+          echo "DIFF::ex_w_shpipe=${{ steps.shpipe.outcome }}"
+          echo "DIFF::ex_w_sh256=${{ steps.sh256.outcome }}"
+          echo "DIFF::ex_w_stderronly=${{ steps.stderronly.outcome }}"
+          echo "DIFF::ex_w_pwerrstream=${{ steps.pwerrstream.outcome }}"

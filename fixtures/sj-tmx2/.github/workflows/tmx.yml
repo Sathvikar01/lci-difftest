@@ -1,0 +1,254 @@
+name: sj-tmx2
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  steps_tm:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    env:
+      T_null: 'null'
+      T_true: 'true'
+      T_false: 'false'
+      T_neg: '-1'
+      T_zero: '0'
+      T_half: '0.5'
+      T_str1: '"1"'
+      T_strx: '"x"'
+      T_obj: '{}'
+      T_arr: '[]'
+      T_tiny: '1e-9'
+      T_n19: '1.9'
+    steps:
+      - id: c_null
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_null) }}
+        run: sleep 2
+      - id: c_true
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_true) }}
+        run: sleep 2
+      - id: c_false
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_false) }}
+        run: sleep 2
+      - id: c_neg
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_neg) }}
+        run: sleep 2
+      - id: c_zero
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_zero) }}
+        run: sleep 2
+      - id: c_half
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_half) }}
+        run: sleep 2
+      - id: c_str1
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_str1) }}
+        run: sleep 2
+      - id: c_strx
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_strx) }}
+        run: sleep 2
+      - id: c_obj
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_obj) }}
+        run: sleep 2
+      - id: c_arr
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_arr) }}
+        run: sleep 2
+      - id: c_tiny
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_tiny) }}
+        run: sleep 2
+      - id: c_n19
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(env.T_n19) }}
+        run: sleep 2
+      - if: always()
+        run: |
+          echo "DIFF::stm_null_${{ runner.os }}=${{ steps.c_null.outcome }}/${{ steps.c_null.conclusion }}"
+          echo "DIFF::stm_true_${{ runner.os }}=${{ steps.c_true.outcome }}/${{ steps.c_true.conclusion }}"
+          echo "DIFF::stm_false_${{ runner.os }}=${{ steps.c_false.outcome }}/${{ steps.c_false.conclusion }}"
+          echo "DIFF::stm_neg_${{ runner.os }}=${{ steps.c_neg.outcome }}/${{ steps.c_neg.conclusion }}"
+          echo "DIFF::stm_zero_${{ runner.os }}=${{ steps.c_zero.outcome }}/${{ steps.c_zero.conclusion }}"
+          echo "DIFF::stm_half_${{ runner.os }}=${{ steps.c_half.outcome }}/${{ steps.c_half.conclusion }}"
+          echo "DIFF::stm_str1_${{ runner.os }}=${{ steps.c_str1.outcome }}/${{ steps.c_str1.conclusion }}"
+          echo "DIFF::stm_strx_${{ runner.os }}=${{ steps.c_strx.outcome }}/${{ steps.c_strx.conclusion }}"
+          echo "DIFF::stm_obj_${{ runner.os }}=${{ steps.c_obj.outcome }}/${{ steps.c_obj.conclusion }}"
+          echo "DIFF::stm_arr_${{ runner.os }}=${{ steps.c_arr.outcome }}/${{ steps.c_arr.conclusion }}"
+          echo "DIFF::stm_tiny_${{ runner.os }}=${{ steps.c_tiny.outcome }}/${{ steps.c_tiny.conclusion }}"
+          echo "DIFF::stm_n19_${{ runner.os }}=${{ steps.c_n19.outcome }}/${{ steps.c_n19.conclusion }}"
+  mk:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o_null: ${{ steps.m.outputs.null }}
+      o_true: ${{ steps.m.outputs.true }}
+      o_false: ${{ steps.m.outputs.false }}
+      o_neg: ${{ steps.m.outputs.neg }}
+      o_zero: ${{ steps.m.outputs.zero }}
+      o_half: ${{ steps.m.outputs.half }}
+      o_str1: ${{ steps.m.outputs.str1 }}
+      o_strx: ${{ steps.m.outputs.strx }}
+      o_obj: ${{ steps.m.outputs.obj }}
+      o_arr: ${{ steps.m.outputs.arr }}
+      o_tiny: ${{ steps.m.outputs.tiny }}
+      o_n19: ${{ steps.m.outputs.n19 }}
+    steps:
+      - id: m
+        run: |
+          echo 'null=null' >> "$GITHUB_OUTPUT"
+          echo 'true=true' >> "$GITHUB_OUTPUT"
+          echo 'false=false' >> "$GITHUB_OUTPUT"
+          echo 'neg=-1' >> "$GITHUB_OUTPUT"
+          echo 'zero=0' >> "$GITHUB_OUTPUT"
+          echo 'half=0.5' >> "$GITHUB_OUTPUT"
+          echo 'str1="1"' >> "$GITHUB_OUTPUT"
+          echo 'strx="x"' >> "$GITHUB_OUTPUT"
+          echo 'obj={}' >> "$GITHUB_OUTPUT"
+          echo 'arr=[]' >> "$GITHUB_OUTPUT"
+          echo 'tiny=1e-9' >> "$GITHUB_OUTPUT"
+          echo 'n19=1.9' >> "$GITHUB_OUTPUT"
+  jtm_null:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_null) }}
+    steps:
+      - run: echo "DIFF::jtm_null_${{ runner.os }}=${{ job.status }}"
+  jtm_true:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_true) }}
+    steps:
+      - run: echo "DIFF::jtm_true_${{ runner.os }}=${{ job.status }}"
+  jtm_false:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_false) }}
+    steps:
+      - run: echo "DIFF::jtm_false_${{ runner.os }}=${{ job.status }}"
+  jtm_neg:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_neg) }}
+    steps:
+      - run: echo "DIFF::jtm_neg_${{ runner.os }}=${{ job.status }}"
+  jtm_zero:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_zero) }}
+    steps:
+      - run: echo "DIFF::jtm_zero_${{ runner.os }}=${{ job.status }}"
+  jtm_half:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_half) }}
+    steps:
+      - run: echo "DIFF::jtm_half_${{ runner.os }}=${{ job.status }}"
+  jtm_str1:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_str1) }}
+    steps:
+      - run: echo "DIFF::jtm_str1_${{ runner.os }}=${{ job.status }}"
+  jtm_strx:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_strx) }}
+    steps:
+      - run: echo "DIFF::jtm_strx_${{ runner.os }}=${{ job.status }}"
+  jtm_obj:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_obj) }}
+    steps:
+      - run: echo "DIFF::jtm_obj_${{ runner.os }}=${{ job.status }}"
+  jtm_arr:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_arr) }}
+    steps:
+      - run: echo "DIFF::jtm_arr_${{ runner.os }}=${{ job.status }}"
+  jtm_tiny:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_tiny) }}
+    steps:
+      - run: echo "DIFF::jtm_tiny_${{ runner.os }}=${{ job.status }}"
+  jtm_n19:
+    needs: mk
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ fromJSON(needs.mk.outputs.o_n19) }}
+    steps:
+      - run: echo "DIFF::jtm_n19_${{ runner.os }}=${{ job.status }}"
+  call_s1:
+    uses: ./.github/workflows/sj-callee.yml
+    with:
+      id: s1
+      t: '1'
+  call_sx:
+    uses: ./.github/workflows/sj-callee.yml
+    with:
+      id: sx
+      t: 'x'
+  call_n05:
+    uses: ./.github/workflows/sj-callee.yml
+    with:
+      id: n05
+      n: 0.5
+  call_nneg:
+    uses: ./.github/workflows/sj-callee.yml
+    with:
+      id: nneg
+      n: -2
+  call_n1:
+    uses: ./.github/workflows/sj-callee.yml
+    with:
+      id: n1
+      n: 1

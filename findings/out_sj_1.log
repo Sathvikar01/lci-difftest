@@ -1,0 +1,203 @@
+published sj-bg a57f900e0c
+published sj-exit c6ea6ff115
+published sj-tmo 2559d23442
+published sj-tmx 87eee5dd5b
+published sj-ff 401864ccd9
+== sj-bg free commit MB: 22414
+win sj-bg done
+== sj-bg Windows leftovers (sjbg_):
+33488 bash.exe "C:\Program Files\Git\bin\bash.exe" -c "source ~/.claude/shell-snapshots/snapshot-bash-1797211801122-hco823.sh 2>/dev/null || true && export TEMP='%TEMP%' TMP='%TEMP%' && \builtin shopt -u extglob failglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && { eval 'tail -n +1 -f /d/Coding/lci-difftest/findings/out_sj_1.log | grep -E --line-buffered \"^== |leftovers|sjbg_|Traceback|Error|error|^gh |^win |^linux |^# sj\"' < /dev/null; } && { case ${PWD-} in /?|/?/*|//*) false;; esac && pwd -PW 2>/dev/null >| ~/AppData/Local/Temp/claude-ac90-cwd || pwd -P >| ~/AppData/Local/Temp/claude-ac90-cwd; }"
+29940 bash.exe "C:\Program Files\Git\bin\..\usr\bin\bash.exe" -c "source ~/.claude/shell-snapshots/snapshot-bash-1797211801122-hco823.sh 2>/dev/null || true && export TEMP='%TEMP%' TMP='%TEMP%' && \builtin shopt -u extglob failglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && { eval 'tail -n +1 -f /d/Coding/lci-difftest/findings/out_sj_1.log | grep -E --line-buffered \"^== |leftovers|sjbg_|Traceback|Error|error|^gh |^win |^linux |^# sj\"' < /dev/null; } && { case ${PWD-} in /?|/?/*|//*) false;; esac && pwd -PW 2>/dev/null >| ~/AppData/Local/Temp/claude-ac90-cwd || pwd -P >| ~/AppData/Local/Temp/claude-ac90-cwd; }"
+14808 grep.exe "C:\Program Files\Git\usr\bin\grep.exe" -E --line-buffered "^== |leftovers|sjbg_|Traceback|Error|error|^gh |^win |^linux |^# sj"
+== sj-bg free commit MB: 16306
+linux sj-bg done
+== sj-bg WSL leftovers (sjbg_):
+(end of WSL list)
+== sj-exit free commit MB: 21007
+win sj-exit done
+== sj-exit Windows leftovers (sjbg_):
+33488 bash.exe "C:\Program Files\Git\bin\bash.exe" -c "source ~/.claude/shell-snapshots/snapshot-bash-1797211801122-hco823.sh 2>/dev/null || true && export TEMP='%TEMP%' TMP='%TEMP%' && \builtin shopt -u extglob failglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && { eval 'tail -n +1 -f /d/Coding/lci-difftest/findings/out_sj_1.log | grep -E --line-buffered \"^== |leftovers|sjbg_|Traceback|Error|error|^gh |^win |^linux |^# sj\"' < /dev/null; } && { case ${PWD-} in /?|/?/*|//*) false;; esac && pwd -PW 2>/dev/null >| ~/AppData/Local/Temp/claude-ac90-cwd || pwd -P >| ~/AppData/Local/Temp/claude-ac90-cwd; }"
+29940 bash.exe "C:\Program Files\Git\bin\..\usr\bin\bash.exe" -c "source ~/.claude/shell-snapshots/snapshot-bash-1797211801122-hco823.sh 2>/dev/null || true && export TEMP='%TEMP%' TMP='%TEMP%' && \builtin shopt -u extglob failglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && { eval 'tail -n +1 -f /d/Coding/lci-difftest/findings/out_sj_1.log | grep -E --line-buffered \"^== |leftovers|sjbg_|Traceback|Error|error|^gh |^win |^linux |^# sj\"' < /dev/null; } && { case ${PWD-} in /?|/?/*|//*) false;; esac && pwd -PW 2>/dev/null >| ~/AppData/Local/Temp/claude-ac90-cwd || pwd -P >| ~/AppData/Local/Temp/claude-ac90-cwd; }"
+14808 grep.exe "C:\Program Files\Git\usr\bin\grep.exe" -E --line-buffered "^== |leftovers|sjbg_|Traceback|Error|error|^gh |^win |^linux |^# sj"
+== sj-exit free commit MB: 18598
+linux sj-exit done
+== sj-exit WSL leftovers (sjbg_):
+(end of WSL list)
+== sj-tmo free commit MB: 20422
+win sj-tmo done
+== sj-tmo Windows leftovers (sjbg_):
+14808 grep.exe "C:\Program Files\Git\usr\bin\grep.exe" -E --line-buffered "^== |leftovers|sjbg_|Traceback|Error|error|^gh |^win |^linux |^# sj"
+== sj-tmo free commit MB: 23853
+linux sj-tmo done
+== sj-tmo WSL leftovers (sjbg_):
+(end of WSL list)
+== sj-tmx free commit MB: 23675
+win sj-tmx done
+== sj-tmx Windows leftovers (sjbg_):
+== sj-tmx free commit MB: 23132
+linux sj-tmx done
+== sj-tmx WSL leftovers (sjbg_):
+(end of WSL list)
+== sj-ff free commit MB: 22723
+win sj-ff done
+== sj-ff Windows leftovers (sjbg_):
+== sj-ff free commit MB: 21648
+linux sj-ff done
+== sj-ff WSL leftovers (sjbg_):
+(end of WSL list)
+gh sj-bg 4 jobs
+gh sj-exit 2 jobs
+gh sj-tmo 16 jobs
+gh sj-tmx 0 jobs
+gh sj-ff 30 jobs
+# sj-bg
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193316216
+
+## windows (lci exit 0, 87.1s, 2 GitHub jobs)
+
+- `bg.yml/bg_w` marker `bg_w_after_gbplain`: GitHub='1' lci='0'
+- `bg.yml/bg_w` marker `bg_w_alive_gbplain`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bg.yml/bg_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bg.yml/bg_l_next", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 89.1s, 2 GitHub jobs)
+
+- `bg.yml/bg_l` marker `bg_l_after_fg`: GitHub='1' lci='0'
+- `bg.yml/bg_l` marker `bg_l_after_inner`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "bg.yml/bg_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "bg.yml/bg_w_next", "reason": "skip:os-mismatch"}]
+
+# sj-exit
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193324393
+
+## windows (lci exit 0, 17.5s, 1 GitHub jobs)
+
+- `exit.yml/ex_w`: failing exit codes GitHub=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 4, -1, 1, 5, 1, 300, 15, -2, 255, 3840, 1, 141] lci=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 4, 1, 5, 1, 300, 15, -2, 255, 3840, 1, 141]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "exit.yml/ex_l", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 7.6s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "exit.yml/ex_w", "reason": "skip:os-mismatch"}]
+
+# sj-tmo
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193331070
+
+## windows (lci exit 1, 212.4s, 8 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmo.yml/jt_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmo.yml/jt_l_after", "reason": "skip:os-mismatch"}, {"id": "job:tmo.yml/jt_l_def", "kind": "job", "job": "tmo.yml/jt_l_def", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmo.yml/jt_l_fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmo.yml/jt_l_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job":
+
+## linux (lci exit 1, 226.6s, 8 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmo.yml/jt_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmo.yml/jt_w_after", "reason": "skip:os-mismatch"}, {"id": "job:tmo.yml/jt_w_def", "kind": "job", "job": "tmo.yml/jt_w_def", "reason": "skip:needs-skipped"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmo.yml/jt_w_fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmo.yml/jt_w_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "
+
+# sj-tmx
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193336699
+
+## windows (lci exit 1, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+## linux (lci exit 1, 0.1s, 0 GitHub jobs)
+
+- MATCH
+
+# sj-ff
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193343281
+
+## windows (lci exit 1, 148.0s, 15 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ff_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ff_l_after", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ff_l_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ff_l_fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ffc_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.
+
+## linux (lci exit 1, 151.1s, 15 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ff_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ff_w_after", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ff_w_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ff_w_fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ffc_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job"
+
+# sj-bg
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193316216
+
+## windows (lci exit 0, 87.1s, 2 GitHub jobs)
+
+- `bg.yml/bg_w` marker `bg_w_after_gbplain`: GitHub='1' lci='0'
+- `bg.yml/bg_w` marker `bg_w_alive_gbplain`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bg.yml/bg_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bg.yml/bg_l_next", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 89.1s, 2 GitHub jobs)
+
+- `bg.yml/bg_l` marker `bg_l_after_fg`: GitHub='1' lci='0'
+- `bg.yml/bg_l` marker `bg_l_after_inner`: GitHub='1' lci='0'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "bg.yml/bg_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "bg.yml/bg_w_next", "reason": "skip:os-mismatch"}]
+# sj-exit
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193324393
+
+## windows (lci exit 0, 17.5s, 1 GitHub jobs)
+
+- `exit.yml/ex_w`: failing exit codes GitHub=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 4, -1, 1, 5, 1, 300, 15, -2, 255, 3840, 1, 141] lci=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 4, 1, 5, 1, 300, 15, -2, 255, 3840, 1, 141]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "exit.yml/ex_l", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 7.6s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "exit.yml/ex_w", "reason": "skip:os-mismatch"}]
+# sj-tmo
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193331070
+
+## windows (lci exit 1, 212.4s, 8 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmo.yml/jt_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmo.yml/jt_l_after", "reason": "skip:os-mismatch"}, {"id": "job:tmo.yml/jt_l_def", "kind": "job", "job": "tmo.yml/jt_l_def", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmo.yml/jt_l_fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmo.yml/jt_l_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job":
+
+## linux (lci exit 1, 226.6s, 8 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmo.yml/jt_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmo.yml/jt_w_after", "reason": "skip:os-mismatch"}, {"id": "job:tmo.yml/jt_w_def", "kind": "job", "job": "tmo.yml/jt_w_def", "reason": "skip:needs-skipped"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmo.yml/jt_w_fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmo.yml/jt_w_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "
+# sj-tmx
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193336699
+
+## windows (lci exit 1, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+## linux (lci exit 1, 0.1s, 0 GitHub jobs)
+
+- MATCH
+# sj-ff
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49193343281
+
+## windows (lci exit 1, 148.0s, 15 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ff_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ff_l_after", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ff_l_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ff_l_fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ffc_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.
+
+## linux (lci exit 1, 151.1s, 15 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ff_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ff_w_after", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ff_w_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ff_w_fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ffc_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job"

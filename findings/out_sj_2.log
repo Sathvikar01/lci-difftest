@@ -1,0 +1,233 @@
+published sj-min-gbbg ce1687fb17
+published sj-min-tochild e8794451fc
+published sj-tmc 132c71b455
+published sj-tmx2 28c4ffb468
+published sj-conc 3c65d8edc2
+== sj-min-gbbg free commit MB: 22756
+win sj-min-gbbg done
+== sj-min-gbbg Windows leftovers (sjbg_):
+== sj-min-gbbg free commit MB: 22604
+linux sj-min-gbbg done
+== sj-min-gbbg WSL leftovers (sjbg_):
+(end of WSL list)
+== sj-min-tochild free commit MB: 22548
+win sj-min-tochild done
+== sj-min-tochild Windows leftovers (sjbg_):
+== sj-min-tochild free commit MB: 22629
+linux sj-min-tochild done
+== sj-min-tochild WSL leftovers (sjbg_):
+(end of WSL list)
+== sj-tmc free commit MB: 22341
+win sj-tmc done
+== sj-tmc Windows leftovers (sjbg_):
+== sj-tmc free commit MB: 21981
+linux sj-tmc done
+== sj-tmc WSL leftovers (sjbg_):
+(end of WSL list)
+== sj-tmx2 free commit MB: 21254
+win sj-tmx2 done
+== sj-tmx2 Windows leftovers (sjbg_):
+== sj-tmx2 free commit MB: 23121
+linux sj-tmx2 done
+== sj-tmx2 WSL leftovers (sjbg_):
+~win/AppData/Local/Temp/claude/ce282ed2767886a2/728890f0-ebe3-4f74-aef1-e94f5e4d01a5/scratchpad/sj_wslleft.sh: line 3: /proc/731/cmdline: No such file or directory
+~win/AppData/Local/Temp/claude/ce282ed2767886a2/728890f0-ebe3-4f74-aef1-e94f5e4d01a5/scratchpad/sj_wslleft.sh: line 3: /proc/803/cmdline: No such file or directory
+~win/AppData/Local/Temp/claude/ce282ed2767886a2/728890f0-ebe3-4f74-aef1-e94f5e4d01a5/scratchpad/sj_wslleft.sh: line 3: /proc/819/cmdline: No such file or directory
+(end of WSL list)
+== sj-conc free commit MB: 23203
+win sj-conc done
+== sj-conc Windows leftovers (sjbg_):
+== sj-conc free commit MB: 23282
+linux sj-conc done
+== sj-conc WSL leftovers (sjbg_):
+(end of WSL list)
+gh sj-min-gbbg 2 jobs
+gh sj-min-tochild 2 jobs
+gh sj-tmc 2 jobs
+gh sj-tmx2 24 jobs
+gh sj-conc 0 jobs
+# sj-min-gbbg
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196172748
+
+## windows (lci exit 0, 7.2s, 2 GitHub jobs)
+
+- `gbbg.yml/gbbg` marker `gbbg_mplain`: GitHub='1' lci='0'
+
+## linux (lci exit 0, 0.1s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "gbbg.yml/gbbg", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "gbbg.yml/ok", "reason": "skip:os-mismatch"}]
+
+# sj-min-tochild
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196178949
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tochild.yml/tochild", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tochild.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 72.7s, 2 GitHub jobs)
+
+- `tochild.yml/tochild` marker `tochild_tfg`: GitHub='1' lci='0'
+- `tochild.yml/tochild` marker `tochild_tinner`: GitHub='1' lci='0'
+
+# sj-tmc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196185381
+
+## windows (lci exit 0, 128.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmc.yml/tc_l", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 132.9s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmc.yml/tc_w", "reason": "skip:os-mismatch"}]
+
+# sj-tmx2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196191840
+
+## windows (lci exit 1, 37.4s, 12 GitHub jobs)
+
+- `tmx.yml/call_n05`: only in lci (success )
+- `tmx.yml/call_n1`: only in lci (success )
+- `tmx.yml/call_nneg`: only in lci (success )
+- `tmx.yml/call_s1`: only in lci (success )
+- `tmx.yml/call_sx`: only in lci (success )
+- `tmx.yml/jtm_arr (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_false (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_null (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_obj (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_str1 (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_strx (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_true (windows-latest)`: only in lci (failure )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/steps_tm", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/mk", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/jtm_null", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/jtm_true", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/jtm_false", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "
+
+## linux (lci exit 1, 34.5s, 12 GitHub jobs)
+
+- `tmx.yml/call_n05`: only in lci (success )
+- `tmx.yml/call_n1`: only in lci (success )
+- `tmx.yml/call_nneg`: only in lci (success )
+- `tmx.yml/call_s1`: only in lci (success )
+- `tmx.yml/call_sx`: only in lci (success )
+- `tmx.yml/jtm_arr (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_false (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_null (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_obj (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_str1 (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_strx (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_true (ubuntu-latest)`: only in lci (failure )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/steps_tm", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/mk", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/jtm_null", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/jtm_true", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/jtm_false", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "j
+
+# sj-conc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196199230
+
+## windows (lci exit 2, 0.1s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/conc.yml:102: Unrecognized named-value: 'runner' (column 14)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/conc.yml", "line": 102, "message": "Unrecognized named-value: 'runner' (column 14)"}], "file": ".github/workflows/conc.yml"
+
+## linux (lci exit 2, 0.0s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/conc.yml:102: Unrecognized named-value: 'runner' (column 14)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/conc.yml", "line": 102, "message": "Unrecognized named-value: 'runner' (column 14)"}], "file": ".github/workflows/conc.yml"
+
+# sj-min-gbbg
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196172748
+
+## windows (lci exit 0, 7.2s, 2 GitHub jobs)
+
+- `gbbg.yml/gbbg` marker `gbbg_mplain`: GitHub='1' lci='0'
+
+## linux (lci exit 0, 0.1s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "gbbg.yml/gbbg", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "gbbg.yml/ok", "reason": "skip:os-mismatch"}]
+# sj-min-tochild
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196178949
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tochild.yml/tochild", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tochild.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 72.7s, 2 GitHub jobs)
+
+- `tochild.yml/tochild` marker `tochild_tfg`: GitHub='1' lci='0'
+- `tochild.yml/tochild` marker `tochild_tinner`: GitHub='1' lci='0'
+# sj-tmc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196185381
+
+## windows (lci exit 0, 128.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmc.yml/tc_l", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 132.9s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmc.yml/tc_w", "reason": "skip:os-mismatch"}]
+# sj-tmx2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196191840
+
+## windows (lci exit 1, 37.4s, 12 GitHub jobs)
+
+- `tmx.yml/call_n05`: only in lci (success )
+- `tmx.yml/call_n1`: only in lci (success )
+- `tmx.yml/call_nneg`: only in lci (success )
+- `tmx.yml/call_s1`: only in lci (success )
+- `tmx.yml/call_sx`: only in lci (success )
+- `tmx.yml/jtm_arr (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_false (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_null (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_obj (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_str1 (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_strx (windows-latest)`: only in lci (failure )
+- `tmx.yml/jtm_true (windows-latest)`: only in lci (failure )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/steps_tm", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/mk", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/jtm_null", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/jtm_true", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmx.yml/jtm_false", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "
+
+## linux (lci exit 1, 34.5s, 12 GitHub jobs)
+
+- `tmx.yml/call_n05`: only in lci (success )
+- `tmx.yml/call_n1`: only in lci (success )
+- `tmx.yml/call_nneg`: only in lci (success )
+- `tmx.yml/call_s1`: only in lci (success )
+- `tmx.yml/call_sx`: only in lci (success )
+- `tmx.yml/jtm_arr (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_false (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_null (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_obj (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_str1 (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_strx (ubuntu-latest)`: only in lci (failure )
+- `tmx.yml/jtm_true (ubuntu-latest)`: only in lci (failure )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/steps_tm", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/mk", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/jtm_null", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/jtm_true", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "tmx.yml/jtm_false", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "j
+# sj-conc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49196199230
+
+## windows (lci exit 2, 0.1s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/conc.yml:102: Unrecognized named-value: 'runner' (column 14)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/conc.yml", "line": 102, "message": "Unrecognized named-value: 'runner' (column 14)"}], "file": ".github/workflows/conc.yml"
+
+## linux (lci exit 2, 0.0s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/conc.yml:102: Unrecognized named-value: 'runner' (column 14)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/conc.yml", "line": 102, "message": "Unrecognized named-value: 'runner' (column 14)"}], "file": ".github/workflows/conc.yml"

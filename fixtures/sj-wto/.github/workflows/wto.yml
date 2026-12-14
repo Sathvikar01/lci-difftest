@@ -1,0 +1,96 @@
+name: sj-wto
+on: push
+jobs:
+  wa_w:
+    runs-on: windows-latest
+    steps:
+      - id: cmdto
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: cmd
+        run: |
+          echo start
+          ping -n 100 127.0.0.1 > nul
+          echo DIFF::wa_w_cmd_after=1
+      - id: pyto
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: python
+        run: |
+          import time
+          try:
+              time.sleep(100)
+          except KeyboardInterrupt:
+              print("DIFF::wa_w_py_kbi=1", flush=True)
+              time.sleep(3)
+              print("DIFF::wa_w_py_after=1", flush=True)
+      - if: always()
+        shell: bash
+        run: echo "DIFF::wa_w=${{ steps.cmdto.outcome }}/${{ steps.pyto.outcome }}/${{ job.status }}"
+  wb_w:
+    runs-on: windows-latest
+    steps:
+      - id: pwto
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          try { Start-Sleep -Seconds 100 } finally { Write-Output "DIFF::wb_w_finally=1" }
+          Write-Output "DIFF::wb_w_after=1"
+      - id: psto
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: powershell
+        run: |
+          try { Start-Sleep -Seconds 100 } finally { Write-Output "DIFF::wb_w_ps_finally=1" }
+      - if: always()
+        shell: bash
+        run: echo "DIFF::wb_w=${{ steps.pwto.outcome }}/${{ steps.psto.outcome }}/${{ job.status }}"
+  wa_l:
+    runs-on: ubuntu-latest
+    steps:
+      - id: bto
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: bash
+        run: |
+          trap 'echo "DIFF::wa_l_int=1"' INT
+          trap 'echo "DIFF::wa_l_term=1"; exit 7' TERM
+          sleep 100 &
+          wait $!
+          echo "DIFF::wa_l_after_wait=1"
+          sleep 30
+      - id: pyto
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: python
+        run: |
+          import time
+          try:
+              time.sleep(100)
+          except KeyboardInterrupt:
+              print("DIFF::wa_l_py_kbi=1", flush=True)
+              time.sleep(3)
+              print("DIFF::wa_l_py_after=1", flush=True)
+      - if: always()
+        run: echo "DIFF::wa_l=${{ steps.bto.outcome }}/${{ steps.pyto.outcome }}/${{ job.status }}"
+  wb_l:
+    runs-on: ubuntu-latest
+    steps:
+      - id: shto
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: sh
+        run: |
+          trap 'echo "DIFF::wb_l_int=1"' INT
+          sleep 100 &
+          wait $!
+          echo "DIFF::wb_l_after_wait=1"
+      - id: pwto
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          try { Start-Sleep -Seconds 100 } finally { Write-Output "DIFF::wb_l_finally=1" }
+      - if: always()
+        run: echo "DIFF::wb_l=${{ steps.shto.outcome }}/${{ steps.pwto.outcome }}/${{ job.status }}"

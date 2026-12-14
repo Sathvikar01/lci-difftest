@@ -1,0 +1,124 @@
+name: sj-bg
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  bg_l:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: start background
+        run: |
+          python3 tools/sjbg.py t0 "$RUNNER_TEMP/sj_t0"
+          python3 tools/sjbg.py run 100 - sjbg_plain &
+          nohup python3 tools/sjbg.py run 100 - sjbg_nohup > "$RUNNER_TEMP/sj_nohup.log" 2>&1 &
+          setsid python3 tools/sjbg.py run 100 - sjbg_setsid > /dev/null 2>&1 < /dev/null &
+          python3 tools/sjbg.py ign 100 sjbg_ign > /dev/null 2>&1 &
+          python3 tools/sjbg.py run 100 "$RUNNER_TEMP/sj_ctr" sjbg_writer > /dev/null 2>&1 &
+          echo "DIFF::bg_l_started=1"
+      - name: check
+        run: |
+          python3 tools/sjbg.py el "$RUNNER_TEMP/sj_t0" bg_l_stepwait
+          python3 tools/sjbg.py alive bg_l_alive plain nohup setsid ign writer
+          python3 tools/sjbg.py grows "$RUNNER_TEMP/sj_ctr" bg_l_writer_grows
+      - name: stderr writer bg
+        run: |
+          python3 tools/sjbg.py t0 "$RUNNER_TEMP/sj_t1"
+          python3 tools/sjbg.py run 100 - sjbg_errpipe > /dev/null &
+      - name: check stderr writer
+        run: |
+          python3 tools/sjbg.py el "$RUNNER_TEMP/sj_t1" bg_l_errwait
+          python3 tools/sjbg.py alive bg_l_alive errpipe
+      - id: to
+        name: timeout step
+        timeout-minutes: 1
+        continue-on-error: true
+        run: |
+          python3 tools/sjbg.py run 100 - sjbg_inner > /dev/null 2>&1 &
+          python3 tools/sjbg.py run 100 - sjbg_fg
+      - name: after timeout
+        if: always()
+        run: |
+          python3 tools/sjbg.py alive bg_l_after plain nohup setsid ign writer errpipe inner fg
+          python3 tools/sjbg.py grows "$RUNNER_TEMP/sj_ctr" bg_l_after_writer_grows
+          echo "DIFF::bg_l_to=${{ steps.to.outcome }}/${{ steps.to.conclusion }}/${{ job.status }}"
+  bg_l_next:
+    runs-on: ubuntu-latest
+    needs: bg_l
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/sjbg.py alive bg_l_next plain nohup setsid ign writer errpipe inner fg
+  bg_w:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: start pwsh
+        shell: pwsh
+        run: |
+          python tools/sjbg.py t0 "$env:RUNNER_TEMP\sj_t0"
+          $py = (Get-Command python).Source
+          $s = "$env:GITHUB_WORKSPACE\tools\sjbg.py"
+          Start-Process -NoNewWindow -FilePath $py -ArgumentList $s,'100','-','sjbg_spnw'
+          Start-Process -NoNewWindow -FilePath $py -ArgumentList $s,'100','-','sjbg_spnwr' -RedirectStandardOutput "$env:RUNNER_TEMP\sj_o1.txt" -RedirectStandardError "$env:RUNNER_TEMP\sj_e1.txt"
+          Start-Process -FilePath $py -ArgumentList $s,'100','-','sjbg_sp'
+          Start-Process -WindowStyle Hidden -FilePath $py -ArgumentList $s,'100','-','sjbg_sph'
+          Start-Process -NoNewWindow -FilePath $py -ArgumentList $s,'100',"$env:RUNNER_TEMP\sj_ctr",'sjbg_writer' -RedirectStandardOutput "$env:RUNNER_TEMP\sj_o2.txt"
+          Write-Output "DIFF::bg_w_started=1"
+      - name: check pwsh
+        shell: pwsh
+        run: |
+          python tools/sjbg.py el "$env:RUNNER_TEMP\sj_t0" bg_w_pwshwait
+          ./tools/alive.ps1 bg_w_alive spnw spnwr sp sph writer
+          python tools/sjbg.py grows "$env:RUNNER_TEMP\sj_ctr" bg_w_writer_grows
+      - name: start cmd
+        shell: cmd
+        run: |
+          python tools\sjbg.py t0 "%RUNNER_TEMP%\sj_t1"
+          start /b python tools\sjbg.py run 100 - sjbg_startb
+          start "" /b python tools\sjbg.py run 100 - sjbg_startbr > "%RUNNER_TEMP%\sj_o3.txt" 2>&1
+          start "" python tools\sjbg.py run 100 - sjbg_startw
+          echo DIFF::bg_w_cmd_started=1
+      - name: check cmd
+        shell: pwsh
+        run: |
+          python tools/sjbg.py el "$env:RUNNER_TEMP\sj_t1" bg_w_cmdwait
+          ./tools/alive.ps1 bg_w_alive startb startbr startw
+      - name: start bash
+        run: |
+          python tools/sjbg.py t0 "$RUNNER_TEMP/sj_t2"
+          python tools/sjbg.py run 100 - sjbg_gbplain &
+          nohup python tools/sjbg.py run 100 - sjbg_gbnohup > "$RUNNER_TEMP/sj_n.log" 2>&1 &
+          echo "DIFF::bg_w_bash_started=1"
+      - name: check bash
+        shell: pwsh
+        run: |
+          python tools/sjbg.py el "$env:RUNNER_TEMP\sj_t2" bg_w_bashwait
+          ./tools/alive.ps1 bg_w_alive gbplain gbnohup
+      - id: to
+        name: timeout step
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          Start-Process -NoNewWindow -FilePath $py -ArgumentList "$env:GITHUB_WORKSPACE\tools\sjbg.py",'100','-','sjbg_winner' -RedirectStandardOutput "$env:RUNNER_TEMP\sj_o4.txt"
+          & $py tools/sjbg.py run 100 - sjbg_wfg
+      - name: after timeout
+        if: always()
+        shell: pwsh
+        run: |
+          ./tools/alive.ps1 bg_w_after spnw spnwr sp sph writer startb startbr startw gbplain gbnohup winner wfg
+          python tools/sjbg.py grows "$env:RUNNER_TEMP\sj_ctr" bg_w_after_writer_grows
+          Write-Output "DIFF::bg_w_to=${{ steps.to.outcome }}/${{ steps.to.conclusion }}/${{ job.status }}"
+  bg_w_next:
+    runs-on: windows-latest
+    needs: bg_w
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: ./tools/alive.ps1 bg_w_next spnw spnwr sp sph writer startb startbr startw gbplain gbnohup winner wfg

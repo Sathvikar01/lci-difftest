@@ -1,0 +1,28 @@
+name: sj-callee
+on:
+  workflow_call:
+    inputs:
+      id:
+        type: string
+        required: true
+      t:
+        type: string
+        required: false
+      n:
+        type: number
+        required: false
+jobs:
+  inner:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        timeout-minutes: ${{ inputs.t || inputs.n }}
+        shell: bash
+        run: sleep 2
+      - if: always()
+        shell: bash
+        run: echo "DIFF::call_${{ inputs.id }}_${{ runner.os }}=${{ job.status }}/${{ steps.a.outcome }}/${{ steps.a.conclusion }}"

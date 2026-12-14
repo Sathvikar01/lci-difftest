@@ -1,0 +1,80 @@
+published sj-wto 40881be566
+published sj-conc2 3b8c5a72ac
+== sj-wto free commit MB: 23085
+win sj-wto done
+== sj-wto Windows leftovers (sjbg_):
+== sj-wto free commit MB: 20614
+linux sj-wto done
+== sj-wto WSL leftovers (sjbg_):
+(end of WSL list)
+== sj-conc2 free commit MB: 20768
+win sj-conc2 done
+== sj-conc2 Windows leftovers (sjbg_):
+== sj-conc2 free commit MB: 20826
+linux sj-conc2 done
+== sj-conc2 WSL leftovers (sjbg_):
+(end of WSL list)
+gh sj-wto 4 jobs
+gh sj-conc2 14 jobs
+# sj-wto
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49197726927
+
+## windows (lci exit 0, 243.7s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wto.yml/wa_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wto.yml/wb_l", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 253.4s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wto.yml/wa_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wto.yml/wb_w", "reason": "skip:os-mismatch"}]
+
+# sj-conc2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49197734223
+
+## windows (lci exit 1, 21.0s, 7 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml/d_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml/c1_l", "reason": "skip:os-mismatch"}, {"id": "job:conc.yml/c2_l", "kind": "job", "job": "conc.yml/c2_l", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml/c_l_after", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml/c_l_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml
+
+## linux (lci exit 1, 25.1s, 7 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "conc.yml/d_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "conc.yml/c1_w", "reason": "skip:os-mismatch"}, {"id": "job:conc.yml/c2_w", "kind": "job", "job": "conc.yml/c2_w", "reason": "skip:needs-skipped"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "conc.yml/c_w_after", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "conc.yml/c_w_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "con
+
+# sj-wto
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49197726927
+
+## windows (lci exit 0, 243.7s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wto.yml/wa_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wto.yml/wb_l", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 253.4s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wto.yml/wa_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wto.yml/wb_w", "reason": "skip:os-mismatch"}]
+# sj-conc2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49197734223
+
+## windows (lci exit 1, 21.0s, 7 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml/d_l", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml/c1_l", "reason": "skip:os-mismatch"}, {"id": "job:conc.yml/c2_l", "kind": "job", "job": "conc.yml/c2_l", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml/c_l_after", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml/c_l_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "conc.yml
+
+## linux (lci exit 1, 25.1s, 7 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "conc.yml/d_w", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "conc.yml/c1_w", "reason": "skip:os-mismatch"}, {"id": "job:conc.yml/c2_w", "kind": "job", "job": "conc.yml/c2_w", "reason": "skip:needs-skipped"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "conc.yml/c_w_after", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "conc.yml/c_w_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "con
