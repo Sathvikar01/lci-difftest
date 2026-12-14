@@ -1,0 +1,674 @@
+name: sn ctx
+run-name: q ${{ inputs.case || github.event_name }}
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      case: {type: string, default: push}
+      s: {type: string, default: dflt}
+      b: {type: boolean, default: false}
+      c: {type: choice, options: [a, b], default: a}
+      n: {type: number, default: 1}
+env:
+  W_NUM: 1
+  W_BOOL: true
+  W_FLT: 1.50
+  W_STR: hi
+  J_OVR: wf
+  S_OVR: wf
+jobs:
+  ctx:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      J_OVR: job
+      S_OVR: job
+    steps:
+      - uses: actions/checkout@v4
+      - id: ok
+        shell: bash
+        run: echo "x=1" >> "$GITHUB_OUTPUT"
+      - name: report m1
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/sn_m1.txt" <<'SNEOF'
+          @@github.action
+          ${{ toJSON(github.action) }}
+          @@github.action_path
+          ${{ toJSON(github.action_path) }}
+          @@github.action_ref
+          ${{ toJSON(github.action_ref) }}
+          @@github.action_repository
+          ${{ toJSON(github.action_repository) }}
+          @@github.action_status
+          ${{ toJSON(github.action_status) }}
+          @@github.actor_id
+          ${{ toJSON(github.actor_id) }}
+          @@github.api_url
+          ${{ toJSON(github.api_url) }}
+          @@github.base_ref
+          ${{ toJSON(github.base_ref) }}
+          @@github.env
+          ${{ toJSON(github.env) }}
+          @@github.event_name
+          ${{ toJSON(github.event_name) }}
+          @@github.event_path
+          ${{ toJSON(github.event_path) }}
+          @@github.graphql_url
+          ${{ toJSON(github.graphql_url) }}
+          @@github.head_ref
+          ${{ toJSON(github.head_ref) }}
+          @@github.job
+          ${{ toJSON(github.job) }}
+          @@github.path
+          ${{ toJSON(github.path) }}
+          @@github.ref
+          ${{ toJSON(github.ref) }}
+          @@github.ref_name
+          ${{ toJSON(github.ref_name) }}
+          @@github.ref_protected
+          ${{ toJSON(github.ref_protected) }}
+          @@github.ref_type
+          ${{ toJSON(github.ref_type) }}
+          @@github.repository
+          ${{ toJSON(github.repository) }}
+          @@github.repository_id
+          ${{ toJSON(github.repository_id) }}
+          @@github.repository_owner
+          ${{ toJSON(github.repository_owner) }}
+          @@github.repository_owner_id
+          ${{ toJSON(github.repository_owner_id) }}
+          @@github.repositoryUrl
+          ${{ toJSON(github.repositoryUrl) }}
+          @@github.repository_visibility
+          ${{ toJSON(github.repository_visibility) }}
+          @@github.retention_days
+          ${{ toJSON(github.retention_days) }}
+          @@github.run_attempt
+          ${{ toJSON(github.run_attempt) }}
+          @@github.run_id
+          ${{ toJSON(github.run_id) }}
+          @@github.run_number
+          ${{ toJSON(github.run_number) }}
+          @@github.secret_source
+          ${{ toJSON(github.secret_source) }}
+          @@github.server_url
+          ${{ toJSON(github.server_url) }}
+          @@github.sha
+          ${{ toJSON(github.sha) }}
+          @@github.workflow
+          ${{ toJSON(github.workflow) }}
+          @@github.workflow_ref
+          ${{ toJSON(github.workflow_ref) }}
+          @@github.workflow_sha
+          ${{ toJSON(github.workflow_sha) }}
+          @@github.workspace
+          ${{ toJSON(github.workspace) }}
+          @@github.output
+          ${{ toJSON(github.output) }}
+          @@github.state
+          ${{ toJSON(github.state) }}
+          @@github.step_summary
+          ${{ toJSON(github.step_summary) }}
+          @@github.artifact_cache_size_limit
+          ${{ toJSON(github.artifact_cache_size_limit) }}
+          @@github.actor.eq_triggering
+          ${{ toJSON(github.actor == github.triggering_actor) }}
+          @@github.actor.empty
+          ${{ toJSON(github.actor == '') }}
+          @@github.actor.isstr
+          ${{ toJSON(startsWith(toJSON(github.actor), '"')) }}
+          @@github.triggering_actor.empty
+          ${{ toJSON(github.triggering_actor == '') }}
+          @@github.triggering_actor.isstr
+          ${{ toJSON(startsWith(toJSON(github.triggering_actor), '"')) }}
+          @@github.token.set
+          ${{ toJSON(github.token != '') }}
+          @@github.token.isstr
+          ${{ toJSON(startsWith(toJSON(github.token), '"')) }}
+          @@github.event_inputs_null
+          ${{ toJSON(github.event.inputs == null) }}
+          @@runner.arch
+          ${{ toJSON(runner.arch) }}
+          @@runner.debug
+          ${{ toJSON(runner.debug) }}
+          @@runner.environment
+          ${{ toJSON(runner.environment) }}
+          @@runner.name
+          ${{ toJSON(runner.name) }}
+          @@runner.os
+          ${{ toJSON(runner.os) }}
+          @@runner.temp
+          ${{ toJSON(runner.temp) }}
+          @@runner.tool_cache
+          ${{ toJSON(runner.tool_cache) }}
+          @@runner.workspace
+          ${{ toJSON(runner.workspace) }}
+          @@job.status
+          ${{ toJSON(job.status) }}
+          @@job.check_run_id
+          ${{ toJSON(job.check_run_id) }}
+          @@job.container
+          ${{ toJSON(job.container) }}
+          @@job.services
+          ${{ toJSON(job.services) }}
+          @@job.workflow_ref
+          ${{ toJSON(job.workflow_ref) }}
+          @@job.workflow_sha
+          ${{ toJSON(job.workflow_sha) }}
+          @@job.workflow_repository
+          ${{ toJSON(job.workflow_repository) }}
+          @@job.workflow_file_path
+          ${{ toJSON(job.workflow_file_path) }}
+          @@strategy.fail-fast
+          ${{ toJSON(strategy['fail-fast']) }}
+          @@strategy.job-index
+          ${{ toJSON(strategy['job-index']) }}
+          @@strategy.job-total
+          ${{ toJSON(strategy['job-total']) }}
+          @@strategy.max-parallel
+          ${{ toJSON(strategy['max-parallel']) }}
+          @@matrix.os
+          ${{ toJSON(matrix.os) }}
+          @@matrix.nope
+          ${{ toJSON(matrix.nope) }}
+          @@inputs.s
+          ${{ toJSON(inputs.s) }}
+          @@inputs.b
+          ${{ toJSON(inputs.b) }}
+          @@inputs.c
+          ${{ toJSON(inputs.c) }}
+          @@inputs.n
+          ${{ toJSON(inputs.n) }}
+          @@inputs.nope
+          ${{ toJSON(inputs.nope) }}
+          @@github.event.inputs.s
+          ${{ toJSON(github.event.inputs.s) }}
+          @@github.event.inputs.b
+          ${{ toJSON(github.event.inputs.b) }}
+          @@github.event.inputs.c
+          ${{ toJSON(github.event.inputs.c) }}
+          @@github.event.inputs.n
+          ${{ toJSON(github.event.inputs.n) }}
+          @@github.event.inputs.nope
+          ${{ toJSON(github.event.inputs.nope) }}
+          @@vars.SN_V
+          ${{ toJSON(vars.SN_V) }}
+          @@vars.SN_N
+          ${{ toJSON(vars.SN_N) }}
+          @@vars.SN_B
+          ${{ toJSON(vars.SN_B) }}
+          @@vars.SN_NOPE
+          ${{ toJSON(vars.SN_NOPE) }}
+          @@env.W_NUM
+          ${{ toJSON(env.W_NUM) }}
+          @@env.W_BOOL
+          ${{ toJSON(env.W_BOOL) }}
+          @@env.W_FLT
+          ${{ toJSON(env.W_FLT) }}
+          @@env.W_STR
+          ${{ toJSON(env.W_STR) }}
+          @@env.J_OVR
+          ${{ toJSON(env.J_OVR) }}
+          @@env.S_OVR
+          ${{ toJSON(env.S_OVR) }}
+          @@env.NOPE
+          ${{ toJSON(env.NOPE) }}
+          SNEOF
+          if [ "$RUNNER_OS" = Windows ]; then PY=python; else PY=python3; fi
+          "$PY" rep.py m1 "$RUNNER_TEMP/sn_m1.txt"
+        env:
+          S_OVR: step
+      - id: bad
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "x=2" >> "$GITHUB_OUTPUT"
+          exit 3
+      - id: sk
+        if: github.run_id == 'never'
+        shell: bash
+        run: echo "x=3" >> "$GITHUB_OUTPUT"
+      - name: report m2
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/sn_m2.txt" <<'SNEOF'
+          @@github.action
+          ${{ toJSON(github.action) }}
+          @@github.action_path
+          ${{ toJSON(github.action_path) }}
+          @@github.action_ref
+          ${{ toJSON(github.action_ref) }}
+          @@github.action_repository
+          ${{ toJSON(github.action_repository) }}
+          @@github.action_status
+          ${{ toJSON(github.action_status) }}
+          @@github.actor_id
+          ${{ toJSON(github.actor_id) }}
+          @@github.api_url
+          ${{ toJSON(github.api_url) }}
+          @@github.base_ref
+          ${{ toJSON(github.base_ref) }}
+          @@github.env
+          ${{ toJSON(github.env) }}
+          @@github.event_name
+          ${{ toJSON(github.event_name) }}
+          @@github.event_path
+          ${{ toJSON(github.event_path) }}
+          @@github.graphql_url
+          ${{ toJSON(github.graphql_url) }}
+          @@github.head_ref
+          ${{ toJSON(github.head_ref) }}
+          @@github.job
+          ${{ toJSON(github.job) }}
+          @@github.path
+          ${{ toJSON(github.path) }}
+          @@github.ref
+          ${{ toJSON(github.ref) }}
+          @@github.ref_name
+          ${{ toJSON(github.ref_name) }}
+          @@github.ref_protected
+          ${{ toJSON(github.ref_protected) }}
+          @@github.ref_type
+          ${{ toJSON(github.ref_type) }}
+          @@github.repository
+          ${{ toJSON(github.repository) }}
+          @@github.repository_id
+          ${{ toJSON(github.repository_id) }}
+          @@github.repository_owner
+          ${{ toJSON(github.repository_owner) }}
+          @@github.repository_owner_id
+          ${{ toJSON(github.repository_owner_id) }}
+          @@github.repositoryUrl
+          ${{ toJSON(github.repositoryUrl) }}
+          @@github.repository_visibility
+          ${{ toJSON(github.repository_visibility) }}
+          @@github.retention_days
+          ${{ toJSON(github.retention_days) }}
+          @@github.run_attempt
+          ${{ toJSON(github.run_attempt) }}
+          @@github.run_id
+          ${{ toJSON(github.run_id) }}
+          @@github.run_number
+          ${{ toJSON(github.run_number) }}
+          @@github.secret_source
+          ${{ toJSON(github.secret_source) }}
+          @@github.server_url
+          ${{ toJSON(github.server_url) }}
+          @@github.sha
+          ${{ toJSON(github.sha) }}
+          @@github.workflow
+          ${{ toJSON(github.workflow) }}
+          @@github.workflow_ref
+          ${{ toJSON(github.workflow_ref) }}
+          @@github.workflow_sha
+          ${{ toJSON(github.workflow_sha) }}
+          @@github.workspace
+          ${{ toJSON(github.workspace) }}
+          @@github.output
+          ${{ toJSON(github.output) }}
+          @@github.state
+          ${{ toJSON(github.state) }}
+          @@github.step_summary
+          ${{ toJSON(github.step_summary) }}
+          @@github.artifact_cache_size_limit
+          ${{ toJSON(github.artifact_cache_size_limit) }}
+          @@github.actor.eq_triggering
+          ${{ toJSON(github.actor == github.triggering_actor) }}
+          @@github.actor.empty
+          ${{ toJSON(github.actor == '') }}
+          @@github.actor.isstr
+          ${{ toJSON(startsWith(toJSON(github.actor), '"')) }}
+          @@github.triggering_actor.empty
+          ${{ toJSON(github.triggering_actor == '') }}
+          @@github.triggering_actor.isstr
+          ${{ toJSON(startsWith(toJSON(github.triggering_actor), '"')) }}
+          @@github.token.set
+          ${{ toJSON(github.token != '') }}
+          @@github.token.isstr
+          ${{ toJSON(startsWith(toJSON(github.token), '"')) }}
+          @@github.event_inputs_null
+          ${{ toJSON(github.event.inputs == null) }}
+          @@runner.arch
+          ${{ toJSON(runner.arch) }}
+          @@runner.debug
+          ${{ toJSON(runner.debug) }}
+          @@runner.environment
+          ${{ toJSON(runner.environment) }}
+          @@runner.name
+          ${{ toJSON(runner.name) }}
+          @@runner.os
+          ${{ toJSON(runner.os) }}
+          @@runner.temp
+          ${{ toJSON(runner.temp) }}
+          @@runner.tool_cache
+          ${{ toJSON(runner.tool_cache) }}
+          @@runner.workspace
+          ${{ toJSON(runner.workspace) }}
+          @@job.status
+          ${{ toJSON(job.status) }}
+          @@job.check_run_id
+          ${{ toJSON(job.check_run_id) }}
+          @@job.container
+          ${{ toJSON(job.container) }}
+          @@job.services
+          ${{ toJSON(job.services) }}
+          @@job.workflow_ref
+          ${{ toJSON(job.workflow_ref) }}
+          @@job.workflow_sha
+          ${{ toJSON(job.workflow_sha) }}
+          @@job.workflow_repository
+          ${{ toJSON(job.workflow_repository) }}
+          @@job.workflow_file_path
+          ${{ toJSON(job.workflow_file_path) }}
+          @@strategy.fail-fast
+          ${{ toJSON(strategy['fail-fast']) }}
+          @@strategy.job-index
+          ${{ toJSON(strategy['job-index']) }}
+          @@strategy.job-total
+          ${{ toJSON(strategy['job-total']) }}
+          @@strategy.max-parallel
+          ${{ toJSON(strategy['max-parallel']) }}
+          @@matrix.os
+          ${{ toJSON(matrix.os) }}
+          @@matrix.nope
+          ${{ toJSON(matrix.nope) }}
+          @@inputs.s
+          ${{ toJSON(inputs.s) }}
+          @@inputs.b
+          ${{ toJSON(inputs.b) }}
+          @@inputs.c
+          ${{ toJSON(inputs.c) }}
+          @@inputs.n
+          ${{ toJSON(inputs.n) }}
+          @@inputs.nope
+          ${{ toJSON(inputs.nope) }}
+          @@github.event.inputs.s
+          ${{ toJSON(github.event.inputs.s) }}
+          @@github.event.inputs.b
+          ${{ toJSON(github.event.inputs.b) }}
+          @@github.event.inputs.c
+          ${{ toJSON(github.event.inputs.c) }}
+          @@github.event.inputs.n
+          ${{ toJSON(github.event.inputs.n) }}
+          @@github.event.inputs.nope
+          ${{ toJSON(github.event.inputs.nope) }}
+          @@vars.SN_V
+          ${{ toJSON(vars.SN_V) }}
+          @@vars.SN_N
+          ${{ toJSON(vars.SN_N) }}
+          @@vars.SN_B
+          ${{ toJSON(vars.SN_B) }}
+          @@vars.SN_NOPE
+          ${{ toJSON(vars.SN_NOPE) }}
+          @@env.W_NUM
+          ${{ toJSON(env.W_NUM) }}
+          @@env.W_BOOL
+          ${{ toJSON(env.W_BOOL) }}
+          @@env.W_FLT
+          ${{ toJSON(env.W_FLT) }}
+          @@env.W_STR
+          ${{ toJSON(env.W_STR) }}
+          @@env.J_OVR
+          ${{ toJSON(env.J_OVR) }}
+          @@env.S_OVR
+          ${{ toJSON(env.S_OVR) }}
+          @@env.NOPE
+          ${{ toJSON(env.NOPE) }}
+          @@steps.ok.outcome
+          ${{ toJSON(steps.ok.outcome) }}
+          @@steps.ok.conclusion
+          ${{ toJSON(steps.ok.conclusion) }}
+          @@steps.ok.outputs
+          ${{ toJSON(steps.ok.outputs) }}
+          @@steps.ok.outputs.x
+          ${{ toJSON(steps.ok.outputs.x) }}
+          @@steps.bad.outcome
+          ${{ toJSON(steps.bad.outcome) }}
+          @@steps.bad.conclusion
+          ${{ toJSON(steps.bad.conclusion) }}
+          @@steps.bad.outputs
+          ${{ toJSON(steps.bad.outputs) }}
+          @@steps.bad.outputs.x
+          ${{ toJSON(steps.bad.outputs.x) }}
+          @@steps.sk.outcome
+          ${{ toJSON(steps.sk.outcome) }}
+          @@steps.sk.conclusion
+          ${{ toJSON(steps.sk.conclusion) }}
+          @@steps.sk.outputs
+          ${{ toJSON(steps.sk.outputs) }}
+          @@steps.sk.outputs.x
+          ${{ toJSON(steps.sk.outputs.x) }}
+          @@steps.nope.outcome
+          ${{ toJSON(steps.nope.outcome) }}
+          @@steps.nope.conclusion
+          ${{ toJSON(steps.nope.conclusion) }}
+          @@steps.nope.outputs
+          ${{ toJSON(steps.nope.outputs) }}
+          @@steps.nope.outputs.x
+          ${{ toJSON(steps.nope.outputs.x) }}
+          SNEOF
+          if [ "$RUNNER_OS" = Windows ]; then PY=python; else PY=python3; fi
+          "$PY" rep.py m2 "$RUNNER_TEMP/sn_m2.txt"
+      - id: comp
+        uses: ./.github/actions/sncomp
+        with:
+          ci: from-caller
+      - id: compv
+        continue-on-error: true
+        uses: ./.github/actions/sncompv
+      - id: js
+        continue-on-error: true
+        uses: ./.github/actions/snjs
+        with:
+          ji: j1
+      - if: always()
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then PY=python; else PY=python3; fi
+          "$PY" rep.py m3
+  solo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: report so
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/sn_so.txt" <<'SNEOF'
+          @@github.action
+          ${{ toJSON(github.action) }}
+          @@github.action_path
+          ${{ toJSON(github.action_path) }}
+          @@github.action_ref
+          ${{ toJSON(github.action_ref) }}
+          @@github.action_repository
+          ${{ toJSON(github.action_repository) }}
+          @@github.action_status
+          ${{ toJSON(github.action_status) }}
+          @@github.actor_id
+          ${{ toJSON(github.actor_id) }}
+          @@github.api_url
+          ${{ toJSON(github.api_url) }}
+          @@github.base_ref
+          ${{ toJSON(github.base_ref) }}
+          @@github.env
+          ${{ toJSON(github.env) }}
+          @@github.event_name
+          ${{ toJSON(github.event_name) }}
+          @@github.event_path
+          ${{ toJSON(github.event_path) }}
+          @@github.graphql_url
+          ${{ toJSON(github.graphql_url) }}
+          @@github.head_ref
+          ${{ toJSON(github.head_ref) }}
+          @@github.job
+          ${{ toJSON(github.job) }}
+          @@github.path
+          ${{ toJSON(github.path) }}
+          @@github.ref
+          ${{ toJSON(github.ref) }}
+          @@github.ref_name
+          ${{ toJSON(github.ref_name) }}
+          @@github.ref_protected
+          ${{ toJSON(github.ref_protected) }}
+          @@github.ref_type
+          ${{ toJSON(github.ref_type) }}
+          @@github.repository
+          ${{ toJSON(github.repository) }}
+          @@github.repository_id
+          ${{ toJSON(github.repository_id) }}
+          @@github.repository_owner
+          ${{ toJSON(github.repository_owner) }}
+          @@github.repository_owner_id
+          ${{ toJSON(github.repository_owner_id) }}
+          @@github.repositoryUrl
+          ${{ toJSON(github.repositoryUrl) }}
+          @@github.repository_visibility
+          ${{ toJSON(github.repository_visibility) }}
+          @@github.retention_days
+          ${{ toJSON(github.retention_days) }}
+          @@github.run_attempt
+          ${{ toJSON(github.run_attempt) }}
+          @@github.run_id
+          ${{ toJSON(github.run_id) }}
+          @@github.run_number
+          ${{ toJSON(github.run_number) }}
+          @@github.secret_source
+          ${{ toJSON(github.secret_source) }}
+          @@github.server_url
+          ${{ toJSON(github.server_url) }}
+          @@github.sha
+          ${{ toJSON(github.sha) }}
+          @@github.workflow
+          ${{ toJSON(github.workflow) }}
+          @@github.workflow_ref
+          ${{ toJSON(github.workflow_ref) }}
+          @@github.workflow_sha
+          ${{ toJSON(github.workflow_sha) }}
+          @@github.workspace
+          ${{ toJSON(github.workspace) }}
+          @@github.output
+          ${{ toJSON(github.output) }}
+          @@github.state
+          ${{ toJSON(github.state) }}
+          @@github.step_summary
+          ${{ toJSON(github.step_summary) }}
+          @@github.artifact_cache_size_limit
+          ${{ toJSON(github.artifact_cache_size_limit) }}
+          @@github.actor.eq_triggering
+          ${{ toJSON(github.actor == github.triggering_actor) }}
+          @@github.actor.empty
+          ${{ toJSON(github.actor == '') }}
+          @@github.actor.isstr
+          ${{ toJSON(startsWith(toJSON(github.actor), '"')) }}
+          @@github.triggering_actor.empty
+          ${{ toJSON(github.triggering_actor == '') }}
+          @@github.triggering_actor.isstr
+          ${{ toJSON(startsWith(toJSON(github.triggering_actor), '"')) }}
+          @@github.token.set
+          ${{ toJSON(github.token != '') }}
+          @@github.token.isstr
+          ${{ toJSON(startsWith(toJSON(github.token), '"')) }}
+          @@github.event_inputs_null
+          ${{ toJSON(github.event.inputs == null) }}
+          @@runner.arch
+          ${{ toJSON(runner.arch) }}
+          @@runner.debug
+          ${{ toJSON(runner.debug) }}
+          @@runner.environment
+          ${{ toJSON(runner.environment) }}
+          @@runner.name
+          ${{ toJSON(runner.name) }}
+          @@runner.os
+          ${{ toJSON(runner.os) }}
+          @@runner.temp
+          ${{ toJSON(runner.temp) }}
+          @@runner.tool_cache
+          ${{ toJSON(runner.tool_cache) }}
+          @@runner.workspace
+          ${{ toJSON(runner.workspace) }}
+          @@job.status
+          ${{ toJSON(job.status) }}
+          @@job.check_run_id
+          ${{ toJSON(job.check_run_id) }}
+          @@job.container
+          ${{ toJSON(job.container) }}
+          @@job.services
+          ${{ toJSON(job.services) }}
+          @@job.workflow_ref
+          ${{ toJSON(job.workflow_ref) }}
+          @@job.workflow_sha
+          ${{ toJSON(job.workflow_sha) }}
+          @@job.workflow_repository
+          ${{ toJSON(job.workflow_repository) }}
+          @@job.workflow_file_path
+          ${{ toJSON(job.workflow_file_path) }}
+          @@strategy.fail-fast
+          ${{ toJSON(strategy['fail-fast']) }}
+          @@strategy.job-index
+          ${{ toJSON(strategy['job-index']) }}
+          @@strategy.job-total
+          ${{ toJSON(strategy['job-total']) }}
+          @@strategy.max-parallel
+          ${{ toJSON(strategy['max-parallel']) }}
+          @@matrix.os
+          ${{ toJSON(matrix.os) }}
+          @@matrix.nope
+          ${{ toJSON(matrix.nope) }}
+          @@inputs.s
+          ${{ toJSON(inputs.s) }}
+          @@inputs.b
+          ${{ toJSON(inputs.b) }}
+          @@inputs.c
+          ${{ toJSON(inputs.c) }}
+          @@inputs.n
+          ${{ toJSON(inputs.n) }}
+          @@inputs.nope
+          ${{ toJSON(inputs.nope) }}
+          @@github.event.inputs.s
+          ${{ toJSON(github.event.inputs.s) }}
+          @@github.event.inputs.b
+          ${{ toJSON(github.event.inputs.b) }}
+          @@github.event.inputs.c
+          ${{ toJSON(github.event.inputs.c) }}
+          @@github.event.inputs.n
+          ${{ toJSON(github.event.inputs.n) }}
+          @@github.event.inputs.nope
+          ${{ toJSON(github.event.inputs.nope) }}
+          @@vars.SN_V
+          ${{ toJSON(vars.SN_V) }}
+          @@vars.SN_N
+          ${{ toJSON(vars.SN_N) }}
+          @@vars.SN_B
+          ${{ toJSON(vars.SN_B) }}
+          @@vars.SN_NOPE
+          ${{ toJSON(vars.SN_NOPE) }}
+          @@env.W_NUM
+          ${{ toJSON(env.W_NUM) }}
+          @@env.W_BOOL
+          ${{ toJSON(env.W_BOOL) }}
+          @@env.W_FLT
+          ${{ toJSON(env.W_FLT) }}
+          @@env.W_STR
+          ${{ toJSON(env.W_STR) }}
+          @@env.J_OVR
+          ${{ toJSON(env.J_OVR) }}
+          @@env.S_OVR
+          ${{ toJSON(env.S_OVR) }}
+          @@env.NOPE
+          ${{ toJSON(env.NOPE) }}
+          SNEOF
+          if [ "$RUNNER_OS" = Windows ]; then PY=python; else PY=python3; fi
+          "$PY" rep.py so "$RUNNER_TEMP/sn_so.txt"
+  call:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    uses: ./.github/workflows/sn-callee.yml
+    with:
+      os: ${{ matrix.os }}
+      s: from-caller
+      n: 7
+      b: true
