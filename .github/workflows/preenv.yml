@@ -1,0 +1,42 @@
+name: so-preenv
+on: push
+env:
+  JE: workflow
+jobs:
+  preenv:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      JE: job
+    steps:
+      - name: first
+        shell: bash
+        env:
+          SE: step
+        run: |
+          echo "DIFF::first_pre_names=$(env | grep -o '^PRE_[A-Z0-9_]*' | sort | tr '\n' '+')"
+          echo "DIFF::first_JE=$JE"
+          echo "DIFF::first_SE=$SE"
+          echo "DIFF::first_expr_JE=${{ env.JE }}"
+          echo "DIFF::first_mask=so-premask-p1-77"
+          if command -v so-pretool-p1 >/dev/null 2>&1; then echo "DIFF::first_tool=found"; else echo "DIFF::first_tool=missing"; fi
+      - id: p1
+        uses: sankalphs/lci-difftest/penv@fx/so-act3
+        with:
+          tag: p1
+      - id: p2
+        uses: sankalphs/lci-difftest/penv@fx/so-act3
+        env:
+          SE: step2
+        with:
+          tag: p2
+      - name: last
+        shell: bash
+        run: |
+          echo "DIFF::last_pre_names=$(env | grep -o '^PRE_[A-Z0-9_]*' | sort | tr '\n' '+')"
+          echo "DIFF::last_JE=$JE"
+          echo "DIFF::last_p1_o=${{ steps.p1.outputs.o }}"
+          echo "DIFF::last_mask=so-premask-p2-77"
