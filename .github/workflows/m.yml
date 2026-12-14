@@ -1,0 +1,118 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python mk.py
+      - name: r01
+        id: r01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R01: "${{ hashFiles('r/[!].txt') }}"
+        run: python pr.py
+      - name: r02
+        id: r02
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R02: "${{ hashFiles('r/[^].txt') }}"
+        run: python pr.py
+      - name: r03
+        id: r03
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R03: "${{ hashFiles('r/[!]]x.txt') }}"
+        run: python pr.py
+      - name: r04
+        id: r04
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R04: "${{ hashFiles('r/[A-z].txt') }}"
+        run: python pr.py
+      - name: r05
+        id: r05
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R05: "${{ hashFiles('r/[Z-a].txt') }}"
+        run: python pr.py
+      - name: r06
+        id: r06
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R06: "${{ hashFiles('r/[-a].txt') }}"
+        run: python pr.py
+      - name: r07
+        id: r07
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R07: "${{ hashFiles('r/[]x].txt') }}"
+        run: python pr.py
+      - name: r08
+        id: r08
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R08: "${{ hashFiles('r/[q-q].txt') }}"
+        run: python pr.py
+      - name: r09
+        id: r09
+        if: always()
+        continue-on-error: true
+        env:
+          XS_R09: "${{ hashFiles('r/[_-_].txt') }}"
+        run: python pr.py
+      - name: e01
+        id: e01
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_E01: "${{ hashFiles('w/tr\\\\') }}"
+        run: python pr.py
+      - name: e02
+        id: e02
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_E02: "${{ hashFiles('w/tr\\') }}"
+        run: python pr.py
+      - name: e03
+        id: e03
+        if: always() && runner.os == 'Linux'
+        continue-on-error: true
+        env:
+          XS_E03: "${{ hashFiles('r/a.txt\\') }}"
+        run: python pr.py
+      - name: outcomes all
+        if: always()
+        env:
+          XS_O_R01: ${{ steps.r01.outcome }}
+          XS_O_R02: ${{ steps.r02.outcome }}
+          XS_O_R03: ${{ steps.r03.outcome }}
+          XS_O_R04: ${{ steps.r04.outcome }}
+          XS_O_R05: ${{ steps.r05.outcome }}
+          XS_O_R06: ${{ steps.r06.outcome }}
+          XS_O_R07: ${{ steps.r07.outcome }}
+          XS_O_R08: ${{ steps.r08.outcome }}
+          XS_O_R09: ${{ steps.r09.outcome }}
+          XS_O_E01: ${{ steps.e01.outcome }}
+          XS_O_E02: ${{ steps.e02.outcome }}
+          XS_O_E03: ${{ steps.e03.outcome }}
+        run: python pr.py
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 6
