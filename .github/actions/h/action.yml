@@ -1,0 +1,20 @@
+name: h
+description: hashFiles inside a composite action
+inputs:
+  given:
+    description: a hash from the caller
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        IN_A: ${{ hashFiles('a.txt') }}
+        IN_SRC: ${{ hashFiles('src/*.js') }}
+      run: |
+        echo "DIFF::comp_given=${{ inputs.given }}"
+        echo "DIFF::comp_a=$IN_A"
+        echo "DIFF::comp_src=$IN_SRC"
+    - shell: bash
+      working-directory: sub
+      run: echo "DIFF::comp_sub_a=${{ hashFiles('a.txt') }}"

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+data/crlf.txt text eol=crlf
+data/auto.txt text=auto !eol
