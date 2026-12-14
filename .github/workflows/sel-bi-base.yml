@@ -1,0 +1,9 @@
+name: sel-bi-base
+on:
+  pull_request:
+    branches-ignore: ['fx/rm-base-1']
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=sel-bi-base"

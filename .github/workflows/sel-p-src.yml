@@ -1,0 +1,9 @@
+name: sel-p-src
+on:
+  pull_request:
+    paths: ['src/**']
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=sel-p-src"
