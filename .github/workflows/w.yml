@@ -1,0 +1,19 @@
+name: sq-wf-localcase
+on: push
+jobs:
+  call_u:
+    uses: ./.github/workflows/SQ-Local.yml
+    with:
+      os: ubuntu-latest
+  call_w:
+    uses: ./.github/workflows/SQ-Local.yml
+    with:
+      os: windows-latest
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::plain=ran"

@@ -1,0 +1,13 @@
+name: sq-local
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+jobs:
+  lj:
+    runs-on: ${{ inputs.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::localcase.callee=ran"
