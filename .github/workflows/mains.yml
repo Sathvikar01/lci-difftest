@@ -1,0 +1,82 @@
+name: mains
+on: push
+jobs:
+  mains:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: main-dot
+        continue-on-error: true
+        uses: ./.github/actions/main-dot
+        env: { YG_CASE: main-dot }
+      - id: main-sub
+        continue-on-error: true
+        uses: ./.github/actions/main-sub
+        env: { YG_CASE: main-sub }
+      - id: main-mjs
+        continue-on-error: true
+        uses: ./.github/actions/main-mjs
+        env: { YG_CASE: main-mjs }
+      - id: main-cjs
+        continue-on-error: true
+        uses: ./.github/actions/main-cjs
+        env: { YG_CASE: main-cjs }
+      - id: main-noext
+        continue-on-error: true
+        uses: ./.github/actions/main-noext
+        env: { YG_CASE: main-noext }
+      - id: main-dir
+        continue-on-error: true
+        uses: ./.github/actions/main-dir
+        env: { YG_CASE: main-dir }
+      - id: main-dotdot
+        continue-on-error: true
+        uses: ./.github/actions/main-dotdot
+        env: { YG_CASE: main-dotdot }
+      - id: main-space
+        continue-on-error: true
+        uses: ./.github/actions/main-space
+        env: { YG_CASE: main-space }
+      - id: main-bs
+        continue-on-error: true
+        uses: ./.github/actions/main-bs
+        env: { YG_CASE: main-bs }
+      - id: main-missing
+        continue-on-error: true
+        uses: ./.github/actions/main-missing
+        env: { YG_CASE: main-missing }
+      - id: main-trailsp
+        continue-on-error: true
+        uses: ./.github/actions/main-trailsp
+        env: { YG_CASE: main-trailsp }
+      - id: main-typemod
+        continue-on-error: true
+        uses: ./.github/actions/main-typemod
+        env: { YG_CASE: main-typemod }
+      - id: main-typecjs-mjs
+        continue-on-error: true
+        uses: ./.github/actions/main-typecjs-mjs
+        env: { YG_CASE: main-typecjs-mjs }
+      - id: main-upper
+        continue-on-error: true
+        uses: ./.github/actions/main-upper
+        env: { YG_CASE: main-upper }
+      - if: always()
+        shell: bash
+        env:
+          O_main_dot: ${{ steps.main-dot.outcome }}
+          O_main_sub: ${{ steps.main-sub.outcome }}
+          O_main_mjs: ${{ steps.main-mjs.outcome }}
+          O_main_cjs: ${{ steps.main-cjs.outcome }}
+          O_main_noext: ${{ steps.main-noext.outcome }}
+          O_main_dir: ${{ steps.main-dir.outcome }}
+          O_main_dotdot: ${{ steps.main-dotdot.outcome }}
+          O_main_space: ${{ steps.main-space.outcome }}
+          O_main_bs: ${{ steps.main-bs.outcome }}
+          O_main_missing: ${{ steps.main-missing.outcome }}
+          O_main_trailsp: ${{ steps.main-trailsp.outcome }}
+          O_main_typemod: ${{ steps.main-typemod.outcome }}
+          O_main_typecjs_mjs: ${{ steps.main-typecjs-mjs.outcome }}
+          O_main_upper: ${{ steps.main-upper.outcome }}
+        run: for l in "DIFF::m.main-dot.outcome=$O_main_dot" "DIFF::m.main-sub.outcome=$O_main_sub" "DIFF::m.main-mjs.outcome=$O_main_mjs" "DIFF::m.main-cjs.outcome=$O_main_cjs" "DIFF::m.main-noext.outcome=$O_main_noext" "DIFF::m.main-dir.outcome=$O_main_dir" "DIFF::m.main-dotdot.outcome=$O_main_dotdot" "DIFF::m.main-space.outcome=$O_main_space" "DIFF::m.main-bs.outcome=$O_main_bs" "DIFF::m.main-missing.outcome=$O_main_missing" "DIFF::m.main-trailsp.outcome=$O_main_trailsp" "DIFF::m.main-typemod.outcome=$O_main_typemod" "DIFF::m.main-typecjs-mjs.outcome=$O_main_typecjs_mjs" "DIFF::m.main-upper.outcome=$O_main_upper"; do echo "$l"; done

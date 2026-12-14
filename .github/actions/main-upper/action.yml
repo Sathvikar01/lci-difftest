@@ -1,0 +1,5 @@
+name: main-upper
+description: d
+runs:
+  using: node24
+  main: INDEX.JS

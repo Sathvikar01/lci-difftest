@@ -1,0 +1,5 @@
+name: main-bs
+description: d
+runs:
+  using: node24
+  main: dist\sub\main.js

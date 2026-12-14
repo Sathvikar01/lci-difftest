@@ -1,0 +1,14 @@
+name: state
+on: push
+jobs:
+  state:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/st
+        with: { tag: s1 }
+      - uses: ./.github/actions/st
+        with: { tag: s2 }
+      - shell: bash
+        run: echo "DIFF::state.env=$YG_FROM_MAIN"

@@ -1,0 +1,5 @@
+name: main-space
+description: d
+runs:
+  using: node24
+  main: my main.js
