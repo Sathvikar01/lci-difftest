@@ -1,0 +1,8 @@
+name: d-fn
+description: d
+inputs:
+  other: { description: d, default: oth }
+  v: { description: d, default: "${{ format('{0}-{1}', 'a', fromJSON('2')) }}" }
+runs:
+  using: node24
+  main: index.js

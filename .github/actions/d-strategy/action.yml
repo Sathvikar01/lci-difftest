@@ -1,0 +1,8 @@
+name: d-strategy
+description: d
+inputs:
+  other: { description: d, default: oth }
+  v: { description: d, default: "ff=${{ strategy.fail-fast }} n=${{ strategy.job-total }}" }
+runs:
+  using: node24
+  main: index.js

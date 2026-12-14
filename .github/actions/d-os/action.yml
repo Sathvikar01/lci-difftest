@@ -1,0 +1,8 @@
+name: d-os
+description: d
+inputs:
+  other: { description: d, default: oth }
+  v: { description: d, default: "${{ runner.os }}" }
+runs:
+  using: node24
+  main: index.js

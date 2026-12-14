@@ -1,0 +1,8 @@
+name: d-mixed
+description: d
+inputs:
+  other: { description: d, default: oth }
+  v: { description: d, default: "pre ${{ github.ref_type }} post" }
+runs:
+  using: node24
+  main: index.js
