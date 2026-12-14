@@ -1,0 +1,94 @@
+name: rf-envcase
+on: push
+env:
+  Wf_Var: wf
+  Mix_A: wfa
+jobs:
+  envcase:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      WF_VAR: job
+    steps:
+      - uses: actions/checkout@v4
+      - name: step env name in other case
+        shell: bash
+        env:
+          wf_var: step
+        run: |
+          echo "DIFF::names_s1=$(env | grep -i '^wf_var=' | sort | tr '\n' ' ')"
+          echo "DIFF::expr_s1=${{ env.WF_VAR }}/${{ env.wf_var }}/${{ env.Wf_Var }}"
+      - name: job env over workflow env
+        shell: bash
+        run: |
+          echo "DIFF::names_s2=$(env | grep -i '^wf_var=' | sort | tr '\n' ' ')"
+          echo "DIFF::expr_s2=${{ env.WF_VAR }}/${{ env.wf_var }}"
+      - name: pwsh view
+        shell: pwsh
+        env:
+          WF_var: pstep
+        run: |
+          $l = Get-ChildItem env: | Where-Object Name -ieq 'wf_var' | ForEach-Object { "$($_.Name)=$($_.Value)" } | Sort-Object
+          Write-Output "DIFF::names_ps=$($l -join ' ')"
+          Write-Output "DIFF::ps_upper=$env:WF_VAR"
+      - name: GITHUB_ENV writes names in other case
+        shell: bash
+        run: |
+          echo "mix_a=genv" >> "$GITHUB_ENV"
+          echo "Dup_X=1" >> "$GITHUB_ENV"
+          echo "DUP_X=2" >> "$GITHUB_ENV"
+          echo "wF_vAR=genv" >> "$GITHUB_ENV"
+      - name: after GITHUB_ENV
+        shell: bash
+        run: |
+          echo "DIFF::names_mix=$(env | grep -i '^mix_a=' | sort | tr '\n' ' ')"
+          echo "DIFF::names_dup=$(env | grep -i '^dup_x=' | sort | tr '\n' ' ')"
+          echo "DIFF::names_s3=$(env | grep -i '^wf_var=' | sort | tr '\n' ' ')"
+          echo "DIFF::expr_s3=${{ env.MIX_A }}/${{ env.dup_x }}/${{ env.Wf_Var }}"
+      - name: step env over GITHUB_ENV, other case
+        shell: bash
+        env:
+          DUP_x: stepdup
+        run: |
+          echo "DIFF::names_dup2=$(env | grep -i '^dup_x=' | sort | tr '\n' ' ')"
+          echo "DIFF::expr_dup2=${{ env.DUP_X }}"
+      - name: cmd view
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          echo DIFF::cmd_dup=%DUP_X%
+          echo DIFF::cmd_wf=%wf_var%
+      - name: lower-case path in GITHUB_ENV and GITHUB_PATH
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Add-Content -LiteralPath $env:GITHUB_ENV -Value "path=$env:GITHUB_WORKSPACE\pbin;$env:PATH"
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value "$env:GITHUB_WORKSPACE\pbin2"
+      - name: lower-case path, pwsh
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $e = $env:PATH.Split(';')
+          $i1 = [array]::IndexOf($e, "$env:GITHUB_WORKSPACE\pbin")
+          $i2 = [array]::IndexOf($e, "$env:GITHUB_WORKSPACE\pbin2")
+          Write-Output "DIFF::lp_has=$([int]($i1 -ge 0))$([int]($i2 -ge 0))"
+          Write-Output "DIFF::lp_order=$(if ($i2 -ge 0 -and $i1 -ge 0) { [int]($i2 -lt $i1) } else { 'x' })"
+          Write-Output "DIFF::lp_names=$((Get-ChildItem env: | Where-Object Name -ieq 'path' | ForEach-Object Name) -join ' ')"
+          Write-Output "DIFF::lp_expr=${{ contains(env.PATH, 'pbin') }}/${{ contains(env.path, 'pbin') }}"
+          rfpt.cmd lp_pwsh1
+          rfpt2.cmd lp_pwsh2
+      - name: lower-case path, cmd
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call rfpt lp_cmd1
+          call rfpt2 lp_cmd2
+      - name: lower-case path, bash
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          echo "DIFF::lp_bash_names=$(env | grep -io '^path=' | sort | tr '\n' ' ')"
+          echo "DIFF::lp_bash_found=$(command -v rfpt.cmd >/dev/null && echo 1 || echo 0)$(command -v rfpt2.cmd >/dev/null && echo 1 || echo 0)"
