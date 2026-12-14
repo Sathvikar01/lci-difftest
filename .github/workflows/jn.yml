@@ -1,0 +1,92 @@
+on: push
+jobs:
+  jemo1:
+    name: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jemo1=$GITHUB_JOB"
+  jemo2:
+    name: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jemo2=$GITHUB_JOB"
+  jemo3:
+    name: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀bbbb"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jemo3=$GITHUB_JOB"
+  jemo4:
+    name: "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀c"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jemo4=$GITHUB_JOB"
+  jnum1:
+    name: 007
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jnum1=$GITHUB_JOB"
+  jnum2:
+    name: 0x1F
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jnum2=$GITHUB_JOB"
+  jnum3:
+    name: True
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jnum3=$GITHUB_JOB"
+  jnum4:
+    name: 1e3
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jnum4=$GITHUB_JOB"
+  jnum5:
+    name: 1.50
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jnum5=$GITHUB_JOB"
+  jws1:
+    name: "\u00a0jws1\u00a0"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jws1=$GITHUB_JOB"
+  jws2:
+    name: "jws2\u3000"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jws2=$GITHUB_JOB"
+  jws3:
+    name: "jws3\u2028x"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jws3=$GITHUB_JOB"
+  jws4:
+    name: "\ufeffjws4"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jws4=$GITHUB_JOB"
+  jws5:
+    name: "jws5\u0085"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jws5=$GITHUB_JOB"
+  jws6:
+    name: "jws6\f"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jws6=$GITHUB_JOB"
+  jws7:
+    name: "jws7 ${{ github.event_name }}\u00a0"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jws7=$GITHUB_JOB"
+  jws8:
+    name: "\ufeffjws8 ${{ github.event_name }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jws8=$GITHUB_JOB"
+  jnumx:
+    name: "n ${{ 1e21 }} ${{ 1e-7 }} ${{ 123456789012345678 }} ${{ 1.0 }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::jnumx=$GITHUB_JOB"

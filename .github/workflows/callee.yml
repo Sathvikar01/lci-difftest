@@ -1,0 +1,35 @@
+on:
+  workflow_call:
+    inputs:
+      v: {type: string, default: dv}
+      empty: {type: string, default: ""}
+jobs:
+  inner:
+    name: "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::inner=$GITHUB_JOB"
+  innerx:
+    name: "X ${{ inputs.v }} XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::innerx=$GITHUB_JOB"
+  inone:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::inone=$GITHUB_JOB"
+  iblank:
+    name: ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::iblank=$GITHUB_JOB"
+  iempty:
+    name: ${{ inputs.empty }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::iempty=$GITHUB_JOB"
+  ipad:
+    name: "  ipad ${{ inputs.v }}  "
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ipad=$GITHUB_JOB"

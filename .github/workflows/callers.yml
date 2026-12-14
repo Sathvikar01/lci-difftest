@@ -1,0 +1,23 @@
+on: push
+jobs:
+  jcall1:
+    name: "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    uses: ./.github/workflows/callee.yml
+    with: {v: vv}
+  jcall2:
+    uses: ./.github/workflows/callee.yml
+  jcall3:
+    name: ${{ '' }}
+    uses: ./.github/workflows/callee_small.yml
+  jcall4:
+    name: "   "
+    uses: ./.github/workflows/callee_small.yml
+  jcall5:
+    name: "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    strategy:
+      matrix:
+        v: [m1]
+    uses: ./.github/workflows/callee_small.yml
+  jcall6:
+    name: "  c6 ${{ github.event_name }}  "
+    uses: ./.github/workflows/callee_small.yml

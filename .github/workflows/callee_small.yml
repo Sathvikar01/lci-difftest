@@ -1,0 +1,12 @@
+on:
+  workflow_call:
+jobs:
+  snone:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::snone=$GITHUB_JOB"
+  slong:
+    name: "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::slong=$GITHUB_JOB"
