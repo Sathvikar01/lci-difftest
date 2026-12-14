@@ -1,0 +1,12 @@
+name: so comp
+description: local composite that calls remote node actions
+runs:
+  using: composite
+  steps:
+    - uses: sankalphs/lci-difftest/probe@fx/so-act
+      with:
+        tag: cr1
+    - uses: sankalphs/lci-difftest/preact@fx/so-act2
+      with:
+        tag: cr2
+        w: ${{ github.action }}

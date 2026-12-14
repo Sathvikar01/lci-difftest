@@ -1,0 +1,25 @@
+name: so-js2
+on: push
+jobs:
+  comp:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/comp
+      - id: named
+        uses: ./.github/actions/comp
+  req:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: sankalphs/lci-difftest/req@fx/so-act2
+        with:
+          dep: x
+          zzz: y
