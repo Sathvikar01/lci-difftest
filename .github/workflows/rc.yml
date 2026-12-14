@@ -1,0 +1,25 @@
+name: rc
+on: push
+run-name: "rc|${{ github.workspace }}|${{ github.workflow_ref }}|${{ github.retention_days }}|${{ github.secret_source }}|${{ github.ref_protected }}|${{ toJSON('a<b>') }}"
+jobs:
+  jn:
+    name: "jn|${{ github.workflow_ref }}|${{ github.retention_days }}|${{ github.secret_source }}|${{ github.ref_protected }}"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "sn|${{ github.workflow_ref }}|${{ github.retention_days }}|${{ github.secret_source }}|${{ github.ref_protected }}"
+        run: echo "DIFF::step=|${{ github.workflow_ref }}|${{ github.retention_days }}|${{ github.secret_source }}|${{ github.ref_protected }}"
+  ji1:
+    if: github.retention_days == '90'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ji1=ran"
+  ji2:
+    if: github.secret_source == 'Actions'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ji2=ran"
+  ji3:
+    if: github.workflow_ref != ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ji3=ran"
