@@ -1,0 +1,35 @@
+name: rk-matrix
+on: push
+jobs:
+  j:
+    name: j ${{ matrix.v }} ${{ matrix.os }}
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest], v: [rkwdctl]}}
+    runs-on: ${{ matrix.os }}
+    env:
+      S: ${{ secrets.RK_WDC }}
+    outputs:
+      o: ${{ steps.a.outputs.o }}
+    steps:
+      - id: a
+        name: s ${{ matrix.v }}
+        shell: bash
+        run: |
+          echo "DIFF::mv=[${{ matrix.v }}]"
+          echo "DIFF::s_len=${#S}"
+          echo "o=${{ matrix.v }}" >> "$GITHUB_OUTPUT"
+          echo "::group::g ${{ matrix.v }}"
+          echo "::endgroup::"
+      - name: fail ${{ matrix.v }}
+        shell: bash
+        run: |
+          echo "tail ${{ matrix.v }}"
+          exit 3
+  k:
+    needs: j
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          O='${{ needs.j.outputs.o }}'
+          echo "DIFF::k_olen=${#O}"
