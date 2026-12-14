@@ -1,0 +1,51 @@
+name: ss-min-ffid
+on: push
+jobs:
+  sp2:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [slow, 'a  b']
+    steps:
+      - shell: bash
+        run: if [ "${{ strategy.job-index }}" = 0 ]; then sleep 25; else sleep 5; exit 1; fi
+  usp:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [slow, 'a_ b']
+    steps:
+      - shell: bash
+        run: if [ "${{ strategy.job-index }}" = 0 ]; then sleep 25; else sleep 5; exit 1; fi
+  eacc:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [slow, 'é']
+    steps:
+      - shell: bash
+        run: if [ "${{ strategy.job-index }}" = 0 ]; then sleep 25; else sleep 5; exit 1; fi
+  surr:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [slow, 'x𝄞y']
+    steps:
+      - shell: bash
+        run: if [ "${{ strategy.job-index }}" = 0 ]; then sleep 25; else sleep 5; exit 1; fi
+  mid:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [slow, 'a__b']
+    steps:
+      - shell: bash
+        run: if [ "${{ strategy.job-index }}" = 0 ]; then sleep 25; else sleep 5; exit 1; fi
+  dots:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [slow, 'a...b']
+    steps:
+      - shell: bash
+        run: if [ "${{ strategy.job-index }}" = 0 ]; then sleep 25; else sleep 5; exit 1; fi
