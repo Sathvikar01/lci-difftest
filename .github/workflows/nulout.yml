@@ -1,0 +1,28 @@
+name: nulout
+on: push
+jobs:
+  s:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: x
+        run: |
+          printf 'n=12\0\n' >> "$GITHUB_OUTPUT"
+          printf 'RUN=12\0\n' >> "$GITHUB_ENV"
+      - if: always()
+        env:
+          A: ${{ steps.x.outputs.n == 12 }}
+          B: ${{ env.RUN == 12 }}
+          C: ${{ toJSON(steps.x.outputs.n) }}
+          D: ${{ fromJSON('[10,20,30]')[steps.x.outputs.n == 12 && 1 || 2] }}
+        run: |
+          echo "DIFF::a=$A"
+          echo "DIFF::b=$B"
+          echo "DIFF::c=$C"
+          echo "DIFF::d=$D"
