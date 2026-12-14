@@ -1,0 +1,39 @@
+name: rk-artifact
+on: push
+jobs:
+  a:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo rkdata > "$RUNNER_TEMP/rkart.txt"
+      - id: up
+        uses: actions/upload-artifact@v4
+        with:
+          name: rk-${{ secrets.RK_ART }}-${{ matrix.os }}
+          path: ${{ runner.temp }}/rkart.txt
+      - id: nofile
+        uses: actions/upload-artifact@v4
+        with:
+          name: rknf-${{ matrix.os }}
+          path: ${{ secrets.RK_ARTP }}
+          if-no-files-found: warn
+      - id: badname
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: rk-${{ secrets.RK_ARTB }}
+          path: ${{ runner.temp }}/rkart.txt
+      - id: dl
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: rkmiss-${{ secrets.RK_ART }}
+          path: ${{ runner.temp }}/dl
+      - shell: bash
+        env:
+          ID: ${{ steps.up.outputs.artifact-id }}
+        run: |
+          echo "DIFF::up_id_set=$([ -n "$ID" ] && echo yes || echo no)"
+          echo "DIFF::badname=${{ steps.badname.outcome }}"
+          echo "DIFF::dl=${{ steps.dl.outcome }}"
