@@ -1,0 +1,202 @@
+name: so-forms
+on: push
+jobs:
+  u_node22:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/u-node22@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_u_node22=${{ steps.a.outcome }}"
+  u_node:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/u-node@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_u_node=${{ steps.a.outcome }}"
+  u_node24:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/u-Node24@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_u_node24=${{ steps.a.outcome }}"
+  u_sp:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/u-sp@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_u_sp=${{ steps.a.outcome }}"
+  u_node20:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/u-node20@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_u_node20=${{ steps.a.outcome }}"
+  u_node12:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/u-node12@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_u_node12=${{ steps.a.outcome }}"
+  u_node25:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/u-node25@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_u_node25=${{ steps.a.outcome }}"
+  m_bom:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/m-bom@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_m_bom=${{ steps.a.outcome }}"
+  m_ts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/m-ts@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_m_ts=${{ steps.a.outcome }}"
+  m_tla:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/m-tla@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_m_tla=${{ steps.a.outcome }}"
+  m_bs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/m-bs@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_m_bs=${{ steps.a.outcome }}"
+  m_up:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/m-up@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_m_up=${{ steps.a.outcome }}"
+  m_cjs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/m-cjs@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_m_cjs=${{ steps.a.outcome }}"
+  m_esmjs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/m-esmjs@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_m_esmjs=${{ steps.a.outcome }}"
+  m_dot:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: a
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/m-dot@fx/so-act
+      - if: always()
+        shell: bash
+        run: echo "DIFF::outcome_m_dot=${{ steps.a.outcome }}"
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::pass=1"
