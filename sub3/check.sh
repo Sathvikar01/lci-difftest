@@ -1,1 +1,0 @@
-echo "DIFF::check=ok"
