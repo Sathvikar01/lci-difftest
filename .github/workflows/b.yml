@@ -1,0 +1,33 @@
+name: ss-min-mxbool
+on: push
+jobs:
+  # include merges into a leg when its value matches the leg's original value; else it adds a leg
+  inc:
+    name: inc ${{ matrix.os }} ${{ toJSON(matrix.v) }} ${{ matrix.tag }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: [true, false]
+        include:
+          - {v: 'true', tag: str-true}
+          - {v: '1', tag: str-1}
+          - {v: '0', tag: str-0}
+    steps:
+      - shell: bash
+        run: echo "DIFF::inc=${{ strategy.job-total }}"
+  # exclude 'true' (a string): GitHub removes only the string leg
+  exc:
+    name: exc ${{ matrix.os }} ${{ toJSON(matrix.v) }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: [true, 'true', 'x']
+        exclude:
+          - v: 'true'
+    steps:
+      - shell: bash
+        run: echo "DIFF::exc=${{ strategy.job-total }}"
