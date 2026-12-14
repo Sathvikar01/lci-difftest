@@ -1,0 +1,16 @@
+name: sq-root
+description: root action of the repository
+inputs:
+  tag:
+    description: marker prefix
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        T: ${{ inputs.tag }}
+      run: |
+        p="${GITHUB_ACTION_PATH//\\//}"
+        echo "DIFF::$T.root=$(cat "$p/ver.txt")"
+        echo "DIFF::$T.has_info=$([ -f "$p/info/action.yml" ] && echo y || echo n)"

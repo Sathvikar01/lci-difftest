@@ -1,0 +1,9 @@
+name: so m-dot
+description: case m-dot
+inputs:
+  tag:
+    description: tag
+    default: m-dot
+runs:
+  using: node24
+  main: ./sub/../main.js

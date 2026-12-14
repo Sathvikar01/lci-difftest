@@ -1,0 +1,10 @@
+name: so penv
+description: pre writes env, path, state, output, summary, mask
+inputs:
+  tag:
+    description: tag
+runs:
+  using: node24
+  pre: pre.js
+  main: main.js
+  post: post.js

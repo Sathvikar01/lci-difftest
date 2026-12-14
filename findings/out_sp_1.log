@@ -1,0 +1,27 @@
+# lci source main 138b83f2 (built offline from git archive), runs of fx/sp-min-envdeploy (f75eafe5) and fx/sp-min-envkeys (be0a5c27)
+## Windows: lci run --json --no-cache --parallel 1 --os-policy all
+sp-min-envdeploy ok False run.job_failed
+   depfalse failure Error when evaluating 'environment' for job 'depfalse'. .github/workflows/dep.yml (Line: 9, Col: 18): Unexpected value 'deployment'
+   deptrue failure Error when evaluating 'environment' for job 'deptrue'. .github/workflows/dep.yml (Line: 17, Col: 18): Unexpected value 'deployment'
+   plain success 
+sp-min-envkeys ok True None
+   namecase success 
+   urlcase success 
+   nameobj success 
+   namearr success 
+   urlobj success 
+   mapname success 
+   plain success 
+## Linux (WSL Ubuntu-26.04): lci run --json --no-cache --parallel 1
+sp-min-envdeploy False run.job_failed
+   depfalse failure Error when evaluating 'environment' for job 'depfalse'. .github/workflows/dep.yml (Line: 9, Col: 18): Unexpected value 'deployment'
+   deptrue failure Error when evaluating 'environment' for job 'deptrue'. .github/workflows/dep.yml (Line: 17, Col: 18): Unexpected value 'deployment'
+   plain success 
+sp-min-envkeys True None
+   namecase success 
+   urlcase success 
+   nameobj success 
+   namearr success 
+   urlobj success 
+   mapname success 
+   plain success 

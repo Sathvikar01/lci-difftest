@@ -1,0 +1,8 @@
+name: st
+description: d
+inputs:
+  tag: { description: d }
+runs:
+  using: node24
+  main: main.js
+  post: post.js

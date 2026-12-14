@@ -1,0 +1,9 @@
+name: s12
+on: push
+permissions:
+  administration: read
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s12=ran"

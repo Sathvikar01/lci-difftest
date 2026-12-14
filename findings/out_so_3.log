@@ -1,0 +1,238 @@
+published so-r-yg-inputs 6bfa660434
+published so-r-yg-inputs2 30eaf70a90
+published so-r-yg-life 89353709cc
+published so-r-yg-life2 d0435ff1b6
+published so-r-yg-rt 81248e80a9
+published so-r-yg-rt2 6f75e5b333
+published so-r-tj-rt 19fc625c90
+published so-r-wi-node 221037158c
+published so-r-wi-proc 350ea11818
+free commit MB before win so-r-yg-inputs: 21465
+win so-r-yg-inputs done
+free commit MB before win so-r-yg-inputs2: 21384
+win so-r-yg-inputs2 done
+free commit MB before win so-r-yg-life: 21112
+win so-r-yg-life done
+free commit MB before win so-r-yg-life2: 20928
+win so-r-yg-life2 done
+free commit MB before win so-r-yg-rt: 22031
+win so-r-yg-rt done
+free commit MB before win so-r-yg-rt2: 19908
+win so-r-yg-rt2 done
+free commit MB before win so-r-tj-rt: 21501
+win so-r-tj-rt done
+free commit MB before win so-r-wi-node: 21295
+win so-r-wi-node done
+free commit MB before win so-r-wi-proc: 21236
+win so-r-wi-proc done
+free commit MB before linux so-r-yg-inputs: 20409
+linux so-r-yg-inputs done
+free commit MB before linux so-r-yg-inputs2: 21340
+linux so-r-yg-inputs2 done
+free commit MB before linux so-r-yg-life: 21244
+linux so-r-yg-life done
+free commit MB before linux so-r-yg-life2: 21325
+linux so-r-yg-life2 done
+free commit MB before linux so-r-yg-rt: 21166
+linux so-r-yg-rt done
+free commit MB before linux so-r-yg-rt2: 21009
+linux so-r-yg-rt2 done
+free commit MB before linux so-r-tj-rt: 20881
+linux so-r-tj-rt done
+free commit MB before linux so-r-wi-node: 20980
+linux so-r-wi-node done
+free commit MB before linux so-r-wi-proc: 20819
+linux so-r-wi-proc done
+gh so-r-yg-inputs 2 jobs
+gh so-r-yg-inputs2 2 jobs
+gh so-r-yg-life 18 jobs
+gh so-r-yg-life2 16 jobs
+gh so-r-yg-rt 6 jobs
+gh so-r-yg-rt2 2 jobs
+gh so-r-tj-rt 8 jobs
+gh so-r-wi-node 14 jobs
+gh so-r-wi-proc 8 jobs
+# so-r-yg-inputs
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203319179
+
+## windows (lci exit 1, 0.9s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "inputs.yml/in", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "inputs.yml/in", "reason": "skip:os-mismatch"}]
+
+# so-r-yg-inputs2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203327125
+
+## windows (lci exit 0, 3.8s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "inputs.yml/in", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 2.0s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "inputs.yml/in", "reason": "skip:os-mismatch"}]
+
+# so-r-yg-life
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203335805, https://github.com/sankalphs/lci-difftest/actions/runs/49203335787, https://github.com/sankalphs/lci-difftest/actions/runs/49203335800
+
+## windows (lci exit 1, 12.3s, 9 GitHub jobs)
+
+- `mains.yml/mains (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `posts.yml/mainfail (windows-latest)`: failing exit codes GitHub=[] lci=[1, 1, 1]
+- `posts.yml/postfail (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `posts.yml/postfail-coe (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mains.yml/mains", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "posts.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "posts.yml/fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "posts.yml/coe", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "posts.yml/mainfail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pos
+
+## linux (lci exit 1, 4.7s, 9 GitHub jobs)
+
+- `posts.yml/mainfail (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1, 1, 1]
+- `posts.yml/postfail (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `posts.yml/postfail-coe (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "mains.yml/mains", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "posts.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "posts.yml/fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "posts.yml/coe", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "posts.yml/mainfail", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job"
+
+# so-r-yg-life2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203345335, https://github.com/sankalphs/lci-difftest/actions/runs/49203345364
+
+## windows (lci exit 1, 20.6s, 8 GitHub jobs)
+
+- `posts.yml/mainfail (windows-latest)`: failing exit codes GitHub=[] lci=[1, 1, 1]
+- `posts.yml/postfail (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `posts.yml/postfail-coe (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "later.yml/later", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "posts.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "posts.yml/fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "posts.yml/coe", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "posts.yml/mainfail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pos
+
+## linux (lci exit 1, 8.8s, 8 GitHub jobs)
+
+- `posts.yml/mainfail (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1, 1, 1]
+- `posts.yml/postfail (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `posts.yml/postfail-coe (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "later.yml/later", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "posts.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "posts.yml/fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "posts.yml/coe", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "posts.yml/mainfail", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job"
+
+# so-r-yg-rt
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203354662
+
+## windows (lci exit 0, 5.6s, 3 GitHub jobs)
+
+- `rt.yml/ex (windows-latest)`: failing exit codes GitHub=[] lci=[3, 256, 1, 2, 1, 1, 1, 1, 4, 1, 1, 1, 5, 6]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rt.yml/rt", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rt.yml/ex", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rt.yml/out", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 2.4s, 3 GitHub jobs)
+
+- `rt.yml/ex (ubuntu-latest)`: failing exit codes GitHub=[] lci=[3, 255, 1, 2, 1, 1, 1, 1, 4, 1, 1, 1, 5, 6]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rt.yml/rt", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rt.yml/ex", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rt.yml/out", "reason": "skip:os-mismatch"}]
+
+# so-r-yg-rt2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203361910
+
+## windows (lci exit 0, 1.9s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "envprec.yml/envprec", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.7s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "envprec.yml/envprec", "reason": "skip:os-mismatch"}]
+
+# so-r-tj-rt
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203369203
+
+## windows (lci exit 1, 6.0s, 4 GitHub jobs)
+
+- `rt.yml/exits (windows-latest)`: failing exit codes GitHub=[] lci=[2, 2, 1, 1, 1, 1, 4, 13, 1, 1, 2]
+- `rt.yml/probe (windows-latest)` marker `p.env.RUNNER_ENVIRONMENT`: GitHub='github-hosted' lci='self-hosted'
+- `rt.yml/probe (windows-latest)` marker `p.key.COMSPEC`: GitHub='ComSpec' lci='COMSPEC'
+- `rt.yml/probe (windows-latest)` marker `p.key.HOME`: GitHub='absent' lci='HOME'
+- `rt.yml/probe (windows-latest)` marker `p.key.PATH`: GitHub='Path' lci='PATH'
+- `rt.yml/probe (windows-latest)` marker `p.key.PROGRAMDATA`: GitHub='ProgramData' lci='PROGRAMDATA'
+- `rt.yml/probe (windows-latest)` marker `p.key.PROGRAMFILES`: GitHub='ProgramFiles' lci='PROGRAMFILES'
+- `rt.yml/probe (windows-latest)` marker `p.key.SYSTEMROOT`: GitHub='SystemRoot' lci='SYSTEMROOT'
+- `rt.yml/probe (windows-latest)` marker `p.key.WINDIR`: GitHub='windir' lci='WINDIR'
+- `rt.yml/probe (windows-latest)` marker `root.env.RUNNER_ENVIRONMENT`: GitHub='github-hosted' lci='self-hosted'
+- `rt.yml/probe (windows-latest)` marker `root.key.COMSPEC`: GitHub='ComSpec' lci='COMSPEC'
+- `rt.yml/probe (windows-latest)` marker `root.key.HOME`: GitHub='absent' lci='HOME'
+- `rt.yml/probe (windows-latest)` marker `root.key.PATH`: GitHub='Path' lci='PATH'
+- `rt.yml/probe (windows-latest)` marker `root.key.PROGRAMDATA`: GitHub='ProgramData' lci='PROGRAMDATA'
+- `rt.yml/probe (windows-latest)` marker `root.key.PROGRAMFILES`: GitHub='ProgramFiles' lci='PROGRAMFILES'
+- `rt.yml/probe (windows-latest)` marker `root.key.SYSTEMROOT`: GitHub='SystemRoot' lci='SYSTEMROOT'
+- `rt.yml/probe (windows-latest)` marker `root.key.WINDIR`: GitHub='windir' lci='WINDIR'
+- `rt.yml/red (windows-latest)`: failing exit codes GitHub=[] lci=[2]
+- `rt.yml/wd (windows-latest)` marker `wd.env.RUNNER_ENVIRONMENT`: GitHub='github-hosted' lci='self-hosted'
+- `rt.yml/wd (windows-latest)` marker `wd.key.COMSPEC`: GitHub='ComSpec' lci='COMSPEC'
+- `rt.yml/wd (windows-latest)` marker `wd.key.HOME`: GitHub='absent' lci='HOME'
+- `rt.yml/wd (windows-latest)` marker `wd.key.PATH`: GitHub='Path' lci='PATH'
+- `rt.yml/wd (windows-latest)` marker `wd.key.PROGRAMDATA`: GitHub='ProgramData' lci='PROGRAMDATA'
+- `rt.yml/wd (windows-latest)` marker `wd.key.PROGRAMFILES`: GitHub='ProgramFiles' lci='PROGRAMFILES'
+- `rt.yml/wd (windows-latest)` marker `wd.key.SYSTEMROOT`: GitHub='SystemRoot' lci='SYSTEMROOT'
+- `rt.yml/wd (windows-latest)` marker `wd.key.WINDIR`: GitHub='windir' lci='WINDIR'
+- `rt.yml/wd (windows-latest)` marker `wd.run_base`: GitHub='lci-difftest' lci='fx_so-r-tj-rt-19fc625c'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rt.yml/probe", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rt.yml/wd", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rt.yml/exits", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rt.yml/red", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 2.3s, 4 GitHub jobs)
+
+- `rt.yml/exits (ubuntu-latest)`: failing exit codes GitHub=[] lci=[2, 2, 1, 1, 1, 1, 4, 13, 1, 1, 2]
+- `rt.yml/probe (ubuntu-latest)` marker `p.env.RUNNER_ENVIRONMENT`: GitHub='github-hosted' lci='self-hosted'
+- `rt.yml/probe (ubuntu-latest)` marker `root.env.RUNNER_ENVIRONMENT`: GitHub='github-hosted' lci='self-hosted'
+- `rt.yml/red (ubuntu-latest)`: failing exit codes GitHub=[] lci=[2]
+- `rt.yml/wd (ubuntu-latest)` marker `wd.env.RUNNER_ENVIRONMENT`: GitHub='github-hosted' lci='self-hosted'
+- `rt.yml/wd (ubuntu-latest)` marker `wd.run_base`: GitHub='lci-difftest' lci='.'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rt.yml/probe", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rt.yml/wd", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rt.yml/exits", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rt.yml/red", "reason": "skip:os-mismatch"}]
+
+# so-r-wi-node
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203375723
+
+## windows (lci exit 0, 4.7s, 7 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "node.yml/sel", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "node.yml/stdin", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "node.yml/stepenv", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.8s, 7 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "node.yml/sel", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "node.yml/stdin", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "node.yml/stepenv", "reason": "skip:os-mismatch"}]
+
+# so-r-wi-proc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49203382296
+
+## windows (lci exit 0, 12.9s, 4 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "proc.yml/bg", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "proc.yml/cf", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "proc.yml/rm", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "proc.yml/comp", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 6.3s, 4 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "proc.yml/bg", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "proc.yml/cf", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "proc.yml/rm", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "proc.yml/comp", "reason": "skip:os-mismatch"}]
+

@@ -1,0 +1,9 @@
+name: so u-node22
+description: case u-node22
+inputs:
+  tag:
+    description: tag
+    default: u-node22
+runs:
+  using: node22
+  main: main.js

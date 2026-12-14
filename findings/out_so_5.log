@@ -1,0 +1,58 @@
+published so-cachesvc bf3fff1798
+free commit MB before win so-cachesvc: 20772
+win so-cachesvc done
+free commit MB before linux so-cachesvc: 17798
+linux so-cachesvc done
+gh so-cachesvc 2 jobs
+# so-cachesvc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49204599150
+
+## windows (lci exit 0, 1.0s, 1 GitHub jobs)
+
+- `cs.yml/cs (windows-latest)` marker `cs_badfinal_keys`: GitHub='code+msg' lci='entry_id+ok'
+- `cs.yml/cs (windows-latest)` marker `cs_badfinal_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (windows-latest)` marker `cs_badfinal_status`: GitHub='404' lci='200'
+- `cs.yml/cs (windows-latest)` marker `cs_comma_keys`: GitHub='message+ok+signed_upload_url' lci='ok+signed_upload_url'
+- `cs.yml/cs (windows-latest)` marker `cs_create_keys`: GitHub='message+ok+signed_upload_url' lci='ok+signed_upload_url'
+- `cs.yml/cs (windows-latest)` marker `cs_emptykey_keys`: GitHub='code+meta+msg' lci='matched_key+ok+signed_download_url'
+- `cs.yml/cs (windows-latest)` marker `cs_emptykey_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (windows-latest)` marker `cs_emptykey_status`: GitHub='400' lci='200'
+- `cs.yml/cs (windows-latest)` marker `cs_finalize_keys`: GitHub='entry_id+message+ok' lci='entry_id+ok'
+- `cs.yml/cs (windows-latest)` marker `cs_longkey_keys`: GitHub='code+meta+msg' lci='matched_key+ok+signed_download_url'
+- `cs.yml/cs (windows-latest)` marker `cs_longkey_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (windows-latest)` marker `cs_longkey_status`: GitHub='400' lci='200'
+- `cs.yml/cs (windows-latest)` marker `cs_nomethod_keys`: GitHub='code+meta+msg' lci='code+msg'
+- `cs.yml/cs (windows-latest)` marker `cs_nover_keys`: GitHub='code+meta+msg' lci='matched_key+ok+signed_download_url'
+- `cs.yml/cs (windows-latest)` marker `cs_nover_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (windows-latest)` marker `cs_nover_status`: GitHub='400' lci='200'
+- `cs.yml/cs (windows-latest)` marker `cs_recreate_keys`: GitHub='code+msg' lci='ok+signed_upload_url'
+- `cs.yml/cs (windows-latest)` marker `cs_recreate_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (windows-latest)` marker `cs_recreate_status`: GitHub='409' lci='200'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cs.yml/cs", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.3s, 1 GitHub jobs)
+
+- `cs.yml/cs (ubuntu-latest)` marker `cs_badfinal_keys`: GitHub='code+msg' lci='entry_id+ok'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_badfinal_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_badfinal_status`: GitHub='404' lci='200'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_comma_keys`: GitHub='message+ok+signed_upload_url' lci='ok+signed_upload_url'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_create_keys`: GitHub='message+ok+signed_upload_url' lci='ok+signed_upload_url'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_emptykey_keys`: GitHub='code+meta+msg' lci='matched_key+ok+signed_download_url'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_emptykey_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_emptykey_status`: GitHub='400' lci='200'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_finalize_keys`: GitHub='entry_id+message+ok' lci='entry_id+ok'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_longkey_keys`: GitHub='code+meta+msg' lci='matched_key+ok+signed_download_url'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_longkey_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_longkey_status`: GitHub='400' lci='200'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_nomethod_keys`: GitHub='code+meta+msg' lci='code+msg'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_nover_keys`: GitHub='code+meta+msg' lci='matched_key+ok+signed_download_url'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_nover_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_nover_status`: GitHub='400' lci='200'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_recreate_keys`: GitHub='code+msg' lci='ok+signed_upload_url'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_recreate_ok`: GitHub='<absent>' lci='false'
+- `cs.yml/cs (ubuntu-latest)` marker `cs_recreate_status`: GitHub='409' lci='200'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cs.yml/cs", "reason": "skip:os-mismatch"}]
+

@@ -1,0 +1,9 @@
+name: exm
+description: ESM exit paths
+inputs:
+  mode:
+    description: which exit
+    required: true
+runs:
+  using: node24
+  main: ex.mjs

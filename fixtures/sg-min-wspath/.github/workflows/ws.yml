@@ -1,0 +1,38 @@
+name: sg-min-wspath
+on: push
+jobs:
+  a:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        n: [1, 2]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ws"
+          printf '%s' "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/ws/ws-${{ matrix.n }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ws-${{ runner.os }}-${{ matrix.n }}
+          path: ${{ runner.temp }}/ws/ws-${{ matrix.n }}.txt
+  b:
+    needs: a
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ws-${{ runner.os }}-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/got
+      - shell: bash
+        run: |
+          w1=$(cat "$RUNNER_TEMP/got/ws-1.txt"); w2=$(cat "$RUNNER_TEMP/got/ws-2.txt")
+          [ "$w1" = "$w2" ] && echo "DIFF::legs_same_ws=yes" || echo "DIFF::legs_same_ws=no"
+          [ "$w1" = "$GITHUB_WORKSPACE" ] && echo "DIFF::jobs_same_ws=yes" || echo "DIFF::jobs_same_ws=no"
+          [ "${{ github.workspace }}" = "$GITHUB_WORKSPACE" ] && echo "DIFF::ctx_eq_env=yes" || echo "DIFF::ctx_eq_env=no"

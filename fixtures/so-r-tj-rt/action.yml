@@ -1,0 +1,9 @@
+name: root
+description: node action at the repository root
+inputs:
+  tag:
+    description: marker prefix
+    default: root
+runs:
+  using: node24
+  main: .github/actions/probe/probe.js

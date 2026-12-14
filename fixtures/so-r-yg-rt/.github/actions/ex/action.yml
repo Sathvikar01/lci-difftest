@@ -1,0 +1,9 @@
+name: ex
+description: d
+inputs:
+  mode: { description: d, required: true }
+outputs:
+  late: { description: d }
+runs:
+  using: node24
+  main: index.js

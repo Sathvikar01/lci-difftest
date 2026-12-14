@@ -1,0 +1,10 @@
+name: pdot
+description: d
+inputs:
+  name:
+    description: n
+    default: pdot
+runs:
+  using: node24
+  main: ./m.js
+  post: ./post.js

@@ -1,0 +1,17 @@
+name: so preif
+description: pre-if and post-if read github.action
+inputs:
+  tag:
+    description: tag
+  act:
+    description: github.action
+    default: ${{ github.action }}
+  w:
+    description: given value
+runs:
+  using: node24
+  pre: pre.js
+  pre-if: endsWith(github.action, '_3')
+  main: main.js
+  post: post.js
+  post-if: endsWith(github.action, '_3')

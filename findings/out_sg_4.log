@@ -1,0 +1,72 @@
+published sg-stamina2 e053b1e057
+published sg-filelock fba4d1a9cd
+published sg-yargs f137eb1d2a
+win sg-stamina2 done
+linux sg-stamina2 done (private tool cache)
+win sg-filelock done
+linux sg-filelock done (private tool cache)
+win sg-yargs done
+linux sg-yargs done (private tool cache)
+gh sg-stamina2 11 jobs
+# sg-stamina2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49194338051
+
+## windows (lci exit 0, 97.6s, 1 GitHub jobs)
+
+- `ci.yml/Tests on ${{ matrix.python-version }}`: only in lci (skipped skip:needs-skipped)
+- `ci.yml/Type-check API on ${{ matrix.python-version }}`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/build-package", "reason": "skip:os-mismatch"}, {"id": "job:ci.yml/tests", "kind": "job", "job": "ci.yml/tests", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/coverage", "reason": "skip:os-mismatch"}, {"id": "job:ci.yml/type-check-api-mypy", "kind": "job", "job": "ci.yml/type-check-api-mypy", "reason": "skip:needs-skipped"}, {"id": "job:ci.yml/typing", "kind": "job", "job": "ci.yml/typing", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "jo
+
+## linux (lci exit 1, 668.9s, 10 GitHub jobs)
+
+- `ci.yml/Combine & check coverage`: conclusion GitHub=success lci=failure
+- `ci.yml/Combine & check coverage`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Run actions/checkout@v7.0.1', 'success'], ['Run hynek/setup-cached-uv@v2.6.0', 'success'], ['Run actions/download-artifact@v8.0.2', 'success'], ["Combine coverage & fail if it's <100%.", 'success'], ['Upload HTML report if check failed.', 'skipped'], ['markers', 'success']]
+  - lci:    [['sg caches under runner.temp', 'success', ''], ['Run actions/checkout@v7.0.1', 'success', ''], ['Run hynek/setup-cached-uv@v2.6.0', 'success', ''], ['Run actions/download-artifact@v8.0.2', 'success', ''], ["Combine coverage & fail if it's <100%.", 'failure', ''], ['Upload HTML report if check failed.', 'success', ''], ['markers', 'success', ''], ['Post Run hynek/setup-cached-uv@v2.6.0', 'success', '']]
+- `ci.yml/Combine & check coverage`: failing exit codes GitHub=[] lci=[2]
+- `ci.yml/Combine & check coverage` marker `cov_combine`: GitHub='success' lci='failure'
+- `ci.yml/Combine & check coverage` marker `summary_rows`: GitHub='3' lci='24'
+- `ci.yml/Ensure everything required is passing for branch protection`: conclusion GitHub=success lci=failure
+- `ci.yml/Ensure everything required is passing for branch protection`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Decide whether the needed jobs succeeded or failed', 'success'], ['markers', 'success']]
+  - lci:    [['sg caches under runner.temp', 'success', ''], ['Decide whether the needed jobs succeeded or failed', 'failure', ''], ['markers', 'success', '']]
+- `ci.yml/Ensure everything required is passing for branch protection`: failing exit codes GitHub=[] lci=[1]
+- `ci.yml/Ensure everything required is passing for branch protection` marker `needs_results`: GitHub='success,success,success,success,success' lci='failure,success,success,success,success'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/install-dev", "reason": "skip:os-mismatch"}]
+
+gh sg-filelock 0 jobs
+# sg-filelock
+
+GitHub runs: 
+
+## windows (lci exit 2, 2.0s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/check.yaml:245: job check: error calling workflow \"tox-dev/github-workflows/.github/workflows/check.yaml@b9f1edf8ded87a4b7cf02bf504b23b3deac0309f\": tox-dev/github-workflows/.github/workflows/check.yaml@b9f1edf8ded87a4b7cf02bf504b23b3deac0309f:114: Unknown Property wait (column 9)", "hint": "fix the file at error.details.file line 
+
+## linux (lci exit 2, 2.0s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/check.yaml:245: job check: error calling workflow \"tox-dev/github-workflows/.github/workflows/check.yaml@b9f1edf8ded87a4b7cf02bf504b23b3deac0309f\": tox-dev/github-workflows/.github/workflows/check.yaml@b9f1edf8ded87a4b7cf02bf504b23b3deac0309f:114: Unknown Property wait (column 9)", "hint": "fix the file at error.details.file line 
+
+gh sg-yargs 6 jobs
+# sg-yargs
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49194394598
+
+## windows (lci exit 0, 71.4s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yaml/test", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yaml/test-with-updated-direct-dependencies", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yaml/deno", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yaml/coverage", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 291.8s, 5 GitHub jobs)
+
+- `ci.yaml/test (24)`: steps differ
+  - GitHub: [['sg caches under runner.temp', 'success'], ['Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', 'success'], ['Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1', 'success'], ['Run node --version', 'success'], ['Run npm ci --engine-strict', 'success'], ['Run npm test', 'cancelled'], ['Run echo "DIFF::test_24=cancelled"', 'success']]
+  - lci:    []
+- `ci.yaml/test (24)` marker `test_24`: GitHub='cancelled' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yaml/windows", "reason": "skip:os-mismatch"}]
+

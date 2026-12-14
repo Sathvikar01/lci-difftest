@@ -1,0 +1,106 @@
+published so-min-preact a6e7a3c625
+published so-min-using 354b51b9fd
+published so-js2 5014166402
+free commit MB before win so-min-preact: 18570
+win so-min-preact done
+free commit MB before win so-min-using: 20380
+win so-min-using done
+free commit MB before win so-js2: 20455
+win so-js2 done
+free commit MB before linux so-min-preact: 20762
+linux so-min-preact done
+free commit MB before linux so-min-using: 20680
+linux so-min-using done
+free commit MB before linux so-js2: 20482
+linux so-js2 done
+gh so-min-preact 2 jobs
+gh so-min-using 3 jobs
+gh so-js2 4 jobs
+# so-min-preact
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202958906
+
+## windows (lci exit 0, 4.7s, 1 GitHub jobs)
+
+- `preact.yml/preact (windows-latest)` marker `a2_pre_env_e`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (windows-latest)` marker `a2_pre_in_act`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (windows-latest)` marker `a2_pre_in_w`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (windows-latest)` marker `a3_pre_env_e`: GitHub='__sankalphs_lci-difftest_3' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (windows-latest)` marker `a3_pre_in_act`: GitHub='__sankalphs_lci-difftest_3' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (windows-latest)` marker `a3_pre_in_w`: GitHub='__sankalphs_lci-difftest_3' lci='__sankalphs_lci-difftest'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "preact.yml/preact", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 2.8s, 1 GitHub jobs)
+
+- `preact.yml/preact (ubuntu-latest)` marker `a2_pre_env_e`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (ubuntu-latest)` marker `a2_pre_in_act`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (ubuntu-latest)` marker `a2_pre_in_w`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (ubuntu-latest)` marker `a3_pre_env_e`: GitHub='__sankalphs_lci-difftest_3' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (ubuntu-latest)` marker `a3_pre_in_act`: GitHub='__sankalphs_lci-difftest_3' lci='__sankalphs_lci-difftest'
+- `preact.yml/preact (ubuntu-latest)` marker `a3_pre_in_w`: GitHub='__sankalphs_lci-difftest_3' lci='__sankalphs_lci-difftest'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "preact.yml/preact", "reason": "skip:os-mismatch"}]
+
+# so-min-using
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202965286
+
+## windows (lci exit 0, 3.8s, 1 GitHub jobs)
+
+- `using.yml/node22 (windows-latest)`: conclusion GitHub=failure lci=success
+- `using.yml/node22 (windows-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run echo "DIFF::before=1"', 'success', ''], ['Run sankalphs/lci-difftest/u-node22@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::after=1"', 'success', '']]
+- `using.yml/node22 (windows-latest)` marker `after`: GitHub=None lci='1'
+- `using.yml/node22 (windows-latest)` marker `before`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "using.yml/node22", "reason": "skip:os-mismatch"}, {"id": "action:sankalphs/lci-difftest/u-node22", "kind": "action", "job": "using.yml/node22", "reason": "unsupported:remote-action-type"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "using.yml/pass", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.2s, 2 GitHub jobs)
+
+- `using.yml/node22 (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `using.yml/node22 (ubuntu-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run echo "DIFF::before=1"', 'success', ''], ['Run sankalphs/lci-difftest/u-node22@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::after=1"', 'success', '']]
+- `using.yml/node22 (ubuntu-latest)` marker `after`: GitHub=None lci='1'
+- `using.yml/node22 (ubuntu-latest)` marker `before`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "using.yml/node22", "reason": "skip:os-mismatch"}, {"id": "action:sankalphs/lci-difftest/u-node22", "kind": "action", "job": "using.yml/node22", "reason": "unsupported:remote-action-type"}]
+
+# so-js2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202974739
+
+## windows (lci exit 0, 5.3s, 2 GitHub jobs)
+
+- `js2.yml/comp (windows-latest)` marker `cr1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js2.yml/comp (windows-latest)` marker `cr1_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js2.yml/comp (windows-latest)` marker `cr1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js2.yml/comp (windows-latest)` marker `cr1_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js2.yml/comp (windows-latest)` marker `cr1_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js2.yml/comp (windows-latest)` marker `cr1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js2.yml/comp (windows-latest)` marker `cr1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js2.yml/comp (windows-latest)` marker `cr1_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js2.yml/comp (windows-latest)` marker `cr1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js2.yml/comp (windows-latest)` marker `cr1_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js2.yml/comp (windows-latest)` marker `cr1_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js2.yml/comp (windows-latest)` marker `cr1_post_gap`: GitHub='ws:.github/actions/comp' lci='<unset>'
+- `js2.yml/comp (windows-latest)` marker `cr1_post_in_token`: GitHub='nonempty' lci='empty'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "js2.yml/comp", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "js2.yml/req", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 3.6s, 2 GitHub jobs)
+
+- `js2.yml/comp (ubuntu-latest)` marker `cr1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js2.yml/comp (ubuntu-latest)` marker `cr1_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js2.yml/comp (ubuntu-latest)` marker `cr1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js2.yml/comp (ubuntu-latest)` marker `cr1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js2.yml/comp (ubuntu-latest)` marker `cr1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js2.yml/comp (ubuntu-latest)` marker `cr1_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js2.yml/comp (ubuntu-latest)` marker `cr1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js2.yml/comp (ubuntu-latest)` marker `cr1_post_gap`: GitHub='ws:.github/actions/comp' lci='<unset>'
+- `js2.yml/comp (ubuntu-latest)` marker `cr1_post_in_token`: GitHub='nonempty' lci='empty'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "js2.yml/comp", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "js2.yml/req", "reason": "skip:os-mismatch"}]
+

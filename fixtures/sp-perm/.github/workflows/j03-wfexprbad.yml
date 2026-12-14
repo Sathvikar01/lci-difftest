@@ -1,0 +1,8 @@
+name: j03
+on: push
+permissions: ${{ 'read' }}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::j03=ran"

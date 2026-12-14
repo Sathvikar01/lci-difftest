@@ -1,0 +1,18 @@
+name: sp-envlvl-callee
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    environment: sp-lvl
+    steps:
+      - name: compare
+        env:
+          V: ${{ vars.SP_V }}
+          O: ${{ vars.SP_ONLY }}
+          S: ${{ secrets.SP_S }}
+        run: |
+          lab() { case "$1" in repoval|Zq81mmA) echo repo;; envval|Zq82mmB) echo env;; onlyval) echo only;; "") echo empty;; *) echo other;; esac; }
+          echo "DIFF::callee_v=$(lab "$V")"
+          echo "DIFF::callee_only=$(lab "$O")"
+          echo "DIFF::callee_s=$(lab "$S")"

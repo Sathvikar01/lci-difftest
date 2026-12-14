@@ -1,0 +1,1 @@
+{"exec": ["exec/run.sh"], "symlinks": {"exec/link.sh": "run.sh"}}

@@ -1,0 +1,57 @@
+name: sg-min-bgstep
+on: push
+jobs:
+  bg:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: slow
+        name: slow background
+        background: true
+        shell: bash
+        run: |
+          sleep 8
+          echo "v=from-bg" >> "$GITHUB_OUTPUT"
+          echo done > "$RUNNER_TEMP/bg.txt"
+      - name: foreground
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/bg.txt" ]; then echo "DIFF::fg_sees_bg=yes"; else echo "DIFF::fg_sees_bg=no"; fi
+          echo "DIFF::fg_slow_outcome=${{ steps.slow.outcome }}"
+      - name: wait slow
+        wait: slow
+      - name: after wait
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/bg.txt" ]; then echo "DIFF::after_file=yes"; else echo "DIFF::after_file=no"; fi
+          echo "DIFF::bg_out=${{ steps.slow.outputs.v }}"
+          echo "DIFF::bg_outcome=${{ steps.slow.outcome }}"
+  bgfail:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: bad
+        name: failing background
+        background: true
+        shell: bash
+        run: |
+          sleep 3
+          exit 3
+      - name: foreground
+        shell: bash
+        run: echo "DIFF::fg2=ran"
+      - name: wait bad
+        wait: bad
+      - name: after wait
+        shell: bash
+        run: echo "DIFF::after2=ran"
+      - name: report
+        if: always()
+        shell: bash
+        run: echo "DIFF::bad_outcome=${{ steps.bad.outcome }}"

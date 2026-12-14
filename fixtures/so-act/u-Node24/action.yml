@@ -1,0 +1,9 @@
+name: so u-Node24
+description: case u-Node24
+inputs:
+  tag:
+    description: tag
+    default: u-Node24
+runs:
+  using: Node24
+  main: main.js

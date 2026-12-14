@@ -1,0 +1,26 @@
+win sh-main va-match done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main va-match done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ym-matchcmd done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main ym-matchcmd done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ye-steptm2 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main ye-steptm2 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main zm-min-setupjava-v4-warn done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main zm-min-setupjava-v4-warn done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main um-opts done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main um-opts done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+== 45 wsl
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+b1: DIFF::corepack_beside_node=yes DIFF::pnpm_beside_node=no DIFF::pnpm_on_path=yes DIFF::yarn_beside_node=no 
+a: DIFF::enabled=yes 
+b2: DIFF::corepack_beside_node=yes DIFF::pnpm_beside_node=no DIFF::pnpm_on_path=yes DIFF::yarn_beside_node=no 
+tool cache node bin entries named pnpm/yarn:
+SH45 DONE
+== 209 wsl
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+exit=0
+markers:       1 DIFF::before_write=[$(git config --global --get zxdifftest.marker)]       1 DIFF::before_write=[]       1 DIFF::other_job_sees=[$(git config --global --get zxdifftest.marker)]       1 DIFF::other_job_sees=[] 
+fake home .gitconfig: absent
+real ~/.gitconfig: unchanged
+SH209 DONE
+CHAIN5 DONE

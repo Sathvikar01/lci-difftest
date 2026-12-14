@@ -1,0 +1,644 @@
+published so-js1 da9eebb80b
+published so-forms bafac22ba1
+free commit MB before win so-js1: 21799
+win so-js1 done
+free commit MB before win so-forms: 21445
+win so-forms done
+free commit MB before linux so-js1: 20417
+linux so-js1 done
+free commit MB before linux so-forms: 21300
+linux so-forms done
+gh so-js1 10 jobs
+gh so-forms 31 jobs
+# so-js1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202368460
+
+## windows (lci exit 1, 9.1s, 5 GitHub jobs)
+
+- `js.yml/casing (windows-latest)`: conclusion GitHub=success lci=failure
+- `js.yml/casing (windows-latest)`: steps differ
+  - GitHub: [['Pre Run SankalpHS/LCI-Difftest/probe@fx/so-act', 'success'], ['Pre Run sankalphs/lci-difftest/probe@fx/so-act', 'success'], ['Run SankalpHS/LCI-Difftest/probe@fx/so-act', 'success'], ['Run sankalphs/lci-difftest/probe@fx/so-act', 'success'], ['Run sankalphs/lci-difftest/ok@fx/so-act', 'success']]
+  - lci:    [['Run SankalpHS/LCI-Difftest/probe@fx/so-act', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/probe@fx/so-act', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/ok@fx/so-act', 'skipped', 'skip:previous-failure'], ['Pre Run SankalpHS/LCI-Difftest/probe@fx/so-act', 'success', ''], ['Pre Run sankalphs/lci-difftest/probe@fx/so-act', 'failure', ''], ['Post Run SankalpHS/LCI-Difftest/probe@fx/so-act', 'failure', '']]
+- `js.yml/casing (windows-latest)` marker `c1_main_cwd_is_ws`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_dir_in_ws`: GitHub='false' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_dir_under_work_actions`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_dirtail`: GitHub='LCI-Difftest/fx/so-act/probe' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_ACTIONS_CACHE_MODE`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_ACTIONS_CACHE_SERVICE_V2`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_ACTIONS_CACHE_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_ACTIONS_ID_TOKEN_REQUEST_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_ACTIONS_ID_TOKEN_REQUEST_URL`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_ACTIONS_RESULTS_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_ACTIONS_RUNTIME_TOKEN`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_ACTIONS_RUNTIME_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_GITHUB_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_NODE_OPTIONS`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_env_npm_config_prefix`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_ga`: GitHub='__SankalpHS_LCI-Difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_gaf`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_gap`: GitHub='<unset>' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_gar`: GitHub='SankalpHS/LCI-Difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_in_act`: GitHub='__SankalpHS_LCI-Difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_in_ap`: GitHub='<empty>' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_in_ar`: GitHub='SankalpHS/LCI-Difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_in_aref`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_in_tmp_eq_runner_temp`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_in_token`: GitHub='nonempty' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_input_names`: GitHub='INPUT_ACT+INPUT_AP+INPUT_AR+INPUT_AREF+INPUT_TAG+INPUT_TMP+INPUT_TOKEN' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_node_major`: GitHub='24' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_main_state_names`: GitHub='<none>' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_cwd_is_ws`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_dir_in_ws`: GitHub='false' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_dir_under_work_actions`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_dirtail`: GitHub='LCI-Difftest/fx/so-act/probe' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_ACTIONS_CACHE_MODE`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_ACTIONS_CACHE_SERVICE_V2`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_ACTIONS_CACHE_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_ACTIONS_ID_TOKEN_REQUEST_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_ACTIONS_ID_TOKEN_REQUEST_URL`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_ACTIONS_RESULTS_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_ACTIONS_RUNTIME_TOKEN`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_ACTIONS_RUNTIME_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_GITHUB_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_NODE_OPTIONS`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_env_npm_config_prefix`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_ga`: GitHub='__SankalpHS_LCI-Difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_gaf`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_gap`: GitHub='<unset>' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_gar`: GitHub='SankalpHS/LCI-Difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_in_act`: GitHub='__SankalpHS_LCI-Difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_in_ap`: GitHub='<empty>' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_in_ar`: GitHub='SankalpHS/LCI-Difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_in_aref`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_in_tmp_eq_runner_temp`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_in_token`: GitHub='nonempty' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_input_names`: GitHub='INPUT_ACT+INPUT_AP+INPUT_AR+INPUT_AREF+INPUT_TAG+INPUT_TMP+INPUT_TOKEN' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_node_major`: GitHub='24' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_order`: GitHub='pre-c1;pre-c2;post-c3;post-c2;post-c1;' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_state_names`: GitHub='STATE_phase' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_post_state_phase`: GitHub='main-c1' lci=None
+- `js.yml/casing (windows-latest)` marker `c1_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/casing (windows-latest)` marker `c1_pre_dirtail`: GitHub='LCI-Difftest/fx/so-act/probe' lci='LCI-Difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/casing (windows-latest)` marker `c1_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/casing (windows-latest)` marker `c1_pre_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/casing (windows-latest)` marker `c1_pre_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/casing (windows-latest)` marker `c1_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/casing (windows-latest)` marker `c2_main_cwd_is_ws`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_dir_in_ws`: GitHub='false' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_dir_under_work_actions`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_ACTIONS_CACHE_MODE`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_ACTIONS_CACHE_SERVICE_V2`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_ACTIONS_CACHE_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_ACTIONS_ID_TOKEN_REQUEST_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_ACTIONS_ID_TOKEN_REQUEST_URL`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_ACTIONS_RESULTS_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_ACTIONS_RUNTIME_TOKEN`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_ACTIONS_RUNTIME_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_GITHUB_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_NODE_OPTIONS`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_env_npm_config_prefix`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_ga`: GitHub='__sankalphs_lci-difftest_2' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_gaf`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_gap`: GitHub='<unset>' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_gar`: GitHub='sankalphs/lci-difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_in_act`: GitHub='__sankalphs_lci-difftest_2' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_in_ap`: GitHub='<empty>' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_in_ar`: GitHub='sankalphs/lci-difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_in_aref`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_in_tmp_eq_runner_temp`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_in_token`: GitHub='nonempty' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_input_names`: GitHub='INPUT_ACT+INPUT_AP+INPUT_AR+INPUT_AREF+INPUT_TAG+INPUT_TMP+INPUT_TOKEN' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_node_major`: GitHub='24' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_main_state_names`: GitHub='<none>' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_cwd_is_ws`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_dir_in_ws`: GitHub='false' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_dir_under_work_actions`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_ACTIONS_CACHE_MODE`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_ACTIONS_CACHE_SERVICE_V2`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_ACTIONS_CACHE_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_ACTIONS_ID_TOKEN_REQUEST_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_ACTIONS_ID_TOKEN_REQUEST_URL`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_ACTIONS_RESULTS_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_ACTIONS_RUNTIME_TOKEN`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_ACTIONS_RUNTIME_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_GITHUB_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_NODE_OPTIONS`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_env_npm_config_prefix`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_ga`: GitHub='__sankalphs_lci-difftest_2' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_gaf`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_gap`: GitHub='<unset>' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_gar`: GitHub='sankalphs/lci-difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_in_act`: GitHub='__sankalphs_lci-difftest_2' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_in_ap`: GitHub='<empty>' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_in_ar`: GitHub='sankalphs/lci-difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_in_aref`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_in_tmp_eq_runner_temp`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_in_token`: GitHub='nonempty' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_input_names`: GitHub='INPUT_ACT+INPUT_AP+INPUT_AR+INPUT_AREF+INPUT_TAG+INPUT_TMP+INPUT_TOKEN' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_node_major`: GitHub='24' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_order`: GitHub='pre-c1;pre-c2;post-c3;post-c2;' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_state_names`: GitHub='STATE_phase' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_post_state_phase`: GitHub='main-c2' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_cwd_is_ws`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_dir_in_ws`: GitHub='false' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_dir_under_work_actions`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_ACTIONS_CACHE_MODE`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_ACTIONS_CACHE_SERVICE_V2`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_ACTIONS_CACHE_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_ACTIONS_ID_TOKEN_REQUEST_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_ACTIONS_ID_TOKEN_REQUEST_URL`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_ACTIONS_RESULTS_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_ACTIONS_RUNTIME_TOKEN`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_ACTIONS_RUNTIME_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_GITHUB_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_NODE_OPTIONS`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_NPM_CONFIG_PREFIX`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_env_npm_config_prefix`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_ga`: GitHub='__sankalphs_lci-difftest_2' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_gaf`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_gap`: GitHub='<unset>' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_gar`: GitHub='sankalphs/lci-difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_in_act`: GitHub='__sankalphs_lci-difftest_2' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_in_ap`: GitHub='<empty>' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_in_ar`: GitHub='sankalphs/lci-difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_in_aref`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_in_tmp_eq_runner_temp`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_in_token`: GitHub='nonempty' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_input_names`: GitHub='INPUT_ACT+INPUT_AP+INPUT_AR+INPUT_AREF+INPUT_TAG+INPUT_TMP+INPUT_TOKEN' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_node_major`: GitHub='24' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_order`: GitHub='pre-c1;pre-c2;' lci=None
+- `js.yml/casing (windows-latest)` marker `c2_pre_state_names`: GitHub='<none>' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_cwd_is_ws`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_dir_in_ws`: GitHub='false' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_dir_under_work_actions`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_ACTIONS_CACHE_MODE`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_ACTIONS_CACHE_SERVICE_V2`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_ACTIONS_CACHE_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_ACTIONS_ID_TOKEN_REQUEST_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_ACTIONS_ID_TOKEN_REQUEST_URL`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_ACTIONS_RESULTS_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_ACTIONS_RUNTIME_TOKEN`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_ACTIONS_RUNTIME_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_GITHUB_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_NODE_OPTIONS`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_env_npm_config_prefix`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_ga`: GitHub='__sankalphs_lci-difftest_3' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_gaf`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_gap`: GitHub='<unset>' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_gar`: GitHub='sankalphs/lci-difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_input_names`: GitHub='INPUT_TAG' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_node_major`: GitHub='24' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_main_state_names`: GitHub='<none>' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_cwd_is_ws`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_dir_in_ws`: GitHub='false' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_dir_under_work_actions`: GitHub='true' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_ACTIONS_CACHE_MODE`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_ACTIONS_CACHE_SERVICE_V2`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_ACTIONS_CACHE_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_ACTIONS_ID_TOKEN_REQUEST_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_ACTIONS_ID_TOKEN_REQUEST_URL`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_ACTIONS_RESULTS_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_ACTIONS_RUNTIME_TOKEN`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_ACTIONS_RUNTIME_URL`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_GITHUB_TOKEN`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_NODE_OPTIONS`: GitHub='unset' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_env_npm_config_prefix`: GitHub='set' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_ga`: GitHub='__sankalphs_lci-difftest_3' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_gaf`: GitHub='fx/so-act' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_gap`: GitHub='<unset>' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_gar`: GitHub='sankalphs/lci-difftest' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_input_names`: GitHub='INPUT_TAG' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_node_major`: GitHub='24' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_order`: GitHub='pre-c1;pre-c2;post-c3;' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_state_names`: GitHub='STATE_phase' lci=None
+- `js.yml/casing (windows-latest)` marker `c3_post_state_phase`: GitHub='main-c3' lci=None
+- `js.yml/envfile (windows-latest)` marker `e1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/envfile (windows-latest)` marker `e1_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/envfile (windows-latest)` marker `e1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e1_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e1_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/envfile (windows-latest)` marker `e1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/envfile (windows-latest)` marker `e1_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/envfile (windows-latest)` marker `e1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e1_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e1_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e1_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/envfile (windows-latest)` marker `e1_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/envfile (windows-latest)` marker `e1_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/envfile (windows-latest)` marker `e1_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e1_pre_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e1_pre_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e1_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/envfile (windows-latest)` marker `e2_main_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/envfile (windows-latest)` marker `e2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e2_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e2_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e2_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/envfile (windows-latest)` marker `e2_post_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/envfile (windows-latest)` marker `e2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e2_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e2_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/envfile (windows-latest)` marker `e2_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `l1_main_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/ids (windows-latest)` marker `l1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l1_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l1_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `l1_post_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/ids (windows-latest)` marker `l1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l1_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l1_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l1_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `l2_main_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/ids (windows-latest)` marker `l2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l2_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l2_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l2_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `l2_post_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/ids (windows-latest)` marker `l2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l2_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l2_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `l2_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `r1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `r1_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `r1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r1_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r1_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `r1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `r1_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `r1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r1_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r1_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r1_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `r1_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `r1_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `r1_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r1_pre_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r1_pre_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r1_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `r2_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `r2_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `r2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r2_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r2_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r2_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `r2_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `r2_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `r2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r2_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r2_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r2_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `r2_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `r2_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `r2_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r2_pre_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r2_pre_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r2_pre_in_act`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `js.yml/ids (windows-latest)` marker `r2_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `r4_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `r4_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `r4_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r4_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r4_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r4_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `r4_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `r4_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `r4_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r4_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r4_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r4_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `r4_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `r4_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `r4_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r4_pre_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r4_pre_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `r4_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `run_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `s1_main_dirtail`: GitHub='sankalphs/lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `s1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `s1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `s1_post_dirtail`: GitHub='sankalphs/lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `s1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (windows-latest)` marker `s1_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (windows-latest)` marker `s1_pre_dirtail`: GitHub='sankalphs/lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (windows-latest)` marker `s1_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_pre_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_pre_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/ids (windows-latest)` marker `s1_pre_in_act`: GitHub='__sankalphs_lci-difftest_3' lci='__sankalphs_lci-difftest'
+- `js.yml/ids (windows-latest)` marker `s1_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/life (windows-latest)`: failing exit codes GitHub=[] lci=[2]
+- `js.yml/life (windows-latest)` marker `f1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (windows-latest)` marker `f1_main_dirtail`: GitHub='lci-difftest/fx/so-act/fail' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/fail'
+- `js.yml/life (windows-latest)` marker `f1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `f1_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `f1_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k0_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (windows-latest)` marker `k0_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life (windows-latest)` marker `k0_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k0_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k0_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k0_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (windows-latest)` marker `k0_post_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life (windows-latest)` marker `k0_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k0_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k0_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (windows-latest)` marker `k1_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life (windows-latest)` marker `k1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k1_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k1_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (windows-latest)` marker `k1_post_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life (windows-latest)` marker `k1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k1_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life (windows-latest)` marker `k1_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)`: steps differ
+  - GitHub: [['Pre Run sankalphs/lci-difftest/probe@fx/so-act', 'success'], ['Run sankalphs/lci-difftest/ok@fx/so-act', 'success'], ['Run sankalphs/lci-difftest/probe@fx/so-act', 'success'], ['Run sankalphs/lci-difftest/fail@fx/so-act', 'failure'], ['Run sankalphs/lci-difftest/ok@fx/so-act', 'success']]
+  - lci:    [['Run sankalphs/lci-difftest/ok@fx/so-act', 'success', ''], ['Run sankalphs/lci-difftest/probe@fx/so-act', 'success', ''], ['Run sankalphs/lci-difftest/fail@fx/so-act', 'failure', ''], ['Run sankalphs/lci-difftest/ok@fx/so-act', 'success', ''], ['Pre Run sankalphs/lci-difftest/probe@fx/so-act', 'success', ''], ['Post Run sankalphs/lci-difftest/ok@fx/so-act', 'skipped', 'skip:if-false'], ['Post Run sankalphs/lci-difftest/fail@fx/so-act', 'success', ''], ['Post Run sankalphs/lci-difftest/ok@fx/so-act', 'skipped', 'skip:if-false'], ['Post Run sankalphs/lci-difftest/probe@fx/so-act', 'success', '']]
+- `js.yml/life2 (windows-latest)`: failing exit codes GitHub=[] lci=[2]
+- `js.yml/life2 (windows-latest)` marker `f2_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (windows-latest)` marker `f2_main_dirtail`: GitHub='lci-difftest/fx/so-act/fail' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/fail'
+- `js.yml/life2 (windows-latest)` marker `f2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `f2_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `f2_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `f2_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (windows-latest)` marker `f2_post_dirtail`: GitHub='lci-difftest/fx/so-act/fail' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/fail'
+- `js.yml/life2 (windows-latest)` marker `f2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `f2_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `f2_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `k2_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (windows-latest)` marker `k2_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life2 (windows-latest)` marker `k2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `k2_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `k2_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `k3_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (windows-latest)` marker `k3_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life2 (windows-latest)` marker `k3_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `k3_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `k3_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (windows-latest)` marker `p2_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/life2 (windows-latest)` marker `p2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_main_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_main_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/life2 (windows-latest)` marker `p2_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (windows-latest)` marker `p2_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/life2 (windows-latest)` marker `p2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_post_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_post_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/life2 (windows-latest)` marker `p2_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (windows-latest)` marker `p2_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/life2 (windows-latest)` marker `p2_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_pre_env_NPM_CONFIG_PREFIX`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_pre_env_npm_config_prefix`: GitHub='set' lci='unset'
+- `js.yml/life2 (windows-latest)` marker `p2_pre_in_act`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `js.yml/life2 (windows-latest)` marker `p2_pre_in_token`: GitHub='nonempty' lci='empty'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "js.yml/ids", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "js.yml/envfile", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "js.yml/casing", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "js.yml/life", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "js.yml/life2", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 6.0s, 5 GitHub jobs)
+
+- `js.yml/casing (ubuntu-latest)` marker `c1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/casing (ubuntu-latest)` marker `c1_main_dirtail`: GitHub='LCI-Difftest/fx/so-act/probe' lci='LCI-Difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/casing (ubuntu-latest)` marker `c1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/casing (ubuntu-latest)` marker `c1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/casing (ubuntu-latest)` marker `c1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/casing (ubuntu-latest)` marker `c1_post_dirtail`: GitHub='LCI-Difftest/fx/so-act/probe' lci='LCI-Difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/casing (ubuntu-latest)` marker `c1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/casing (ubuntu-latest)` marker `c1_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/casing (ubuntu-latest)` marker `c1_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/casing (ubuntu-latest)` marker `c1_pre_dirtail`: GitHub='LCI-Difftest/fx/so-act/probe' lci='LCI-Difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/casing (ubuntu-latest)` marker `c1_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/casing (ubuntu-latest)` marker `c1_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/casing (ubuntu-latest)` marker `c2_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/casing (ubuntu-latest)` marker `c2_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/casing (ubuntu-latest)` marker `c2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/casing (ubuntu-latest)` marker `c2_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/casing (ubuntu-latest)` marker `c2_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/casing (ubuntu-latest)` marker `c2_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/casing (ubuntu-latest)` marker `c2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/casing (ubuntu-latest)` marker `c2_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/casing (ubuntu-latest)` marker `c2_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/casing (ubuntu-latest)` marker `c2_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/casing (ubuntu-latest)` marker `c2_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/casing (ubuntu-latest)` marker `c2_pre_in_act`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `js.yml/casing (ubuntu-latest)` marker `c2_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/casing (ubuntu-latest)` marker `c3_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/casing (ubuntu-latest)` marker `c3_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/casing (ubuntu-latest)` marker `c3_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/casing (ubuntu-latest)` marker `c3_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/casing (ubuntu-latest)` marker `c3_post_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/casing (ubuntu-latest)` marker `c3_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (ubuntu-latest)` marker `e1_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/envfile (ubuntu-latest)` marker `e2_main_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/envfile (ubuntu-latest)` marker `e2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (ubuntu-latest)` marker `e2_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/envfile (ubuntu-latest)` marker `e2_post_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/envfile (ubuntu-latest)` marker `e2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/envfile (ubuntu-latest)` marker `e2_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `l1_main_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/ids (ubuntu-latest)` marker `l1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `l1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `l1_post_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/ids (ubuntu-latest)` marker `l1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `l1_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `l2_main_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/ids (ubuntu-latest)` marker `l2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `l2_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `l2_post_dirtail`: GitHub='lci-difftest/.github/actions/probe' lci='fx_so-js1-da9eebb8/.github/actions/probe'
+- `js.yml/ids (ubuntu-latest)` marker `l2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `l2_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `r1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `r1_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `r1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `r1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `r1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `r1_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `r1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `r1_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `r1_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `r1_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `r1_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `r1_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `r2_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `r2_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `r2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `r2_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `r2_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `r2_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `r2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `r2_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `r2_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `r2_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `r2_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `r2_pre_in_act`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `js.yml/ids (ubuntu-latest)` marker `r2_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `r4_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `r4_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `r4_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `r4_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `r4_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `r4_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `r4_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `r4_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `r4_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `r4_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `r4_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `r4_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `run_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `s1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `s1_main_dirtail`: GitHub='sankalphs/lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `s1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `s1_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `s1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `s1_post_dirtail`: GitHub='sankalphs/lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `s1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `s1_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/ids (ubuntu-latest)` marker `s1_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/ids (ubuntu-latest)` marker `s1_pre_dirtail`: GitHub='sankalphs/lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/ids (ubuntu-latest)` marker `s1_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/ids (ubuntu-latest)` marker `s1_pre_in_act`: GitHub='__sankalphs_lci-difftest_3' lci='__sankalphs_lci-difftest'
+- `js.yml/ids (ubuntu-latest)` marker `s1_pre_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/life (ubuntu-latest)`: failing exit codes GitHub=[] lci=[2]
+- `js.yml/life (ubuntu-latest)` marker `f1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (ubuntu-latest)` marker `f1_main_dirtail`: GitHub='lci-difftest/fx/so-act/fail' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/fail'
+- `js.yml/life (ubuntu-latest)` marker `f1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life (ubuntu-latest)` marker `k0_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (ubuntu-latest)` marker `k0_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life (ubuntu-latest)` marker `k0_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life (ubuntu-latest)` marker `k0_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (ubuntu-latest)` marker `k0_post_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life (ubuntu-latest)` marker `k0_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life (ubuntu-latest)` marker `k1_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (ubuntu-latest)` marker `k1_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life (ubuntu-latest)` marker `k1_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life (ubuntu-latest)` marker `k1_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life (ubuntu-latest)` marker `k1_post_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life (ubuntu-latest)` marker `k1_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (ubuntu-latest)`: steps differ
+  - GitHub: [['Pre Run sankalphs/lci-difftest/probe@fx/so-act', 'success'], ['Run sankalphs/lci-difftest/ok@fx/so-act', 'success'], ['Run sankalphs/lci-difftest/probe@fx/so-act', 'success'], ['Run sankalphs/lci-difftest/fail@fx/so-act', 'failure'], ['Run sankalphs/lci-difftest/ok@fx/so-act', 'success']]
+  - lci:    [['Run sankalphs/lci-difftest/ok@fx/so-act', 'success', ''], ['Run sankalphs/lci-difftest/probe@fx/so-act', 'success', ''], ['Run sankalphs/lci-difftest/fail@fx/so-act', 'failure', ''], ['Run sankalphs/lci-difftest/ok@fx/so-act', 'success', ''], ['Pre Run sankalphs/lci-difftest/probe@fx/so-act', 'success', ''], ['Post Run sankalphs/lci-difftest/ok@fx/so-act', 'skipped', 'skip:if-false'], ['Post Run sankalphs/lci-difftest/fail@fx/so-act', 'success', ''], ['Post Run sankalphs/lci-difftest/ok@fx/so-act', 'skipped', 'skip:if-false'], ['Post Run sankalphs/lci-difftest/probe@fx/so-act', 'success', '']]
+- `js.yml/life2 (ubuntu-latest)`: failing exit codes GitHub=[] lci=[2]
+- `js.yml/life2 (ubuntu-latest)` marker `f2_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (ubuntu-latest)` marker `f2_main_dirtail`: GitHub='lci-difftest/fx/so-act/fail' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/fail'
+- `js.yml/life2 (ubuntu-latest)` marker `f2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (ubuntu-latest)` marker `f2_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (ubuntu-latest)` marker `f2_post_dirtail`: GitHub='lci-difftest/fx/so-act/fail' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/fail'
+- `js.yml/life2 (ubuntu-latest)` marker `f2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (ubuntu-latest)` marker `k2_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (ubuntu-latest)` marker `k2_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life2 (ubuntu-latest)` marker `k2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (ubuntu-latest)` marker `k3_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (ubuntu-latest)` marker `k3_main_dirtail`: GitHub='lci-difftest/fx/so-act/ok' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/ok'
+- `js.yml/life2 (ubuntu-latest)` marker `k3_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_main_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_main_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_main_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_main_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_post_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_post_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_post_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_post_in_token`: GitHub='nonempty' lci='empty'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_pre_dir_under_work_actions`: GitHub='true' lci='false'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_pre_dirtail`: GitHub='lci-difftest/fx/so-act/probe' lci='lci-difftest/baa8e2d264e5360d095bad85655293fb1f88fe95/files/probe'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_pre_env_ACTIONS_ORCHESTRATION_ID`: GitHub='set' lci='unset'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_pre_in_act`: GitHub='__sankalphs_lci-difftest_2' lci='__sankalphs_lci-difftest'
+- `js.yml/life2 (ubuntu-latest)` marker `p2_pre_in_token`: GitHub='nonempty' lci='empty'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "js.yml/ids", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "js.yml/envfile", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "js.yml/casing", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "js.yml/life", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "js.yml/life2", "reason": "skip:os-mismatch"}]
+
+# so-forms
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202374953
+
+## windows (lci exit 0, 5.7s, 15 GitHub jobs)
+
+- `forms.yml/u_node (windows-latest)`: conclusion GitHub=failure lci=success
+- `forms.yml/u_node (windows-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run sankalphs/lci-difftest/u-node@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::outcome_u_node=skipped"', 'success', '']]
+- `forms.yml/u_node (windows-latest)` marker `outcome_u_node`: GitHub=None lci='skipped'
+- `forms.yml/u_node22 (windows-latest)`: conclusion GitHub=failure lci=success
+- `forms.yml/u_node22 (windows-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run sankalphs/lci-difftest/u-node22@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::outcome_u_node22=skipped"', 'success', '']]
+- `forms.yml/u_node22 (windows-latest)` marker `outcome_u_node22`: GitHub=None lci='skipped'
+- `forms.yml/u_node25 (windows-latest)`: conclusion GitHub=failure lci=success
+- `forms.yml/u_node25 (windows-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run sankalphs/lci-difftest/u-node25@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::outcome_u_node25=skipped"', 'success', '']]
+- `forms.yml/u_node25 (windows-latest)` marker `outcome_u_node25`: GitHub=None lci='skipped'
+- `forms.yml/u_sp (windows-latest)`: conclusion GitHub=failure lci=success
+- `forms.yml/u_sp (windows-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run sankalphs/lci-difftest/u-sp@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::outcome_u_sp=skipped"', 'success', '']]
+- `forms.yml/u_sp (windows-latest)` marker `outcome_u_sp`: GitHub=None lci='skipped'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "forms.yml/u_node22", "reason": "skip:os-mismatch"}, {"id": "action:sankalphs/lci-difftest/u-node22", "kind": "action", "job": "forms.yml/u_node22", "reason": "unsupported:remote-action-type"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "forms.yml/u_node", "reason": "skip:os-mismatch"}, {"id": "action:sankalphs/lci-difftest/u-node", "kind": "action", "job": "forms.yml/u_node", "reason": "unsupported:remote-action-type"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "forms.yml/u_node24", "reason": "skip:os-mi
+
+## linux (lci exit 0, 2.4s, 16 GitHub jobs)
+
+- `forms.yml/u_node (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `forms.yml/u_node (ubuntu-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run sankalphs/lci-difftest/u-node@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::outcome_u_node=skipped"', 'success', '']]
+- `forms.yml/u_node (ubuntu-latest)` marker `outcome_u_node`: GitHub=None lci='skipped'
+- `forms.yml/u_node22 (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `forms.yml/u_node22 (ubuntu-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run sankalphs/lci-difftest/u-node22@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::outcome_u_node22=skipped"', 'success', '']]
+- `forms.yml/u_node22 (ubuntu-latest)` marker `outcome_u_node22`: GitHub=None lci='skipped'
+- `forms.yml/u_node25 (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `forms.yml/u_node25 (ubuntu-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run sankalphs/lci-difftest/u-node25@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::outcome_u_node25=skipped"', 'success', '']]
+- `forms.yml/u_node25 (ubuntu-latest)` marker `outcome_u_node25`: GitHub=None lci='skipped'
+- `forms.yml/u_sp (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `forms.yml/u_sp (ubuntu-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run sankalphs/lci-difftest/u-sp@fx/so-act', 'skipped', 'unsupported:remote-action-type'], ['Run echo "DIFF::outcome_u_sp=skipped"', 'success', '']]
+- `forms.yml/u_sp (ubuntu-latest)` marker `outcome_u_sp`: GitHub=None lci='skipped'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "forms.yml/u_node22", "reason": "skip:os-mismatch"}, {"id": "action:sankalphs/lci-difftest/u-node22", "kind": "action", "job": "forms.yml/u_node22", "reason": "unsupported:remote-action-type"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "forms.yml/u_node", "reason": "skip:os-mismatch"}, {"id": "action:sankalphs/lci-difftest/u-node", "kind": "action", "job": "forms.yml/u_node", "reason": "unsupported:remote-action-type"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "forms.yml/u_node24", "reason": "skip:os
+

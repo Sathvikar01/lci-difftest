@@ -1,0 +1,40 @@
+name: sq-leaf
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      os:
+        type: string
+        required: true
+jobs:
+  lj:
+    runs-on: ${{ inputs.os }}
+    steps:
+      - id: p
+        shell: bash
+        env:
+          JWR: ${{ job.workflow_ref }}
+          JWS: ${{ job.workflow_sha }}
+          JWREPO: ${{ job.workflow_repository }}
+          JWF: ${{ job.workflow_file_path }}
+          GWR: ${{ github.workflow_ref }}
+          GWS_EQ: ${{ github.workflow_sha == github.sha }}
+          GW: ${{ github.workflow }}
+          SD: ${{ secrets.SQ_DUMMY }}
+          SS: ${{ secrets.s }}
+          T: ${{ inputs.tag }}
+        run: |
+          echo "DIFF::$T.leaf.jwr=$JWR"
+          echo "DIFF::$T.leaf.jws=$JWS"
+          echo "DIFF::$T.leaf.jwrepo=$JWREPO"
+          echo "DIFF::$T.leaf.jwf=$JWF"
+          echo "DIFF::$T.leaf.gwr=$GWR"
+          echo "DIFF::$T.leaf.gw=$GW"
+          echo "DIFF::$T.leaf.gws_eq=$GWS_EQ"
+          echo "DIFF::$T.leaf.sd_len=${#SD}"
+          echo "DIFF::$T.leaf.ss_len=${#SS}"
+          echo "DIFF::$T.leaf.env_wref=$GITHUB_WORKFLOW_REF"
+          echo "DIFF::$T.leaf.env_wsha_eq=$([ "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "wref=$JWR" >> "$GITHUB_OUTPUT"

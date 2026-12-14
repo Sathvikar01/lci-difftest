@@ -1,0 +1,9 @@
+name: so m-esmjs
+description: case m-esmjs
+inputs:
+  tag:
+    description: tag
+    default: m-esmjs
+runs:
+  using: node24
+  main: main.js

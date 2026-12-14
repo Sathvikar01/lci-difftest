@@ -1,0 +1,9 @@
+name: p-nomain
+description: d
+inputs:
+  tag: { description: d }
+  fail: { description: d }
+runs:
+  using: node24
+  main: missing-main.js
+  post: post.js

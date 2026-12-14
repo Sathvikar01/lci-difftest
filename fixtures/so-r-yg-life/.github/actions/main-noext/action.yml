@@ -1,0 +1,5 @@
+name: main-noext
+description: d
+runs:
+  using: node24
+  main: entry

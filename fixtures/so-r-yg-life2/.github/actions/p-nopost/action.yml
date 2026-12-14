@@ -1,0 +1,9 @@
+name: p-nopost
+description: d
+inputs:
+  tag: { description: d }
+  fail: { description: d }
+runs:
+  using: node24
+  main: main.js
+  post: missing-post.js

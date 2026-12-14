@@ -1,0 +1,253 @@
+name: sq-refs
+on: push
+jobs:
+  refs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: br
+        uses: sankalphs/lci-difftest/info@fx/sq-actlib
+        with:
+          tag: br
+      - id: lw
+        uses: sankalphs/lci-difftest/info@fxtag-sq-lw
+        with:
+          tag: lw
+      - id: ann
+        uses: sankalphs/lci-difftest/info@fxtag-sq-ann
+        with:
+          tag: ann
+      - id: sha
+        uses: sankalphs/lci-difftest/info@bca4be2210b1228289ca86374e150e48f58d46b7
+        with:
+          tag: sha
+      - id: rh
+        uses: sankalphs/lci-difftest/info@refs/heads/fx/sq-actlib
+        with:
+          tag: rh
+      - id: rt
+        uses: sankalphs/lci-difftest/info@refs/tags/fxtag-sq-ann
+        with:
+          tag: rt
+      - id: v2
+        uses: sankalphs/lci-difftest/info@fx/sq-actlib2
+        with:
+          tag: v2
+      - id: casei
+        uses: Sankalphs/LCI-Difftest/info@fx/sq-actlib
+        with:
+          tag: casei
+      - id: root
+        uses: sankalphs/lci-difftest@fx/sq-actlib
+        with:
+          tag: root
+      - id: yaml
+        uses: sankalphs/lci-difftest/yamlonly@fx/sq-actlib
+        with:
+          tag: yaml
+      - id: slash
+        uses: sankalphs/lci-difftest/info/@fx/sq-actlib
+        with:
+          tag: slash
+      - shell: bash
+        if: always()
+        run: echo "DIFF::refs.outs=${{ steps.br.outputs.ver }},${{ steps.v2.outputs.ver }},${{ steps.ann.outputs.ver }},${{ steps.sha.outputs.ver }}"
+      - shell: bash
+        if: always()
+        run: echo "DIFF::refs.outcomes=${{ steps.br.outcome }},${{ steps.casei.outcome }},${{ steps.root.outcome }},${{ steps.yaml.outcome }},${{ steps.slash.outcome }}"
+  mark:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: m1
+        uses: sankalphs/lci-difftest/mark@fx/sq-actlib
+        with:
+          tag: m1
+      - id: m2
+        uses: sankalphs/lci-difftest/mark@fxtag-sq-lw
+        with:
+          tag: m2
+      - id: m3
+        uses: sankalphs/lci-difftest/mark@fx/sq-actlib
+        with:
+          tag: m3
+      - id: m4
+        uses: sankalphs/lci-difftest/mark@bca4be2210b1228289ca86374e150e48f58d46b7
+        with:
+          tag: m4
+      - id: m5
+        uses: sankalphs/lci-difftest/mark@fx/sq-actlib2
+        with:
+          tag: m5
+      - id: m6
+        uses: sankalphs/lci-difftest/mark@refs/heads/fx/sq-actlib
+        with:
+          tag: m6
+      - id: m7
+        uses: sankalphs/lci-difftest/mark@fxtag-sq-ann
+        with:
+          tag: m7
+  nest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n1
+        uses: sankalphs/lci-difftest/nest1@fx/sq-actlib
+        with:
+          tag: nest
+      - shell: bash
+        if: always()
+        run: echo "DIFF::nest.out=${{ steps.n1.outputs.deep }}"
+  exec:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: e
+        uses: sankalphs/lci-difftest/exec@fx/sq-actlib
+  shortsha:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::shortsha.first=ran"
+      - id: x
+        uses: sankalphs/lci-difftest/info@bca4be2
+        with:
+          tag: shortsha
+      - shell: bash
+        if: always()
+        run: echo "DIFF::shortsha.after=${{ steps.x.outcome }}"
+  noaction:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::noaction.first=ran"
+      - id: x
+        uses: sankalphs/lci-difftest/noaction@fx/sq-actlib
+        with:
+          tag: noaction
+      - shell: bash
+        if: always()
+        run: echo "DIFF::noaction.after=${{ steps.x.outcome }}"
+  badif:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::badif.first=ran"
+      - id: x
+        uses: sankalphs/lci-difftest/badif@fx/sq-actlib
+      - shell: bash
+        if: always()
+        run: echo "DIFF::badif.after=${{ steps.x.outcome }}"
+  badrun:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::badrun.first=ran"
+      - id: x
+        uses: sankalphs/lci-difftest/badrun@fx/sq-actlib
+      - shell: bash
+        if: always()
+        run: echo "DIFF::badrun.after=${{ steps.x.outcome }}"
+  badifref:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::badifref.first=ran"
+      - id: x
+        uses: sankalphs/lci-difftest/badifref@fx/sq-actlib
+      - shell: bash
+        if: always()
+        run: echo "DIFF::badifref.after=${{ steps.x.outcome }}"
+  lbadif:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::lbadif.first=ran"
+      - uses: actions/checkout@v4
+      - id: x
+        uses: ./.github/actions/lbadif
+      - shell: bash
+        if: always()
+        run: echo "DIFF::lbadif.after=${{ steps.x.outcome }}"
+  lbadref:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::lbadref.first=ran"
+      - uses: actions/checkout@v4
+      - id: x
+        uses: ./.github/actions/lbadref
+      - shell: bash
+        if: always()
+        run: echo "DIFF::lbadref.after=${{ steps.x.outcome }}"
+  casepath:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::casepath.first=ran"
+      - id: x
+        uses: sankalphs/lci-difftest/casedir@fx/sq-actlib
+      - shell: bash
+        if: always()
+        run: echo "DIFF::casepath.after=${{ steps.x.outcome }}"
+  dotdot:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::dotdot.first=ran"
+      - id: x
+        uses: sankalphs/lci-difftest/nest1/../info@fx/sq-actlib
+        with:
+          tag: dotdot
+      - shell: bash
+        if: always()
+        run: echo "DIFF::dotdot.after=${{ steps.x.outcome }}"

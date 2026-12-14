@@ -1,0 +1,8 @@
+name: d-ghaction
+description: d
+inputs:
+  other: { description: d, default: oth }
+  v: { description: d, default: "${{ github.action }}" }
+runs:
+  using: node24
+  main: index.js

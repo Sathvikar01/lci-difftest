@@ -1,0 +1,13 @@
+name: sq-badifref
+description: inner step uses a bad action
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::badifref.inner_before=ran"
+    - uses: sankalphs/lci-difftest/info@fx/sq-no-such-branch
+      if: false
+      with:
+        tag: badifref-inner
+    - shell: bash
+      run: echo "DIFF::badifref.inner_after=ran"

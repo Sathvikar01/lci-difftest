@@ -1,0 +1,8 @@
+name: d-vars
+description: d
+inputs:
+  other: { description: d, default: oth }
+  v: { description: d, default: "x${{ vars.YG_NOPE }}x" }
+runs:
+  using: node24
+  main: index.js

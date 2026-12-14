@@ -1,0 +1,11 @@
+name: sq-local
+description: workspace action used by a remote composite
+outputs:
+  who:
+    description: who
+    value: consumer
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::local.ran=consumer"

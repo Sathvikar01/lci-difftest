@@ -1,0 +1,9 @@
+name: s09
+on: push
+permissions:
+  models: read
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s09=ran"

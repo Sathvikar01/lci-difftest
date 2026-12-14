@@ -1,0 +1,97 @@
+name: rt
+on: push
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        uses: ./.github/actions/probe
+      - id: r
+        uses: ./
+      - uses: ./.github/actions/pm
+      - uses: ./.github/actions/psub
+      - uses: ./.github/actions/pdot
+      - uses: ./.github/actions/psame
+      - shell: bash
+        run: echo "DIFF::main_done=yes"
+
+  wd:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: sub
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: mkdir -p sub && echo "DIFF::wd.run_base=$(basename "$PWD")"
+        working-directory: .
+      - id: pw
+        uses: ./.github/actions/probe
+        with:
+          tag: wd
+
+  exits:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - { id: e1, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: exitcode2 } }
+      - { id: e2, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: exit2 } }
+      - { id: e3, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: reject } }
+      - { id: e4, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: throw } }
+      - { id: e5, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: timer-throw } }
+      - { id: e6, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: nonl-exit } }
+      - { id: e7, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: big-exit } }
+      - { id: e8, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: big-stderr-exit } }
+      - { id: e9, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: exitcode-then-reject } }
+      - { id: e10, continue-on-error: true, uses: ./.github/actions/ex, with: { mode: exit-in-exit } }
+      - { id: m1, continue-on-error: true, uses: ./.github/actions/exm, with: { mode: tla-unsettled } }
+      - { id: m2, continue-on-error: true, uses: ./.github/actions/exm, with: { mode: import-fail } }
+      - { id: m3, continue-on-error: true, uses: ./.github/actions/exm, with: { mode: reject } }
+      - { id: m4, continue-on-error: true, uses: ./.github/actions/exm, with: { mode: exitcode2 } }
+      - { id: m5, continue-on-error: true, uses: ./.github/actions/exm, with: { mode: ok } }
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o.e1=${{ steps.e1.outcome }}"
+          echo "DIFF::o.e2=${{ steps.e2.outcome }}"
+          echo "DIFF::o.e3=${{ steps.e3.outcome }}"
+          echo "DIFF::o.e4=${{ steps.e4.outcome }}"
+          echo "DIFF::o.e5=${{ steps.e5.outcome }}"
+          echo "DIFF::o.e6=${{ steps.e6.outcome }}"
+          echo "DIFF::o.e7=${{ steps.e7.outcome }}"
+          echo "DIFF::o.e8=${{ steps.e8.outcome }}"
+          echo "DIFF::o.e9=${{ steps.e9.outcome }}"
+          echo "DIFF::o.e10=${{ steps.e10.outcome }}"
+          echo "DIFF::o.m1=${{ steps.m1.outcome }}"
+          echo "DIFF::o.m2=${{ steps.m2.outcome }}"
+          echo "DIFF::o.m3=${{ steps.m3.outcome }}"
+          echo "DIFF::o.m4=${{ steps.m4.outcome }}"
+          echo "DIFF::o.m5=${{ steps.m5.outcome }}"
+
+  red:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/ex
+        with:
+          mode: exit2
+      - if: always()
+        shell: bash
+        run: echo "DIFF::red.always=ran"

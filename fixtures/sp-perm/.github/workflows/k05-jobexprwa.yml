@@ -1,0 +1,12 @@
+name: k05
+on: push
+permissions:
+  contents: read
+jobs:
+  call:
+    permissions: ${{ 'write-all' }}
+    uses: ./.github/workflows/_c_cw.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::k05=plain"

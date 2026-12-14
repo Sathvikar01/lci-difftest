@@ -1,0 +1,44 @@
+name: in
+description: inputs dump
+inputs:
+  plain: { description: d, default: dflt }
+  my input: { description: d }
+  my-input: { description: d }
+  my.input: { description: d }
+  MixedCase: { description: d }
+  mixedcase2: { description: d }
+  ünï: { description: d }
+  straße: { description: d }
+  ſtar: { description: d }
+  µ: { description: d }
+  İdot: { description: d }
+  Kelvin: { description: d }
+  ǅz: { description: d }
+  nodef: { description: d }
+  req: { description: d, required: true }
+  reqdef: { description: d, required: true, default: rd }
+  emptydef: { description: d, default: '' }
+  empty: { description: d, default: notused }
+  spaces: { description: d }
+  ml: { description: d }
+  mlstrip: { description: d }
+  mlkeep: { description: d }
+  folded: { description: d }
+  trail: { description: d }
+  crlf: { description: d }
+  eqsign: { description: d }
+  d-event: { description: d, default: '${{ github.event_name }}' }
+  d-env: { description: d, default: '${{ env.YG_ENV }}' }
+  d-stepenv: { description: d, default: '${{ env.YG_CASE }}' }
+  d-os: { description: d, default: '${{ runner.os }}' }
+  d-job: { description: d, default: '${{ job.status }}' }
+  d-matrix: { description: d, default: '${{ matrix.os }}' }
+  d-strategy: { description: d, default: 'ff=${{ strategy.fail-fast }} n=${{ strategy.job-total }}' }
+  d-mixed: { description: d, default: 'pre ${{ github.ref_type }} post' }
+  d-num: { description: d, default: 1.10 }
+  d-bool: { description: d, default: TRUE }
+  d-ml: { description: d, default: "l1\nl2\n" }
+  d-literal-ml: { description: d, default: "${{ 'a' }}\n${{ 'b' }}" }
+runs:
+  using: node24
+  main: index.js

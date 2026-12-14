@@ -1,0 +1,9 @@
+name: so u-node25
+description: case u-node25
+inputs:
+  tag:
+    description: tag
+    default: u-node25
+runs:
+  using: node25
+  main: main.js

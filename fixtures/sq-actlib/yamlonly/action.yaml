@@ -1,0 +1,11 @@
+name: sq-yamlonly
+description: action.yaml only
+inputs:
+  tag:
+    description: marker prefix
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::${{ inputs.tag }}.yaml=ok"

@@ -1,0 +1,20 @@
+published sg-min-bgstep efc5e5a3ac
+win sg-min-bgstep done
+linux sg-min-bgstep done (private tool cache)
+gh sg-min-bgstep 4 jobs
+# sg-min-bgstep
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49189074372
+
+## windows (lci exit 2, 0.1s, 2 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/bg.yml:50: Unknown Property wait (column 9)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/bg.yml", "line": 50, "message": "Unknown Property wait (column 9)"}], "file": ".github/workflows/bg.yml", "line": 50}}
+- `bg.yml/bg (windows-latest)`: only on GitHub (success)
+- `bg.yml/bgfail (windows-latest)`: only on GitHub (failure)
+
+## linux (lci exit 2, 0.0s, 2 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/bg.yml:50: Unknown Property wait (column 9)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/bg.yml", "line": 50, "message": "Unknown Property wait (column 9)"}], "file": ".github/workflows/bg.yml", "line": 50}}
+- `bg.yml/bg (ubuntu-latest)`: only on GitHub (success)
+- `bg.yml/bgfail (ubuntu-latest)`: only on GitHub (failure)
+

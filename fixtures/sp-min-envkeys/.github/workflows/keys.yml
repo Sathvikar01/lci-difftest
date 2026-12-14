@@ -1,0 +1,60 @@
+name: sp-min-envkeys
+on: push
+jobs:
+  namecase:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON('{"Name":"sp-a"}') }}
+    steps:
+      - run: echo "DIFF::namecase=ran"
+  urlcase:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON('{"name":"sp-a","URL":"https://example.com/u"}') }}
+    steps:
+      - run: echo "DIFF::urlcase=ran"
+  nameobj:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON('{"name":{"x":"sp-a"}}') }}
+    steps:
+      - run: echo "DIFF::nameobj=ran"
+  namearr:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON('{"name":["sp-a"]}') }}
+    steps:
+      - run: echo "DIFF::namearr=ran"
+  urlobj:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON('{"name":"sp-a","url":{"x":1}}') }}
+    steps:
+      - run: echo "DIFF::urlobj=ran"
+  mapname:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: ${{ fromJSON('{"name":"sp-a"}') }}
+    steps:
+      - run: echo "DIFF::mapname=ran"
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: sp-a
+    steps:
+      - run: echo "DIFF::plain=ran"

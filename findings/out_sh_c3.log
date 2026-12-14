@@ -1,0 +1,111 @@
+win sh-main ti-disp--ws-opt done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--ws-bool done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--ws-choice done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--ws-num done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--ws-req-tab done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--ws-req-nbsp done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--ws-req-zwsp done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--ws-req-bool done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--ws-req-choice done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--req-ws done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--g2 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ti-disp--def done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+CHAIN2B DONE
+fatal: Remote branch fx/sb-echo not found in upstream origin
+Traceback (most recent call last):
+  File "D:\Coding\lci-difftest\harness\local.py", line 91, in <module>
+    main()
+  File "D:\Coding\lci-difftest\harness\local.py", line 38, in main
+    subprocess.run(['git', 'clone', '-q', '--branch', branch, url, work], check=True)
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--branch', 'fx/sb-echo', 'https://github.com/sankalphs/lci-difftest.git', '%USERPROFILE%\\AppData\\Local\\Temp\\sh-work\\fx_sb-echo-77cd659c']' returned non-zero exit status 128.
+win sh-main sb-echo done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+fatal: Remote branch fx/sb-echo not found in upstream origin
+Traceback (most recent call last):
+  File "/mnt/d/Coding/lci-difftest/harness/local.py", line 91, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/d/Coding/lci-difftest/harness/local.py", line 38, in main
+    subprocess.run(['git', 'clone', '-q', '--branch', branch, url, work], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--branch', 'fx/sb-echo', 'https://github.com/sankalphs/lci-difftest.git', '/var/tmp/sh-work/fx_sb-echo-77cd659c']' returned non-zero exit status 128.
+wsl sh-main sb-echo done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main sb-comp done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main sb-comp done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main sb-node done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main sb-node done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main sb-jout done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main sb-jout done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main sb-anncap done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main sb-anncap done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main sb-ws done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main sb-ws done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main sb-echo2 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main sb-echo2 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main vl-min-rx done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main vl-min-rx done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main vj-min-pwdmask done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main vj-min-pwdmask done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main uq-min-node done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main uq-min-node done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main uq-min-py done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main uq-min-py done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main uq-min-go done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main uq-min-go done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main uq-min-co done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main uq-min-co done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main wy-min-pipmajor done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main wy-min-pipmajor done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ys-life1 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main ys-life1 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ys-min-prepost done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main ys-min-prepost done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ys-min-nestpost done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main ys-min-nestpost done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main wp-min-comppost done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main wp-min-comppost done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main vs-min-outctx done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main vs-min-outctx done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main wc-legenv done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main wc-legenv done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main wc-legs done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main wc-legs done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main vv-min-hang done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main vv-min-hang done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main td-mut done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main td-mut done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main td-min-long3 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main td-min-long3 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main te-steps2 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main te-steps2 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main te-jobs done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main te-jobs done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main wd-fc2 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main wd-fc2 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main th-fc1 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main th-fc1 done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main tb-stop done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main tb-stop done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main tk-min-misc done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main tk-min-misc done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main tk-ids done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main tk-ids done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main xa-min-jobname-expr done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main xa-min-jobname-expr done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main xa-min-stepname-fail done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main xa-min-stepname-fail done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main xs-ctx done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main xs-ctx done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main wz-gs done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main wz-gs done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main ta-min-rev done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main ta-min-rev done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main xa-min-longname done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main xa-min-longname done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+win sh-main xa-names done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+wsl sh-main xa-names done lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d
+CHAIN3 DONE

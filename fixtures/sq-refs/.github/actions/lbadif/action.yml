@@ -1,0 +1,13 @@
+name: lbadif
+description: local composite whose skipped inner step uses a bad remote action
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::lbadif.inner_before=ran"
+    - uses: sankalphs/lci-difftest/noaction@fx/sq-actlib
+      if: false
+      with:
+        tag: lbadif-inner
+    - shell: bash
+      run: echo "DIFF::lbadif.inner_after=ran"

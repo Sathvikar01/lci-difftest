@@ -1,0 +1,8 @@
+name: d-env
+description: d
+inputs:
+  other: { description: d, default: oth }
+  v: { description: d, default: "${{ env.YG_ENV }}" }
+runs:
+  using: node24
+  main: index.js

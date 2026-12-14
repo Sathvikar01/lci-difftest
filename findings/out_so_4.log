@@ -1,0 +1,22 @@
+published so-preenv 6e1e65d718
+free commit MB before win so-preenv: 22833
+win so-preenv done
+free commit MB before linux so-preenv: 20864
+linux so-preenv done
+gh so-preenv 2 jobs
+# so-preenv
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49204457730
+
+## windows (lci exit 0, 4.4s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "preenv.yml/preenv", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 3.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "preenv.yml/preenv", "reason": "skip:os-mismatch"}]
+

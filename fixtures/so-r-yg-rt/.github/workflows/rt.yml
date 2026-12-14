@@ -1,0 +1,210 @@
+name: rt
+on: push
+jobs:
+  rt:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    env: { YG_JOB: j }
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: python -c "import os,json; json.dump(sorted(k.upper() for k in os.environ), open(os.path.join(os.environ['RUNNER_TEMP'], 'yg-runkeys.json'), 'w'))"
+      - id: myid
+        uses: ./.github/actions/rt
+        env: { YG_STEP: s, YG_CASE: rt }
+      - uses: ./.github/actions/rt
+        env: { YG_CASE: rtnoid }
+  ex:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: exitcode3
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: exitcode3 }
+      - id: exitcode256
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: exitcode256 }
+      - id: exitneg
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: exitneg }
+      - id: throw
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: throw }
+      - id: exit2
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: exit2 }
+      - id: exit0
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: exit0 }
+      - id: reject
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: reject }
+      - id: errcmd0
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: errcmd0 }
+      - id: errcmd0stderr
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: errcmd0stderr }
+      - id: setfailed
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: setfailed }
+      - id: stderr
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: stderr }
+      - id: setenv
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: setenv }
+      - id: addpath
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: addpath }
+      - id: setoutput
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: setoutput }
+      - id: setoutput-nonl
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: setoutput-nonl }
+      - id: notice-nonl-exit
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: notice-nonl-exit }
+      - id: output-after-exitcode
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: output-after-exitcode }
+      - id: output-then-throw
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: output-then-throw }
+      - id: badcmd
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: badcmd }
+      - id: savestate-noname
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: savestate-noname }
+      - id: timer
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: timer }
+      - id: beforeexit
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: a }
+        with: { mode: beforeexit }
+      - id: setenv-unsecure
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { YG_TAG: unsec, ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true' }
+        with: { mode: setenv }
+      - id: addpath-unsecure
+        continue-on-error: true
+        uses: ./.github/actions/ex
+        env: { ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true' }
+        with: { mode: addpath }
+      - if: always()
+        shell: bash
+        env:
+          O_exitcode3: ${{ steps.exitcode3.outcome }}
+          O_exitcode256: ${{ steps.exitcode256.outcome }}
+          O_exitneg: ${{ steps.exitneg.outcome }}
+          O_throw: ${{ steps.throw.outcome }}
+          O_exit2: ${{ steps.exit2.outcome }}
+          O_exit0: ${{ steps.exit0.outcome }}
+          O_reject: ${{ steps.reject.outcome }}
+          O_errcmd0: ${{ steps.errcmd0.outcome }}
+          O_errcmd0stderr: ${{ steps.errcmd0stderr.outcome }}
+          O_setfailed: ${{ steps.setfailed.outcome }}
+          O_stderr: ${{ steps.stderr.outcome }}
+          O_setenv: ${{ steps.setenv.outcome }}
+          O_addpath: ${{ steps.addpath.outcome }}
+          O_setoutput: ${{ steps.setoutput.outcome }}
+          O_setoutput_nonl: ${{ steps.setoutput-nonl.outcome }}
+          O_notice_nonl_exit: ${{ steps.notice-nonl-exit.outcome }}
+          O_output_after_exitcode: ${{ steps.output-after-exitcode.outcome }}
+          O_output_then_throw: ${{ steps.output-then-throw.outcome }}
+          O_badcmd: ${{ steps.badcmd.outcome }}
+          O_savestate_noname: ${{ steps.savestate-noname.outcome }}
+          O_timer: ${{ steps.timer.outcome }}
+          O_beforeexit: ${{ steps.beforeexit.outcome }}
+          O_setenv_unsecure: ${{ steps.setenv-unsecure.outcome }}
+          O_addpath_unsecure: ${{ steps.addpath-unsecure.outcome }}
+        run: for l in "DIFF::ex.exitcode3.outcome=$O_exitcode3" "DIFF::ex.exitcode256.outcome=$O_exitcode256" "DIFF::ex.exitneg.outcome=$O_exitneg" "DIFF::ex.throw.outcome=$O_throw" "DIFF::ex.exit2.outcome=$O_exit2" "DIFF::ex.exit0.outcome=$O_exit0" "DIFF::ex.reject.outcome=$O_reject" "DIFF::ex.errcmd0.outcome=$O_errcmd0" "DIFF::ex.errcmd0stderr.outcome=$O_errcmd0stderr" "DIFF::ex.setfailed.outcome=$O_setfailed" "DIFF::ex.stderr.outcome=$O_stderr" "DIFF::ex.setenv.outcome=$O_setenv" "DIFF::ex.addpath.outcome=$O_addpath" "DIFF::ex.setoutput.outcome=$O_setoutput" "DIFF::ex.setoutput-nonl.outcome=$O_setoutput_nonl" "DIFF::ex.notice-nonl-exit.outcome=$O_notice_nonl_exit" "DIFF::ex.output-after-exitcode.outcome=$O_output_after_exitcode" "DIFF::ex.output-then-throw.outcome=$O_output_then_throw" "DIFF::ex.badcmd.outcome=$O_badcmd" "DIFF::ex.savestate-noname.outcome=$O_savestate_noname" "DIFF::ex.timer.outcome=$O_timer" "DIFF::ex.beforeexit.outcome=$O_beforeexit" "DIFF::ex.setenv-unsecure.outcome=$O_setenv_unsecure" "DIFF::ex.addpath-unsecure.outcome=$O_addpath_unsecure"; do echo "$l"; done
+      - if: always()
+        shell: bash
+        env:
+          SO: ${{ steps.setoutput.outputs.so }}
+          NN: ${{ steps.setoutput-nonl.outputs.nn }}
+          NE: ${{ steps.notice-nonl-exit.outputs.ne }}
+          LATE: ${{ steps.output-after-exitcode.outputs.late }}
+          THROWN: ${{ steps.output-then-throw.outputs.thrown }}
+        run: |
+          echo "DIFF::ex.so=$SO"
+          echo "DIFF::ex.nn=$NN"
+          echo "DIFF::ex.ne=$NE"
+          echo "DIFF::ex.late=$LATE"
+          echo "DIFF::ex.thrown=$THROWN"
+          echo "DIFF::ex.envthrown=${YG_THROWN:-unset}"
+          echo "DIFF::ex.se_a=${YG_SE_a:-unset}"
+          echo "DIFF::ex.se_unsec=${YG_SE_unsec:-unset}"
+          case "$PATH" in *yg-addpath*) echo "DIFF::ex.addpath=yes";; *) echo "DIFF::ex.addpath=no";; esac
+  out:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: o
+        uses: ./.github/actions/out
+      - uses: ./.github/actions/dump
+        with: { j: '${{ toJSON(steps.o.outputs) }}' }
+      - shell: bash
+        env:
+          A: ${{ steps.o.outputs.out1 }}
+          B: ${{ steps.o.outputs.extra }}
+          C: ${{ steps.o.outputs['a-b'] }}
+          D: ${{ steps.o.outputs['a.b'] }}
+          E: ${{ steps.o.outputs.a_up }}
+          F: ${{ steps.o.outputs['sp ace'] }}
+          G: ${{ steps.o.outputs.decl_unset == null }}
+          H: ${{ steps.o.outputs.CASE }}
+          I: ${{ steps.o.outputs.dup }}
+          J: ${{ steps.o.outputs['trail '] }}
+          K: ${{ steps.o.outputs.trail }}
+        run: for v in A B C D E F G H I J K; do echo "DIFF::o.env.$v=${!v}"; done

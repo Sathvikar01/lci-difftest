@@ -1,0 +1,10 @@
+name: coll
+description: d
+inputs:
+  a b: { description: d }
+  a_b: { description: d }
+  x y: { description: d, default: dxy }
+  x_y: { description: d }
+runs:
+  using: node24
+  main: index.js

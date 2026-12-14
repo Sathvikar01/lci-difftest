@@ -1,0 +1,58 @@
+name: sq-callee
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      os:
+        type: string
+        required: true
+    secrets:
+      s:
+        required: false
+    outputs:
+      wref:
+        value: ${{ jobs.j.outputs.wref }}
+jobs:
+  j:
+    runs-on: ${{ inputs.os }}
+    outputs:
+      wref: ${{ steps.p.outputs.wref }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/own
+        with:
+          tag: ${{ inputs.tag }}
+      - id: p
+        shell: bash
+        env:
+          JWR: ${{ job.workflow_ref }}
+          JWS: ${{ job.workflow_sha }}
+          JWREPO: ${{ job.workflow_repository }}
+          JWF: ${{ job.workflow_file_path }}
+          GWR: ${{ github.workflow_ref }}
+          GWS_EQ: ${{ github.workflow_sha == github.sha }}
+          GW: ${{ github.workflow }}
+          SD: ${{ secrets.SQ_DUMMY }}
+          SS: ${{ secrets.s }}
+          T: ${{ inputs.tag }}
+        run: |
+          echo "DIFF::$T.jwr=$JWR"
+          echo "DIFF::$T.jws=$JWS"
+          echo "DIFF::$T.jwrepo=$JWREPO"
+          echo "DIFF::$T.jwf=$JWF"
+          echo "DIFF::$T.gwr=$GWR"
+          echo "DIFF::$T.gw=$GW"
+          echo "DIFF::$T.gws_eq=$GWS_EQ"
+          echo "DIFF::$T.sd_len=${#SD}"
+          echo "DIFF::$T.ss_len=${#SS}"
+          echo "DIFF::$T.env_wref=$GITHUB_WORKFLOW_REF"
+          echo "DIFF::$T.env_wsha_eq=$([ "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA" ] && echo y || echo n)"
+          echo "wref=$JWR" >> "$GITHUB_OUTPUT"
+  leaf:
+    uses: ./.github/workflows/sq-leaf.yml
+    with:
+      tag: ${{ inputs.tag }}
+      os: ${{ inputs.os }}
+    secrets: inherit

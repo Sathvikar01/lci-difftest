@@ -1,0 +1,9 @@
+name: so u-node
+description: case u-node
+inputs:
+  tag:
+    description: tag
+    default: u-node
+runs:
+  using: node
+  main: main.js

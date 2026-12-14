@@ -1,0 +1,7 @@
+name: sq-case
+description: dir CaseDir
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::case.ran=yes"

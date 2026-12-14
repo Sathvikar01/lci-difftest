@@ -1,0 +1,125 @@
+name: wi-proc
+on: push
+jobs:
+  bg:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/bg
+        with: { mode: attached }
+      - uses: ./.github/actions/bg
+        with: { mode: detached }
+      - name: wait and read
+        shell: bash
+        run: |
+          sleep 5
+          for m in attached detached; do
+            n=$(cat "$RUNNER_TEMP/wi-bg-$m.txt" 2>/dev/null || echo 0)
+            if [ "$n" -ge 6 ]; then echo "DIFF::bg.$m.alive_after_5s=true"; else echo "DIFF::bg.$m.alive_after_5s=false"; fi
+          done
+  cf:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: cf
+        continue-on-error: true
+        uses: ./.github/actions/cf
+      - shell: bash
+        run: |
+          echo "DIFF::cf.outcome=${{ steps.cf.outcome }}"
+          echo "DIFF::cf.p=${{ steps.cf.outputs.p }}"
+          echo "DIFF::cf.q=${{ steps.cf.outputs.q }}"
+  rm:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: out_unlink
+        continue-on-error: true
+        uses: ./.github/actions/rm
+        with: { mode: out_unlink }
+      - id: env_unlink
+        continue-on-error: true
+        uses: ./.github/actions/rm
+        with: { mode: env_unlink }
+      - id: path_unlink
+        continue-on-error: true
+        uses: ./.github/actions/rm
+        with: { mode: path_unlink }
+      - id: state_unlink
+        continue-on-error: true
+        uses: ./.github/actions/rm
+        with: { mode: state_unlink }
+      - id: sum_unlink
+        continue-on-error: true
+        uses: ./.github/actions/rm
+        with: { mode: sum_unlink }
+      - id: out_empty
+        continue-on-error: true
+        uses: ./.github/actions/rm
+        with: { mode: out_empty }
+      - id: out_crlfonly
+        continue-on-error: true
+        uses: ./.github/actions/rm
+        with: { mode: out_crlfonly }
+      - id: env_crlfonly
+        continue-on-error: true
+        uses: ./.github/actions/rm
+        with: { mode: env_crlfonly }
+      - name: run step unlinks GITHUB_OUTPUT
+        id: run_unlink
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "ro=1" >> "$GITHUB_OUTPUT"
+          rm -f "$GITHUB_OUTPUT"
+      - shell: bash
+        env:
+          O_OUT: ${{ steps.out_unlink.outcome }}/${{ steps.out_unlink.outputs.rmo }}
+          O_ENV: ${{ steps.env_unlink.outcome }}
+          O_PATH: ${{ steps.path_unlink.outcome }}
+          O_STATE: ${{ steps.state_unlink.outcome }}
+          O_SUM: ${{ steps.sum_unlink.outcome }}
+          O_EMPTY: ${{ steps.out_empty.outcome }}/${{ steps.out_empty.outputs.rmo }}
+          O_CRLF: ${{ steps.out_crlfonly.outcome }}/${{ steps.out_crlfonly.outputs.rmo }}
+          O_ECRLF: ${{ steps.env_crlfonly.outcome }}
+          O_RUN: ${{ steps.run_unlink.outcome }}/${{ steps.run_unlink.outputs.ro }}
+        run: |
+          echo "DIFF::rm.out=$O_OUT"
+          echo "DIFF::rm.env=$O_ENV"
+          echo "DIFF::rm.path=$O_PATH"
+          echo "DIFF::rm.state=$O_STATE"
+          echo "DIFF::rm.sum=$O_SUM"
+          echo "DIFF::rm.empty=$O_EMPTY"
+          echo "DIFF::rm.crlf=$O_CRLF"
+          echo "DIFF::rm.ecrlf=$O_ECRLF"
+          echo "DIFF::rm.run=$O_RUN"
+          echo "DIFF::rm.WI_RM=${WI_RM:-unset}"
+  comp:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: c1
+        uses: ./.github/actions/comp
+        with: { tag: one }
+        env:
+          WI_STEP_ENV: step
+      - uses: ./.github/actions/comp
+      - shell: bash
+        run: echo "DIFF::comp.c1.a=${{ steps.c1.outputs.a }}"

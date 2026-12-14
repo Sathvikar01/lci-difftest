@@ -1,0 +1,5 @@
+name: n12
+description: prints node major
+runs:
+  using: node12
+  main: index.js

@@ -1,0 +1,5 @@
+name: n24
+description: prints node major
+runs:
+  using: node24
+  main: index.js

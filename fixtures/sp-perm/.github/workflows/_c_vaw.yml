@@ -1,0 +1,10 @@
+name: c_vaw
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions:
+      vulnerability-alerts: read
+    steps:
+      - run: echo "DIFF::c_vaw=ran"

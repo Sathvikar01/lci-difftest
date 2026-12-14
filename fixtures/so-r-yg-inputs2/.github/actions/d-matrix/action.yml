@@ -1,0 +1,8 @@
+name: d-matrix
+description: d
+inputs:
+  other: { description: d, default: oth }
+  v: { description: d, default: "${{ matrix.os }}" }
+runs:
+  using: node24
+  main: index.js

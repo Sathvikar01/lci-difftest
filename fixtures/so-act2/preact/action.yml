@@ -1,0 +1,15 @@
+name: so preact
+description: github.action in input defaults, with and env per phase
+inputs:
+  tag:
+    description: tag
+  act:
+    description: github.action
+    default: ${{ github.action }}
+  w:
+    description: given value
+runs:
+  using: node24
+  pre: pre.js
+  main: main.js
+  post: post.js

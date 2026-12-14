@@ -1,0 +1,9 @@
+name: s07
+on: push
+permissions:
+  artifact-metadata: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s07=ran"

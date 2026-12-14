@@ -1,0 +1,69 @@
+published sg-min-selfref2 599a9cf7a3
+published sg-stamina 437fcc0d07
+published sg-pfilter 3308a7cc53
+win sg-min-selfref2 done
+linux sg-min-selfref2 done (private tool cache)
+win sg-stamina done
+linux sg-stamina done (private tool cache)
+win sg-pfilter done
+linux sg-pfilter done (private tool cache)
+gh sg-min-selfref2 1 jobs
+# sg-min-selfref2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49192032443
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "stepform.yml/step", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `stepform.yml/step`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run sankalphs/lci-difftest/.github/actions/hello@599a9cf7a3a5296f9585eeaa1480c855b77480c5', 'success'], ['Run echo "DIFF::step_outcome=success"', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run $/.github/actions/hello', 'skipped', 'skip:unknown-action'], ['Run echo "DIFF::step_outcome=skipped"', 'success', '']]
+- `stepform.yml/step` marker `step_out`: GitHub='hi-world' lci=''
+- `stepform.yml/step` marker `step_outcome`: GitHub='success' lci='skipped'
+
+lci gaps: [{"id": "action:$/.github/actions/hello", "kind": "action", "job": "stepform.yml/step", "reason": "skip:unknown-action"}]
+
+gh sg-stamina 13 jobs
+# sg-stamina
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49192044234
+
+## windows (lci exit 0, 80.3s, 3 GitHub jobs)
+
+- `ci.yml/Tests on ${{ matrix.python-version }} ${{ matrix.os }}`: only in lci (skipped skip:needs-skipped)
+- `ci.yml/Tests on 3.13 windows-latest`: only on GitHub (success)
+- `ci.yml/Tests on 3.14 windows-latest`: only on GitHub (success)
+- `ci.yml/Type-check API on ${{ matrix.python-version }}`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/build-package", "reason": "skip:os-mismatch"}, {"id": "job:ci.yml/tests", "kind": "job", "job": "ci.yml/tests", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/coverage", "reason": "skip:os-mismatch"}, {"id": "job:ci.yml/type-check-api-mypy", "kind": "job", "job": "ci.yml/type-check-api-mypy", "reason": "skip:needs-skipped"}, {"id": "job:ci.yml/typing", "kind": "job", "job": "ci.yml/typing", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "jo
+
+## linux (lci exit 1, 235.5s, 10 GitHub jobs)
+
+- `ci.yml/Combine & check coverage`: failing exit codes GitHub=[1] lci=[2]
+- `ci.yml/Combine & check coverage` marker `summary_rows`: GitHub=None lci='24'
+- `ci.yml/Tests on 3.14 ubuntu-latest` marker `tests_3.14_covfiles`: GitHub='3' lci='6'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/tests", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/install-dev", "reason": "skip:os-mismatch"}]
+
+gh sg-pfilter 11 jobs
+# sg-pfilter
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49192054225, https://github.com/sankalphs/lci-difftest/actions/runs/49192054113
+
+## windows (lci exit 0, 268.8s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "build.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "build.yml/self-test", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "verification.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "verification.yml/test-inline", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "verification.yml/test-external", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubun
+
+## linux (lci exit 1, 464.7s, 9 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "build.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "build.yml/self-test", "reason": "skip:os-mismatch"}]
+

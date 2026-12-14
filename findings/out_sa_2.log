@@ -1,0 +1,381 @@
+22:06:27 fixture zl-n3001 old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:06:37   win zl-n3001: ok 9s
+22:06:43   linux zl-n3001: ok 5s
+22:06:43   compare zl-n3001: ok 0s
+22:06:43   result zl-n3001 {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:06:45 fixture zl-zero old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:06:51   win zl-zero: ok 5s
+22:06:57   linux zl-zero: ok 5s
+22:06:57   compare zl-zero: ok 0s
+22:06:57   result zl-zero {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:06:57 fixture zl-ff2 old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:07:05   win zl-ff2: ok 7s
+22:07:11   linux zl-ff2: ok 5s
+22:07:11   compare zl-ff2: ok 0s
+22:07:11   result zl-ff2 {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:07:12 fixture zl-n301 old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:07:18   win zl-n301: ok 5s
+22:07:23   linux zl-n301: ok 5s
+22:07:24   compare zl-n301: ok 0s
+22:07:24   result zl-n301 {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:07:24 fixture zl-newml old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:07:30   win zl-newml: ok 4s
+22:07:36   linux zl-newml: ok 5s
+22:07:36   compare zl-newml: ok 0s
+22:07:36   result zl-newml {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:07:36 fixture zl-n3000 old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:07:46   win zl-n3000: ok 8s
+22:07:51   linux zl-n3000: ok 4s
+22:07:51   compare zl-n3000: ok 0s
+22:07:51   result zl-n3000 {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:07:54 fixture zl-new old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+22:08:00   win zl-new: ok 5s
+22:08:07   linux zl-new: ok 7s
+22:08:07   compare zl-new: ok 0s
+22:08:07   result zl-new {'windows': 'MATCH', 'linux': 'MATCH'} ['windows:fixed']
+22:08:08 fixture zl-dot old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:08:14   win zl-dot: ok 5s
+22:08:20   linux zl-dot: ok 5s
+22:08:20   compare zl-dot: ok 0s
+22:08:20   result zl-dot {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:08:21 fixture zl-chg old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:08:27   win zl-chg: ok 5s
+22:08:33   linux zl-chg: ok 5s
+22:08:33   compare zl-chg: ok 0s
+22:08:33   result zl-chg {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:08:34 fixture wo-env old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:08:40   win wo-env: ok 5s
+22:08:45   linux wo-env: ok 4s
+22:08:45   compare wo-env: ok 0s
+22:08:45   result wo-env {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:08:46 fixture xe-crlf old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:08:53   win xe-crlf: ok 6s
+22:08:58   linux xe-crlf: ok 5s
+22:08:58   compare xe-crlf: ok 0s
+22:08:58   result xe-crlf {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:08:59 fixture xr-min-typedkeys2 old {'windows': 'MATCH', 'linux': 'DIFF'} - linux
+22:09:06   linux xr-min-typedkeys2: ok 6s
+22:09:06   compare xr-min-typedkeys2: ok 0s
+22:09:06   result xr-min-typedkeys2 {'linux': 'DIFF'} []
+22:09:06 fixture yc-min-dirmode2 old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:09:12   win yc-min-dirmode2: ok 5s
+22:09:18   linux yc-min-dirmode2: ok 5s
+22:09:19   compare yc-min-dirmode2: ok 0s
+22:09:19   result yc-min-dirmode2 {'windows': 'MATCH', 'linux': 'MATCH'} ['linux:fixed']
+22:09:19 fixture uc-inputcase old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:09:24   win uc-inputcase: ok 4s
+22:09:30   linux uc-inputcase: ok 5s
+22:09:30   compare uc-inputcase: ok 0s
+22:09:30   result uc-inputcase {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:09:31 fixture va-match2 old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:09:38   win va-match2: ok 7s
+22:09:43   linux va-match2: ok 4s
+22:09:43   compare va-match2: ok 0s
+22:09:43   result va-match2 {'windows': 'MATCH', 'linux': 'DIFF'} []
+22:09:44 fixture wl-min-notdir old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:09:49   win wl-min-notdir: ok 4s
+22:09:53   linux wl-min-notdir: ok 4s
+22:09:53   compare wl-min-notdir: ok 0s
+22:09:53   result wl-min-notdir {'windows': 'MATCH', 'linux': 'MATCH'} ['linux:fixed']
+22:09:54 fixture wu-min-eolnorm old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:09:59   win wu-min-eolnorm: ok 4s
+22:10:05   linux wu-min-eolnorm: ok 5s
+22:10:05   compare wu-min-eolnorm: ok 0s
+22:10:05   result wu-min-eolnorm {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:10:06 fixture xz-server2 old {'windows': 'MATCH', 'linux': 'DIFF'} - linux
+22:10:12   linux xz-server2: ok 6s
+22:10:12   compare xz-server2: ok 0s
+22:10:12   result xz-server2 {'linux': 'DIFF'} []
+22:10:13 fixture ze-min-shim-annot old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:10:57   win ze-min-shim-annot: ok 43s
+22:11:31   linux ze-min-shim-annot: ok 33s
+22:11:31   compare ze-min-shim-annot: ok 0s
+22:11:31   result ze-min-shim-annot {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:11:32 fixture q-shape old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:11:39   win q-shape: ok 6s
+22:11:46   linux q-shape: ok 5s
+22:11:46   compare q-shape: ok 0s
+22:11:46   result q-shape {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:11:47 fixture r-anchors old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:11:53   win r-anchors: ok 6s
+22:11:59   linux r-anchors: ok 5s
+22:11:59   compare r-anchors: ok 0s
+22:11:59   result r-anchors {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:12:00 fixture d-cache old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:12:07   win d-cache: ok 6s
+22:12:12   linux d-cache: ok 4s
+22:12:12   compare d-cache: ok 0s
+22:12:13   result d-cache {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:12:13 fixture o-summary old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:12:22   win o-summary: ok 8s
+22:12:28   linux o-summary: ok 4s
+22:12:28   compare o-summary: ok 0s
+22:12:28   result o-summary {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:12:29 fixture yy-min-cmdline old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+22:12:36   win yy-min-cmdline: ok 6s
+22:12:36   compare yy-min-cmdline: ok 0s
+22:12:36   result yy-min-cmdline {'windows': 'MATCH'} ['windows:fixed']
+22:12:36 fixture zs-min-strict-nogap old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:12:43   win zs-min-strict-nogap: ok 6s
+22:12:49   linux zs-min-strict-nogap: ok 5s
+22:12:50   compare zs-min-strict-nogap: ok 0s
+22:12:50   result zs-min-strict-nogap {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:12:50 fixture j-job-mask old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+22:12:57   win j-job-mask: ok 5s
+22:13:03   linux j-job-mask: ok 6s
+22:13:03   compare j-job-mask: ok 0s
+22:13:03   result j-job-mask {'windows': 'DIFF', 'linux': 'MATCH'} []
+22:13:04 fixture vc-min-art-hardlink old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:13:11   win vc-min-art-hardlink: ok 6s
+22:13:16   linux vc-min-art-hardlink: ok 4s
+22:13:17   compare vc-min-art-hardlink: ok 0s
+22:13:17   result vc-min-art-hardlink {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:13:17 fixture vq-fc4 old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:13:26   win vq-fc4: ok 7s
+22:13:33   linux vq-fc4: ok 6s
+22:13:33   compare vq-fc4: ok 0s
+22:13:33   result vq-fc4 {'windows': 'MATCH', 'linux': 'DIFF'} []
+22:13:34 fixture w-longpath old {'windows': 'MATCH', 'linux': 'DIFF'} win -(WSL tool)
+22:13:41   win w-longpath: ok 6s
+22:13:41   compare w-longpath: ok 0s
+22:13:41   result w-longpath {'windows': 'MATCH'} []
+22:13:42 fixture wl-min-caselca old {'windows': 'DIFF', 'linux': 'MATCH'} win -
+22:13:48   win wl-min-caselca: ok 5s
+22:13:48   compare wl-min-caselca: ok 0s
+22:13:48   result wl-min-caselca {'windows': 'MATCH'} ['windows:fixed']
+22:13:48 fixture wv-node-auto old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:14:09   win wv-node-auto: ok 20s
+22:14:30   linux wv-node-auto: ok 20s
+22:14:30   compare wv-node-auto: ok 0s
+22:14:30   result wv-node-auto {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:14:31 fixture xh-min-pathext old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+22:14:39   win xh-min-pathext: ok 7s
+22:14:40   compare xh-min-pathext: ok 0s
+22:14:40   result xh-min-pathext {'windows': 'MATCH'} ['windows:fixed']
+22:14:40 fixture h-cmd old {'windows': 'MATCH', 'linux': 'MATCH'} win -
+22:14:48   win h-cmd: ok 7s
+22:14:48   compare h-cmd: ok 0s
+22:14:48   result h-cmd {'windows': 'MATCH'} []
+22:14:48 fixture i-min-needs-star-order old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:14:55   win i-min-needs-star-order: ok 6s
+22:15:06   linux i-min-needs-star-order: ok 10s
+22:15:06   compare i-min-needs-star-order: ok 0s
+22:15:06   result i-min-needs-star-order {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:15:07 fixture r-crlf old {'windows': 'MATCH', 'linux': 'MATCH'} win -(WSL tool)
+22:15:15   win r-crlf: ok 7s
+22:15:15   compare r-crlf: ok 0s
+22:15:15   result r-crlf {'windows': 'MATCH'} []
+22:15:16 fixture yf-min-symdotdot old {'windows': 'MATCH', 'linux': 'DIFF'} win -(WSL tool)
+22:15:24   win yf-min-symdotdot: ok 7s
+22:15:24   compare yf-min-symdotdot: ok 0s
+22:15:24   result yf-min-symdotdot {'windows': 'MATCH'} []
+22:15:24 fixture yg-rt2 old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:15:31   win yg-rt2: ok 6s
+22:15:44   linux yg-rt2: ok 12s
+22:15:44   compare yg-rt2: ok 0s
+22:15:44   result yg-rt2 {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:15:45 fixture uc-min-pathquote old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+22:15:52   win uc-min-pathquote: ok 6s
+22:15:52   compare uc-min-pathquote: ok 0s
+22:15:52   result uc-min-pathquote {'windows': 'MATCH'} ['windows:fixed']
+22:15:52 fixture um-opts old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:15:59   win um-opts: ok 6s
+22:16:13   linux um-opts: ok 12s
+22:16:13   compare um-opts: ok 0s
+22:16:13   result um-opts {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:16:14 fixture yr-min-lfs old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+22:16:25   win yr-min-lfs: ok 10s
+22:16:33   linux yr-min-lfs: ok 6s
+22:16:33   compare yr-min-lfs: ok 0s
+22:16:33   result yr-min-lfs {'windows': 'MATCH', 'linux': 'MATCH'} ['windows:fixed']
+22:16:34 fixture c-coe old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:16:42   win c-coe: ok 7s
+22:16:49   linux c-coe: ok 6s
+22:16:49   compare c-coe: ok 0s
+22:16:49   result c-coe {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:16:50 fixture e-branches old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:16:57   win e-branches: ok 6s
+22:17:03   linux e-branches: ok 5s
+22:17:03   compare e-branches: ok 0s
+22:17:03   result e-branches {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:17:04 fixture un-defs1 old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:17:11   win un-defs1: ok 6s
+22:17:19   linux un-defs1: ok 7s
+22:17:20   compare un-defs1: ok 0s
+22:17:20   result un-defs1 {'windows': 'MATCH', 'linux': 'DIFF'} []
+22:17:20 fixture vg-min-pwd old {'windows': 'MATCH', 'linux': 'DIFF'} - -(WSL tool)
+22:17:20   result vg-min-pwd {} []
+22:17:20 fixture wd-fc2 old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+22:17:28   win wd-fc2: ok 7s
+22:17:35   linux wd-fc2: ok 6s
+22:17:35   compare wd-fc2: ok 0s
+22:17:35   result wd-fc2 {'windows': 'DIFF', 'linux': 'MATCH'} []
+22:17:36 fixture zy-min-comp-post old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:17:43   win zy-min-comp-post: ok 6s
+22:17:50   linux zy-min-comp-post: ok 6s
+22:17:51   compare zy-min-comp-post: ok 1s
+22:17:51   result zy-min-comp-post {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:17:52 fixture uc-eqname old {'windows': 'MATCH', 'linux': 'MATCH'} win -(WSL tool)
+22:18:01   win uc-eqname: ok 9s
+22:18:02   compare uc-eqname: ok 0s
+22:18:02   result uc-eqname {'windows': 'MATCH'} []
+22:18:02 fixture wp-coeonly old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:18:12   win wp-coeonly: ok 9s
+22:18:24   linux wp-coeonly: ok 11s
+22:18:24   compare wp-coeonly: ok 0s
+22:18:24   result wp-coeonly {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:18:24 fixture wv-node-cache old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:18:32   win wv-node-cache: ok 6s
+22:18:38   linux wv-node-cache: ok 5s
+22:18:38   compare wv-node-cache: ok 0s
+22:18:38   result wv-node-cache {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:18:39 fixture h-min-setsid-leak old {'windows': 'MATCH', 'linux': 'DIFF'} - linux
+22:18:46   linux h-min-setsid-leak: ok 7s
+22:18:46   compare h-min-setsid-leak: ok 0s
+22:18:46   result h-min-setsid-leak {'linux': 'MATCH'} ['linux:fixed']
+22:18:47 fixture uc-min-compcase2 old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+22:18:55   win uc-min-compcase2: ok 7s
+22:19:02   linux uc-min-compcase2: ok 6s
+22:19:02   compare uc-min-compcase2: ok 0s
+22:19:02   result uc-min-compcase2 {'windows': 'MATCH', 'linux': 'MATCH'} ['windows:fixed']
+22:19:03 fixture vg-min-jobctl old {'windows': 'MATCH', 'linux': 'MATCH'} - linux
+22:19:15   linux vg-min-jobctl: ok 11s
+22:19:16   compare vg-min-jobctl: ok 0s
+22:19:16   result vg-min-jobctl {'linux': 'MATCH'} []
+22:19:16 fixture r-files old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:19:25   win r-files: ok 8s
+22:19:31   linux r-files: ok 5s
+22:19:31   compare r-files: ok 0s
+22:19:32   result r-files {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:19:32 fixture te-jobs2 old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+22:19:41   win te-jobs2: ok 7s
+22:19:48   linux te-jobs2: ok 6s
+22:19:48   compare te-jobs2: ok 0s
+22:19:48   result te-jobs2 {'windows': 'DIFF', 'linux': 'MATCH'} []
+22:19:49 fixture v-xdep48 old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:19:57   win v-xdep48: ok 7s
+22:20:03   linux v-xdep48: ok 5s
+22:20:03   compare v-xdep48: ok 0s
+22:20:04   result v-xdep48 {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:20:04 fixture v-xdep52 old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:20:13   win v-xdep52: ok 8s
+22:20:19   linux v-xdep52: ok 5s
+22:20:20   compare v-xdep52: ok 0s
+22:20:20   result v-xdep52 {'windows': 'MATCH', 'linux': 'MATCH'} ['linux:fixed']
+22:20:20 fixture v-xlen20k old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:20:30   win v-xlen20k: ok 9s
+22:20:39   linux v-xlen20k: ok 7s
+22:20:39   compare v-xlen20k: ok 0s
+22:20:39   result v-xlen20k {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:20:40 fixture ym-min-annpath old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:20:47   win ym-min-annpath: ok 6s
+22:20:52   linux ym-min-annpath: ok 4s
+22:20:52   compare ym-min-annpath: ok 0s
+22:20:52   result ym-min-annpath {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:20:53 fixture f-min-py-location old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+22:21:02   win f-min-py-location: ok 8s
+22:21:02   compare f-min-py-location: ok 0s
+22:21:02   result f-min-py-location {'windows': 'MATCH'} ['windows:fixed']
+22:21:03 fixture h-git old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:21:11   win h-git: ok 7s
+22:21:18   linux h-git: ok 7s
+22:21:19   compare h-git: ok 0s
+22:21:19   result h-git {'windows': 'MATCH', 'linux': 'DIFF'} []
+22:21:19 fixture tk-min-misc old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:21:29   win tk-min-misc: ok 8s
+22:21:35   linux tk-min-misc: ok 5s
+22:21:35   compare tk-min-misc: ok 0s
+22:21:35   result tk-min-misc {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:21:36 fixture un-rmtemp1 old {'windows': 'MATCH', 'linux': 'MATCH'} win -(WSL tool)
+22:21:45   win un-rmtemp1: ok 7s
+22:21:45   compare un-rmtemp1: ok 0s
+22:21:45   result un-rmtemp1 {'windows': 'MATCH'} []
+22:21:45 fixture uw-min-longline old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:21:52   win uw-min-longline: ok 6s
+22:22:05   linux uw-min-longline: ok 11s
+22:22:05   compare uw-min-longline: ok 0s
+22:22:05   result uw-min-longline {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:22:06 fixture v-mxiff old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:22:14   win v-mxiff: ok 7s
+22:22:19   linux v-mxiff: ok 5s
+22:22:20   compare v-mxiff: ok 0s
+22:22:20   result v-mxiff {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:22:20 fixture v-xlen21k old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:22:28   win v-xlen21k: ok 7s
+22:22:34   linux v-xlen21k: ok 5s
+22:22:35   compare v-xlen21k: ok 0s
+22:22:35   result v-xlen21k {'windows': 'MATCH', 'linux': 'MATCH'} ['linux:fixed']
+22:22:35 fixture yc-xrun old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:22:44   win yc-xrun: ok 7s
+22:22:49   linux yc-xrun: ok 4s
+22:22:50   compare yc-xrun: ok 0s
+22:22:50   result yc-xrun {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:22:50 fixture yj-short old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:22:56   win yj-short: ok 5s
+22:23:02   linux yj-short: ok 5s
+22:23:02   compare yj-short: ok 0s
+22:23:02   result yj-short {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:23:03 fixture ym-min-compcap old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:23:09   win ym-min-compcap: ok 5s
+22:23:15   linux ym-min-compcap: ok 5s
+22:23:15   compare ym-min-compcap: ok 0s
+22:23:15   result ym-min-compcap {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:23:16 fixture n-min-wd-root old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+22:23:24   win n-min-wd-root: ok 7s
+22:23:25   compare n-min-wd-root: ok 0s
+22:23:25   result n-min-wd-root {'windows': 'MATCH'} ['windows:fixed']
+22:23:25 fixture v-size70k old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:23:34   win v-size70k: ok 8s
+22:23:50   linux v-size70k: ok 15s
+22:23:50   compare v-size70k: ok 0s
+22:23:51   result v-size70k {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:23:51 fixture v-xfn48 old {'windows': 'MATCH'} win -
+22:24:00   win v-xfn48: ok 8s
+22:24:01   compare v-xfn48: ok 0s
+22:24:01   result v-xfn48 {'windows': 'MATCH'} []
+22:24:01 fixture yw-coe3 old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:24:10   win yw-coe3: ok 8s
+22:24:24   linux yw-coe3: ok 12s
+22:24:24   compare yw-coe3: ok 0s
+22:24:24   result yw-coe3 {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:24:24 fixture v-min-sizes old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:24:33   win v-min-sizes: ok 7s
+22:24:40   linux v-min-sizes: ok 6s
+22:24:40   compare v-min-sizes: ok 0s
+22:24:40   result v-min-sizes {'windows': 'MATCH', 'linux': 'DIFF'} []
+22:24:41 fixture h-perms old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:24:48   win h-perms: ok 6s
+22:24:53   linux h-perms: ok 4s
+22:24:53   compare h-perms: ok 0s
+22:24:54   result h-perms {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:24:54 fixture v-size490k old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:25:03   win v-size490k: ok 8s
+22:25:08   linux v-size490k: ok 4s
+22:25:09   compare v-size490k: ok 0s
+22:25:09   result v-size490k {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:25:09 fixture xe-fs old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+22:25:18   win xe-fs: ok 8s
+22:25:23   linux xe-fs: ok 4s
+22:25:24   compare xe-fs: ok 0s
+22:25:24   result xe-fs {'windows': 'DIFF', 'linux': 'MATCH'} []
+22:25:24 fixture zd-min-crlf old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+22:25:33   win zd-min-crlf: ok 7s
+22:25:41   linux zd-min-crlf: ok 7s
+22:25:41   compare zd-min-crlf: ok 0s
+22:25:41   result zd-min-crlf {'windows': 'MATCH', 'linux': 'MATCH'} ['windows:fixed']
+22:25:42 fixture ta-min-ntfs old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+22:25:49   win ta-min-ntfs: ok 6s
+22:25:55   linux ta-min-ntfs: ok 5s
+22:25:56   compare ta-min-ntfs: ok 0s
+22:25:56   result ta-min-ntfs {'windows': 'MATCH', 'linux': 'DIFF'} ['windows:fixed', 'linux:REGRESSION?']
+22:25:56 fixture zd-min-moved old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+22:26:03   win zd-min-moved: ok 6s
+22:26:09   linux zd-min-moved: ok 6s
+22:26:10   compare zd-min-moved: ok 0s
+22:26:10   result zd-min-moved {'windows': 'MATCH', 'linux': 'MATCH'} []
+22:26:10 fixture v-size520k old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+22:38:43   win v-size520k: FAIL 751s le, os.path.join(ROOT, 'harness', 'local.py'), URL, m['branch'], m['sha'], out]
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'D:\\Coding\\lci-difftest\\harness\\local.py', 'https://github.com/sankalphs/lci-difftest.git', 'fx/v-size520k', 'b25667db3a2b250af8617b092cd23fac2ab8b2b6', 'D:\\Coding\\lci-difftest\\out\\v-size520k\\windows.json']' returned non-zero exit status 1.
+

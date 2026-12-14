@@ -1,0 +1,59 @@
+published sg-min-selfref 9bb1c34d43
+published sg-jwt 5d7dc10131
+published sg-gover 0670341bc8
+win sg-min-selfref done
+linux sg-min-selfref done (private tool cache)
+win sg-jwt done
+linux sg-jwt done (private tool cache)
+win sg-gover done
+linux sg-gover done (private tool cache)
+gh sg-min-selfref 3 jobs
+# sg-min-selfref
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49190119373, https://github.com/sankalphs/lci-difftest/actions/runs/49190119350
+
+## windows (lci exit 2, 0.3s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/caller.yml:4: job call: invalid value workflow reference \"$/.github/workflows/callee.yml\": no version specified", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/caller.yml", "line": 4, "message": "job call: invalid value workflow r
+
+## linux (lci exit 2, 0.1s, 3 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/caller.yml:4: job call: invalid value workflow reference \"$/.github/workflows/callee.yml\": no version specified", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/caller.yml", "line": 4, "message": "job call: invalid value workflow r
+- `caller.yml/after`: only on GitHub (success)
+- `caller.yml/call / inner`: only on GitHub (success)
+- `stepform.yml/step`: only on GitHub (success)
+
+gh sg-jwt 7 jobs
+# sg-jwt
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49190128691, https://github.com/sankalphs/lci-difftest/actions/runs/49190128766
+
+## windows (lci exit 1, 336.0s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "build.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "build.yml/coverage", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "lint.yml/golangci", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 201.2s, 4 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "build.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "lint.yml/golangci", "reason": "skip:os-mismatch"}]
+
+gh sg-gover 4 jobs
+# sg-gover
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49190135112
+
+## windows (lci exit 0, 163.1s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "go-tests.yml/go-tests", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 156.3s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "go-tests.yml/go-tests", "reason": "skip:os-mismatch"}]
+

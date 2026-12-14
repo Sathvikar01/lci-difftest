@@ -1,0 +1,20 @@
+name: callee
+on:
+  workflow_call:
+    inputs:
+      x:
+        type: string
+        required: true
+    outputs:
+      y:
+        value: ${{ jobs.inner.outputs.y }}
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    outputs:
+      y: ${{ steps.s.outputs.y }}
+    steps:
+      - id: s
+        run: |
+          echo "DIFF::callee_x=${{ inputs.x }}"
+          echo "y=got-${{ inputs.x }}" >> "$GITHUB_OUTPUT"

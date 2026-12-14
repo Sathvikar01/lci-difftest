@@ -1,0 +1,10 @@
+name: k03
+on: push
+jobs:
+  call:
+    permissions: write-all
+    uses: ./.github/workflows/_c_cwexpr.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::k03=plain"

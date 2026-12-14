@@ -1,0 +1,122 @@
+07:48:45 fixture zx-chg-force old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+07:49:41   win zx-chg-force: ok 55s
+07:50:13   linux zx-chg-force: ok 31s
+07:50:13   compare zx-chg-force: ok 0s
+07:50:13   result zx-chg-force {'windows': 'MATCH', 'linux': 'MATCH'} []
+07:50:14 fixture o-ff old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+07:50:50   win o-ff: ok 35s
+07:51:39   linux o-ff: ok 48s
+07:51:39   compare o-ff: ok 0s
+07:51:39   result o-ff {'windows': 'MATCH', 'linux': 'MATCH'} []
+07:51:40 fixture zx-chg-ff old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+07:52:54   win zx-chg-ff: ok 73s
+07:53:29   linux zx-chg-ff: ok 34s
+07:53:29   compare zx-chg-ff: ok 0s
+07:53:30   result zx-chg-ff {'windows': 'MATCH', 'linux': 'MATCH'} []
+07:53:30 fixture uh-color old {'windows': 'MATCH', 'linux': 'MATCH'} - linux
+07:55:20   linux uh-color: ok 109s
+07:55:21   compare uh-color: ok 0s
+07:55:21   result uh-color {'linux': 'MATCH'} []
+07:55:21 fixture zx-min-devtty old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+07:55:31   win zx-min-devtty: ok 9s
+07:55:44   linux zx-min-devtty: ok 12s
+07:55:44   compare zx-min-devtty: ok 0s
+07:55:44   result zx-min-devtty {'windows': 'MATCH', 'linux': 'MATCH'} ['linux:fixed']
+07:55:45 fixture ye-steptm2 old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+07:57:03   win ye-steptm2: ok 77s
+07:58:32   linux ye-steptm2: ok 88s
+07:58:33   compare ye-steptm2: ok 0s
+07:58:33   result ye-steptm2 {'windows': 'MATCH', 'linux': 'MATCH'} []
+07:58:33 fixture p-min-conc-wait old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+07:59:44   win p-min-conc-wait: ok 69s
+08:01:08   linux p-min-conc-wait: ok 82s
+08:01:08   compare p-min-conc-wait: ok 0s
+08:01:08   result p-min-conc-wait {'windows': 'MATCH', 'linux': 'MATCH'} []
+08:01:09 fixture xf-job old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+08:02:35   win xf-job: ok 85s
+08:03:53   linux xf-job: ok 77s
+08:03:53   compare xf-job: ok 0s
+08:03:53   result xf-job {'windows': 'DIFF', 'linux': 'MATCH'} ['windows:REGRESSION?', 'linux:fixed']
+08:03:53 fixture zg-pwsh old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+08:05:05   win zg-pwsh: ok 70s
+08:05:05   compare zg-pwsh: ok 0s
+08:05:05   result zg-pwsh {'windows': 'DIFF'} []
+08:05:05 fixture g-nodets old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+08:06:01   win g-nodets: ok 54s
+08:06:34   linux g-nodets: ok 32s
+08:06:34   compare g-nodets: ok 0s
+08:06:34   result g-nodets {'windows': 'MATCH', 'linux': 'MATCH'} ['linux:fixed']
+08:06:35 fixture wx-tc old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+08:08:44   win wx-tc: ok 128s
+08:09:56   linux wx-tc: ok 71s
+08:09:56   compare wx-tc: ok 0s
+08:09:57   result wx-tc {'windows': 'MATCH', 'linux': 'MATCH'} []
+08:09:57 fixture ug-gotest old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+08:11:48   win ug-gotest: ok 109s
+08:13:07   linux ug-gotest: ok 78s
+08:13:07   compare ug-gotest: ok 0s
+08:13:07   result ug-gotest {'windows': 'MATCH', 'linux': 'MATCH'} []
+08:13:08 fixture uf-pm2 old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+08:15:29   win uf-pm2: ok 140s
+08:17:26   linux uf-pm2: ok 116s
+08:17:27   compare uf-pm2: ok 0s
+08:17:27   result uf-pm2 {'windows': 'DIFF', 'linux': 'MATCH'} []
+08:17:27 fixture h-min-startb old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+08:18:58   win h-min-startb: ok 90s
+08:18:58   compare h-min-startb: ok 0s
+08:18:59   result h-min-startb {'windows': 'MATCH'} ['windows:fixed']
+08:18:59 fixture ui-sum1 old {'windows': 'MATCH', 'linux': 'MATCH'} win -(WSL tool)
+08:20:38   win ui-sum1: ok 97s
+08:20:38   compare ui-sum1: ok 0s
+08:20:38   result ui-sum1 {'windows': 'MATCH'} []
+08:20:38 fixture zx-chg-new old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+08:22:13   win zx-chg-new: ok 93s
+08:23:07   linux zx-chg-new: ok 54s
+08:23:08   compare zx-chg-new: ok 0s
+08:23:08   result zx-chg-new {'windows': 'MATCH', 'linux': 'MATCH'} []
+08:23:09 fixture xf-proc old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+08:24:50   win xf-proc: ok 100s
+08:24:50   compare xf-proc: ok 0s
+08:24:50   result xf-proc {'windows': 'DIFF'} []
+08:24:50 fixture uh-itsd-bug old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+08:26:32   win uh-itsd-bug: ok 100s
+08:29:29   linux uh-itsd-bug: ok 176s
+08:29:29   compare uh-itsd-bug: ok 0s
+08:29:29   result uh-itsd-bug {'windows': 'MATCH', 'linux': 'DIFF'} []
+08:29:41 fixture e-min-conc old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+08:31:27   win e-min-conc: ok 105s
+08:33:16   linux e-min-conc: ok 109s
+08:33:17   compare e-min-conc: ok 0s
+08:33:17   result e-min-conc {'windows': 'DIFF', 'linux': 'DIFF'} ['windows:REGRESSION?']
+08:33:17 fixture uw-duf old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+08:35:25   win uw-duf: ok 126s
+08:37:54   linux uw-duf: ok 148s
+08:37:54   compare uw-duf: ok 0s
+08:37:55   result uw-duf {'windows': 'DIFF', 'linux': 'DIFF'} ['windows:REGRESSION?']
+08:37:55 fixture t-node-matrix old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+08:39:47   win t-node-matrix: ok 111s
+08:40:24   linux t-node-matrix: ok 37s
+08:40:25   compare t-node-matrix: ok 0s
+08:40:25   result t-node-matrix {'windows': 'DIFF', 'linux': 'MATCH'} []
+08:40:25 fixture py-basic old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+08:41:35   win py-basic: ok 69s
+08:42:01   linux py-basic: ok 24s
+08:42:01   compare py-basic: ok 0s
+08:42:01   result py-basic {'windows': 'MATCH', 'linux': 'MATCH'} []
+08:42:02 fixture vn-cancelpost old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+08:44:30   win vn-cancelpost: ok 147s
+08:47:07   linux vn-cancelpost: ok 156s
+08:47:07   compare vn-cancelpost: ok 0s
+08:47:07   result vn-cancelpost {'windows': 'MATCH', 'linux': 'MATCH'} []
+08:47:08 fixture vj-time old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+08:49:26   win vj-time: ok 138s
+08:51:44   linux vj-time: ok 137s
+08:51:45   compare vj-time: ok 0s
+08:51:45   result vj-time {'windows': 'MATCH', 'linux': 'MATCH'} []
+08:51:46 fixture uh-itsd old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+08:53:00   win uh-itsd: ok 73s
+08:55:35   linux uh-itsd: ok 154s
+08:55:36   compare uh-itsd: ok 0s
+08:55:36   result uh-itsd {'windows': 'MATCH', 'linux': 'DIFF'} []
+08:55:47 fixture ye-ff old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+08:58:31   win ye-ff: ok 163s

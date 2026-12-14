@@ -1,0 +1,136 @@
+name: inputs
+on: push
+jobs:
+  in:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    env: { YG_ENV: jobenv }
+    steps:
+      - uses: actions/checkout@v4
+      - id: s1
+        shell: bash
+        run: echo "v=s1out" >> "$GITHUB_OUTPUT"
+      - id: a
+        uses: ./.github/actions/in
+        env: { YG_CASE: a }
+        with:
+          my input: sp
+          my-input: dash
+          my.input: dot
+          MixedCase: mc
+          MIXEDCASE2: mc2
+          ünï: uni
+          straße: ss
+          ſtar: longs
+          µ: micro
+          İdot: idot
+          Kelvin: kelvin
+          ǅz: dz
+          empty: ''
+          spaces: '  pad  '
+          ml: |
+            l1
+            l2
+          mlstrip: |-
+            l1
+            l2
+          mlkeep: |+
+            l1
+
+          folded: >
+            f1
+            f2
+          trail: "x\n"
+          crlf: "a\r\nb"
+          eqsign: "k=v"
+          unknown-key: u
+          UPPER-Unknown: U
+      - id: b
+        uses: ./.github/actions/in
+        env: { YG_CASE: b }
+        with:
+          plain: ${{ format('{0}{1}', 'x', '') }}
+          d-env: ''
+          ml: ${{ steps.s1.outputs.v }}
+      - id: d-steps
+        continue-on-error: true
+        uses: ./.github/actions/d-steps
+        env: { YG_CASE: d-steps }
+      - id: d-inputs
+        continue-on-error: true
+        uses: ./.github/actions/d-inputs
+        env: { YG_CASE: d-inputs }
+      - id: d-hash
+        continue-on-error: true
+        uses: ./.github/actions/d-hash
+        env: { YG_CASE: d-hash }
+      - id: d-secrets
+        continue-on-error: true
+        uses: ./.github/actions/d-secrets
+        env: { YG_CASE: d-secrets }
+      - id: d-ghaction
+        continue-on-error: true
+        uses: ./.github/actions/d-ghaction
+        env: { YG_CASE: d-ghaction }
+      - id: d-actionpath
+        continue-on-error: true
+        uses: ./.github/actions/d-actionpath
+        env: { YG_CASE: d-actionpath }
+      - id: d-vars
+        continue-on-error: true
+        uses: ./.github/actions/d-vars
+        env: { YG_CASE: d-vars }
+      - id: d-jobstatus
+        continue-on-error: true
+        uses: ./.github/actions/d-jobstatus
+        env: { YG_CASE: d-jobstatus }
+      - id: d-success
+        continue-on-error: true
+        uses: ./.github/actions/d-success
+        env: { YG_CASE: d-success }
+      - id: d-always
+        continue-on-error: true
+        uses: ./.github/actions/d-always
+        env: { YG_CASE: d-always }
+      - id: d-bad
+        continue-on-error: true
+        uses: ./.github/actions/d-bad
+        env: { YG_CASE: d-bad }
+      - uses: ./.github/actions/coll
+        env: { YG_CASE: coll0 }
+        with: { a b: space0, a_b: under0, x_y: given0 }
+      - uses: ./.github/actions/coll
+        env: { YG_CASE: coll1 }
+        with: { a b: space1, a_b: under1, x_y: given1 }
+      - uses: ./.github/actions/coll
+        env: { YG_CASE: coll2 }
+        with: { a b: space2, a_b: under2, x_y: given2 }
+      - uses: ./.github/actions/coll
+        env: { YG_CASE: coll3 }
+        with: { a b: space3, a_b: under3, x_y: given3 }
+      - uses: ./.github/actions/coll
+        env: { YG_CASE: coll4 }
+        with: { a b: space4, a_b: under4, x_y: given4 }
+      - uses: ./.github/actions/coll
+        env: { YG_CASE: coll5 }
+        with: { a b: space5, a_b: under5, x_y: given5 }
+      - uses: ./.github/actions/coll
+        env: { YG_CASE: collrev }
+        with: { a_b: under, a b: space }
+      - if: always()
+        shell: bash
+        env:
+          O_a: ${{ steps.a.outcome }}
+          O_b: ${{ steps.b.outcome }}
+          O_d_steps: ${{ steps.d-steps.outcome }}
+          O_d_inputs: ${{ steps.d-inputs.outcome }}
+          O_d_hash: ${{ steps.d-hash.outcome }}
+          O_d_secrets: ${{ steps.d-secrets.outcome }}
+          O_d_ghaction: ${{ steps.d-ghaction.outcome }}
+          O_d_actionpath: ${{ steps.d-actionpath.outcome }}
+          O_d_vars: ${{ steps.d-vars.outcome }}
+          O_d_jobstatus: ${{ steps.d-jobstatus.outcome }}
+          O_d_success: ${{ steps.d-success.outcome }}
+          O_d_always: ${{ steps.d-always.outcome }}
+          O_d_bad: ${{ steps.d-bad.outcome }}
+        run: for l in "DIFF::in.a.outcome=$O_a" "DIFF::in.b.outcome=$O_b" "DIFF::in.d-steps.outcome=$O_d_steps" "DIFF::in.d-inputs.outcome=$O_d_inputs" "DIFF::in.d-hash.outcome=$O_d_hash" "DIFF::in.d-secrets.outcome=$O_d_secrets" "DIFF::in.d-ghaction.outcome=$O_d_ghaction" "DIFF::in.d-actionpath.outcome=$O_d_actionpath" "DIFF::in.d-vars.outcome=$O_d_vars" "DIFF::in.d-jobstatus.outcome=$O_d_jobstatus" "DIFF::in.d-success.outcome=$O_d_success" "DIFF::in.d-always.outcome=$O_d_always" "DIFF::in.d-bad.outcome=$O_d_bad"; do echo "$l"; done
