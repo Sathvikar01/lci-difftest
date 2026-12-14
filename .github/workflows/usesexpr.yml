@@ -1,0 +1,20 @@
+on: push
+jobs:
+  usesexpr:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: a
+        continue-on-error: true
+        uses: ./.github/actions/${{ 'pp' }}
+        with: {k: usesexpr}
+      - if: always()
+        run: echo "DIFF::outcome=${{ steps.a.outcome }}"
