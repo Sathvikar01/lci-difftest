@@ -1,0 +1,16 @@
+name: sq-exec
+description: runs a script of the action directly (exec bit) and through a symlink
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        p="${GITHUB_ACTION_PATH//\\//}"
+        echo "DIFF::exec.x_run=$([ -x "$p/run.sh" ] && echo y || echo n)"
+        echo "DIFF::exec.l_link=$([ -L "$p/link.sh" ] && echo y || echo n)"
+        echo "DIFF::exec.f_link=$([ -f "$p/link.sh" ] && echo y || echo n)"
+        echo "DIFF::exec.link_text=$(head -c 20 "$p/link.sh" | tr -d '\n#!')"
+        if [ "$RUNNER_OS" = Linux ]; then
+          "$p/run.sh" direct || echo "DIFF::exec.direct_rc=$?"
+          "$p/link.sh" vialink || echo "DIFF::exec.link_rc=$?"
+        fi

@@ -1,0 +1,13 @@
+name: sq-badif
+description: inner step uses a bad action
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::badif.inner_before=ran"
+    - uses: sankalphs/lci-difftest/noaction@fx/sq-actlib
+      if: false
+      with:
+        tag: badif-inner
+    - shell: bash
+      run: echo "DIFF::badif.inner_after=ran"

@@ -1,0 +1,16 @@
+name: sq-mark
+description: reads and appends a marker file in its own directory
+inputs:
+  tag:
+    description: marker prefix
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        T: ${{ inputs.tag }}
+      run: |
+        f="${GITHUB_ACTION_PATH//\\//}/marker.txt"
+        if [ -f "$f" ]; then echo "DIFF::$T.marker=$(tr '\n' ',' < "$f")"; else echo "DIFF::$T.marker=absent"; fi
+        echo "$T" >> "$f"

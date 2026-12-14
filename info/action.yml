@@ -1,0 +1,33 @@
+name: sq-info
+description: prints what a repository composite action sees
+inputs:
+  tag:
+    description: marker prefix
+    required: true
+outputs:
+  ver:
+    description: version of this commit
+    value: ${{ steps.v.outputs.ver }}
+runs:
+  using: composite
+  steps:
+    - id: v
+      shell: bash
+      env:
+        AP: ${{ github.action_path }}
+        AR: ${{ github.action_ref }}
+        ARP: ${{ github.action_repository }}
+        T: ${{ inputs.tag }}
+      run: |
+        p="${GITHUB_ACTION_PATH//\\//}"
+        q="${AP//\\//}"
+        v="$(cat "$p/ver.txt")"
+        echo "ver=$v" >> "$GITHUB_OUTPUT"
+        echo "DIFF::$T.ver=$v"
+        echo "DIFF::$T.ap_base=${p##*/}"
+        echo "DIFF::$T.ap_eq=$([ "$q" = "$p" ] && echo y || echo n)"
+        echo "DIFF::$T.root_ver=$(cat "$p/../ver.txt" 2>/dev/null || echo none)"
+        echo "DIFF::$T.env_ref=${GITHUB_ACTION_REF-unset}"
+        echo "DIFF::$T.env_repo=${GITHUB_ACTION_REPOSITORY-unset}"
+        echo "DIFF::$T.ctx_ref=$AR"
+        echo "DIFF::$T.ctx_repo=$ARP"

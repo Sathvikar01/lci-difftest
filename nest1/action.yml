@@ -1,0 +1,33 @@
+name: sq-nest1
+description: level 1 of 3 nested repository composites
+inputs:
+  tag:
+    description: marker prefix
+    required: true
+outputs:
+  deep:
+    description: output of level 3
+    value: ${{ steps.n2.outputs.deep }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        T: ${{ inputs.tag }}
+        AP: ${{ github.action_path }}
+      run: |
+        p="${GITHUB_ACTION_PATH//\\//}"; q="${AP//\\//}"
+        echo "DIFF::$T.l1_base=${p##*/} ctx=${q##*/}"
+        echo "DIFF::$T.l1_env_ref=${GITHUB_ACTION_REF-unset}"
+    - id: n2
+      uses: sankalphs/lci-difftest/nest2@fx/sq-actlib
+      with:
+        tag: ${{ inputs.tag }}
+    - shell: bash
+      env:
+        T: ${{ inputs.tag }}
+        AP: ${{ github.action_path }}
+        O: ${{ steps.n2.outputs.deep }}
+      run: |
+        p="${GITHUB_ACTION_PATH//\\//}"; q="${AP//\\//}"
+        echo "DIFF::$T.l1_after=${p##*/} ctx=${q##*/} out=$O"

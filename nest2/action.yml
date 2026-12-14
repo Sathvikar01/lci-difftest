@@ -1,0 +1,25 @@
+name: sq-nest2
+description: level 2 of 3 nested repository composites
+inputs:
+  tag:
+    description: marker prefix
+    required: true
+outputs:
+  deep:
+    description: output of level 3
+    value: ${{ steps.n3.outputs.deep }}-l2
+runs:
+  using: composite
+  steps:
+    - id: n3
+      uses: sankalphs/lci-difftest/nest3@fxtag-sq-ann
+      with:
+        tag: ${{ inputs.tag }}
+    - shell: bash
+      env:
+        T: ${{ inputs.tag }}
+        AP: ${{ github.action_path }}
+      run: |
+        p="${GITHUB_ACTION_PATH//\\//}"; q="${AP//\\//}"
+        echo "DIFF::$T.l2_base=${p##*/} ctx=${q##*/}"
+        echo "DIFF::$T.l2_sib=$(cat "$p/../nest3/lvl.txt" 2>/dev/null || echo none)"
