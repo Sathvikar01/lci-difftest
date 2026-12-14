@@ -1,0 +1,30 @@
+published ra-match1 4a36283362
+published ra-mfile 3f7bd35f14
+published ra-ann1 0b3b74dc55
+free commit MB before win ra-match1: 18957
+win ra-match1 done
+free commit MB before win ra-mfile: 19258
+win ra-mfile done
+free commit MB before win ra-ann1: 19227
+win ra-ann1 done
+free commit MB before linux ra-match1: 17854
+linux ra-match1 done
+free commit MB before linux ra-mfile: 19228
+linux ra-mfile done
+free commit MB before linux ra-ann1: 19031
+linux ra-ann1 done
+gh ra-match1 6 jobs
+gh ra-mfile 4 jobs
+gh ra-ann1 8 jobs
+Traceback (most recent call last):
+  File "D:\Coding\lci-difftest\findings\o_annot_cmp.py", line 93, in <module>
+    main(sys.argv[1:])
+  File "D:\Coding\lci-difftest\findings\o_annot_cmp.py", line 89, in main
+    print('\n'.join(lines))
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f600' in position 1719: character maps to <undefined>
+compared ra-match1
+compared ra-mfile
+compared ra-ann1

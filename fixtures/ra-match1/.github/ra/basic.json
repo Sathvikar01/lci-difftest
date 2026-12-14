@@ -1,0 +1,17 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-basic",
+      "pattern": [
+        {
+          "regexp": "^RB1\\|([^|]*)\\|([^|]*)\\|([^|]*)\\|(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      ],
+      "severity": "warning"
+    }
+  ]
+}

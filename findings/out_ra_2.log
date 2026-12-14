@@ -1,0 +1,79 @@
+published ra-min-mbom e709a1ccad
+published ra-min-mstate afff126e63
+published ra-min-morder b5ee378a54
+published ra-min-mcolor 6d10f3f115
+published ra-min-mlegacy bbd7336acf
+published ra-min-mregex 018c766272
+published ra-min-negline 32dd480b21
+published ra-min-surrogate 779d89213a
+published ra-ann2 cd410477bd
+published ra-sum1 2058379efb
+free commit MB before win ra-min-mbom: 20525
+win ra-min-mbom done
+free commit MB before win ra-min-mstate: 20690
+win ra-min-mstate done
+free commit MB before win ra-min-morder: 20711
+win ra-min-morder done
+free commit MB before win ra-min-mcolor: 20536
+win ra-min-mcolor done
+free commit MB before win ra-min-mlegacy: 21037
+win ra-min-mlegacy done
+free commit MB before win ra-min-mregex: 20328
+win ra-min-mregex done
+free commit MB before win ra-min-negline: 21595
+win ra-min-negline done
+free commit MB before win ra-min-surrogate: 21906
+win ra-min-surrogate done
+free commit MB before win ra-ann2: 24194
+win ra-ann2 done
+free commit MB before win ra-sum1: 23446
+win ra-sum1 done
+free commit MB before linux ra-min-mbom: 23461
+linux ra-min-mbom done
+free commit MB before linux ra-min-mstate: 23398
+linux ra-min-mstate done
+free commit MB before linux ra-min-morder: 23321
+linux ra-min-morder done
+free commit MB before linux ra-min-mcolor: 23524
+linux ra-min-mcolor done
+free commit MB before linux ra-min-mlegacy: 23480
+linux ra-min-mlegacy done
+free commit MB before linux ra-min-mregex: 23642
+linux ra-min-mregex done
+free commit MB before linux ra-min-negline: 23520
+linux ra-min-negline done
+free commit MB before linux ra-min-surrogate: 23515
+linux ra-min-surrogate done
+free commit MB before linux ra-ann2: 23489
+linux ra-ann2 done
+free commit MB before linux ra-sum1: 21485
+linux ra-sum1 done
+gh ra-min-mbom 2 jobs
+gh ra-min-mstate 2 jobs
+gh ra-min-morder 2 jobs
+gh ra-min-mcolor 2 jobs
+gh ra-min-mlegacy 2 jobs
+gh ra-min-mregex 2 jobs
+gh ra-min-negline 2 jobs
+gh ra-min-surrogate 2 jobs
+gh ra-ann2 2 jobs
+gh ra-sum1 2 jobs
+compared ra-min-mbom
+compared ra-min-mstate
+compared ra-min-morder
+compared ra-min-mcolor
+compared ra-min-mlegacy
+Traceback (most recent call last):
+  File "D:\Coding\lci-difftest\findings\o_annot_cmp.py", line 93, in <module>
+    main(sys.argv[1:])
+  File "D:\Coding\lci-difftest\findings\o_annot_cmp.py", line 89, in main
+    print('\n'.join(lines))
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f600' in position 382: character maps to <undefined>
+compared ra-min-mregex
+compared ra-min-negline
+compared ra-min-surrogate
+compared ra-ann2
+compared ra-sum1

@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-sev",
+      "pattern": [
+        {
+          "regexp": "^FS1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "fatal"
+    }
+  ]
+}

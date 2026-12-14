@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "lg",
+      "pattern": [
+        {
+          "regexp": "LG1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

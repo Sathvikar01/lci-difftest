@@ -1,0 +1,20 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-loop",
+      "severity": "warning",
+      "pattern": [
+        {
+          "regexp": "^LP1 FILE (\\S+)$",
+          "file": 1
+        },
+        {
+          "regexp": "^LP1 (\\d+): (.*)$",
+          "line": 1,
+          "message": 2,
+          "loop": true
+        }
+      ]
+    }
+  ]
+}

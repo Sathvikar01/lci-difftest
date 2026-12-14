@@ -1,0 +1,1 @@
+{"problemMatcher": [{"owner": "rf-trail", "severity": "notice", "pattern": [{"regexp": "^FT1 (.*)$", "message": 1,},],},],}

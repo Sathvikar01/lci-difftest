@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-ok",
+      "pattern": [
+        {
+          "regexp": "^FK1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

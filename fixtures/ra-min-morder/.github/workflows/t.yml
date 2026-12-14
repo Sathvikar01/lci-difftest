@@ -1,0 +1,19 @@
+name: t
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: order
+        run: |
+          echo "::add-matcher::.github/m/two.json"
+          echo 'MO1 which matcher'
+          echo 'DIFF::done=1'

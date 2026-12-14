@@ -1,0 +1,185 @@
+name: mf
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  mf1:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: bom
+        id: bom
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/bom.json"
+          echo 'FB1 bom works'
+      - name: comment
+        id: comment
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/comment.json"
+          echo 'FC1 comment works'
+      - name: trail
+        id: trail
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/trail.json"
+          echo 'FT1 trail works'
+      - name: squote
+        id: squote
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/squote.json"
+          echo 'FQ1 squote works'
+      - name: unquoted
+        id: unquoted
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/unq.json"
+          echo 'FU1 unquoted works'
+      - name: dupowner
+        id: dupowner
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/dupown.json"
+          echo 'FD1 dupowner works'
+      - name: dupcase
+        id: dupcase
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/dupcase.json"
+          echo 'FE1 dupcase works'
+      - name: badsev
+        id: badsev
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/sev.json"
+          echo 'FS1 badsev works'
+      - name: twice
+        id: twice
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/twice.json"
+      - name: range
+        id: range
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/range.json"
+          echo 'FR1 range works'
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::bom=${{ steps.bom.outcome }}"
+          echo "DIFF::comment=${{ steps.comment.outcome }}"
+          echo "DIFF::trail=${{ steps.trail.outcome }}"
+          echo "DIFF::squote=${{ steps.squote.outcome }}"
+          echo "DIFF::unquoted=${{ steps.unquoted.outcome }}"
+          echo "DIFF::dupowner=${{ steps.dupowner.outcome }}"
+          echo "DIFF::dupcase=${{ steps.dupcase.outcome }}"
+          echo "DIFF::badsev=${{ steps.badsev.outcome }}"
+          echo "DIFF::twice=${{ steps.twice.outcome }}"
+          echo "DIFF::range=${{ steps.range.outcome }}"
+  mf2:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: negline
+        id: negline
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/neg.json"
+          echo 'FN1 negline works'
+      - name: loopnomsg
+        id: loopnomsg
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/loopmsg.json"
+      - name: loopyes
+        id: loopyes
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/loopyes.json"
+      - name: floatidx
+        id: floatidx
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/float.json"
+      - name: stridx
+        id: stridx
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/linestr.json"
+      - name: nullfile
+        id: nullfile
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/null.json"
+      - name: patobj
+        id: patobj
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/patobj.json"
+          echo 'FO1 patobj works'
+      - name: ownernum
+        id: ownernum
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/ownernum.json"
+          echo 'FZ1 ownernum works'
+      - name: sevcase
+        id: sevcase
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf/sevgroup.json"
+          echo 'FG1 sevcase works'
+      - name: dir
+        id: dir
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/rf"
+      - name: bslash
+        id: bslash
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github\rf\ok.json"
+      - name: rmdir
+        id: rmdir
+        continue-on-error: true
+        run: |
+          echo "::remove-matcher::.github/rf"
+      - name: rmmissing
+        id: rmmissing
+        continue-on-error: true
+        run: |
+          echo "::remove-matcher::.github/rf/nosuch.json"
+      - name: rmbad
+        id: rmbad
+        continue-on-error: true
+        run: |
+          echo "::remove-matcher::.github/rf/bad.json"
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::negline=${{ steps.negline.outcome }}"
+          echo "DIFF::loopnomsg=${{ steps.loopnomsg.outcome }}"
+          echo "DIFF::loopyes=${{ steps.loopyes.outcome }}"
+          echo "DIFF::floatidx=${{ steps.floatidx.outcome }}"
+          echo "DIFF::stridx=${{ steps.stridx.outcome }}"
+          echo "DIFF::nullfile=${{ steps.nullfile.outcome }}"
+          echo "DIFF::patobj=${{ steps.patobj.outcome }}"
+          echo "DIFF::ownernum=${{ steps.ownernum.outcome }}"
+          echo "DIFF::sevcase=${{ steps.sevcase.outcome }}"
+          echo "DIFF::dir=${{ steps.dir.outcome }}"
+          echo "DIFF::bslash=${{ steps.bslash.outcome }}"
+          echo "DIFF::rmdir=${{ steps.rmdir.outcome }}"
+          echo "DIFF::rmmissing=${{ steps.rmmissing.outcome }}"
+          echo "DIFF::rmbad=${{ steps.rmbad.outcome }}"

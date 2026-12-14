@@ -1,0 +1,128 @@
+name: ann
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  props:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: g1
+        run: |
+          echo '::notice file=a.txt,line=3,endLine=5,col=1,endColumn=4,title=T1::a1 range diff lines'
+          echo '::notice file=a.txt,line=3,col=2,endColumn=7::a2 cols'
+          echo '::notice file=a.txt,endLine=7::a3 lone endLine'
+          echo '::notice file=a.txt,line=3,endColumn=9::a4 lone endColumn'
+          echo '::notice file=a.txt,col=4::a5 col without line'
+          echo '::notice file=a.txt,line=5,endLine=3::a6 endLine before line'
+          echo '::notice file=a.txt,line=3,col=7,endColumn=2::a7 endColumn before col'
+          echo '::notice file=a.txt,line=0::a8 line zero'
+          echo '::notice file=a.txt,line=-1::a9 line minus one'
+          echo '::notice file=a.txt,line=abc::a10 line abc'
+      - name: g2
+        run: |
+          echo '::notice file=a.txt,line=+4::b1 plus line'
+          echo '::notice file=a.txt,line= 4 ,col=2::b2 spaced line'
+          echo '::notice file=a.txt,line=3,endLine=03,col=2::b3 endLine leading zero'
+          echo '::notice file=a.txt,line=4,endLine=4,col=2,endColumn=2::b4 same point'
+          echo '::notice File=a.txt,LINE=6,Title=up::b5 upper keys'
+          echo '::notice file=a.txt,line=6,foo=bar,title=t6::b6 unknown prop'
+          echo '::notice title=x%3Ay%2Cz%25w%0Av::b7 prop escapes'
+          echo '::notice::b8 data %3A %2C %25 %0Anext'
+          echo '::notice title=a::b9::with::colons'
+          echo '::notice title=a::b10 lower %0d%0a %3a'
+      - name: g3
+        run: |
+          echo '::notice:: '
+          echo '::notice::   '
+          echo '::notice file=a.txt,line=2147483648::c3 line over int32'
+          echo '::notice file=a.txt,line=2147483647::c4 line int32 max'
+          echo '::notice file=a.txt,line=1.5::c5 line fraction'
+          echo '::notice file=a.txt,line=1e3::c6 line exponent'
+          echo '::notice line=3::c7 line without file'
+          echo '::notice file=,line=3::c8 empty file value'
+          echo '::notice file=nonexist.txt,line=3::c9 missing file'
+          echo '::notice file=./a.txt,line=1::c10 dot slash file'
+      - name: g4
+        run: |
+          echo '::notice title=::d1 empty title'
+          echo '::notice title=  spaced  ::d2 spaced title'
+          echo '::notice title=x,title=y::d3 title twice'
+          echo '::notice  file=a.txt::d5 two spaces'
+          echo '::notice file=a.txt, line=3::d6 space before key'
+          echo '::notice endLine=4::d7 endLine no file'
+          echo '::notice line=3,endLine=4,col=2::d8 no file cols'
+          echo '::notice title=t%2C,file=a.txt::d9 title comma escape'
+          echo '::notice endColumn=5,line=2,file=a.txt::d10 lone endColumn first'
+          echo '::NOTICE::d4 upper command'
+      - name: legacy
+        run: |
+          echo '##[notice file=a.txt;line=2;col=3]L1 legacy notice'
+          echo '##[warning file=a.txt;line=2;endLine=4;title=lt]L2 legacy warning'
+          echo '##[error title=x%3By%5Dz]L3 legacy escapes'
+          echo 'pre ##[notice]L4 legacy mid line'
+          echo '::notice::DIFF-like ::notice inside'
+          echo 'DIFF::props=done'
+  long:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: long
+        run: |
+          x() { head -c "$1" /dev/zero | tr '\0' "${2:-x}"; }
+          echo "::notice::L1-$(x 5000)"
+          echo "::notice::L2-$(x 70000)"
+          printf '::notice::L3-%s\xf0\x9f\x98\x80tail\n' "$(x 4092)"
+          echo "::notice title=$(x 300 t)::L4 long title"
+          echo "::notice title=$(x 1100 t)::L5 longer title"
+          echo "::notice file=$(x 300 f).txt,line=1::L6 long file"
+          echo "::notice::L7 line1%0Aline2%0Aline3"
+          echo "::notice::L8-$(x 4093)"
+          echo "::warning::L9-$(x 4094)$(printf '\xc3\xa9')$(x 10)"
+          echo 'DIFF::long=done'
+  caps:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: c1
+        run: |
+          for i in $(seq 1 12); do echo "::notice::C1-n$i"; done
+          for i in $(seq 1 11); do echo "::warning::C1-w$i"; done
+          for i in $(seq 1 11); do echo "::error::C1-e$i"; done
+      - name: c2
+        run: |
+          for i in $(seq 1 10); do echo "::notice::C2-n$i"; done
+      - name: c3
+        run: |
+          for i in $(seq 1 10); do echo "::notice::C3-n$i"; done
+      - name: c4
+        run: |
+          for i in $(seq 1 10); do echo "::notice::C4-n$i"; done
+      - name: c5
+        run: |
+          for i in $(seq 1 10); do echo "::notice::C5-n$i"; done
+      - name: report
+        run: |
+          echo 'DIFF::caps=done'
+  capcomp:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/comp
+      - name: after
+        run: |
+          for i in $(seq 1 3); do echo "::notice::CA-n$i"; done

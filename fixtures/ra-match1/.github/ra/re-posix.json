@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-posix",
+      "pattern": [
+        {
+          "regexp": "^RP1 ([[:digit:]]+) (.*)$",
+          "message": 2
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

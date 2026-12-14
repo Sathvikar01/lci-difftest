@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-sub",
+      "pattern": [
+        {
+          "regexp": "^RX1 ([a-z-[aeiou]]+)$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

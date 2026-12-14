@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-udigit",
+      "pattern": [
+        {
+          "regexp": "^RU1 (\\d+) (.*)$",
+          "message": 2
+        }
+      ],
+      "severity": "warning"
+    }
+  ]
+}

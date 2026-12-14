@@ -1,0 +1,15 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-sev",
+      "pattern": [
+        {
+          "regexp": "^RS1\\|([^|]*)\\|(.*)$",
+          "severity": 1,
+          "message": 2
+        }
+      ],
+      "severity": "warning"
+    }
+  ]
+}

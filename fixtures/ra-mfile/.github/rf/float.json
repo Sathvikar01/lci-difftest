@@ -1,0 +1,15 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "rf-float",
+      "pattern": [
+        {
+          "regexp": "^FF1 (\\d+) (.*)$",
+          "message": 2,
+          "line": 1.5
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

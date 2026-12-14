@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-cmd",
+      "pattern": [
+        {
+          "regexp": "RC1\\|(.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

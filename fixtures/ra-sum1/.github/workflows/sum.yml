@@ -1,0 +1,65 @@
+name: sum
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  s:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/sum
+        id: comp
+      - name: trunc
+        id: trunc
+        continue-on-error: true
+        run: |
+          echo "# big" >> "$GITHUB_STEP_SUMMARY"
+          : > "$GITHUB_STEP_SUMMARY"
+      - name: badutf8
+        id: badutf8
+        continue-on-error: true
+        run: |
+          printf 'ok \xff\xfe\x80 bad\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: blank
+        id: blank
+        continue-on-error: true
+        run: |
+          printf '\n  \n' >> "$GITHUB_STEP_SUMMARY"
+      - name: utf16
+        id: utf16
+        continue-on-error: true
+        run: |
+          printf '\xff\xfeh\0i\0\n\0' >> "$GITHUB_STEP_SUMMARY"
+      - name: rmfile
+        id: rmfile
+        continue-on-error: true
+        run: |
+          echo x >> "$GITHUB_STEP_SUMMARY"
+          rm -f "$GITHUB_STEP_SUMMARY"
+      - name: ann
+        id: ann
+        continue-on-error: true
+        run: |
+          echo "::notice::S1 summary and annotation"
+          echo "text" >> "$GITHUB_STEP_SUMMARY"
+      - name: envsum
+        id: envsum
+        continue-on-error: true
+        run: |
+          echo "DIFF::sum_name=$(basename "$GITHUB_STEP_SUMMARY" | sed 's/_[0-9a-f-]*$//')"
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::comp=${{ steps.comp.outcome }}"
+          echo "DIFF::trunc=${{ steps.trunc.outcome }}"
+          echo "DIFF::badutf8=${{ steps.badutf8.outcome }}"
+          echo "DIFF::blank=${{ steps.blank.outcome }}"
+          echo "DIFF::utf16=${{ steps.utf16.outcome }}"
+          echo "DIFF::rmfile=${{ steps.rmfile.outcome }}"
+          echo "DIFF::ann=${{ steps.ann.outcome }}"
+          echo "DIFF::envsum=${{ steps.envsum.outcome }}"

@@ -1,0 +1,31 @@
+name: t
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: bom
+        id: bom
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/m/bom.json"
+          echo "MB1 bom matcher works"
+      - name: comment
+        id: comment
+        continue-on-error: true
+        run: |
+          echo "::add-matcher::.github/m/comment.json"
+          echo "MC1 comment matcher works"
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::bom=${{ steps.bom.outcome }}"
+          echo "DIFF::comment=${{ steps.comment.outcome }}"

@@ -1,0 +1,24 @@
+name: t
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: regex
+        run: |
+          for f in named space dot posix sub fold; do echo "::add-matcher::.github/m/$f.json"; done
+          echo 'RN1 a.txt:4: named and numbered groups'
+          printf 'RV1\vvertical tab\n'
+          printf 'RD1 \xf0\x9f\x98\x80x\n'
+          echo 'RP1 12 posix class'
+          echo 'RX1 bcd'
+          printf 'RK2 \xc5\xbfold\n'
+          echo 'DIFF::done=1'

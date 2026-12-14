@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "fold",
+      "pattern": [
+        {
+          "regexp": "(?i)^RK2 s(.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+name: sum
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "## inner summary" >> "$GITHUB_STEP_SUMMARY"
+    - shell: bash
+      run: |
+        echo "inner2" >> "$GITHUB_STEP_SUMMARY"
+        echo "DIFF::inner_sum_size=$(wc -c < "$GITHUB_STEP_SUMMARY" | tr -d ' ')"

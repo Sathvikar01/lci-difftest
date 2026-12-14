@@ -1,0 +1,21 @@
+name: t
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: color
+        run: |
+          echo "::add-matcher::.github/m/color.json"
+          printf '\033[31mCL1 red anchored\033[0m\n'
+          printf 'CL2 \033[1;31mbold inside\033[0m end\n'
+          printf 'CL3 plain control\n'
+          echo 'DIFF::done=1'

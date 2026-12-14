@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "ra-uword",
+      "pattern": [
+        {
+          "regexp": "^RW1 (\\w+) (.*)$",
+          "message": 2
+        }
+      ],
+      "severity": "warning"
+    }
+  ]
+}
