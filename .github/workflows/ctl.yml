@@ -1,0 +1,6 @@
+on: push
+jobs:
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo DIFF::ctl=ok
