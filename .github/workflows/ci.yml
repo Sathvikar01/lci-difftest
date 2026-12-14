@@ -1,0 +1,106 @@
+# Upstream: https://github.com/dtolnay/itoa .github/workflows/ci.yml at 9339ca99 (MIT OR Apache-2.0).
+# PLANTED BUG: src/lib.rs writes "+" instead of "-" for negative signed numbers (tests fail).
+# Changes for the difftest fixture:
+# - on: push only (pull_request, workflow_dispatch, schedule dropped).
+# - test matrix trimmed to [stable, 1.86.0]; nightly-only steps kept (they skip); jobs doc, miri, fuzz and
+#   outdated dropped (nightly/cargo-install heavy); fuzz/ and the .png files not copied.
+# - every job: a first step points CARGO_HOME, RUSTUP_HOME and HOME to runner.temp (the WSL host has no
+#   rustup; sh.rustup.rs would install into ~/.cargo and edit ~/.profile; no writes to the real home on lci).
+# - DIFF:: marker steps added.
+# - .lci.yml remote_actions: true (third-party actions and the remote pre_ci call).
+name: CI
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+env:
+  RUSTFLAGS: -Dwarnings
+
+jobs:
+  pre_ci:
+    uses: dtolnay/.github/.github/workflows/pre_ci.yml@master
+
+  test:
+    name: Rust ${{matrix.rust}}
+    needs: pre_ci
+    if: needs.pre_ci.outputs.continue
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rust: [stable, 1.86.0]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tool homes under runner.temp
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          echo "CARGO_HOME=$RUNNER_TEMP/cargo" >> $GITHUB_ENV
+          echo "RUSTUP_HOME=$RUNNER_TEMP/rustup" >> $GITHUB_ENV
+          echo "HOME=$RUNNER_TEMP/home" >> $GITHUB_ENV
+          echo "DIFF::pre_ci_continue=${{ needs.pre_ci.outputs.continue }}"
+      - uses: dtolnay/rust-toolchain@master
+        id: tc
+        with:
+          toolchain: ${{matrix.rust}}
+      - name: Enable type layout randomization
+        run: echo RUSTFLAGS=${RUSTFLAGS}\ -Zrandomize-layout >> $GITHUB_ENV
+        if: matrix.rust == 'nightly'
+      - name: Toolchain outputs
+        run: |
+          echo "DIFF::tc_name=${{ steps.tc.outputs.name }}"
+          echo "DIFF::cachekey_len=$(printf %s '${{ steps.tc.outputs.cachekey }}' | wc -c)"
+          echo "DIFF::rustflags=$RUSTFLAGS"
+      - run: cargo build
+      - run: cargo test
+      - run: cargo test --release
+      - run: cargo build --no-default-features
+      - run: cargo test --tests --no-default-features
+      - run: cargo test --tests --no-default-features --release
+      - run: cargo build --tests --features no-panic --release
+        if: matrix.rust == 'nightly'
+      - run: cargo bench --no-run
+        if: matrix.rust == 'nightly'
+      - uses: actions/upload-artifact@v7
+        if: matrix.rust == 'nightly' && always()
+        with:
+          name: Cargo.lock
+          path: Cargo.lock
+        continue-on-error: true
+
+  msrv:
+    name: Rust 1.68.0
+    needs: pre_ci
+    if: needs.pre_ci.outputs.continue
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tool homes under runner.temp
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          echo "CARGO_HOME=$RUNNER_TEMP/cargo" >> $GITHUB_ENV
+          echo "RUSTUP_HOME=$RUNNER_TEMP/rustup" >> $GITHUB_ENV
+          echo "HOME=$RUNNER_TEMP/home" >> $GITHUB_ENV
+      - uses: dtolnay/rust-toolchain@1.68
+      - run: cargo build
+      - run: cargo build --no-default-features
+
+  clippy:
+    name: Clippy
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tool homes under runner.temp
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          echo "CARGO_HOME=$RUNNER_TEMP/cargo" >> $GITHUB_ENV
+          echo "RUSTUP_HOME=$RUNNER_TEMP/rustup" >> $GITHUB_ENV
+          echo "HOME=$RUNNER_TEMP/home" >> $GITHUB_ENV
+      - uses: dtolnay/rust-toolchain@clippy
+      - run: cargo clippy --tests --benches -- -Dclippy::all -Dclippy::pedantic
