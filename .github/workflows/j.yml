@@ -1,0 +1,23 @@
+name: j400
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - env:
+          A: ${{ toJSON(fromJSON('{"a":1e400}').a) }}
+          B: ${{ toJSON(fromJSON('{"a":[1e400,-1e400,1E999]}')) }}
+          C: ${{ toJSON(fromJSON('[1e400]')) }}
+          D: ${{ fromJSON('{"a":1e400}').a }}
+          E: ${{ toJSON(fromJSON('{"a":1e400}')) }}
+        run: |
+          for k in A B C D E; do v=${!k}; echo "DIFF::$k=${v//$'\n'/|}"; done
+      - name: planted check
+        run: test '${{ toJSON(fromJSON('{"a":1e400}').a) }}' = '1e400'
