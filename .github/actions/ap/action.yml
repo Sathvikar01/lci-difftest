@@ -1,0 +1,20 @@
+name: ap
+description: prints the shape of the action path
+inputs:
+  tag:
+    description: marker prefix
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: pwsh
+      run: |
+        . "$env:GITHUB_WORKSPACE/t/shape.ps1"
+        $t = '${{ inputs.tag }}'
+        $ctx = '${{ github.action_path }}'
+        Mark "ap_${t}_ctx" (Shape $ctx)
+        Mark "ap_${t}_env" (Shape $env:GITHUB_ACTION_PATH)
+        Mark "ap_${t}_rel" (Rel $ctx $env:GITHUB_ACTION_PATH)
+        $want = [IO.Path]::GetFullPath((Join-Path $env:GITHUB_WORKSPACE '.github\actions\ap'))
+        Mark "ap_${t}_full" (Rel ([IO.Path]::GetFullPath($ctx)).TrimEnd('\') $want)
+        Mark "ap_${t}_pwd" (Rel (Get-Location).Path $env:GITHUB_WORKSPACE)
