@@ -1,0 +1,46 @@
+name: envcase
+on: push
+env:
+  WcA: wf
+jobs:
+  ec:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      WCA: job
+      JcB: job
+    steps:
+      - shell: bash
+        run: |
+          echo "CaseZ=file1" >> "$GITHUB_ENV"
+          echo "jcb=file-jcb" >> "$GITHUB_ENV"
+      - shell: bash
+        run: echo "CASEZ=file2" >> "$GITHUB_ENV"
+      - name: show
+        env:
+          casez: step
+          wca: step-wca
+        shell: python
+        run: |
+          import os
+          names = sorted(k for k in os.environ if k.lower() in ("casez", "wca", "jcb"))
+          print("DIFF::names=" + ",".join(names))
+          for n in names:
+              print("DIFF::val_" + n + "=" + os.environ[n])
+      - name: ctx
+        shell: bash
+        run: |
+          echo "DIFF::ctx_casez=${{ env.casez }}|${{ env.CaseZ }}|${{ env.CASEZ }}"
+          echo "DIFF::ctx_wca=${{ env.wca }}|${{ env.WcA }}|${{ env.WCA }}"
+          echo "DIFF::ctx_jcb=${{ env.jcb }}|${{ env.JcB }}"
+          echo "DIFF::ctx_json=${{ toJSON(env) }}" | tr -d '\n '
+          echo
+      - name: noenv
+        shell: python
+        run: |
+          import os
+          names = sorted(k for k in os.environ if k.lower() in ("casez", "wca", "jcb"))
+          print("DIFF::n2=" + ",".join(n + ":" + os.environ[n] for n in names))
