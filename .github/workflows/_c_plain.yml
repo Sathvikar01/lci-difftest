@@ -1,0 +1,8 @@
+name: c_plain
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::c_plain=ran"

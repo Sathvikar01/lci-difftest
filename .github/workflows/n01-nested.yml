@@ -1,0 +1,11 @@
+name: n01-nested
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_m_wfcw.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::n01-nested=plain"

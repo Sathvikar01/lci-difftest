@@ -1,0 +1,10 @@
+name: m_wfcw
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  mid:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_c_plain.yml

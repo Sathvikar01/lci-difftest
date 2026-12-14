@@ -1,0 +1,11 @@
+name: n03-readall
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_c_wfra_empty.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::n03-readall=plain"

@@ -1,0 +1,10 @@
+name: c_wfra_empty
+on:
+  workflow_call:
+permissions: read-all
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo "DIFF::c_wfra_empty=ran"
