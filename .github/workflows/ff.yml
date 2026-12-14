@@ -1,0 +1,242 @@
+name: sj-ff
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  ff_l:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        v: [bad, s1, s2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/np
+        with:
+          id: ff_l_${{ matrix.v }}
+          status: ${{ job.status }}
+      - id: s
+        run: |
+          if [ "${{ matrix.v }}" = bad ]; then sleep 3; exit 3; fi
+          sleep 40
+          echo "DIFF::ff_l_end_${{ matrix.v }}=1"
+      - if: cancelled()
+        run: echo "DIFF::ff_l_canc_${{ matrix.v }}=1"
+      - if: failure()
+        run: echo "DIFF::ff_l_fail_${{ matrix.v }}=1"
+      - if: always()
+        run: echo "DIFF::ff_l_status_${{ matrix.v }}=${{ job.status }}/${{ steps.s.outcome }}/${{ steps.s.conclusion }}"
+      - if: always()
+        uses: ./.github/actions/comp
+        with:
+          id: ff_l_${{ matrix.v }}
+  ff_l_after:
+    runs-on: ubuntu-latest
+    needs: ff_l
+    if: always()
+    steps:
+      - run: echo "DIFF::ff_l_after=${{ needs.ff_l.result }}"
+  ff_l_canc:
+    runs-on: ubuntu-latest
+    needs: ff_l
+    if: cancelled()
+    steps:
+      - run: echo "DIFF::ff_l_canc_job=1"
+  ff_l_fail:
+    runs-on: ubuntu-latest
+    needs: ff_l
+    if: failure()
+    steps:
+      - run: echo "DIFF::ff_l_fail_job=1"
+  ffc_l:
+    runs-on: ubuntu-latest
+    needs: ff_l
+    if: always()
+    continue-on-error: ${{ matrix.v == 'bad' }}
+    strategy:
+      fail-fast: true
+      matrix:
+        v: [bad, s1]
+    steps:
+      - run: |
+          if [ "${{ matrix.v }}" = bad ]; then exit 3; fi
+          sleep 10
+          echo "DIFF::ffc_l_end_${{ matrix.v }}=1"
+      - if: always()
+        run: echo "DIFF::ffc_l_status_${{ matrix.v }}=${{ job.status }}"
+  ffc_l_after:
+    runs-on: ubuntu-latest
+    needs: ffc_l
+    if: always()
+    steps:
+      - run: echo "DIFF::ffc_l_after=${{ needs.ffc_l.result }}"
+  ffl_l:
+    runs-on: ubuntu-latest
+    needs: ffc_l
+    if: always()
+    strategy:
+      fail-fast: true
+      matrix:
+        v: [bad, s1]
+    steps:
+      - id: s
+        run: |
+          if [ "${{ matrix.v }}" = bad ]; then exit 3; fi
+          sleep 10
+          echo "DIFF::ffl_l_end_${{ matrix.v }}=1"
+      - if: always()
+        run: |
+          if [ "${{ matrix.v }}" = bad ]; then sleep 45; fi
+          echo "DIFF::ffl_l_status_${{ matrix.v }}=${{ job.status }}/${{ steps.s.outcome }}"
+  ffl_l_after:
+    runs-on: ubuntu-latest
+    needs: ffl_l
+    if: always()
+    steps:
+      - run: echo "DIFF::ffl_l_after=${{ needs.ffl_l.result }}"
+  ffto_l:
+    runs-on: ubuntu-latest
+    needs: ffl_l
+    if: always()
+    timeout-minutes: ${{ matrix.t }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - v: to
+            t: 1
+          - v: s1
+            t: 5
+    steps:
+      - id: s
+        run: |
+          if [ "${{ matrix.v }}" = to ]; then sleep 100; fi
+          sleep 80
+          echo "DIFF::ffto_l_end_${{ matrix.v }}=1"
+      - if: always()
+        run: echo "DIFF::ffto_l_status_${{ matrix.v }}=${{ job.status }}/${{ steps.s.outcome }}"
+  ffto_l_after:
+    runs-on: ubuntu-latest
+    needs: ffto_l
+    if: always()
+    steps:
+      - run: echo "DIFF::ffto_l_after=${{ needs.ffto_l.result }}"
+  ff_w:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        v: [bad, s1, s2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/np
+        with:
+          id: ff_w_${{ matrix.v }}
+          status: ${{ job.status }}
+      - id: s
+        run: |
+          if [ "${{ matrix.v }}" = bad ]; then sleep 3; exit 3; fi
+          sleep 40
+          echo "DIFF::ff_w_end_${{ matrix.v }}=1"
+      - if: cancelled()
+        run: echo "DIFF::ff_w_canc_${{ matrix.v }}=1"
+      - if: failure()
+        run: echo "DIFF::ff_w_fail_${{ matrix.v }}=1"
+      - if: always()
+        run: echo "DIFF::ff_w_status_${{ matrix.v }}=${{ job.status }}/${{ steps.s.outcome }}/${{ steps.s.conclusion }}"
+      - if: always()
+        uses: ./.github/actions/comp
+        with:
+          id: ff_w_${{ matrix.v }}
+  ff_w_after:
+    runs-on: windows-latest
+    needs: ff_w
+    if: always()
+    steps:
+      - run: echo "DIFF::ff_w_after=${{ needs.ff_w.result }}"
+  ff_w_canc:
+    runs-on: windows-latest
+    needs: ff_w
+    if: cancelled()
+    steps:
+      - run: echo "DIFF::ff_w_canc_job=1"
+  ff_w_fail:
+    runs-on: windows-latest
+    needs: ff_w
+    if: failure()
+    steps:
+      - run: echo "DIFF::ff_w_fail_job=1"
+  ffc_w:
+    runs-on: windows-latest
+    needs: ff_w
+    if: always()
+    continue-on-error: ${{ matrix.v == 'bad' }}
+    strategy:
+      fail-fast: true
+      matrix:
+        v: [bad, s1]
+    steps:
+      - run: |
+          if [ "${{ matrix.v }}" = bad ]; then exit 3; fi
+          sleep 10
+          echo "DIFF::ffc_w_end_${{ matrix.v }}=1"
+      - if: always()
+        run: echo "DIFF::ffc_w_status_${{ matrix.v }}=${{ job.status }}"
+  ffc_w_after:
+    runs-on: windows-latest
+    needs: ffc_w
+    if: always()
+    steps:
+      - run: echo "DIFF::ffc_w_after=${{ needs.ffc_w.result }}"
+  ffl_w:
+    runs-on: windows-latest
+    needs: ffc_w
+    if: always()
+    strategy:
+      fail-fast: true
+      matrix:
+        v: [bad, s1]
+    steps:
+      - id: s
+        run: |
+          if [ "${{ matrix.v }}" = bad ]; then exit 3; fi
+          sleep 10
+          echo "DIFF::ffl_w_end_${{ matrix.v }}=1"
+      - if: always()
+        run: |
+          if [ "${{ matrix.v }}" = bad ]; then sleep 45; fi
+          echo "DIFF::ffl_w_status_${{ matrix.v }}=${{ job.status }}/${{ steps.s.outcome }}"
+  ffl_w_after:
+    runs-on: windows-latest
+    needs: ffl_w
+    if: always()
+    steps:
+      - run: echo "DIFF::ffl_w_after=${{ needs.ffl_w.result }}"
+  ffto_w:
+    runs-on: windows-latest
+    needs: ffl_w
+    if: always()
+    timeout-minutes: ${{ matrix.t }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - v: to
+            t: 1
+          - v: s1
+            t: 5
+    steps:
+      - id: s
+        run: |
+          if [ "${{ matrix.v }}" = to ]; then sleep 100; fi
+          sleep 80
+          echo "DIFF::ffto_w_end_${{ matrix.v }}=1"
+      - if: always()
+        run: echo "DIFF::ffto_w_status_${{ matrix.v }}=${{ job.status }}/${{ steps.s.outcome }}"
+  ffto_w_after:
+    runs-on: windows-latest
+    needs: ffto_w
+    if: always()
+    steps:
+      - run: echo "DIFF::ffto_w_after=${{ needs.ffto_w.result }}"
