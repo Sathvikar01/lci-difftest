@@ -1,0 +1,10 @@
+name: psame
+description: d
+inputs:
+  name:
+    description: n
+    default: psame
+runs:
+  using: node24
+  main: both.js
+  post: both.js

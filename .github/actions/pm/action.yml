@@ -1,0 +1,10 @@
+name: pm
+description: d
+inputs:
+  name:
+    description: n
+    default: pm
+runs:
+  using: node24
+  main: main.mjs
+  post: post.mjs

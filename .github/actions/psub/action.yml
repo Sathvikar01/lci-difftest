@@ -1,0 +1,10 @@
+name: psub
+description: d
+inputs:
+  name:
+    description: n
+    default: psub
+runs:
+  using: node24
+  main: m.js
+  post: sub/post.js

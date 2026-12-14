@@ -1,0 +1,9 @@
+name: probe
+description: runtime probe
+inputs:
+  tag:
+    description: marker prefix
+    default: p
+runs:
+  using: node24
+  main: probe.js
