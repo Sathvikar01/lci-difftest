@@ -1,0 +1,89 @@
+name: sr-cache3
+on: push
+defaults:
+  run:
+    shell: bash
+env:
+  RID: ${{ github.run_id }}-${{ github.run_attempt }}
+jobs:
+  save:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          mkdir -p "$RUNNER_TEMP/t3/sub" ws3
+          echo t > "$RUNNER_TEMP/t3/sub/t.txt"
+          echo w > ws3/w.txt
+          echo "KX=fromenv" >> "$GITHUB_ENV"
+      - uses: actions/cache/save@v4
+        with:
+          key: sr-e-${{ runner.os }}-${{ env.RID }}-temp
+          path: ${{ runner.temp }}/t3
+      - uses: actions/cache/save@v4
+        with:
+          key: sr-e-${{ runner.os }}-${{ env.RID }}-abs
+          path: ${{ github.workspace }}/ws3
+      - uses: actions/cache/save@v4
+        with:
+          key: sr-e-${{ runner.os }}-${{ env.RID }}-${{ env.KX }}
+          path: ws3
+      - uses: actions/cache/save@v4
+        with:
+          key: sr-e-${{ runner.os }}-${{ env.RID }}-mixed
+          path: |
+            ${{ runner.temp }}/t3
+            ws3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sr-e-${{ runner.os }}
+          path: ${{ runner.temp }}/t3
+  restore:
+    needs: save
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf ws3 "$RUNNER_TEMP/t3"
+      - id: a
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-e-${{ runner.os }}-${{ env.RID }}-temp
+          path: ${{ runner.temp }}/t3
+      - run: echo "DIFF::a_file=$(cat "$RUNNER_TEMP/t3/sub/t.txt" 2>/dev/null)"
+      - id: b
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-e-${{ runner.os }}-${{ env.RID }}-abs
+          path: ${{ github.workspace }}/ws3
+      - id: b2
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-e-${{ runner.os }}-${{ env.RID }}-abs
+          path: ws3
+      - id: c
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-e-${{ runner.os }}-${{ env.RID }}-fromenv
+          path: ws3
+      - run: rm -rf ws3 "$RUNNER_TEMP/t3"
+      - id: d
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-e-${{ runner.os }}-${{ env.RID }}-mixed
+          path: |
+            ${{ runner.temp }}/t3
+            ws3
+      - run: echo "DIFF::d_files=$(cat "$RUNNER_TEMP/t3/sub/t.txt" ws3/w.txt 2>/dev/null | tr '\n' ' ')"
+      - id: e
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-e-${{ runner.os }}
+          path: ${{ runner.temp }}/dl
+      - run: |
+          echo "DIFF::hits=${{ steps.a.outputs.cache-hit }} ${{ steps.b.outputs.cache-hit }} ${{ steps.b2.outputs.cache-hit }} ${{ steps.c.outputs.cache-hit }} ${{ steps.d.outputs.cache-hit }}"
+          echo "DIFF::dl=$(cd "$RUNNER_TEMP/dl" && find . -type f | LC_ALL=C sort | tr '\n' '|')"
