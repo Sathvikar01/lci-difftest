@@ -1,0 +1,28 @@
+name: n-ifout
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  mk:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      bad: '{'
+      good: rp-n
+    steps:
+      - run: echo "DIFF::mk=ran"
+  n-ifout:
+    needs: mk
+    if: needs.mk.outputs.good == 'nope'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON(needs.mk.outputs.bad) }}
+    steps:
+      - run: echo "DIFF::ifout=ran"

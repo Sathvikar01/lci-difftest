@@ -1,0 +1,25 @@
+name: n-coe
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  n-coe:
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::coe=ran"
+  n-coe-dep:
+    needs: n-coe
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::coe_dep=${{ needs.n-coe.result }}"

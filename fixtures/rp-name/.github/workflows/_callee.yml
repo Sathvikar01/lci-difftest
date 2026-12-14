@@ -1,0 +1,23 @@
+name: rp-callee
+on:
+  workflow_call:
+    inputs:
+      env:
+        type: string
+        required: true
+      url:
+        type: string
+        required: true
+    outputs:
+      o:
+        value: ${{ jobs.inner.outputs.o }}
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    outputs:
+      o: in-${{ inputs.url != '' }}
+    environment:
+      name: ${{ fromJSON(inputs.env) }}
+      url: ${{ startsWith(inputs.url, 'https') && inputs.url || fromJSON(inputs.url) }}
+    steps:
+      - run: echo "DIFF::inner=ran"

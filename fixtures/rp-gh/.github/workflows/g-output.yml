@@ -1,0 +1,15 @@
+name: g-output
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-output:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ (toJSON(github.output) == 'null' || toJSON(github.output) == '""') && format('rp-g-{0}', toJSON(github.output) == 'null') || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_output=ran"

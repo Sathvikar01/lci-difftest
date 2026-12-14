@@ -1,0 +1,24 @@
+name: n-skipneeds
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  bad:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: exit 1
+  n-skipneeds:
+    needs: bad
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::skipneeds=ran"

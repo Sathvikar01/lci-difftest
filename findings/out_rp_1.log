@@ -1,0 +1,41 @@
+# out_rp_1: rp-min-envlen (fx/rp-min-envlen @ d001a1eb7c120d21e9b9864067f305d6f9d5d9ad)
+GitHub run: https://github.com/sankalphs/lci-difftest/actions/runs/49270377442 (j and control: success on ubuntu-latest and windows-latest)
+GitHub environments named rp-x... after the run (length): 253 255 (255 = rp-min-envlen, 253 = rp-gh g-len)
+
+## lci 6a2dd183 (harness, Windows abdb238b + WSL 6a2dd183, --no-cache --os-policy strict --parallel 1)
+# rp-min-envlen
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49270377442
+## windows (lci exit 1, 1.3s, 2 GitHub jobs)
+- `len.yml/j (windows-latest)`: conclusion GitHub=success lci=failure  Unable to create environment with name "rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; Unable to fetch the information for the environment 'rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' targeted by this job.
+- `len.yml/j (windows-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::j=ran"', 'success']]
+  - lci:    []
+- `len.yml/j (windows-latest)` marker `j`: GitHub='ran' lci=None
+## linux (lci exit 1, 0.1s, 2 GitHub jobs)
+- `len.yml/j (ubuntu-latest)`: conclusion GitHub=success lci=failure  Unable to create environment with name "rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; Unable to fetch the information for the environment 'rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' targeted by this job.
+- `len.yml/j (ubuntu-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::j=ran"', 'success']]
+  - lci:    []
+- `len.yml/j (ubuntu-latest)` marker `j`: GitHub='ran' lci=None
+
+## lci source main 138b83f2 (same flags, both hosts)
+# rp-min-envlen
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49270377442
+## windows (lci exit 1, 1.3s, 2 GitHub jobs)
+- `len.yml/j (windows-latest)`: conclusion GitHub=success lci=failure  Unable to create environment with name "rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; Unable to fetch the information for the environment 'rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' targeted by this job.
+- `len.yml/j (windows-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::j=ran"', 'success']]
+  - lci:    []
+- `len.yml/j (windows-latest)` marker `j`: GitHub='ran' lci=None
+## linux (lci exit 1, 0.1s, 2 GitHub jobs)
+- `len.yml/j (ubuntu-latest)`: conclusion GitHub=success lci=failure  Unable to create environment with name "rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; Unable to fetch the information for the environment 'rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' targeted by this job.
+- `len.yml/j (ubuntu-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::j=ran"', 'success']]
+  - lci:    []
+- `len.yml/j (ubuntu-latest)` marker `j`: GitHub='ran' lci=None
+
+## lci 138b83f2 result.json error (linux)
+len.yml/j (ubuntu-latest) {'conclusion': 'failure', 'reason': '', 'error': 'Unable to create environment with name "rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; Unable to fetch the information for the environment \'rp-jxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\' targeted by this job.'}
+len.yml/j (windows-latest) {'conclusion': 'skipped', 'reason': 'skip:os-mismatch', 'error': ''}
+len.yml/control (ubuntu-latest) {'conclusion': 'success', 'reason': '', 'error': ''}
+len.yml/control (windows-latest) {'conclusion': 'skipped', 'reason': 'skip:os-mismatch', 'error': ''}

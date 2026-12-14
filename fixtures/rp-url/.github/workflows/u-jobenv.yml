@@ -1,0 +1,20 @@
+name: u-jobenv
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  u-jobenv:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      RPJ: job
+    environment:
+      name: rp-u
+      url: ${{ env.RPJ == 'job' && 'https://example.com/job' || fromJSON('{') }}
+    steps:
+      - run: echo "RPJ=file" >> "$GITHUB_ENV"
+      - run: echo "DIFF::jobenv=ran"

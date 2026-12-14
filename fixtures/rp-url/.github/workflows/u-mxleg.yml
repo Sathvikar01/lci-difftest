@@ -1,0 +1,24 @@
+name: u-mxleg
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  u-mxleg:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        bad: [ok, err]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-u
+      url: ${{ matrix.bad == 'err' && fromJSON('{') || 'https://example.com/m' }}
+    steps:
+      - run: echo "DIFF::mxleg_${{ matrix.bad }}=ran"
+  u-mxleg-dep:
+    needs: u-mxleg
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::mxleg_result=${{ needs.u-mxleg.result }}"

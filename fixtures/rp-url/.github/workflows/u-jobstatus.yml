@@ -1,0 +1,17 @@
+name: u-jobstatus
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  u-jobstatus:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-u
+      url: ${{ job.status == 'success' && 'https://example.com/ok' || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::jobstatus=ran"

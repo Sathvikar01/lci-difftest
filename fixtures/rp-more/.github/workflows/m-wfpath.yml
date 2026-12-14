@@ -1,0 +1,14 @@
+name: m-wfpath
+on: push
+jobs:
+  m-wfpath:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-u
+      url: ${{ (job.workflow_file_path == '.github/workflows/m-wfpath.yml' && job.check_run_id > 0) && 'https://example.com/w' || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::wfpath=ran"

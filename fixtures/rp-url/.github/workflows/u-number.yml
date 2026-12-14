@@ -1,0 +1,17 @@
+name: u-number
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  u-number:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-u
+      url: ${{ 5 }}
+    steps:
+      - run: echo "DIFF::number=ran"

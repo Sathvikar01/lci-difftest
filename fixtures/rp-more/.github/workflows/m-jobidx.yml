@@ -1,0 +1,13 @@
+name: m-jobidx
+on: push
+jobs:
+  m-jobidx:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    # GitHub fails the whole job if the server knows strategy.job-index (leg 1 errors)
+    environment: ${{ (strategy.job-index == 1 && strategy.job-total == 2) && fromJSON('{') || 'rp-u' }}
+    steps:
+      - run: echo "DIFF::jobidx=ran"

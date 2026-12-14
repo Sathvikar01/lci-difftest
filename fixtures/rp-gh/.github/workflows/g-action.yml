@@ -1,0 +1,15 @@
+name: g-action
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  g-action:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ (toJSON(github.action) == 'null' || toJSON(github.action) == '""') && format('rp-g-{0}', toJSON(github.action) == 'null') || fromJSON('{') }}
+    steps:
+      - run: echo "DIFF::g_action=ran"

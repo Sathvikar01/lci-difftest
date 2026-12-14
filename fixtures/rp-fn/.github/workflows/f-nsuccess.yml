@@ -1,0 +1,15 @@
+name: f-nsuccess
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  f-nsuccess:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ success() && 'rp-f' || 'rp-f' }}
+    steps:
+      - run: echo "DIFF::f_nsuccess=ran"
