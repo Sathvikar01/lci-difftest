@@ -1,0 +1,7 @@
+name: dump
+description: d
+inputs:
+  j: { description: d }
+runs:
+  using: node24
+  main: index.js

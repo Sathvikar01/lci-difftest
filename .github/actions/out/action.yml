@@ -1,0 +1,9 @@
+name: out
+description: d
+outputs:
+  out1: { description: d }
+  decl_unset: { description: d }
+  A_UP: { description: d }
+runs:
+  using: node24
+  main: index.js
