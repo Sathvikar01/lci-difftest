@@ -1,0 +1,8 @@
+name: b07
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-boolean.yml
+    with:
+      v: fAlse
+

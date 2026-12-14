@@ -1,0 +1,8 @@
+name: n20
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-number.yml
+    with:
+      v: 12345678901234567890
+

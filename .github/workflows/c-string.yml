@@ -1,0 +1,232 @@
+name: c-string
+on:
+  workflow_call:
+    inputs:
+      s00:
+        type: string
+      s01:
+        type: string
+      s02:
+        type: string
+      s03:
+        type: string
+      s04:
+        type: string
+      s05:
+        type: string
+      s06:
+        type: string
+      s07:
+        type: string
+      s08:
+        type: string
+      s09:
+        type: string
+      s10:
+        type: string
+      s11:
+        type: string
+      s12:
+        type: string
+      s13:
+        type: string
+      s14:
+        type: string
+      s15:
+        type: string
+      s16:
+        type: string
+      s17:
+        type: string
+      s18:
+        type: string
+      s19:
+        type: string
+      s20:
+        type: string
+      s21:
+        type: string
+      s22:
+        type: string
+      s23:
+        type: string
+      s24:
+        type: string
+      s25:
+        type: string
+      s26:
+        type: string
+
+jobs:
+  show:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - env:
+          J: ${{ toJSON(inputs.s00) }}
+          R: ${{ inputs.s00 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s00_json=$J"
+          echo "DIFF::${{ github.workflow }}_s00_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s01) }}
+          R: ${{ inputs.s01 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s01_json=$J"
+          echo "DIFF::${{ github.workflow }}_s01_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s02) }}
+          R: ${{ inputs.s02 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s02_json=$J"
+          echo "DIFF::${{ github.workflow }}_s02_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s03) }}
+          R: ${{ inputs.s03 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s03_json=$J"
+          echo "DIFF::${{ github.workflow }}_s03_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s04) }}
+          R: ${{ inputs.s04 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s04_json=$J"
+          echo "DIFF::${{ github.workflow }}_s04_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s05) }}
+          R: ${{ inputs.s05 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s05_json=$J"
+          echo "DIFF::${{ github.workflow }}_s05_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s06) }}
+          R: ${{ inputs.s06 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s06_json=$J"
+          echo "DIFF::${{ github.workflow }}_s06_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s07) }}
+          R: ${{ inputs.s07 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s07_json=$J"
+          echo "DIFF::${{ github.workflow }}_s07_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s08) }}
+          R: ${{ inputs.s08 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s08_json=$J"
+          echo "DIFF::${{ github.workflow }}_s08_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s09) }}
+          R: ${{ inputs.s09 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s09_json=$J"
+          echo "DIFF::${{ github.workflow }}_s09_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s10) }}
+          R: ${{ inputs.s10 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s10_json=$J"
+          echo "DIFF::${{ github.workflow }}_s10_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s11) }}
+          R: ${{ inputs.s11 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s11_json=$J"
+          echo "DIFF::${{ github.workflow }}_s11_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s12) }}
+          R: ${{ inputs.s12 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s12_json=$J"
+          echo "DIFF::${{ github.workflow }}_s12_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s13) }}
+          R: ${{ inputs.s13 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s13_json=$J"
+          echo "DIFF::${{ github.workflow }}_s13_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s14) }}
+          R: ${{ inputs.s14 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s14_json=$J"
+          echo "DIFF::${{ github.workflow }}_s14_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s15) }}
+          R: ${{ inputs.s15 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s15_json=$J"
+          echo "DIFF::${{ github.workflow }}_s15_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s16) }}
+          R: ${{ inputs.s16 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s16_json=$J"
+          echo "DIFF::${{ github.workflow }}_s16_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s17) }}
+          R: ${{ inputs.s17 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s17_json=$J"
+          echo "DIFF::${{ github.workflow }}_s17_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s18) }}
+          R: ${{ inputs.s18 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s18_json=$J"
+          echo "DIFF::${{ github.workflow }}_s18_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s19) }}
+          R: ${{ inputs.s19 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s19_json=$J"
+          echo "DIFF::${{ github.workflow }}_s19_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s20) }}
+          R: ${{ inputs.s20 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s20_json=$J"
+          echo "DIFF::${{ github.workflow }}_s20_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s21) }}
+          R: ${{ inputs.s21 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s21_json=$J"
+          echo "DIFF::${{ github.workflow }}_s21_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s22) }}
+          R: ${{ inputs.s22 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s22_json=$J"
+          echo "DIFF::${{ github.workflow }}_s22_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s23) }}
+          R: ${{ inputs.s23 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s23_json=$J"
+          echo "DIFF::${{ github.workflow }}_s23_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s24) }}
+          R: ${{ inputs.s24 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s24_json=$J"
+          echo "DIFF::${{ github.workflow }}_s24_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s25) }}
+          R: ${{ inputs.s25 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s25_json=$J"
+          echo "DIFF::${{ github.workflow }}_s25_raw=$R"
+      - env:
+          J: ${{ toJSON(inputs.s26) }}
+          R: ${{ inputs.s26 }}
+        run: |
+          echo "DIFF::${{ github.workflow }}_s26_json=$J"
+          echo "DIFF::${{ github.workflow }}_s26_raw=$R"
+
