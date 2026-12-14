@@ -1,0 +1,19 @@
+on:
+  workflow_call:
+    inputs:
+      os: {type: string, required: true}
+      tag: {type: string, required: true}
+jobs:
+  plain:
+    runs-on: ${{ inputs.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::${{ inputs.tag }}.plain=${{ toJSON(strategy['max-parallel']) }}/${{ strategy.job-total }}/${{ strategy.job-index }}/${{ strategy.fail-fast }}"
+  own:
+    strategy:
+      matrix:
+        k: [1, 2, 3]
+    runs-on: ${{ inputs.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::${{ inputs.tag }}.own${{ matrix.k }}=${{ toJSON(strategy['max-parallel']) }}/${{ strategy.job-total }}/${{ strategy.job-index }}/${{ strategy.fail-fast }}"
