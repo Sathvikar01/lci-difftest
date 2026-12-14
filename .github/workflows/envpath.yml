@@ -1,0 +1,69 @@
+name: envpath
+on: push
+jobs:
+  envpath:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: add a GITHUB_PATH entry, then set PATH in GITHUB_ENV
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/gp" "$RUNNER_TEMP/ep"
+          if [ "$RUNNER_OS" = Windows ]; then
+            printf '@echo DIFF::gp_tool=gp\r\n' > "$RUNNER_TEMP/gp/sttool.cmd"
+            printf '@echo DIFF::ep_tool=ep\r\n' > "$RUNNER_TEMP/ep/sttool.cmd"
+            echo "$(cygpath -w "$RUNNER_TEMP/gp")" >> "$GITHUB_PATH"
+            # PATH = ep dir + the system dirs only (no Git, no pwsh dir)
+            echo "PATH=$(cygpath -w "$RUNNER_TEMP/ep");C:\\Windows\\system32;C:\\Windows" >> "$GITHUB_ENV"
+          else
+            printf '#!/bin/sh\necho DIFF::gp_tool=gp\n' > "$RUNNER_TEMP/gp/sttool"
+            printf '#!/bin/sh\necho DIFF::ep_tool=ep\n' > "$RUNNER_TEMP/ep/sttool"
+            chmod +x "$RUNNER_TEMP/gp/sttool" "$RUNNER_TEMP/ep/sttool"
+            echo "$RUNNER_TEMP/gp" >> "$GITHUB_PATH"
+            echo "PATH=$RUNNER_TEMP/ep:/usr/bin:/bin" >> "$GITHUB_ENV"
+          fi
+      - id: bash
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::bash_ran=1"
+          sttool
+          case "$PATH" in *gp*ep*) echo "DIFF::bash_order=gp_first";; *ep*gp*) echo "DIFF::bash_order=ep_first";; *gp*) echo "DIFF::bash_order=gp_only";; *ep*) echo "DIFF::bash_order=ep_only";; *) echo "DIFF::bash_order=none";; esac
+      - id: dflt
+        continue-on-error: true
+        run: echo "DIFF::dflt_ran=1"
+      - id: py
+        continue-on-error: true
+        shell: python
+        run: print("DIFF::py_ran=1")
+      - id: cmd
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: cmd
+        run: |
+          echo DIFF::cmd_ran=1
+          sttool
+      - id: ps5
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: powershell
+        run: Write-Output "DIFF::ps5_ran=1"
+      - name: report linux
+        if: always() && runner.os == 'Linux'
+        shell: sh
+        run: |
+          echo "DIFF::o_bash=${{ steps.bash.outcome }}"
+          echo "DIFF::o_dflt=${{ steps.dflt.outcome }}"
+          echo "DIFF::o_py=${{ steps.py.outcome }}"
+      - name: report windows
+        if: always() && runner.os == 'Windows'
+        shell: cmd
+        run: |
+          echo DIFF::o_bash=${{ steps.bash.outcome }}
+          echo DIFF::o_dflt=${{ steps.dflt.outcome }}
+          echo DIFF::o_py=${{ steps.py.outcome }}
+          echo DIFF::o_cmd=${{ steps.cmd.outcome }}
+          echo DIFF::o_ps5=${{ steps.ps5.outcome }}
