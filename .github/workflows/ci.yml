@@ -1,0 +1,75 @@
+name: lj-jar
+on: push
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: unique cache key file
+        shell: bash
+        run: echo "${{ github.sha }}-${{ matrix.os }}-${{ github.run_id }}" > dep.txt
+      - uses: actions/setup-java@v4
+        id: sj
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: dep.txt
+      - run: mvn -B -ntp -q package
+      - name: facts
+        shell: bash
+        run: |
+          echo "DIFF::build_hit=[${{ steps.sj.outputs.cache-hit }}]"
+          echo "DIFF::jar_entries=$(jar tf target/lj-jar.jar | tr -d '\r' | sort | tr '\n' ' ')"
+          echo "DIFF::manifest_main=$(jar xf target/lj-jar.jar META-INF/MANIFEST.MF && grep Main-Class META-INF/MANIFEST.MF | tr -d '\r')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar-${{ matrix.os }}
+          path: target/lj-jar.jar
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jarw-${{ matrix.os }}
+          path: |
+            target/*.jar
+            target/classes/**/*.class
+  use:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-java@v4
+        id: sj
+        with: {distribution: temurin, java-version: '21'}
+      - uses: actions/download-artifact@v4
+        with:
+          name: jar-${{ matrix.os }}
+          path: dl
+      - uses: actions/download-artifact@v4
+        with:
+          name: jarw-${{ matrix.os }}
+          path: dlw
+      - name: run jar
+        shell: bash
+        run: |
+          echo "DIFF::dl_files=$(find dl dlw -type f | tr -d '\r' | sort | tr '\n' ' ')"
+          java -jar dl/lj-jar.jar a "b c" '' 'd"e'
+          java -jar dl/lj-jar.jar >/dev/null; echo "DIFF::noargs_rc=$?"
+          java -jar dl/lj-jar.jar fail 2>/dev/null; echo "DIFF::fail_rc=$?"
+          java -cp dl/lj-jar.jar lj.App x
+          java -cp "dlw/classes;dl/lj-jar.jar" lj.App sepsemi 2>&1 | head -2 | tr -d '\r'
+      - name: pwsh args
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          java -jar dl/lj-jar.jar a "b c" '' 'd"e'
+          java -jar dl/lj-jar.jar --% "x y" z
+      - name: planted jar failure
+        run: java -jar dl/lj-jar.jar fail
