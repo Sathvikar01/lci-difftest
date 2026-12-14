@@ -1,0 +1,33 @@
+name: sm-rtclean
+on: push
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: global config before
+        run: |
+          git config --global sm.k before
+          echo "DIFF::gc_before=$(git config --global --get sm.k)"
+      - name: empty runner.temp
+        run: |
+          rm -rf "$RUNNER_TEMP"/*
+          echo "DIFF::rt_left=$(ls -A "$RUNNER_TEMP" | grep -v '[0-9a-f-]\{36\}' | tr '\n' ,)"
+      - name: global config after
+        id: gc
+        continue-on-error: true
+        run: |
+          git config --global sm.k after
+          echo "DIFF::gc_after=$(git config --global --get sm.k)"
+      - name: output after clean
+        id: o
+        run: echo "v=ok" >> "$GITHUB_OUTPUT"
+      - name: report
+        run: |
+          echo "DIFF::gc=${{ steps.gc.outcome }}"
+          echo "DIFF::o=${{ steps.o.outputs.v }}"
+          echo "DIFF::gc_read=$(git config --global --get sm.k || echo none)"
+  green:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::green=y"
