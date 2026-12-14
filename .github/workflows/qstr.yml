@@ -1,0 +1,15 @@
+name: qstr
+on: push
+concurrency:
+  group: rc-qstr-${{ github.ref }}
+  queue: max
+  cancel-in-progress: 'true'
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::qstr=ran"
+        shell: bash

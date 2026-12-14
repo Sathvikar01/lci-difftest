@@ -1,0 +1,15 @@
+name: qexpr
+on: push
+concurrency:
+  group: rc-qexpr-${{ github.ref }}
+  queue: max
+  cancel-in-progress: ${{ true }}
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::qexpr=ran"
+        shell: bash

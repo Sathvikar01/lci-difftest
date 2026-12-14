@@ -1,0 +1,15 @@
+name: qupper
+on: push
+concurrency:
+  group: rc-qupper-${{ github.ref }}
+  queue: MAX
+  cancel-in-progress: true
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::qupper=ran"
+        shell: bash
