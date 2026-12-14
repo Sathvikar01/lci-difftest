@@ -1,0 +1,74 @@
+name: coe2
+on: push
+jobs:
+  c:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        case: [jobst, ownnull, ownfail, envfile, ownenv, outstr, starout, stepsjs]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: jobst
+        if: matrix.case == 'jobst'
+        continue-on-error: ${{ job.status == 'success' }}
+        shell: bash
+        run: |
+          exit 3
+      - id: ownnull
+        if: matrix.case == 'ownnull'
+        continue-on-error: ${{ steps.ownnull.outcome == null && steps.ownnull.conclusion == null }}
+        shell: bash
+        run: |
+          exit 3
+      - id: ownfail
+        if: matrix.case == 'ownfail'
+        continue-on-error: ${{ steps.ownfail.outcome == 'failure' }}
+        shell: bash
+        run: |
+          exit 3
+      - id: envfile
+        if: matrix.case == 'envfile'
+        continue-on-error: ${{ env.CE == 'true' }}
+        shell: bash
+        run: |
+          echo "CE=true" >> "$GITHUB_ENV"; exit 3
+      - id: ownenv
+        if: matrix.case == 'ownenv'
+        continue-on-error: ${{ env.SE == 'true' }}
+        env:
+          SE: 'true'
+        shell: bash
+        run: |
+          exit 3
+      - id: outstr
+        if: matrix.case == 'outstr'
+        continue-on-error: ${{ steps.outstr.outputs.k == 'v' }}
+        shell: bash
+        run: |
+          echo "k=v" >> "$GITHUB_OUTPUT"; exit 3
+      - id: starout
+        if: matrix.case == 'starout'
+        continue-on-error: ${{ contains(steps.*.outcome, 'failure') }}
+        shell: bash
+        run: |
+          exit 3
+      - id: stepsjs
+        if: matrix.case == 'stepsjs'
+        continue-on-error: ${{ toJSON(steps) == '{}' }}
+        shell: bash
+        run: |
+          exit 3
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::jobst=${{ steps.jobst.outcome }}/${{ steps.jobst.conclusion }}"
+          echo "DIFF::ownnull=${{ steps.ownnull.outcome }}/${{ steps.ownnull.conclusion }}"
+          echo "DIFF::ownfail=${{ steps.ownfail.outcome }}/${{ steps.ownfail.conclusion }}"
+          echo "DIFF::envfile=${{ steps.envfile.outcome }}/${{ steps.envfile.conclusion }}"
+          echo "DIFF::ownenv=${{ steps.ownenv.outcome }}/${{ steps.ownenv.conclusion }}"
+          echo "DIFF::outstr=${{ steps.outstr.outcome }}/${{ steps.outstr.conclusion }}"
+          echo "DIFF::starout=${{ steps.starout.outcome }}/${{ steps.starout.conclusion }}"
+          echo "DIFF::stepsjs=${{ steps.stepsjs.outcome }}/${{ steps.stepsjs.conclusion }}"
+          echo "DIFF::job=${{ job.status }}"
