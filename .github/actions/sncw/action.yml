@@ -1,0 +1,265 @@
+name: sncw
+description: with values
+inputs:
+  a000:
+    description: x
+  a001:
+    description: x
+  a002:
+    description: x
+  a003:
+    description: x
+  a004:
+    description: x
+  a005:
+    description: x
+  a006:
+    description: x
+  a007:
+    description: x
+  a008:
+    description: x
+  a009:
+    description: x
+  a010:
+    description: x
+  a011:
+    description: x
+  a012:
+    description: x
+  a013:
+    description: x
+  a014:
+    description: x
+  a015:
+    description: x
+  a016:
+    description: x
+  a017:
+    description: x
+  a018:
+    description: x
+  a019:
+    description: x
+  a020:
+    description: x
+  a021:
+    description: x
+  a022:
+    description: x
+  a023:
+    description: x
+  a024:
+    description: x
+  a025:
+    description: x
+  a026:
+    description: x
+  a027:
+    description: x
+  a028:
+    description: x
+  a029:
+    description: x
+  a030:
+    description: x
+  a031:
+    description: x
+  a032:
+    description: x
+  a033:
+    description: x
+  a034:
+    description: x
+  a035:
+    description: x
+  a036:
+    description: x
+  a037:
+    description: x
+  a038:
+    description: x
+  a039:
+    description: x
+  a040:
+    description: x
+  a041:
+    description: x
+  a042:
+    description: x
+  a043:
+    description: x
+  a044:
+    description: x
+  a045:
+    description: x
+  a046:
+    description: x
+  a047:
+    description: x
+  a048:
+    description: x
+  a049:
+    description: x
+  a050:
+    description: x
+  a051:
+    description: x
+  a052:
+    description: x
+  a053:
+    description: x
+  a054:
+    description: x
+  a055:
+    description: x
+  a056:
+    description: x
+  a057:
+    description: x
+  a058:
+    description: x
+  a059:
+    description: x
+  a060:
+    description: x
+  a061:
+    description: x
+  a062:
+    description: x
+runs:
+  using: composite
+  steps:
+    - name: report cw
+      shell: bash
+      run: |
+        cat > "$RUNNER_TEMP/sn_cw.txt" <<'SNEOF'
+        @@with.github.action
+        ${{ inputs.a000 }}
+        @@with.github.action_path
+        ${{ inputs.a001 }}
+        @@with.github.action_ref
+        ${{ inputs.a002 }}
+        @@with.github.action_repository
+        ${{ inputs.a003 }}
+        @@with.github.action_status
+        ${{ inputs.a004 }}
+        @@with.github.actor_id
+        ${{ inputs.a005 }}
+        @@with.github.api_url
+        ${{ inputs.a006 }}
+        @@with.github.base_ref
+        ${{ inputs.a007 }}
+        @@with.github.env
+        ${{ inputs.a008 }}
+        @@with.github.event_name
+        ${{ inputs.a009 }}
+        @@with.github.event_path
+        ${{ inputs.a010 }}
+        @@with.github.graphql_url
+        ${{ inputs.a011 }}
+        @@with.github.head_ref
+        ${{ inputs.a012 }}
+        @@with.github.job
+        ${{ inputs.a013 }}
+        @@with.github.path
+        ${{ inputs.a014 }}
+        @@with.github.ref
+        ${{ inputs.a015 }}
+        @@with.github.ref_name
+        ${{ inputs.a016 }}
+        @@with.github.ref_protected
+        ${{ inputs.a017 }}
+        @@with.github.ref_type
+        ${{ inputs.a018 }}
+        @@with.github.repository
+        ${{ inputs.a019 }}
+        @@with.github.repository_id
+        ${{ inputs.a020 }}
+        @@with.github.repository_owner
+        ${{ inputs.a021 }}
+        @@with.github.repository_owner_id
+        ${{ inputs.a022 }}
+        @@with.github.repositoryUrl
+        ${{ inputs.a023 }}
+        @@with.github.repository_visibility
+        ${{ inputs.a024 }}
+        @@with.github.retention_days
+        ${{ inputs.a025 }}
+        @@with.github.run_attempt
+        ${{ inputs.a026 }}
+        @@with.github.run_id
+        ${{ inputs.a027 }}
+        @@with.github.run_number
+        ${{ inputs.a028 }}
+        @@with.github.secret_source
+        ${{ inputs.a029 }}
+        @@with.github.server_url
+        ${{ inputs.a030 }}
+        @@with.github.sha
+        ${{ inputs.a031 }}
+        @@with.github.workflow
+        ${{ inputs.a032 }}
+        @@with.github.workflow_ref
+        ${{ inputs.a033 }}
+        @@with.github.workflow_sha
+        ${{ inputs.a034 }}
+        @@with.github.workspace
+        ${{ inputs.a035 }}
+        @@with.github.output
+        ${{ inputs.a036 }}
+        @@with.github.state
+        ${{ inputs.a037 }}
+        @@with.github.step_summary
+        ${{ inputs.a038 }}
+        @@with.github.artifact_cache_size_limit
+        ${{ inputs.a039 }}
+        @@with.runner.arch
+        ${{ inputs.a040 }}
+        @@with.runner.debug
+        ${{ inputs.a041 }}
+        @@with.runner.environment
+        ${{ inputs.a042 }}
+        @@with.runner.name
+        ${{ inputs.a043 }}
+        @@with.runner.os
+        ${{ inputs.a044 }}
+        @@with.runner.temp
+        ${{ inputs.a045 }}
+        @@with.runner.tool_cache
+        ${{ inputs.a046 }}
+        @@with.runner.workspace
+        ${{ inputs.a047 }}
+        @@with.job.status
+        ${{ inputs.a048 }}
+        @@with.job.check_run_id
+        ${{ inputs.a049 }}
+        @@with.job.container
+        ${{ inputs.a050 }}
+        @@with.job.services
+        ${{ inputs.a051 }}
+        @@with.job.workflow_ref
+        ${{ inputs.a052 }}
+        @@with.job.workflow_sha
+        ${{ inputs.a053 }}
+        @@with.job.workflow_repository
+        ${{ inputs.a054 }}
+        @@with.job.workflow_file_path
+        ${{ inputs.a055 }}
+        @@with.steps.ok.outcome
+        ${{ inputs.a056 }}
+        @@with.steps.ok.outputs.x
+        ${{ inputs.a057 }}
+        @@with.strategy.fail-fast
+        ${{ inputs.a058 }}
+        @@with.strategy.job-index
+        ${{ inputs.a059 }}
+        @@with.strategy.job-total
+        ${{ inputs.a060 }}
+        @@with.strategy.max-parallel
+        ${{ inputs.a061 }}
+        @@with.matrix.os
+        ${{ inputs.a062 }}
+        SNEOF
+        if [ "$RUNNER_OS" = Windows ]; then PY=python; else PY=python3; fi
+        "$PY" "$GITHUB_WORKSPACE/rep.py" cw "$RUNNER_TEMP/sn_cw.txt"
