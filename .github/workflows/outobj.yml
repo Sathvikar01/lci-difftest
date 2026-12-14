@@ -1,0 +1,25 @@
+on: push
+jobs:
+  outobj:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: o
+        continue-on-error: true
+        uses: ./.github/actions/o
+      - if: always()
+        run: |
+          echo "DIFF::outcome=${{ steps.o.outcome }}"
+          echo "DIFF::obj=${{ steps.o.outputs.obj }}"
+          echo "DIFF::arr=${{ steps.o.outputs.arr }}"
+          echo "DIFF::txt=${{ steps.o.outputs.txt }}"
+      - name: passing job part
+        run: echo "DIFF::ok=1"
