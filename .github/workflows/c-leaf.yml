@@ -1,0 +1,18 @@
+name: c-leaf
+on:
+  workflow_call:
+    outputs:
+      w:
+        value: leaf-${{ jobs.l.outputs.w }}
+jobs:
+  l:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      w: ${{ steps.s.outputs.w }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "w=lw" >> "$GITHUB_OUTPUT"

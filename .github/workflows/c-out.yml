@@ -1,0 +1,130 @@
+name: c-out
+on:
+  workflow_call:
+    inputs:
+      k:
+        type: string
+        default: a
+    outputs:
+      o01:
+        value: ${{ jobs['a'].outputs['x'] }}
+      o02:
+        value: ${{ jobs[inputs.k].outputs.x }}
+      o03:
+        value: ${{ format('{0}|jobs.a.outputs.x|{1}', jobs.a.outputs.x, 'it''s jobs.b') }}
+      o04:
+        value: ${{ format('}}{0}', jobs.a.outputs.x) }}
+      o05:
+        value: ${{ jobs.a.outputs.x }}-${{ jobs.b.outputs.y }}
+      o06:
+        value: ${{ jobs.my-jobs.outputs.z }}
+      o07:
+        value: ${{ jobs.jobs.outputs.z }}
+      o08:
+        value: ${{ jobs.a.outputs.x == 'ax' && 'eq' || 'ne' }}
+      o09:
+        value: ${{ contains(toJSON(jobs), 'ax') }}
+      o10:
+        value: ${{ jobs.a.result }}
+      o11:
+        value: ${{ jobs['a']['outputs']['x'] }}
+      o12:
+        value: ${{ (jobs).a.outputs.x }}
+      o13:
+        value: ${{ jobs[ 'a' ].outputs.x }}
+      o14:
+        value: ${{ jobs.c.outputs.w }}
+      o15:
+        value: ${{ jobs.c.result }}
+      o16:
+        value: ${{ 'jobs.a' }}
+      o17:
+        value: ${{ jobs.a.outputs.x }}${{ '}}' }}
+      o18:
+        value: x-${{ jobs.A.outputs.X }}
+      o19:
+        value: ${{ jobs.skipme.result }}/${{ jobs.skipme.outputs.q }}
+      o20:
+        value: ${{ fromJSON(toJSON(jobs)).a.outputs.x }}
+      o21:
+        value: ${{ jobs.a.outputs.missing }}
+      o22:
+        value: ${{ jobs.b.outputs.y || 'dflt' }}
+      o23:
+        value: ${{ jobs._u.outputs.v }}
+      o24:
+        value: ${{ jobs.cof.result }}
+      o25:
+        value: '${{ jobs.a.outputs.x }} plain'
+      o26:
+        value: ${{ join(jobs.*.outputs.x, ',') }}
+jobs:
+  a:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      x: ${{ steps.s.outputs.x }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "x=ax" >> "$GITHUB_OUTPUT"
+  b:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      y: ${{ steps.s.outputs.y }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "y=" >> "$GITHUB_OUTPUT"
+  my-jobs:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      z: mz
+    steps:
+      - run: echo my-jobs
+  jobs:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      z: jz
+    steps:
+      - run: echo jobs
+  _u:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      v: uv
+    steps:
+      - run: echo u
+  skipme:
+    if: false
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      q: nope
+    steps:
+      - run: echo never
+  cof:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    steps:
+      - run: exit 4
+  c:
+    uses: ./.github/workflows/c-leaf.yml
