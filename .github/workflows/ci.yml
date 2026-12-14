@@ -1,0 +1,95 @@
+name: si-task
+on:
+  push:
+    branches: ['fx/si-**']
+jobs:
+  # control: a declared job that reads only its input; c2 changes nothing it reads
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: cat src/c.txt
+  # declared job whose output is job.workflow_sha (= the commit)
+  wsha:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      s: ${{ job.workflow_sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: cat src/a.txt
+  wsha_check:
+    needs: wsha
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::wsha_is_head=${{ needs.wsha.outputs.s == github.sha }}"
+          test "${{ needs.wsha.outputs.s }}" = "${{ github.sha }}"
+  # declared job whose output is toJSON(job)
+  wjob:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      j: ${{ toJSON(job) }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: cat src/a2.txt
+  wjob_check:
+    needs: wjob
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::wjob_is_head=${{ fromJSON(needs.wjob.outputs.j).workflow_sha == github.sha }}"
+          test "${{ fromJSON(needs.wjob.outputs.j).workflow_sha }}" = "${{ github.sha }}"
+  # declared job whose run steps go through a repository script named in defaults.run.shell
+  dshell:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash ci/wrap.sh {0}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat src/b.txt
+  # control: the same script named in the step's own shell:
+  sshell:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash ci/wrap2.sh {0}
+        run: cat src/b.txt
+  # declared job whose setup-node cache: check reads a lockfile that is not an input
+  snode:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - shell: bash
+        run: cat src/d.txt
