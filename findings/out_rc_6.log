@@ -1,0 +1,22 @@
+published rc-min-deploy aabfb98cb3
+win rc-min-deploy done
+linux rc-min-deploy done
+gh rc-min-deploy 4 jobs
+# rc-min-deploy
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49233916766, https://github.com/sankalphs/lci-difftest/actions/runs/49233918675, https://github.com/sankalphs/lci-difftest/actions/runs/49233918541, https://github.com/sankalphs/lci-difftest/actions/runs/49233918656, https://github.com/sankalphs/lci-difftest/actions/runs/49233918674
+
+## windows (lci exit 1, 1.0s, 2 GitHub jobs)
+
+- `devent.yml/j (windows-latest)`: only in lci (success )
+- `drun.yml/j (windows-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dbool.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "devent.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "drun.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 2 GitHub jobs)
+
+- `devent.yml/j (ubuntu-latest)`: only in lci (success )
+- `drun.yml/j (ubuntu-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "dbool.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "devent.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "drun.yml/j", "reason": "skip:os-mismatch"}]
+

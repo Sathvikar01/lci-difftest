@@ -1,0 +1,20 @@
+published rc-lock2 85ffcb11df
+win rc-lock2 done
+linux rc-lock2 done
+gh rc-lock2 0 jobs
+# rc-lock2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49234458778
+
+## windows (lci exit 0, 1.5s, 0 GitHub jobs)
+
+- `nopin.yml/j (windows-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "nopin.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.0s, 0 GitHub jobs)
+
+- `nopin.yml/j (ubuntu-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "nopin.yml/j", "reason": "skip:os-mismatch"}]
+

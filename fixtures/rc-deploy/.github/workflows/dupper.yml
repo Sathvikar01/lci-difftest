@@ -1,0 +1,14 @@
+name: dupper
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rc-nodeploy
+      deployment: FALSE
+    steps:
+      - run: echo "DIFF::dupper=ran"
+        shell: bash

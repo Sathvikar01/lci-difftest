@@ -1,0 +1,18 @@
+name: merge
+on: push
+env: &wenv
+  M_NUM: 0x10
+jobs:
+  merge:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      <<: *wenv
+      M_OWN: own
+    steps:
+      - run: |
+          echo "DIFF::merge_num=$M_NUM"
+          echo "DIFF::merge_own=$M_OWN"
+        shell: bash

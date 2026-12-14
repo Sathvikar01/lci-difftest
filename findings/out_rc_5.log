@@ -1,0 +1,44 @@
+published rc-deploy 11c23831f3
+published rc-qcip2 0506023b30
+win rc-deploy done
+win rc-qcip2 done
+linux rc-deploy done
+linux rc-qcip2 done
+gh rc-qcip2 4 jobs
+gh rc-deploy 6 jobs
+# rc-deploy
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49233411091, https://github.com/sankalphs/lci-difftest/actions/runs/49233411141, https://github.com/sankalphs/lci-difftest/actions/runs/49233410975, https://github.com/sankalphs/lci-difftest/actions/runs/49233411073, https://github.com/sankalphs/lci-difftest/actions/runs/49233409131, https://github.com/sankalphs/lci-difftest/actions/runs/49233407600, https://github.com/sankalphs/lci-difftest/actions/runs/49233406245
+
+## windows (lci exit 1, 0.9s, 3 GitHub jobs)
+
+- `dnum.yml/j (windows-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dexprf.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dnum.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dupper.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 3 GitHub jobs)
+
+- `dnum.yml/j (ubuntu-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "dexprf.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "dnum.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "dupper.yml/j", "reason": "skip:os-mismatch"}]
+
+# rc-qcip2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49233418969, https://github.com/sankalphs/lci-difftest/actions/runs/49233419138, https://github.com/sankalphs/lci-difftest/actions/runs/49233419220, https://github.com/sankalphs/lci-difftest/actions/runs/49233417374, https://github.com/sankalphs/lci-difftest/actions/runs/49233414563, https://github.com/sankalphs/lci-difftest/actions/runs/49233416026
+
+## windows (lci exit 1, 1.0s, 2 GitHub jobs)
+
+- `qexpr.yml/j (windows-latest)`: only in lci (success )
+- `qexprq.yml/j (windows-latest)`: only in lci (success )
+- `qupper.yml/j (windows-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "qexpr.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "qexprq.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "qfalse.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "qupper.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 2 GitHub jobs)
+
+- `qexpr.yml/j (ubuntu-latest)`: only in lci (success )
+- `qexprq.yml/j (ubuntu-latest)`: only in lci (success )
+- `qupper.yml/j (ubuntu-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "qexpr.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "qexprq.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "qfalse.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "qupper.yml/j", "reason": "skip:os-mismatch"}]
+

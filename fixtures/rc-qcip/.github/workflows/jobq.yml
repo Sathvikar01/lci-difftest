@@ -1,0 +1,15 @@
+name: jobq
+on: push
+jobs:
+  a:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    concurrency:
+      group: rc-qcip-job-${{ matrix.os }}
+      queue: max
+      cancel-in-progress: true
+    steps:
+      - run: echo "DIFF::jobq=ran"
+        shell: bash

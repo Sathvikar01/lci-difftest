@@ -1,0 +1,5 @@
+name: n12
+description: node12 action
+runs:
+  using: node12
+  main: index.js

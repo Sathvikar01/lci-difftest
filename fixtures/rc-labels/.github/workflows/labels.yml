@@ -1,0 +1,16 @@
+name: labels
+on: push
+jobs:
+  lab:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [xcode-27, ubuntu-slim, windows-11-vs2026-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - run: |
+          echo "DIFF::os_${{ matrix.os }}=${{ runner.os }}"
+          echo "DIFF::arch_${{ matrix.os }}=${{ runner.arch }}"
+          echo "DIFF::env_${{ matrix.os }}=${{ runner.environment }}"
+        shell: bash

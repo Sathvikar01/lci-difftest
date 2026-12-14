@@ -1,0 +1,11 @@
+name: control
+on: push
+jobs:
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::control=ran"
+        shell: bash

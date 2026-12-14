@@ -1,0 +1,14 @@
+name: dlit
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rc-nodeploy
+      deployment: ${{ 'true' }}
+    steps:
+      - run: echo "DIFF::dlit=ran"
+        shell: bash

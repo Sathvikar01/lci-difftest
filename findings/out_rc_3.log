@@ -1,0 +1,20 @@
+published rc-case 12cec70c1a
+win rc-case done
+linux rc-case done
+gh rc-case 2 jobs
+# rc-case
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49232244538, https://github.com/sankalphs/lci-difftest/actions/runs/49232242337, https://github.com/sankalphs/lci-difftest/actions/runs/49232238793, https://github.com/sankalphs/lci-difftest/actions/runs/49232240464, https://github.com/sankalphs/lci-difftest/actions/runs/49232236861, https://github.com/sankalphs/lci-difftest/actions/runs/49232234839
+
+## windows (lci exit 1, 1.0s, 1 GitHub jobs)
+
+- `casev.yml/casev (windows-latest)`: conclusion GitHub=cancelled lci=failure
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "casev.yml/casev", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "casev.yml/casev", "reason": "skip:os-mismatch"}]
+

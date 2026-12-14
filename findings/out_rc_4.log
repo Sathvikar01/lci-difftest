@@ -1,0 +1,60 @@
+published rc-concempty 8651619d1e
+published rc-anchors 8c03a2d4d2
+published rc-ctx 14876d53d0
+linux rc-concempty done
+win rc-anchors done
+win rc-concempty done
+linux rc-anchors done
+win rc-ctx done
+linux rc-ctx done
+gh rc-concempty 2 jobs
+gh rc-anchors 6 jobs
+gh rc-ctx 6 jobs
+# rc-concempty
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49233013101, https://github.com/sankalphs/lci-difftest/actions/runs/49233013159, https://github.com/sankalphs/lci-difftest/actions/runs/49233013261, https://github.com/sankalphs/lci-difftest/actions/runs/49233010714
+
+## windows (lci exit 1, 0.5s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}]
+
+# rc-anchors
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49233019844, https://github.com/sankalphs/lci-difftest/actions/runs/49233021460
+
+## windows (lci exit 1, 0.8s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "anchors.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "anchors.yml/copy", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "anchors.yml/steps2", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "anchors.yml/base", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "anchors.yml/copy", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "anchors.yml/steps2", "reason": "skip:os-mismatch"}]
+
+# rc-ctx
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49233028294
+
+## windows (lci exit 0, 0.9s, 3 GitHub jobs)
+
+- `ctx.yml/call`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ctx.yml/own", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ctx.yml/call/inner", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 3 GitHub jobs)
+
+- `ctx.yml/call`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ctx.yml/own", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ctx.yml/call/inner", "reason": "skip:os-mismatch"}]
+

@@ -1,0 +1,14 @@
+name: dbool
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rc-nodeploy
+      deployment: ${{ github.event_name == 'push' }}
+    steps:
+      - run: echo "DIFF::dbool=ran"
+        shell: bash

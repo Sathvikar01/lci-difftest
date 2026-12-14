@@ -1,0 +1,19 @@
+name: svcopts
+on: push
+jobs:
+  svc:
+    runs-on: ubuntu-latest
+    services:
+      s:
+        image: alpine:3.20
+        options: ''
+    steps:
+      - run: echo "DIFF::svc=ran"
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::svcopts_plain=ran"
+        shell: bash

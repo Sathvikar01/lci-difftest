@@ -1,0 +1,92 @@
+published rc-node 5aefbe0e06
+published rc-cachemode f552ca8491
+published rc-qcip 845e8fa31f
+published rc-labels 11cd307563
+win rc-node done
+win rc-cachemode done
+linux rc-node done
+linux rc-cachemode done
+win rc-qcip done
+linux rc-qcip done
+win rc-labels done
+gh rc-node 2 jobs
+linux rc-labels done
+gh rc-qcip 2 jobs
+gh rc-labels 3 jobs
+gh rc-cachemode 8 jobs
+# rc-node
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231580439
+
+## windows (lci exit 0, 2.5s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "node.yml/node", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.8s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "node.yml/node", "reason": "skip:os-mismatch"}]
+
+# rc-cachemode
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231588368, https://github.com/sankalphs/lci-difftest/actions/runs/49231588813, https://github.com/sankalphs/lci-difftest/actions/runs/49231588797
+
+## windows (lci exit 1, 0.5s, 4 GitHub jobs)
+
+- `cmjob.yml/none (windows-latest)`: only on GitHub (success)
+- `cmroot.yml/restore (windows-latest)`: only on GitHub (success)
+- `cmroot.yml/save (windows-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 4 GitHub jobs)
+
+- `cmjob.yml/none (ubuntu-latest)`: only on GitHub (success)
+- `cmroot.yml/restore (ubuntu-latest)`: only on GitHub (success)
+- `cmroot.yml/save (ubuntu-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}]
+
+# rc-qcip
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231601269, https://github.com/sankalphs/lci-difftest/actions/runs/49231597195, https://github.com/sankalphs/lci-difftest/actions/runs/49231598984
+
+## windows (lci exit 0, 0.7s, 1 GitHub jobs)
+
+- `jobq.yml/a (windows-latest)`: only in lci (success )
+- `wfq.yml/a (windows-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jobq.yml/a", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "wfq.yml/a", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `jobq.yml/a (ubuntu-latest)`: only in lci (success )
+- `wfq.yml/a (ubuntu-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jobq.yml/a", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "wfq.yml/a", "reason": "skip:os-mismatch"}]
+
+# rc-labels
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231605181
+
+## windows (lci exit 0, 0.4s, 1 GitHub jobs)
+
+- `labels.yml/lab (windows-11-vs2026-arm)`: conclusion GitHub=success lci=skipped skip:os-mismatch
+- `labels.yml/lab (windows-11-vs2026-arm)`: steps differ
+  - GitHub: [['Run echo "DIFF::os_windows-11-vs2026-arm=Windows"', 'success']]
+  - lci:    []
+- `labels.yml/lab (windows-11-vs2026-arm)` marker `arch_windows-11-vs2026-arm`: GitHub='ARM64' lci=None
+- `labels.yml/lab (windows-11-vs2026-arm)` marker `env_windows-11-vs2026-arm`: GitHub='github-hosted' lci=None
+- `labels.yml/lab (windows-11-vs2026-arm)` marker `os_windows-11-vs2026-arm`: GitHub='Windows' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-slim", "kind": "runs-on", "job": "labels.yml/lab", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-11-vs2026-arm", "kind": "runs-on", "job": "labels.yml/lab", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `labels.yml/lab (ubuntu-slim)` marker `env_ubuntu-slim`: GitHub='github-hosted' lci='self-hosted'
+
+lci gaps: [{"id": "runs-on:windows-11-vs2026-arm", "kind": "runs-on", "job": "labels.yml/lab", "reason": "skip:os-mismatch"}]
+

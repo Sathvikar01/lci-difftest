@@ -1,0 +1,14 @@
+name: dstr
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rc-nodeploy
+      deployment: 'false'
+    steps:
+      - run: echo "DIFF::dstr=ran"
+        shell: bash

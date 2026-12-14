@@ -1,0 +1,15 @@
+name: qfalse
+on: push
+concurrency:
+  group: rc-qfalse-${{ github.ref }}
+  queue: max
+  cancel-in-progress: false
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::qfalse=ran"
+        shell: bash

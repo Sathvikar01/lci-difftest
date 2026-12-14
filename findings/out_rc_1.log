@@ -1,0 +1,44 @@
+published rc-copts 8dfdc09eec
+published rc-newkeys e43813ac3c
+win rc-copts done
+win rc-newkeys done
+linux rc-copts done
+linux rc-newkeys done
+gh rc-newkeys 2 jobs
+gh rc-copts 8 jobs
+# rc-copts
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231264660, https://github.com/sankalphs/lci-difftest/actions/runs/49231264562, https://github.com/sankalphs/lci-difftest/actions/runs/49231264703
+
+## windows (lci exit 1, 0.5s, 3 GitHub jobs)
+
+- `copts.yml/plain (windows-latest)`: only on GitHub (success)
+- `svcopts.yml/plain (windows-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 5 GitHub jobs)
+
+- `copts.yml/ctr`: only on GitHub (success)
+- `copts.yml/plain (ubuntu-latest)`: only on GitHub (success)
+- `svcopts.yml/plain (ubuntu-latest)`: only on GitHub (success)
+- `svcopts.yml/svc`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "control.yml/plain", "reason": "skip:os-mismatch"}]
+
+# rc-newkeys
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49231271940
+
+## windows (lci exit 0, 0.4s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "newkeys.yml/keys", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "newkeys.yml/keys", "reason": "skip:os-mismatch"}]
+

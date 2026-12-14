@@ -1,0 +1,36 @@
+name: node
+on: push
+jobs:
+  node:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n24
+        uses: ./.github/actions/n24
+      - id: n20
+        continue-on-error: true
+        uses: ./.github/actions/n20
+      - id: n16
+        continue-on-error: true
+        uses: ./.github/actions/n16
+      - id: n12
+        continue-on-error: true
+        uses: ./.github/actions/n12
+      - id: n20opt
+        continue-on-error: true
+        uses: ./.github/actions/n20
+        env:
+          RCTAG: n20opt
+          ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: 'true'
+      - if: always()
+        run: |
+          echo "DIFF::o_n24=${{ steps.n24.outcome }}"
+          echo "DIFF::o_n20=${{ steps.n20.outcome }}"
+          echo "DIFF::o_n16=${{ steps.n16.outcome }}"
+          echo "DIFF::o_n12=${{ steps.n12.outcome }}"
+          echo "DIFF::o_n20opt=${{ steps.n20opt.outcome }}"
+        shell: bash

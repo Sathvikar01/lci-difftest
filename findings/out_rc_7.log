@@ -1,0 +1,20 @@
+published rc-lock d95da30ed5
+win rc-lock done
+linux rc-lock done
+gh rc-lock 4 jobs
+# rc-lock
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49234273208, https://github.com/sankalphs/lci-difftest/actions/runs/49234273203
+
+## windows (lci exit 0, 2.7s, 2 GitHub jobs)
+
+- `locked.yml/j (windows-latest)` marker `locked_actver`: GitHub='A' lci='B'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "locked.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "unlocked.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.8s, 2 GitHub jobs)
+
+- `locked.yml/j (ubuntu-latest)` marker `locked_actver`: GitHub='A' lci='B'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "locked.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "unlocked.yml/j", "reason": "skip:os-mismatch"}]
+

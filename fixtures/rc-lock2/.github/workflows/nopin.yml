@@ -1,0 +1,12 @@
+name: nopin
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::nopin_before=ran"
+        shell: bash
+      - uses: sankalphs/lci-difftest@fx/rc-actlib

@@ -1,0 +1,43 @@
+name: newkeys
+description: A workflow with a root description (schema 2025-01-28)
+on:
+  push:
+  schedule:
+    - cron: '17 3 1 1 *'
+      timezone: 'Asia/Kolkata'
+  issues:
+    types: [status_changed, field_added, field_removed, typed, untyped]
+  pull_request:
+    types: [stacked, enqueued, dequeued, milestoned, demilestoned]
+  image_version:
+    names: ['rc-image']
+    versions: ['1.*']
+    types: [ready]
+  workflow_dispatch:
+    inputs:
+      c:
+        type: choice
+        options: ['', 'a']
+concurrency:
+  group: rc-newkeys-${{ github.ref }}
+  queue: single
+permissions:
+  contents: read
+  artifact-metadata: read
+  models: read
+  code-quality: read
+  vulnerability-alerts: read
+jobs:
+  keys:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rc-nodeploy
+      deployment: false
+    steps:
+      - run: |
+          echo "DIFF::event=${{ github.event_name }}"
+          echo "DIFF::case1=${{ case(github.event_name == 'push', 'p', 'o') }}"
+        shell: bash

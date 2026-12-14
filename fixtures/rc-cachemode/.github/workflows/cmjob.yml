@@ -1,0 +1,12 @@
+name: cmjob
+on: push
+jobs:
+  none:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    cache-mode: none
+    steps:
+      - run: echo "DIFF::cmjob=ran"
+        shell: bash
