@@ -1,0 +1,16 @@
+const fs = require('fs'), path = require('path');
+const t = process.env.INPUT_TAG || 'x';
+const norm = (p) => (p || '').replace(/\\/g, '/');
+const lib = require('sqlib');
+const ap = norm(process.env.GITHUB_ACTION_PATH);
+const out = [];
+out.push(['lib', lib.v]);
+out.push(['dirname', path.basename(__dirname)]);
+out.push(['cwd_ws', norm(process.cwd()) === norm(process.env.GITHUB_WORKSPACE) ? 'y' : 'n']);
+out.push(['ap', ap ? ap.split('/').pop() : '(empty)']);
+out.push(['repo', process.env.GITHUB_ACTION_REPOSITORY === undefined ? 'unset' : process.env.GITHUB_ACTION_REPOSITORY]);
+out.push(['ref', process.env.GITHUB_ACTION_REF === undefined ? 'unset' : process.env.GITHUB_ACTION_REF]);
+out.push(['action', /^__/.test(process.env.GITHUB_ACTION || '') ? '__x' : process.env.GITHUB_ACTION]);
+out.push(['sib', fs.existsSync(path.join(__dirname, '..', '..', 'wrap', 'action.yml')) ? 'y' : 'n']);
+for (const [k, v] of out) console.log(`DIFF::${t}.${k}=${v}`);
+fs.appendFileSync(process.env.GITHUB_OUTPUT, `lib=${lib.v}\n`);

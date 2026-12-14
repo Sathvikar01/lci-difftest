@@ -1,0 +1,17 @@
+name: sq-wrap
+description: repository composite that runs the node action of its repository
+inputs:
+  tag:
+    description: prefix
+    required: true
+outputs:
+  lib:
+    description: from the node action
+    value: ${{ steps.n.outputs.lib }}
+runs:
+  using: composite
+  steps:
+    - id: n
+      uses: sankalphs/lci-difftest/node@fx/sq-actlib-js
+      with:
+        tag: ${{ inputs.tag }}
