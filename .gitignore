@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[codz]
+*.egg-info/
+.venv/
+venv/
+
+# Docs build output (built by .github/workflows/docs.yml, not committed)
+site/
+
+# Copied from the root llms.txt by the docs workflow before build, not a
+# second source of truth - see llms.txt at the repo root.
+docs/llms.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+.obsidian/
+*.swp
+
+# Local/personal, not shared (per this project's own AGENTS.local.md convention)
+/AGENTS.local.md
+
+# Eval runner output (local runs, not committed)
+tools/evals/results/
+
+# keep-the-why-lint build output (lint/)
+lint/dist/
+lint/build/
+
+# keep-the-why-dashboard build output (dashboard/)
+dashboard/dist/
+dashboard/build/
+dashboard/tests/web/node_modules/
+dashboard/tests/web/package-lock.json
+
+# The registry index, built into the site by the docs workflow (tools/registry/build.py --publish)
+docs/registry/index.json
+docs/registry/backlinks/
