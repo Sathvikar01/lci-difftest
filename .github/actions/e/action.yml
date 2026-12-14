@@ -1,0 +1,9 @@
+name: e
+description: env precedence in a node action
+inputs:
+  plain: { description: d, default: pdef }
+  other: { description: d, default: odef }
+runs:
+  using: node24
+  main: main.js
+  post: post.js

@@ -1,0 +1,42 @@
+name: envprec
+on: push
+jobs:
+  envprec:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    env:
+      INPUT_OTHER: jobenv
+      GITHUB_ACTION: jobaction
+    steps:
+      - uses: actions/checkout@v4
+      - id: step1
+        uses: ./.github/actions/e
+        env:
+          YG_CASE: s1
+          INPUT_PLAIN: stepenv
+          INPUT_EXTRA: extra
+          STATE_PRE: pre
+          GITHUB_ACTION_PATH: /yg-fake
+        with: { plain: withval }
+      - id: step2
+        uses: ./.github/actions/e
+        env:
+          YG_CASE: s2
+          INPUT_PLAIN: stepenv
+          GITHUB_STATE: /yg-fake/state
+          GITHUB_OUTPUT: /yg-fake/out
+          GITHUB_WORKSPACE: /yg-fake/ws
+          RUNNER_TEMP: /yg-fake/tmp
+          CI: 'no'
+          GITHUB_ACTIONS: 'no'
+          NODE_OPTIONS: --no-warnings
+      - id: step3
+        uses: ./.github/actions/e
+        env: { YG_CASE: s3 }
+      - shell: bash
+        run: |
+          echo "INPUT_PLAIN=fromfile" >> "$GITHUB_ENV"
+          echo "GITHUB_ACTION=fromfile" >> "$GITHUB_ENV"
+      - id: step4
+        uses: ./.github/actions/e
+        env: { YG_CASE: s4 }
