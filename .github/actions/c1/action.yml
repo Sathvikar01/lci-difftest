@@ -1,0 +1,39 @@
+name: c1
+description: env inside a composite
+inputs:
+  v:
+    default: dv
+  Mixed-Name:
+    default: mn
+outputs:
+  o:
+    value: ${{ steps.s1.outputs.k }}|${{ env.X }}
+runs:
+  using: composite
+  steps:
+    - id: s1
+      shell: bash
+      env:
+        X: inner
+      run: |
+        echo "DIFF::i1_X=$X"
+        echo "DIFF::i1_Y=$Y"
+        echo "DIFF::i1_INPUT_V=${INPUT_V-unset}"
+        echo "DIFF::i1_INPUT_MIXED=$(printenv INPUT_MIXED-NAME || echo unset)"
+        echo "DIFF::i1_ap=$([ -n "${GITHUB_ACTION_PATH-}" ] && basename "$GITHUB_ACTION_PATH" || echo unset)"
+        echo "DIFF::i1_ar=${GITHUB_ACTION_REPOSITORY-unset}|${GITHUB_ACTION_REF-unset}"
+        echo "k=kv" >> "$GITHUB_OUTPUT"
+        echo "ZE=fromInner" >> "$GITHUB_ENV"
+        echo "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/sw_i1_sum"
+        echo "$GITHUB_OUTPUT" > "$RUNNER_TEMP/sw_i1_out"
+        echo "$GITHUB_ENV" > "$RUNNER_TEMP/sw_i1_env"
+    - id: s2
+      shell: bash
+      run: |
+        echo "DIFF::i2_X=$X"
+        echo "DIFF::i2_ZE=${ZE-unset}"
+        echo "DIFF::i2_ctx=${{ env.X }}|${{ env.ZE }}|${{ env.Y }}"
+        echo "DIFF::i2_sum_same=$([ "$GITHUB_STEP_SUMMARY" = "$(cat "$RUNNER_TEMP/sw_i1_sum")" ] && echo yes || echo no)"
+        echo "DIFF::i2_out_same=$([ "$GITHUB_OUTPUT" = "$(cat "$RUNNER_TEMP/sw_i1_out")" ] && echo yes || echo no)"
+        echo "DIFF::i2_env_same=$([ "$GITHUB_ENV" = "$(cat "$RUNNER_TEMP/sw_i1_env")" ] && echo yes || echo no)"
+        echo "inner summary" >> "$GITHUB_STEP_SUMMARY"

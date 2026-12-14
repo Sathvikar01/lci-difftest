@@ -1,0 +1,27 @@
+name: comp
+on: push
+env:
+  X: wf
+jobs:
+  c:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: ./.github/actions/c1
+        env:
+          X: caller
+          Y: callerY
+        with:
+          v: given
+      - shell: bash
+        run: |
+          echo "DIFF::after_ZE=${ZE-unset}"
+          echo "DIFF::after_X=$X"
+          echo "DIFF::cout=${{ steps.c.outputs.o }}"
+          echo "DIFF::c_outcome=${{ steps.c.outcome }}"
+          echo "DIFF::sum_same_outer=$([ "$GITHUB_STEP_SUMMARY" = "$(cat "$RUNNER_TEMP/sw_i1_sum")" ] && echo yes || echo no)"
