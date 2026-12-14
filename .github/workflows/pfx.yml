@@ -1,0 +1,33 @@
+name: rb min pfx
+on:
+  push:
+    branches: ['fx/**']
+jobs:
+  branch:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - shell: bash
+        run: |
+          echo "DIFF::remotes=$(git branch -r --format='%(refname:short)' | grep '^origin/fx/rb-min-pfx' | sort | tr '\n' ' ')"
+          echo "DIFF::tags=$(git tag -l 'fxtag-rb-min-pfx*' | sort | tr '\n' ' ')"
+  tag:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fxtag-rb-min-pfx
+      - shell: bash
+        run: |
+          echo "DIFF::tags=$(git tag -l 'fxtag-rb-min-pfx*' | sort | tr '\n' ' ')"
+          echo "DIFF::detached=$(git branch --format='%(refname:short)' | sed 's/[0-9a-f]\{7,\}/<sha>/')"
+          echo "DIFF::status1=$(git status | head -1 | sed 's/[0-9a-f]\{7,\}/<sha>/')"
+          echo "DIFF::describe=$(git describe --all --exact-match HEAD 2>/dev/null || echo none)"
