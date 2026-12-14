@@ -1,0 +1,12 @@
+name: other
+on: push
+jobs:
+  k:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::other=ran"
