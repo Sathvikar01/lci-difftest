@@ -1,0 +1,168 @@
+name: j-expr-cmp
+on: push
+jobs:
+  cmp:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        if: always()
+        run: |
+          echo "DIFF::s1=${{ '_' < 'a' }}"
+          echo "DIFF::s2=${{ '[' < 'a' }}"
+          echo "DIFF::s3=${{ '`' > 'A' }}"
+          echo "DIFF::s4=${{ 'Z' < 'a' }}"
+          echo "DIFF::s5=${{ 'a' < 'aa' }}"
+          echo "DIFF::s6=${{ 'é' == 'É' }}"
+          echo "DIFF::s7=${{ contains('ÄBC', 'ä') }}"
+          echo "DIFF::s8=${{ startsWith('ÉCOLE', 'é') }}"
+          echo "DIFF::s9=${{ contains('ABC', 'b') }}"
+          echo "DIFF::s10=${{ startsWith('abc', '') }}"
+          echo "DIFF::s12=${{ contains('0.3', fromJSON('0.30000000000000004')) }}"
+          echo "DIFF::s13=${{ contains(fromJSON('[1]'), '1.0') }}"
+          echo "DIFF::s14=${{ contains(fromJSON('["1.0"]'), 1) }}"
+          echo "DIFF::s15=${{ contains(fromJSON('[true]'), 'TRUE') }}"
+          echo "DIFF::s16=${{ contains(fromJSON('[null]'), '') }}"
+          echo "DIFF::s17=${{ contains('true', true) }}"
+          echo "DIFF::s20=${{ 'ǆ' == 'Ǆ' }}"
+          echo "DIFF::s21=${{ 'K' == 'K' }}"
+          echo "DIFF::s22=${{ 'é' < 'f' }}"
+      - shell: bash
+        if: always()
+        run: |
+          echo "DIFF::n1=${{ null < 1 }}"
+          echo "DIFF::n2=${{ '' < 1 }}"
+          echo "DIFF::n3=${{ 'abc' < 1 }}"
+          echo "DIFF::n4=${{ 'abc' >= 1 }}"
+          echo "DIFF::n5=${{ 'abc' != 1 }}"
+          echo "DIFF::n6=${{ true > false }}"
+          echo "DIFF::n7=${{ true >= '1' }}"
+          echo "DIFF::n8=${{ null == false }}"
+          echo "DIFF::n9=${{ null == '' }}"
+          echo "DIFF::n10=${{ fromJSON('0.30000000000000004') == 0.3 }}"
+          echo "DIFF::n11=${{ '0.3' == fromJSON('0.30000000000000004') }}"
+          echo "DIFF::n12=${{ 1 == 1.0 }}"
+          echo "DIFF::n14=${{ 'abc' == 'abc' }}"
+          echo "DIFF::n15=${{ fromJSON('[]') != fromJSON('[]') }}"
+          echo "DIFF::n16=${{ github == github }}"
+          echo "DIFF::n17=${{ github.event == github.event }}"
+          echo "DIFF::n21=${{ 'null' == null }}"
+          echo "DIFF::n22=${{ ' ' == 0 }}"
+          echo "DIFF::n23=${{ '1,000' == 1000 }}"
+          echo "DIFF::n24=${{ 'Infinity' == 'infinity' }}"
+          echo "DIFF::n26=${{ '-Infinity' < 0 }}"
+          echo "DIFF::n27=${{ 'NaN' == 'NaN' }}"
+          echo "DIFF::n28=${{ '0x1F' == 31 }}"
+          echo "DIFF::n29=${{ '0X1F' == 31 }}"
+          echo "DIFF::n30=${{ '1.5e-7' == 1.5e-7 }}"
+          echo "DIFF::n31=${{ env.NOPE == null }}"
+          echo "DIFF::n32=${{ env.NOPE == '' }}"
+          echo "DIFF::n33=${{ matrix.nope < 1 }}"
+      - shell: bash
+        if: always()
+        run: |
+          echo "DIFF::l1=${{ 0 || 'x' }}"
+          echo "DIFF::l2=${{ '0' || 'x' }}"
+          echo "DIFF::l3=${{ 0.0 && 'x' }}"
+          echo "DIFF::l4=${{ fromJSON('[]') && 'x' }}"
+          echo "DIFF::l5=[${{ null || null }}]"
+          echo "DIFF::l6=${{ !fromJSON('{}') }}"
+          echo "DIFF::l7=${{ !0 }}"
+          echo "DIFF::l8=${{ !'0' }}"
+          echo "DIFF::l9=${{ !'' }}"
+          echo "DIFF::l10=${{ true && 0 }}"
+          echo "DIFF::l11=${{ false || 0 || '' }}"
+          echo "DIFF::l12=${{ 1 && 2.50 }}"
+          echo "DIFF::l13=${{ null && 'x' }}"
+          echo "DIFF::l14=${{ (1 == 1) == 'true' }}"
+          echo "DIFF::l15=${{ !!'a' }}"
+          echo "DIFF::l16=${{ 'a' && fromJSON('{"k":"v"}').k }}"
+          echo "DIFF::l17=${{ join(0 || fromJSON('[1]'), '-') }}"
+          echo "DIFF::l18=${{ 'a' || 'b' && 'c' }}"
+          echo "DIFF::l19=${{ false || 'b' && '' }}"
+      - shell: bash
+        if: always()
+        run: |
+          echo "DIFF::i1=[${{ fromJSON('["a","b","c"]')[1.7] }}]"
+          echo "DIFF::i2=[${{ fromJSON('["a","b"]')['1'] }}]"
+          echo "DIFF::i5=[${{ fromJSON('{"1":"x"}')[1] }}]"
+          echo "DIFF::i6=[${{ fromJSON('{"1.5":"x"}')[1.50] }}]"
+          echo "DIFF::i7=[${{ fromJSON('{"true":"t"}')[true] }}]"
+          echo "DIFF::i8=[${{ fromJSON('["a","b"]')[5] }}]"
+          echo "DIFF::i9=[${{ fromJSON('{"A":"up"}').a }}]"
+          echo "DIFF::i11=[${{ fromJSON('["a","b"]')['0x1'] }}]"
+          echo "DIFF::i12=[${{ fromJSON('{"":"e"}')[''] }}]"
+          echo "DIFF::i13=[${{ fromJSON('[["x"]]')[0][0] }}]"
+          echo "DIFF::i14=[${{ fromJSON('[{"a":1},{"a":2}]').*.a[1] }}]"
+      - id: r_s11
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::s11=${{ endsWith(1.50, '5') }}"
+      - id: r_s18
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::s18=${{ contains(fromJSON('{"a":1}'), 'a') }}"
+      - id: r_s19
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::s19=${{ startsWith(true, 'T') }}"
+      - id: r_n13
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::n13=${{ 'Infinity' == fromJSON('1e400') }}"
+      - id: r_n18
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::n18=${{ fromJSON('{}') == '' }}"
+      - id: r_n19
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::n19=${{ fromJSON('[]') == 0 }}"
+      - id: r_n20
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::n20=${{ fromJSON('[]') < 1 }}"
+      - id: r_n25
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::n25=${{ '1e400' == fromJSON('1e400') }}"
+      - id: r_i3
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::i3=[${{ fromJSON('["a","b"]')[-1] }}]"
+      - id: r_i4
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::i4=[${{ fromJSON('["a","b"]')[true] }}]"
+      - id: r_i10
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::i10=[${{ fromJSON('["a","b"]')[null] }}]"
+      - name: planted failure
+        shell: bash
+        run: test "${{ 'a' < 'B' }}" = "false"
