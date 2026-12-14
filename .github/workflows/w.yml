@@ -1,0 +1,21 @@
+name: sq-wf-short
+on: push
+jobs:
+  call_u:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd1
+    with:
+      tag: sq-wf-short
+      os: ubuntu-latest
+  call_w:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd1
+    with:
+      tag: sq-wf-short
+      os: windows-latest
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::plain=ran"
