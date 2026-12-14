@@ -1,0 +1,7 @@
+task_cache:
+  - job: ci.yml/wdir
+    inputs: [src/e.txt]
+  - job: ci.yml/wdir2
+    inputs: [src/e.txt]
+  - job: ci.yml/wdir3
+    inputs: [src/e.txt]

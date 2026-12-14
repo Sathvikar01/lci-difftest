@@ -1,0 +1,40 @@
+name: si-task2
+on:
+  push:
+    branches: ['fx/si-**']
+jobs:
+  # declared job whose job defaults.run.working-directory (sub) is removed at c2
+  wdir:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: sub
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: cat ../src/e.txt
+  # declared job whose step working-directory (sub2) is removed at c2
+  wdir2:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        working-directory: sub2
+        run: cat ../src/e.txt
+  # control: a script in the working directory is a key file (removed at c2)
+  wdir3:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        working-directory: sub3
+        run: bash ./check.sh
