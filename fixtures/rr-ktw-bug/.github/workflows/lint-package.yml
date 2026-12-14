@@ -1,0 +1,116 @@
+# Upstream: https://github.com/oliver-zehentleitner/keep-the-why .github/workflows/lint-package.yml at 6350e8cd (MIT).
+# PLANTED BUGS: docs/faq.md links to ./no-such-page.md (lychee fails); lint/ktw_lint/__init__.py __version__ has 3 segments (test_version fails).
+# Changes for the difftest fixture:
+# - on: push without the branch filter; pull_request dropped.
+# - tests: matrix python-version trimmed to ["3.12", "3.13"]; os [ubuntu-latest, windows-latest] added with
+#   defaults.run.shell bash (upstream is ubuntu-only).
+# - PIP_CACHE_DIR under runner.temp (no writes to the real home on lci, ADR 0087).
+# - DIFF:: marker lines added.
+name: keep-the-why-lint (package)
+
+on:
+  push:
+
+# Read-only token: nothing here writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests (py${{ matrix.python-version }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.13"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Pip cache under runner.temp
+        run: echo "PIP_CACHE_DIR=$RUNNER_TEMP/pip-cache" >> "$GITHUB_ENV"
+
+      - name: Run test suite
+        working-directory: lint
+        run: python -m unittest discover -s tests -v
+
+      - name: Build and install the package
+        working-directory: lint
+        run: |
+          python -m pip install --quiet build
+          python -m build
+          python -m pip install --quiet dist/*.whl
+          ktw-lint --version
+          echo "DIFF::ktw_version=$(ktw-lint --version)"
+          echo "DIFF::dist=$(ls dist | sort | tr '\n' ' ')"
+
+  dogfood:
+    name: lint this repo from source (--strict)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # From source, not via action.yml: the action installs the released
+      # PyPI version (that's what ktw-lint.yml exercises), which would test
+      # yesterday's linter against today's context/, not the code in this PR.
+      - name: Lint this repository's own context/
+        run: PYTHONPATH=lint python -m ktw_lint . --strict
+
+      - name: Linter's supported schema must not lag behind the skill version
+        run: |
+          SKILL=$(grep -oP '(?<=version: ")[0-9]+\.[0-9]+\.[0-9]+' skills/keep-the-why/SKILL.md | head -1)
+          LINT=$(PYTHONPATH=lint python -c "import ktw_lint; print('.'.join(map(str, ktw_lint.SUPPORTED_SCHEMA)))")
+          echo "skill $SKILL / linter supports $LINT"
+          echo "DIFF::skill=$SKILL"
+          echo "DIFF::lint_schema=$LINT"
+          if [ "$LINT" != "$SKILL" ]; then
+            echo "::warning::linter SUPPORTED_SCHEMA ($LINT) differs from the skill version ($SKILL) — fine if this release has no structural change, otherwise add the gate and bump lint/ktw_lint/__init__.py"
+          fi
+
+  action-smoke:
+    name: root action.yml (this PR's action, latest linter from PyPI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Pip cache under runner.temp
+        run: echo "PIP_CACHE_DIR=$RUNNER_TEMP/pip-cache" >> "$GITHUB_ENV"
+
+      # Exercises the action.yml in this PR — ktw-lint.yml uses the released
+      # @lint-latest action, so a change to action.yml would otherwise go
+      # untested until the next linter publish moves that tag.
+      # version: latest, explicitly — the action's own default installs the
+      # version in lint/ktw_lint/__init__.py, which on a PR that bumps it is
+      # not on PyPI yet.
+      - name: Run the root action against this repository
+        id: smoke
+        uses: ./
+        with:
+          path: "."
+          strict: "false"
+          version: "latest"
+
+      - name: Run the root action with the default version (from the action checkout)
+        id: smoke2
+        continue-on-error: true
+        uses: ./
+        with:
+          strict: "true"
+
+      - name: Report
+        if: always()
+        run: |
+          echo "DIFF::smoke=${{ steps.smoke.outcome }}"
+          echo "DIFF::smoke2=${{ steps.smoke2.outcome }}/${{ steps.smoke2.conclusion }}"
+          echo "DIFF::python=$(python -c 'import sys;print("%d.%d" % sys.version_info[:2])')"

@@ -1,0 +1,27 @@
+RR A/B: lci main 6a2dd183 (installed) vs a 5b2d0a9 build (go build -trimpath ./cmd/lci from `git archive 5b2d0a9`)
+Fixture: rr-min-gitcfgenv2 (branch fx/rr-min-gitcfgenv2), Windows host, same harness clone, 2026-12-14 ~17:50 local.
+Host env: GIT_CONFIG_COUNT/KEY_0/VALUE_0 and GIT_EDITOR unset. 5b2d0a9 build ran with LCI_STATE_DIR=%TEMP%\rr-scratch\state5b.
+Each build: git checkout -- README.md; <lci> run --json --os-policy strict --no-cache --parallel 1
+Then: lci logs commit --leg 1 --step 3 (add-and-commit), --step 4 (Report), lci logs env --leg 1 --step 1.
+
+== main exit 0
+::error::Error: Use of "GIT_CONFIG_GLOBAL" is not permitted without enabling allowUnsafeConfigPaths
+committed: false
+::error::Error: Use of "GIT_CONFIG_GLOBAL" is not permitted without enabling allowUnsafeConfigPaths
+DIFF::aac_outcome=failure
+DIFF::committed=false
+DIFF::head_subject=fixture rr-min-gitcfgenv2
+DIFF::git_config_global_set=yes
+== 5b exit 0
+committed: true
+DIFF::aac_outcome=success
+DIFF::committed=true
+DIFF::head_subject=test commit
+DIFF::git_config_global_set=
+
+GitHub run 49282803301 (all 4 jobs green): aac_outcome=success, committed=true, head_subject=test commit,
+git_config_global_set= (empty) on windows-latest and ubuntu-latest.
+WSL harness leg (main 6a2dd183, no GIT_EDITOR, no GIT_CONFIG_*): the same error as main above.
+
+Earlier attempt with GIT_EDITOR set in the host shell (5b2d0a9 build): add-and-commit failed with
+"Use of "GIT_EDITOR" is not permitted without enabling allowUnsafeEditor" (host env passes into steps, ADR 0032).

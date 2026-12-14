@@ -1,0 +1,53 @@
+# Minimal: lci puts GIT_CONFIG_GLOBAL into every step env (per-leg global git config, ADR 0139).
+# GitHub sets no GIT_CONFIG_GLOBAL. simple-git (used by EndBug/add-and-commit and other actions) refuses
+# to run git with GIT_CONFIG_GLOBAL in the env unless allowUnsafeConfigPaths is set.
+# v11, not v9: v9 first needs GITHUB_ACTOR, which lci leaves empty without --hosted (ADR 0085).
+name: gitcfgenv
+
+on:
+  push:
+
+jobs:
+  env:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Git config env vars
+        run: |
+          echo "DIFF::git_config_global_set=${GIT_CONFIG_GLOBAL:+yes}"
+          echo "DIFF::git_config_system_set=${GIT_CONFIG_SYSTEM:+yes}"
+          echo "DIFF::git_config_nosystem_set=${GIT_CONFIG_NOSYSTEM:+yes}"
+
+  commit:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo changed >> README.md
+      - name: Add & Commit (no push)
+        id: aac
+        continue-on-error: true
+        uses: EndBug/add-and-commit@v11
+        with:
+          add: README.md
+          message: "test commit"
+          default_author: github_actions
+          push: false
+      - name: Report
+        if: always()
+        run: |
+          echo "DIFF::aac_outcome=${{ steps.aac.outcome }}"
+          echo "DIFF::committed=${{ steps.aac.outputs.committed }}"
+          echo "DIFF::head_subject=$(git log -1 --format=%s)"
