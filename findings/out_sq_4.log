@@ -1,0 +1,64 @@
+published sq-refs2 f47d818d8a
+published sq-wf-localcase 85c1733a02
+published sq-mov1 539474d3b8
+[mem] free commit 20761 MB
+win sq-refs2 done
+[mem] free commit 20806 MB
+linux sq-refs2 done
+[mem] free commit 20743 MB
+win sq-wf-localcase done
+[mem] free commit 20871 MB
+linux sq-wf-localcase done
+[mem] free commit 20894 MB
+win sq-mov1 done
+[mem] free commit 20824 MB
+linux sq-mov1 done
+gh sq-refs2 2 jobs
+# sq-refs2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207206415
+
+## windows (lci exit 0, 5.6s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/refs", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 3.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/refs", "reason": "skip:os-mismatch"}]
+
+gh sq-wf-localcase 0 jobs
+# sq-wf-localcase
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207213276
+
+## windows (lci exit 2, 0.2s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/w.yml:4: job call_u: error parsing called workflow \"./.github/workflows/SQ-Local.yml\": workflow was not found", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/w.yml", "line": 4, "message": "job call_u: error parsing called workflow
+
+## linux (lci exit 2, 0.0s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/w.yml:4: job call_u: error parsing called workflow \"./.github/workflows/SQ-Local.yml\": workflow was not found", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/w.yml", "line": 4, "message": "job call_u: error parsing called workflow
+
+gh sq-mov1 4 jobs
+# sq-mov1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207220654
+
+## windows (lci exit 0, 3.7s, 2 GitHub jobs)
+
+- `m.yml/local (windows-latest)` marker `l.ctx_ref`: GitHub='' lci='fx/sq-mov'
+- `m.yml/local (windows-latest)` marker `l.ctx_repo`: GitHub='' lci='sankalphs/lci-difftest'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/direct", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/local", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 3.1s, 2 GitHub jobs)
+
+- `m.yml/local (ubuntu-latest)` marker `l.ctx_ref`: GitHub='' lci='fx/sq-mov'
+- `m.yml/local (ubuntu-latest)` marker `l.ctx_repo`: GitHub='' lci='sankalphs/lci-difftest'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/direct", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/local", "reason": "skip:os-mismatch"}]
+

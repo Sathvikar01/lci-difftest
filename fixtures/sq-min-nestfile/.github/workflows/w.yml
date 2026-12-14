@@ -1,0 +1,29 @@
+name: sq-min-nestfile
+on: push
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::run.first=ran"
+      - uses: sankalphs/lci-difftest/badrun@fx/sq-actlib
+      - if: always()
+        shell: bash
+        run: echo "DIFF::run.after=${{ job.status }}"
+  skipped:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::skipped.first=ran"
+      - uses: sankalphs/lci-difftest/badif@fx/sq-actlib
+      - if: always()
+        shell: bash
+        run: echo "DIFF::skipped.after=${{ job.status }}"

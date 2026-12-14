@@ -1,0 +1,21 @@
+name: sq-wf-ownercase
+on: push
+jobs:
+  call_u:
+    uses: Sankalphs/LCI-Difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: sq-wf-ownercase
+      os: ubuntu-latest
+  call_w:
+    uses: Sankalphs/LCI-Difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: sq-wf-ownercase
+      os: windows-latest
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::plain=ran"

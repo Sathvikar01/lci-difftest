@@ -1,0 +1,24 @@
+published sq-calls4 79bb690946
+[mem] free commit 20284 MB
+win sq-calls4 done
+[mem] free commit 20366 MB
+linux sq-calls4 done
+gh sq-calls4 4 jobs
+# sq-calls4
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49208454525
+
+## windows (lci exit 0, 2.8s, 2 GitHub jobs)
+
+- `c.yml/call_u`: only in lci (skipped skip:needs-skipped)
+- `c.yml/call_w`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "c.yml/call_u/j", "reason": "skip:os-mismatch"}, {"id": "job:c.yml/call_u", "kind": "job", "job": "c.yml/call_u", "reason": "skip:needs-skipped"}, {"id": "job:c.yml/report_u", "kind": "job", "job": "c.yml/report_u", "reason": "skip:needs-skipped"}]
+
+## linux (lci exit 0, 2.4s, 2 GitHub jobs)
+
+- `c.yml/call_u`: only in lci (success )
+- `c.yml/call_w`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "c.yml/call_w/j", "reason": "skip:os-mismatch"}, {"id": "job:c.yml/call_w", "kind": "job", "job": "c.yml/call_w", "reason": "skip:needs-skipped"}, {"id": "job:c.yml/report_w", "kind": "job", "job": "c.yml/report_w", "reason": "skip:needs-skipped"}]
+

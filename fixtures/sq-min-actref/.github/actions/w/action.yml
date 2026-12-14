@@ -1,0 +1,8 @@
+name: w
+description: local composite around a remote composite
+runs:
+  using: composite
+  steps:
+    - uses: sankalphs/lci-difftest/info@fx/sq-actlib
+      with:
+        tag: l

@@ -1,0 +1,181 @@
+published sq-refs 182383eeb6
+published sq-calls 9b9bd1b35f
+[mem] free commit 19148 MB
+win sq-refs done
+[mem] free commit 20800 MB
+linux sq-refs done
+[mem] free commit 21138 MB
+win sq-calls done
+[mem] free commit 20941 MB
+linux sq-calls done
+gh sq-refs 26 jobs
+# sq-refs
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49205710969
+
+## windows (lci exit 1, 15.6s, 13 GitHub jobs)
+
+- `refs.yml/badif (windows-latest)`: conclusion GitHub=failure lci=success
+- `refs.yml/badif (windows-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run echo "DIFF::badif.first=ran"', 'success', ''], ['Run sankalphs/lci-difftest/badif@fx/sq-actlib', 'success', ''], ['Run echo "DIFF::badif.after=success"', 'success', '']]
+- `refs.yml/badif (windows-latest)` marker `badif.after`: GitHub=None lci='success'
+- `refs.yml/badif (windows-latest)` marker `badif.first`: GitHub=None lci='ran'
+- `refs.yml/badif (windows-latest)` marker `badif.inner_after`: GitHub=None lci='ran'
+- `refs.yml/badif (windows-latest)` marker `badif.inner_before`: GitHub=None lci='ran'
+- `refs.yml/badrun (windows-latest)`: conclusion GitHub=failure lci=success
+- `refs.yml/badrun (windows-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run echo "DIFF::badrun.first=ran"', 'success', ''], ['Run sankalphs/lci-difftest/badrun@fx/sq-actlib', 'success', ''], ['Run echo "DIFF::badrun.after=success"', 'success', '']]
+- `refs.yml/badrun (windows-latest)` marker `badrun.after`: GitHub=None lci='success'
+- `refs.yml/badrun (windows-latest)` marker `badrun.first`: GitHub=None lci='ran'
+- `refs.yml/badrun (windows-latest)` marker `badrun.inner_after`: GitHub=None lci='ran'
+- `refs.yml/badrun (windows-latest)` marker `badrun.inner_before`: GitHub=None lci='ran'
+- `refs.yml/lbadif (windows-latest)`: conclusion GitHub=failure lci=success
+- `refs.yml/lbadif (windows-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::lbadif.first=ran"', 'success'], ['Run actions/checkout@v4', 'success'], ['Run ./.github/actions/lbadif', 'failure'], ['Run echo "DIFF::lbadif.after=failure"', 'success']]
+  - lci:    [['Run echo "DIFF::lbadif.first=ran"', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Run ./.github/actions/lbadif', 'success', ''], ['Run echo "DIFF::lbadif.after=success"', 'success', '']]
+- `refs.yml/lbadif (windows-latest)` marker `lbadif.after`: GitHub='failure' lci='success'
+- `refs.yml/lbadif (windows-latest)` marker `lbadif.inner_after`: GitHub=None lci='ran'
+- `refs.yml/lbadif (windows-latest)` marker `lbadif.inner_before`: GitHub=None lci='ran'
+- `refs.yml/lbadref (windows-latest)`: conclusion GitHub=failure lci=success
+- `refs.yml/lbadref (windows-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::lbadref.first=ran"', 'success'], ['Run actions/checkout@v4', 'success'], ['Run ./.github/actions/lbadref', 'failure'], ['Run echo "DIFF::lbadref.after=failure"', 'success']]
+  - lci:    [['Run echo "DIFF::lbadref.first=ran"', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Run ./.github/actions/lbadref', 'success', ''], ['Run echo "DIFF::lbadref.after=success"', 'success', '']]
+- `refs.yml/lbadref (windows-latest)` marker `lbadref.after`: GitHub='failure' lci='success'
+- `refs.yml/lbadref (windows-latest)` marker `lbadref.inner_after`: GitHub=None lci='ran'
+- `refs.yml/lbadref (windows-latest)` marker `lbadref.inner_before`: GitHub=None lci='ran'
+- `refs.yml/mark (windows-latest)` marker `m2.marker`: GitHub='absent' lci='m1,'
+- `refs.yml/mark (windows-latest)` marker `m3.marker`: GitHub='m1,' lci='m1,m2,'
+- `refs.yml/mark (windows-latest)` marker `m4.marker`: GitHub='absent' lci='m1,m2,m3,'
+- `refs.yml/mark (windows-latest)` marker `m6.marker`: GitHub='absent' lci='m1,m2,m3,m4,'
+- `refs.yml/mark (windows-latest)` marker `m7.marker`: GitHub='absent' lci='m1,m2,m3,m4,m6,'
+- `refs.yml/refs (windows-latest)`: conclusion GitHub=success lci=failure
+- `refs.yml/refs (windows-latest)`: steps differ
+  - GitHub: [['Run sankalphs/lci-difftest/info@fx/sq-actlib', 'success'], ['Run sankalphs/lci-difftest/info@fxtag-sq-lw', 'success'], ['Run sankalphs/lci-difftest/info@fxtag-sq-ann', 'success'], ['Run sankalphs/lci-difftest/info@bca4be2210b1228289ca86374e150e48f58d46b7', 'success'], ['Run sankalphs/lci-difftest/info@refs/heads/fx/sq-actlib', 'success'], ['Run sankalphs/lci-difftest/info@refs/tags/fxtag-sq-ann', 'success'], ['Run sankalphs/lci-difftest/info@fx/sq-actlib2', 'success'], ['Run Sankalphs/LCI-Difftest/info@fx/sq-actlib', 'success'], ['Run sankalphs/lci-difftest@fx/sq-actlib', 'success'], ['Run sankalphs/lci-difftest/yamlonly@fx/sq-actlib', 'success'], ['Run sankalphs/lci-difftest/info@fx/sq-actlib', 'success'], ['Run echo "DIFF::refs.outs=v1,v2,v1,v1"', 'success'], ['Run echo "DIFF::refs.outcomes=success,success,success,success,success"', 'success']]
+  - lci:    [['Run sankalphs/lci-difftest/info@fx/sq-actlib', 'success', ''], ['Run sankalphs/lci-difftest/info@fxtag-sq-lw', 'success', ''], ['Run sankalphs/lci-difftest/info@fxtag-sq-ann', 'success', ''], ['Run sankalphs/lci-difftest/info@bca4be2210b1228289ca86374e150e48f58d46b7', 'success', ''], ['Run sankalphs/lci-difftest/info@refs/heads/fx/sq-actlib', 'success', ''], ['Run sankalphs/lci-difftest/info@refs/tags/fxtag-sq-ann', 'success', ''], ['Run sankalphs/lci-difftest/info@fx/sq-actlib2', 'success', ''], ['Run Sankalphs/LCI-Difftest/info@fx/sq-actlib', 'failure', ''], ['Run sankalphs/lci-difftest@fx/sq-actlib', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/yamlonly@fx/sq-actlib', 'skipped', 'skip:previous-failure'], ['Run sankalphs/lci-difftest/info/@fx/sq-actlib', 'skipped', 'skip:previous-failure'], ['Run echo "DIFF::refs.outs=v1,v2,v1,v1"', 'success', ''], ['Run echo "DIFF::refs.outcomes=success,failure,skipped,skipped,skipped"', 'success', '']]
+- `refs.yml/refs (windows-latest)` marker `casei.ap_base`: GitHub='info' lci=None
+- `refs.yml/refs (windows-latest)` marker `casei.ap_eq`: GitHub='y' lci=None
+- `refs.yml/refs (windows-latest)` marker `casei.ctx_ref`: GitHub='fx/sq-actlib' lci=None
+- `refs.yml/refs (windows-latest)` marker `casei.ctx_repo`: GitHub='Sankalphs/LCI-Difftest' lci=None
+- `refs.yml/refs (windows-latest)` marker `casei.env_ref`: GitHub='' lci=None
+- `refs.yml/refs (windows-latest)` marker `casei.env_repo`: GitHub='' lci=None
+- `refs.yml/refs (windows-latest)` marker `casei.root_ver`: GitHub='root-v1' lci=None
+- `refs.yml/refs (windows-latest)` marker `casei.ver`: GitHub='v1' lci=None
+- `refs.yml/refs (windows-latest)` marker `refs.outcomes`: GitHub='success,success,success,success,success' lci='success,failure,skipped,skipped,skipped'
+- `refs.yml/refs (windows-latest)` marker `root.has_info`: GitHub='y' lci=None
+- `refs.yml/refs (windows-latest)` marker `root.root`: GitHub='root-v1' lci=None
+- `refs.yml/refs (windows-latest)` marker `slash.ap_base`: GitHub='info' lci=None
+- `refs.yml/refs (windows-latest)` marker `slash.ap_eq`: GitHub='y' lci=None
+- `refs.yml/refs (windows-latest)` marker `slash.ctx_ref`: GitHub='fx/sq-actlib' lci=None
+- `refs.yml/refs (windows-latest)` marker `slash.ctx_repo`: GitHub='sankalphs/lci-difftest' lci=None
+- `refs.yml/refs (windows-latest)` marker `slash.env_ref`: GitHub='' lci=None
+- `refs.yml/refs (windows-latest)` marker `slash.env_repo`: GitHub='' lci=None
+- `refs.yml/refs (windows-latest)` marker `slash.root_ver`: GitHub='root-v1' lci=None
+- `refs.yml/refs (windows-latest)` marker `slash.ver`: GitHub='v1' lci=None
+- `refs.yml/refs (windows-latest)` marker `yaml.yaml`: GitHub='ok' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/refs", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/mark", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/nest", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/exec", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.yml/shortsha", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "refs.y
+
+## linux (lci exit 1, 6.5s, 13 GitHub jobs)
+
+- `refs.yml/badif (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `refs.yml/badif (ubuntu-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run echo "DIFF::badif.first=ran"', 'success', ''], ['Run sankalphs/lci-difftest/badif@fx/sq-actlib', 'success', ''], ['Run echo "DIFF::badif.after=success"', 'success', '']]
+- `refs.yml/badif (ubuntu-latest)` marker `badif.after`: GitHub=None lci='success'
+- `refs.yml/badif (ubuntu-latest)` marker `badif.first`: GitHub=None lci='ran'
+- `refs.yml/badif (ubuntu-latest)` marker `badif.inner_after`: GitHub=None lci='ran'
+- `refs.yml/badif (ubuntu-latest)` marker `badif.inner_before`: GitHub=None lci='ran'
+- `refs.yml/badrun (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `refs.yml/badrun (ubuntu-latest)`: steps differ
+  - GitHub: []
+  - lci:    [['Run echo "DIFF::badrun.first=ran"', 'success', ''], ['Run sankalphs/lci-difftest/badrun@fx/sq-actlib', 'success', ''], ['Run echo "DIFF::badrun.after=success"', 'success', '']]
+- `refs.yml/badrun (ubuntu-latest)` marker `badrun.after`: GitHub=None lci='success'
+- `refs.yml/badrun (ubuntu-latest)` marker `badrun.first`: GitHub=None lci='ran'
+- `refs.yml/badrun (ubuntu-latest)` marker `badrun.inner_after`: GitHub=None lci='ran'
+- `refs.yml/badrun (ubuntu-latest)` marker `badrun.inner_before`: GitHub=None lci='ran'
+- `refs.yml/exec (ubuntu-latest)` marker `exec.l_link`: GitHub='n' lci='y'
+- `refs.yml/lbadif (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `refs.yml/lbadif (ubuntu-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::lbadif.first=ran"', 'success'], ['Run actions/checkout@v4', 'success'], ['Run ./.github/actions/lbadif', 'failure'], ['Run echo "DIFF::lbadif.after=failure"', 'success']]
+  - lci:    [['Run echo "DIFF::lbadif.first=ran"', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Run ./.github/actions/lbadif', 'success', ''], ['Run echo "DIFF::lbadif.after=success"', 'success', '']]
+- `refs.yml/lbadif (ubuntu-latest)` marker `lbadif.after`: GitHub='failure' lci='success'
+- `refs.yml/lbadif (ubuntu-latest)` marker `lbadif.inner_after`: GitHub=None lci='ran'
+- `refs.yml/lbadif (ubuntu-latest)` marker `lbadif.inner_before`: GitHub=None lci='ran'
+- `refs.yml/lbadref (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `refs.yml/lbadref (ubuntu-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::lbadref.first=ran"', 'success'], ['Run actions/checkout@v4', 'success'], ['Run ./.github/actions/lbadref', 'failure'], ['Run echo "DIFF::lbadref.after=failure"', 'success']]
+  - lci:    [['Run echo "DIFF::lbadref.first=ran"', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Run ./.github/actions/lbadref', 'success', ''], ['Run echo "DIFF::lbadref.after=success"', 'success', '']]
+- `refs.yml/lbadref (ubuntu-latest)` marker `lbadref.after`: GitHub='failure' lci='success'
+- `refs.yml/lbadref (ubuntu-latest)` marker `lbadref.inner_after`: GitHub=None lci='ran'
+- `refs.yml/lbadref (ubuntu-latest)` marker `lbadref.inner_before`: GitHub=None lci='ran'
+- `refs.yml/mark (ubuntu-latest)` marker `m2.marker`: GitHub='absent' lci='m1,'
+- `refs.yml/mark (ubuntu-latest)` marker `m3.marker`: GitHub='m1,' lci='m1,m2,'
+- `refs.yml/mark (ubuntu-latest)` marker `m4.marker`: GitHub='absent' lci='m1,m2,m3,'
+- `refs.yml/mark (ubuntu-latest)` marker `m6.marker`: GitHub='absent' lci='m1,m2,m3,m4,'
+- `refs.yml/mark (ubuntu-latest)` marker `m7.marker`: GitHub='absent' lci='m1,m2,m3,m4,m6,'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/refs", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/mark", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/nest", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/exec", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "refs.yml/shortsha", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "
+
+gh sq-calls 26 jobs
+# sq-calls
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49205717914
+
+## windows (lci exit 0, 2.0s, 13 GitHub jobs)
+
+- `calls.yml/c_ann`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_ann (windows-latest) / j`: only on GitHub (success)
+- `calls.yml/c_ann (windows-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_br`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_br (windows-latest) / j`: only on GitHub (success)
+- `calls.yml/c_br (windows-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_lw`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_lw (windows-latest) / j`: only on GitHub (success)
+- `calls.yml/c_lw (windows-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_map`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_map (windows-latest) / j`: only on GitHub (success)
+- `calls.yml/c_map (windows-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_none`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_none (windows-latest) / j`: only on GitHub (success)
+- `calls.yml/c_none (windows-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_sha`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_sha (windows-latest) / j`: only on GitHub (success)
+- `calls.yml/c_sha (windows-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/report (windows-latest)` marker `report.ann`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wann' lci=''
+- `calls.yml/report (windows-latest)` marker `report.br`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/report (windows-latest)` marker `report.lw`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/report (windows-latest)` marker `report.results`: GitHub='success,success,success,success,success,success' lci='skipped,skipped,skipped,skipped,skipped,skipped'
+- `calls.yml/report (windows-latest)` marker `report.sha`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+
+lci gaps: [{"id": "job:calls.yml/c_br", "kind": "job", "job": "calls.yml/c_br", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_lw", "kind": "job", "job": "calls.yml/c_lw", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_ann", "kind": "job", "job": "calls.yml/c_ann", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_sha", "kind": "job", "job": "calls.yml/c_sha", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_map", "kind": "job", "job": "calls.yml/c_map", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_none
+
+## linux (lci exit 0, 1.1s, 13 GitHub jobs)
+
+- `calls.yml/c_ann`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_ann (ubuntu-latest) / j`: only on GitHub (success)
+- `calls.yml/c_ann (ubuntu-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_br`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_br (ubuntu-latest) / j`: only on GitHub (success)
+- `calls.yml/c_br (ubuntu-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_lw`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_lw (ubuntu-latest) / j`: only on GitHub (success)
+- `calls.yml/c_lw (ubuntu-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_map`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_map (ubuntu-latest) / j`: only on GitHub (success)
+- `calls.yml/c_map (ubuntu-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_none`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_none (ubuntu-latest) / j`: only on GitHub (success)
+- `calls.yml/c_none (ubuntu-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/c_sha`: only in lci (unsupported unsupported:reusable-workflow)
+- `calls.yml/c_sha (ubuntu-latest) / j`: only on GitHub (success)
+- `calls.yml/c_sha (ubuntu-latest) / leaf / lj`: only on GitHub (success)
+- `calls.yml/report (ubuntu-latest)` marker `report.ann`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wann' lci=''
+- `calls.yml/report (ubuntu-latest)` marker `report.br`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/report (ubuntu-latest)` marker `report.lw`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/report (ubuntu-latest)` marker `report.results`: GitHub='success,success,success,success,success,success' lci='skipped,skipped,skipped,skipped,skipped,skipped'
+- `calls.yml/report (ubuntu-latest)` marker `report.sha`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+
+lci gaps: [{"id": "job:calls.yml/c_br", "kind": "job", "job": "calls.yml/c_br", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_lw", "kind": "job", "job": "calls.yml/c_lw", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_ann", "kind": "job", "job": "calls.yml/c_ann", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_sha", "kind": "job", "job": "calls.yml/c_sha", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_map", "kind": "job", "job": "calls.yml/c_map", "reason": "unsupported:reusable-workflow"}, {"id": "job:calls.yml/c_none
+

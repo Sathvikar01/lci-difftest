@@ -1,0 +1,8 @@
+name: w
+description: local composite around a remote action on a moving branch
+runs:
+  using: composite
+  steps:
+    - uses: sankalphs/lci-difftest/info@fx/sq-mov
+      with:
+        tag: l

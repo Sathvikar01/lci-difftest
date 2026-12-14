@@ -1,0 +1,59 @@
+name: sq-min-localnest
+on: push
+jobs:
+  lfile:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::lfile.first=ran"
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/lfile
+      - if: always()
+        shell: bash
+        run: echo "DIFF::lfile.after=${{ job.status }}"
+  lfileif:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::lfileif.first=ran"
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/lfileif
+      - if: always()
+        shell: bash
+        run: echo "DIFF::lfileif.after=${{ job.status }}"
+  lref:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::lref.first=ran"
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/lref
+      - if: always()
+        shell: bash
+        run: echo "DIFF::lref.after=${{ job.status }}"
+  lrefif:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::lrefif.first=ran"
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/lrefif
+      - if: always()
+        shell: bash
+        run: echo "DIFF::lrefif.after=${{ job.status }}"

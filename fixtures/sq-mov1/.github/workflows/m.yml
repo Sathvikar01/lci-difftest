@@ -1,0 +1,20 @@
+name: sq-mov1
+on: push
+jobs:
+  direct:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: sankalphs/lci-difftest/info@fx/sq-mov
+        with:
+          tag: d
+  local:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/w

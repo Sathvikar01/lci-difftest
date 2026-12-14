@@ -1,0 +1,104 @@
+published sq-mov2 a40ead7618
+published sq-calls3 c2f373e472
+published sq-min-markref2 44a88e9bff
+published sq-min-actref 080c70c0ab
+[mem] free commit 21119 MB
+win sq-mov2 done
+[mem] free commit 21286 MB
+linux sq-mov2 done
+[mem] free commit 20566 MB
+win sq-calls3 done
+[mem] free commit 20656 MB
+linux sq-calls3 done
+[mem] free commit 20447 MB
+win sq-min-markref2 done
+[mem] free commit 20398 MB
+linux sq-min-markref2 done
+[mem] free commit 20326 MB
+win sq-min-actref done
+[mem] free commit 19284 MB
+linux sq-min-actref done
+gh sq-mov2 4 jobs
+# sq-mov2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207861194
+
+## windows (lci exit 0, 3.7s, 2 GitHub jobs)
+
+- `m.yml/local (windows-latest)` marker `l.ctx_ref`: GitHub='' lci='fx/sq-mov'
+- `m.yml/local (windows-latest)` marker `l.ctx_repo`: GitHub='' lci='sankalphs/lci-difftest'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/direct", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "m.yml/local", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 3.5s, 2 GitHub jobs)
+
+- `m.yml/local (ubuntu-latest)` marker `l.ctx_ref`: GitHub='' lci='fx/sq-mov'
+- `m.yml/local (ubuntu-latest)` marker `l.ctx_repo`: GitHub='' lci='sankalphs/lci-difftest'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/direct", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "m.yml/local", "reason": "skip:os-mismatch"}]
+
+gh sq-calls3 4 jobs
+# sq-calls3
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207867898
+
+## windows (lci exit 0, 3.5s, 2 GitHub jobs)
+
+- `c.yml/call_u`: only in lci (skipped skip:needs-skipped)
+- `c.yml/call_w`: only in lci (success )
+- `c.yml/report`: only in lci (skipped skip:needs-skipped)
+- `c.yml/report (windows-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "c.yml/call_u/j", "reason": "skip:os-mismatch"}, {"id": "job:c.yml/call_u", "kind": "job", "job": "c.yml/call_u", "reason": "skip:needs-skipped"}, {"id": "job:c.yml/report", "kind": "job", "job": "c.yml/report", "reason": "skip:needs-skipped"}]
+
+## linux (lci exit 0, 1.8s, 2 GitHub jobs)
+
+- `c.yml/call_u`: only in lci (success )
+- `c.yml/call_w`: only in lci (skipped skip:needs-skipped)
+- `c.yml/report`: only in lci (skipped skip:needs-skipped)
+- `c.yml/report (ubuntu-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "c.yml/call_w/j", "reason": "skip:os-mismatch"}, {"id": "job:c.yml/call_w", "kind": "job", "job": "c.yml/call_w", "reason": "skip:needs-skipped"}, {"id": "job:c.yml/report", "kind": "job", "job": "c.yml/report", "reason": "skip:needs-skipped"}]
+
+gh sq-min-markref2 2 jobs
+# sq-min-markref2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207874665
+
+## windows (lci exit 0, 2.2s, 1 GitHub jobs)
+
+- `w.yml/mark (windows-latest)` marker `b_sha.marker`: GitHub='absent' lci='a_branch,'
+- `w.yml/mark (windows-latest)` marker `c_branch_again.marker`: GitHub='a_branch,' lci='a_branch,b_sha,'
+- `w.yml/mark (windows-latest)` marker `d_refs_heads.marker`: GitHub='absent' lci='a_branch,b_sha,c_branch_again,'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "w.yml/mark", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 1.1s, 1 GitHub jobs)
+
+- `w.yml/mark (ubuntu-latest)` marker `b_sha.marker`: GitHub='absent' lci='a_branch,'
+- `w.yml/mark (ubuntu-latest)` marker `c_branch_again.marker`: GitHub='a_branch,' lci='a_branch,b_sha,'
+- `w.yml/mark (ubuntu-latest)` marker `d_refs_heads.marker`: GitHub='absent' lci='a_branch,b_sha,c_branch_again,'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "w.yml/mark", "reason": "skip:os-mismatch"}]
+
+gh sq-min-actref 2 jobs
+# sq-min-actref
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207881451
+
+## windows (lci exit 0, 4.7s, 1 GitHub jobs)
+
+- `w.yml/actref (windows-latest)` marker `l.ctx_ref`: GitHub='' lci='fx/sq-actlib'
+- `w.yml/actref (windows-latest)` marker `l.ctx_repo`: GitHub='' lci='sankalphs/lci-difftest'
+- `w.yml/actref (windows-latest)` marker `r.ctx_ref`: GitHub='fx/sq-actlib3' lci='fx/sq-actlib'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "w.yml/actref", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 3.7s, 1 GitHub jobs)
+
+- `w.yml/actref (ubuntu-latest)` marker `l.ctx_ref`: GitHub='' lci='fx/sq-actlib'
+- `w.yml/actref (ubuntu-latest)` marker `l.ctx_repo`: GitHub='' lci='sankalphs/lci-difftest'
+- `w.yml/actref (ubuntu-latest)` marker `r.ctx_ref`: GitHub='fx/sq-actlib3' lci='fx/sq-actlib'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "w.yml/actref", "reason": "skip:os-mismatch"}]
+

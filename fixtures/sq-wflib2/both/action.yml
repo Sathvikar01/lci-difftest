@@ -1,0 +1,7 @@
+name: both-yml
+description: both files in one directory
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::both.file=yml"

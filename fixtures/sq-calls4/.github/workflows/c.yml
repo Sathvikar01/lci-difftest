@@ -1,0 +1,25 @@
+name: sq-calls4
+on: push
+jobs:
+  call_u:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-out.yml@fx/sq-wflib2
+    with:
+      os: ubuntu-latest
+  call_w:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-out.yml@fx/sq-wflib2
+    with:
+      os: windows-latest
+  report_u:
+    needs: call_u
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sankalphs/lci-difftest/both@fx/sq-wflib2
+      - shell: bash
+        run: echo "DIFF::out.u=${{ needs.call_u.outputs.val }},${{ needs.call_u.outputs.lit }}"
+  report_w:
+    needs: call_w
+    runs-on: windows-latest
+    steps:
+      - uses: sankalphs/lci-difftest/both@fx/sq-wflib2
+      - shell: bash
+        run: echo "DIFF::out.w=${{ needs.call_w.outputs.val }},${{ needs.call_w.outputs.lit }}"

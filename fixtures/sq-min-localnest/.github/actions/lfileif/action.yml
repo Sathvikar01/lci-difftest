@@ -1,0 +1,13 @@
+name: lfileif
+description: local composite with an inner remote action that GitHub cannot resolve
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::lfileif.inner_before=ran"
+    - uses: sankalphs/lci-difftest/noaction@fx/sq-actlib
+      if: false
+      with:
+        tag: lfileif
+    - shell: bash
+      run: echo "DIFF::lfileif.inner_after=ran"

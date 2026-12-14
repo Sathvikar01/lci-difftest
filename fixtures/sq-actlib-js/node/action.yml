@@ -1,0 +1,12 @@
+name: sq-node
+description: node action with main in a subdir and committed node_modules
+inputs:
+  tag:
+    description: prefix
+    required: true
+outputs:
+  lib:
+    description: value from the committed module
+runs:
+  using: node24
+  main: dist/index.js

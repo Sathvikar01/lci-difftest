@@ -1,0 +1,22 @@
+name: sq-min-markref2
+on: push
+jobs:
+  mark:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: sankalphs/lci-difftest/mark@fx/sq-actlib
+        with:
+          tag: a_branch
+      - uses: sankalphs/lci-difftest/mark@bca4be2210b1228289ca86374e150e48f58d46b7
+        with:
+          tag: b_sha
+      - uses: sankalphs/lci-difftest/mark@fx/sq-actlib
+        with:
+          tag: c_branch_again
+      - uses: sankalphs/lci-difftest/mark@refs/heads/fx/sq-actlib
+        with:
+          tag: d_refs_heads

@@ -1,0 +1,21 @@
+name: sq-out
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+    outputs:
+      val:
+        value: ${{ jobs.j.outputs.val }}
+      lit:
+        value: lit-${{ inputs.os }}
+jobs:
+  j:
+    runs-on: ${{ inputs.os }}
+    outputs:
+      val: ${{ steps.s.outputs.val }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "val=out-ok" >> "$GITHUB_OUTPUT"

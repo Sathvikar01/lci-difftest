@@ -1,0 +1,196 @@
+published sq-calls2 511414a1cf
+published sq-js d0ff5f3887
+[mem] free commit 21513 MB
+win sq-calls2 done
+[mem] free commit 22598 MB
+linux sq-calls2 done
+[mem] free commit 19570 MB
+win sq-js done
+[mem] free commit 20815 MB
+linux sq-js done
+gh sq-calls2 26 jobs
+# sq-calls2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49206173701
+
+## windows (lci exit 0, 5.2s, 13 GitHub jobs)
+
+- `calls.yml/c_ann_u`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_ann_u / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_ann_w`: only in lci (success )
+- `calls.yml/c_ann_w / j` marker `c_ann.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_ann_w / j` marker `c_ann.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wann' lci=''
+- `calls.yml/c_ann_w / j` marker `c_ann.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_ann_w / j` marker `c_ann.jws`: GitHub='55c1d1982d4d5e1063b2c194aca51101d3a257e4' lci=''
+- `calls.yml/c_ann_w / leaf`: only in lci (success )
+- `calls.yml/c_ann_w / leaf / lj` marker `c_ann.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_ann_w / leaf / lj` marker `c_ann.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wann' lci=''
+- `calls.yml/c_ann_w / leaf / lj` marker `c_ann.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_ann_w / leaf / lj` marker `c_ann.leaf.jws`: GitHub='55c1d1982d4d5e1063b2c194aca51101d3a257e4' lci=''
+- `calls.yml/c_br_u`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_br_u / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_br_w`: only in lci (success )
+- `calls.yml/c_br_w / j` marker `c_br.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_br_w / j` marker `c_br.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/c_br_w / j` marker `c_br.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_br_w / j` marker `c_br.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_br_w / leaf`: only in lci (success )
+- `calls.yml/c_br_w / leaf / lj` marker `c_br.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_br_w / leaf / lj` marker `c_br.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_br_w / leaf / lj` marker `c_br.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_br_w / leaf / lj` marker `c_br.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_lw_u`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_lw_u / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_lw_w`: only in lci (success )
+- `calls.yml/c_lw_w / j` marker `c_lw.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_lw_w / j` marker `c_lw.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_lw_w / j` marker `c_lw.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_lw_w / j` marker `c_lw.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_lw_w / leaf`: only in lci (success )
+- `calls.yml/c_lw_w / leaf / lj` marker `c_lw.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_lw_w / leaf / lj` marker `c_lw.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_lw_w / leaf / lj` marker `c_lw.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_lw_w / leaf / lj` marker `c_lw.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_map_u`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_map_u / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_map_w`: only in lci (success )
+- `calls.yml/c_map_w / j` marker `c_map.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_map_w / j` marker `c_map.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/c_map_w / j` marker `c_map.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_map_w / j` marker `c_map.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_map_w / leaf`: only in lci (success )
+- `calls.yml/c_map_w / leaf / lj` marker `c_map.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_map_w / leaf / lj` marker `c_map.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_map_w / leaf / lj` marker `c_map.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_map_w / leaf / lj` marker `c_map.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_none_u`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_none_u / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_none_w`: only in lci (success )
+- `calls.yml/c_none_w / j` marker `c_none.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_none_w / j` marker `c_none.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/c_none_w / j` marker `c_none.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_none_w / j` marker `c_none.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_none_w / leaf`: only in lci (success )
+- `calls.yml/c_none_w / leaf / lj` marker `c_none.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_none_w / leaf / lj` marker `c_none.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_none_w / leaf / lj` marker `c_none.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_none_w / leaf / lj` marker `c_none.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_sha_u`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_sha_u / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_sha_w`: only in lci (success )
+- `calls.yml/c_sha_w / j` marker `c_sha.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_sha_w / j` marker `c_sha.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_sha_w / j` marker `c_sha.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_sha_w / j` marker `c_sha.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_sha_w / leaf`: only in lci (success )
+- `calls.yml/c_sha_w / leaf / lj` marker `c_sha.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_sha_w / leaf / lj` marker `c_sha.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_sha_w / leaf / lj` marker `c_sha.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_sha_w / leaf / lj` marker `c_sha.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/report (windows-latest)` marker `report.ann`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wann' lci=''
+- `calls.yml/report (windows-latest)` marker `report.br`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/report (windows-latest)` marker `report.lw`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/report (windows-latest)` marker `report.results`: GitHub='success,success,success,success,success,success,success,success,success,success,success,success' lci='skipped,success,skipped,success,skipped,success,skipped,success,skipped,success,skipped,success'
+- `calls.yml/report (windows-latest)` marker `report.sha`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "calls.yml/c_br_u/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "calls.yml/c_br_u/leaf/lj", "reason": "skip:os-mismatch"}, {"id": "job:calls.yml/c_br_u/leaf", "kind": "job", "job": "calls.yml/c_br_u/leaf", "reason": "skip:needs-skipped"}, {"id": "job:calls.yml/c_br_u", "kind": "job", "job": "calls.yml/c_br_u", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "calls.yml/c_lw_u/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind"
+
+## linux (lci exit 0, 2.7s, 13 GitHub jobs)
+
+- `calls.yml/c_ann_u`: only in lci (success )
+- `calls.yml/c_ann_u / j` marker `c_ann.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_ann_u / j` marker `c_ann.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wann' lci=''
+- `calls.yml/c_ann_u / j` marker `c_ann.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_ann_u / j` marker `c_ann.jws`: GitHub='55c1d1982d4d5e1063b2c194aca51101d3a257e4' lci=''
+- `calls.yml/c_ann_u / leaf`: only in lci (success )
+- `calls.yml/c_ann_u / leaf / lj` marker `c_ann.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_ann_u / leaf / lj` marker `c_ann.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wann' lci=''
+- `calls.yml/c_ann_u / leaf / lj` marker `c_ann.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_ann_u / leaf / lj` marker `c_ann.leaf.jws`: GitHub='55c1d1982d4d5e1063b2c194aca51101d3a257e4' lci=''
+- `calls.yml/c_ann_w`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_ann_w / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_br_u`: only in lci (success )
+- `calls.yml/c_br_u / j` marker `c_br.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_br_u / j` marker `c_br.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/c_br_u / j` marker `c_br.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_br_u / j` marker `c_br.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_br_u / leaf`: only in lci (success )
+- `calls.yml/c_br_u / leaf / lj` marker `c_br.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_br_u / leaf / lj` marker `c_br.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_br_u / leaf / lj` marker `c_br.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_br_u / leaf / lj` marker `c_br.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_br_w`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_br_w / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_lw_u`: only in lci (success )
+- `calls.yml/c_lw_u / j` marker `c_lw.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_lw_u / j` marker `c_lw.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_lw_u / j` marker `c_lw.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_lw_u / j` marker `c_lw.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_lw_u / leaf`: only in lci (success )
+- `calls.yml/c_lw_u / leaf / lj` marker `c_lw.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_lw_u / leaf / lj` marker `c_lw.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_lw_u / leaf / lj` marker `c_lw.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_lw_u / leaf / lj` marker `c_lw.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_lw_w`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_lw_w / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_map_u`: only in lci (success )
+- `calls.yml/c_map_u / j` marker `c_map.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_map_u / j` marker `c_map.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/c_map_u / j` marker `c_map.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_map_u / j` marker `c_map.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_map_u / leaf`: only in lci (success )
+- `calls.yml/c_map_u / leaf / lj` marker `c_map.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_map_u / leaf / lj` marker `c_map.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_map_u / leaf / lj` marker `c_map.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_map_u / leaf / lj` marker `c_map.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_map_w`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_map_w / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_none_u`: only in lci (success )
+- `calls.yml/c_none_u / j` marker `c_none.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_none_u / j` marker `c_none.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/c_none_u / j` marker `c_none.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_none_u / j` marker `c_none.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_none_u / leaf`: only in lci (success )
+- `calls.yml/c_none_u / leaf / lj` marker `c_none.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_none_u / leaf / lj` marker `c_none.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_none_u / leaf / lj` marker `c_none.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_none_u / leaf / lj` marker `c_none.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_none_w`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_none_w / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_sha_u`: only in lci (success )
+- `calls.yml/c_sha_u / j` marker `c_sha.jwf`: GitHub='.github/workflows/sq-callee.yml' lci=''
+- `calls.yml/c_sha_u / j` marker `c_sha.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_sha_u / j` marker `c_sha.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_sha_u / j` marker `c_sha.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_sha_u / leaf`: only in lci (success )
+- `calls.yml/c_sha_u / leaf / lj` marker `c_sha.leaf.jwf`: GitHub='.github/workflows/sq-leaf.yml' lci=''
+- `calls.yml/c_sha_u / leaf / lj` marker `c_sha.leaf.jwr`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-leaf.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/c_sha_u / leaf / lj` marker `c_sha.leaf.jwrepo`: GitHub='sankalphs/lci-difftest' lci=''
+- `calls.yml/c_sha_u / leaf / lj` marker `c_sha.leaf.jws`: GitHub='8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+- `calls.yml/c_sha_w`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/c_sha_w / leaf`: only in lci (skipped skip:needs-skipped)
+- `calls.yml/report (ubuntu-latest)` marker `report.ann`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wann' lci=''
+- `calls.yml/report (ubuntu-latest)` marker `report.br`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/heads/fx/sq-wflib' lci=''
+- `calls.yml/report (ubuntu-latest)` marker `report.lw`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@refs/tags/fxtag-sq-wlw' lci=''
+- `calls.yml/report (ubuntu-latest)` marker `report.results`: GitHub='success,success,success,success,success,success,success,success,success,success,success,success' lci='success,skipped,success,skipped,success,skipped,success,skipped,success,skipped,success,skipped'
+- `calls.yml/report (ubuntu-latest)` marker `report.sha`: GitHub='sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd15bfc4918c75620d00e106f03e033a7a64' lci=''
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "calls.yml/c_br_w/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "calls.yml/c_br_w/leaf/lj", "reason": "skip:os-mismatch"}, {"id": "job:calls.yml/c_br_w/leaf", "kind": "job", "job": "calls.yml/c_br_w/leaf", "reason": "skip:needs-skipped"}, {"id": "job:calls.yml/c_br_w", "kind": "job", "job": "calls.yml/c_br_w", "reason": "skip:needs-skipped"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "calls.yml/c_lw_w/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "k
+
+gh sq-js 2 jobs
+# sq-js
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49206179805
+
+## windows (lci exit 0, 3.4s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "js.yml/js", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 2.3s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "js.yml/js", "reason": "skip:os-mismatch"}]
+
