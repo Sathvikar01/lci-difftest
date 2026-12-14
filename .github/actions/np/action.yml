@@ -1,0 +1,14 @@
+name: sj node with post
+description: prints markers in main and post
+inputs:
+  id:
+    description: case id
+    required: true
+  status:
+    description: job.status when with is evaluated
+    required: false
+    default: none
+runs:
+  using: node20
+  main: main.js
+  post: post.js
