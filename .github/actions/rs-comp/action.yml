@@ -1,0 +1,15 @@
+name: rs-comp
+description: composite with a cmd step
+inputs:
+  v:
+    description: value
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: cmd
+      run: |
+        call "%GITHUB_WORKSPACE%\rs_hash.cmd" "%~f0" comp
+        echo DIFF::comp_x0=%~x0
+        echo DIFF::comp_v=[${{ inputs.v }}]
+        exit /b 4

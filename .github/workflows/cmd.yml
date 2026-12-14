@@ -1,0 +1,153 @@
+name: cmd
+on: push
+jobs:
+  win:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: cmd
+    steps:
+      - uses: actions/checkout@v4
+      - name: long value
+        shell: bash
+        run: printf 'L9000=%s\n' "$(printf 'x%.0s' $(seq 9000))" >> "$GITHUB_ENV"
+      - name: version
+        run: |
+          set /p V=<src\version.txt
+          echo DIFF::ver=%V%
+      - id: long
+        continue-on-error: true
+        run: |
+          call "%GITHUB_WORKSPACE%\rs_hash.cmd" "%~f0" long
+          echo ${{ env.L9000 }}>"%RUNNER_TEMP%\long.txt"
+          echo DIFF::long_el=%ERRORLEVEL%
+          for %%f in ("%RUNNER_TEMP%\long.txt") do echo DIFF::long_sz=%%~zf
+      - id: long2
+        continue-on-error: true
+        run: |
+          echo %L9000%>"%RUNNER_TEMP%\long2.txt"
+          echo DIFF::long2_el=%ERRORLEVEL%
+          for %%f in ("%RUNNER_TEMP%\long2.txt") do echo DIFF::long2_sz=%%~zf
+      - id: nonl
+        continue-on-error: true
+        run: "call \"%GITHUB_WORKSPACE%\\rs_hash.cmd\" \"%~f0\" nonl\necho DIFF::nonl=1\nexit /b 3"
+      - id: caret
+        continue-on-error: true
+        run: "call \"%GITHUB_WORKSPACE%\\rs_hash.cmd\" \"%~f0\" caret\necho DIFF::caret=a^"
+      - id: chars
+        continue-on-error: true
+        run: |
+          call "%GITHUB_WORKSPACE%\rs_hash.cmd" "%~f0" chars
+          echo DIFF::cr=[${{ fromJSON('"a\rb"') }}]
+          echo DIFF::feff=[${{ fromJSON('"\ufeff"') }}]
+          echo DIFF::crlf=[${{ fromJSON('"a\r\nb"') }}]
+          echo DIFF::lf=[${{ fromJSON('"c\nd"') }}]
+          echo DIFF::sub=[${{ fromJSON('"e\u001af"') }}]
+          echo DIFF::amp=${{ 'g&echo DIFF::amp2=h' }}
+          echo DIFF::pipe=${{ 'i|findstr i' }}
+          echo DIFF::quote=${{ 'j"k' }}
+          echo DIFF::pct=${{ '%%RUNNER_OS%%' }}
+          echo DIFF::astral=${{ fromJSON('"\ud83d\ude00"') }}
+          exit /b 0
+      - id: nul
+        continue-on-error: true
+        run: |
+          call "%GITHUB_WORKSPACE%\rs_hash.cmd" "%~f0" nul
+          echo DIFF::nul=[${{ fromJSON('"m\u0000n"') }}]
+          echo DIFF::nul_after=1
+      - id: blank
+        continue-on-error: true
+        run: ' '
+      - id: blank2
+        continue-on-error: true
+        run: "\n\n"
+      - name: gen bat
+        run: |
+          mkdir gen 2>nul
+          (echo @echo DIFF::sub_ran=1& echo @exit 5)>gen\sub.bat
+          (echo @echo DIFF::sub2_ran=1& echo @exit /b 6)>gen\sub2.bat
+      - id: call1
+        continue-on-error: true
+        run: |
+          call gen\sub.bat
+          echo DIFF::after_sub=ran
+      - id: call2
+        continue-on-error: true
+        run: |
+          call gen\sub2.bat
+          echo DIFF::after_sub2=%ERRORLEVEL%
+      - id: call3
+        continue-on-error: true
+        run: |
+          gen\sub2.bat
+          echo DIFF::after_sub3=ran
+      - id: fcw
+        continue-on-error: true
+        run: |
+          echo.>>"%GITHUB_ENV%"
+          (echo RS_A=1&echo RS_B=2)>>"%GITHUB_ENV%"
+          echo RS_C=3 >>"%GITHUB_ENV%"
+          >>"%GITHUB_ENV%" echo RS_D=4
+          (echo RS_H^<^<EOF& echo l1& echo.& echo EOF)>>"%GITHUB_ENV%"
+          <nul set /p "=RS_E=5">>"%GITHUB_ENV%"
+          echo o1=x y >>"%GITHUB_OUTPUT%"
+          (echo o2^<^<EOF& echo l1& echo.& echo EOF)>>"%GITHUB_OUTPUT%"
+          echo.>>"%GITHUB_OUTPUT%"
+          <nul set /p "=o3=z">>"%GITHUB_OUTPUT%"
+      - id: fcr
+        if: always()
+        shell: pwsh
+        env:
+          O1: ${{ toJSON(steps.fcw.outputs.o1) }}
+          O2: ${{ toJSON(steps.fcw.outputs.o2) }}
+          O3: ${{ toJSON(steps.fcw.outputs.o3) }}
+        run: |
+          function hx($v) { if ($null -eq $v) { 'unset' } else { 'h' + (([Text.Encoding]::UTF8.GetBytes($v) | ForEach-Object { $_.ToString('x2') }) -join '') } }
+          foreach ($n in 'RS_A','RS_B','RS_C','RS_D','RS_E','RS_H') { Write-Output "DIFF::env_$n=$(hx ([Environment]::GetEnvironmentVariable($n)))" }
+          Write-Output "DIFF::out_o1=$env:O1"
+          Write-Output "DIFF::out_o2=$env:O2"
+          Write-Output "DIFF::out_o3=$env:O3"
+      - id: stdin
+        continue-on-error: true
+        run: |
+          set /p X=
+          echo DIFF::setp_el=%ERRORLEVEL%
+          echo DIFF::setp_x=[%X%]
+          exit /b 0
+      - id: wdc
+        continue-on-error: true
+        working-directory: C:\Windows\System32
+        run: echo DIFF::wdc=%CD%
+      - id: wdd
+        continue-on-error: true
+        working-directory: 'D:\'
+        run: echo DIFF::wdd=%CD%
+      - id: comp
+        continue-on-error: true
+        uses: ./.github/actions/rs-comp
+        with:
+          v: 'p%%q^^r'
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::o_long=${{ steps.long.outcome }}"
+          echo "DIFF::o_long2=${{ steps.long2.outcome }}"
+          echo "DIFF::o_nonl=${{ steps.nonl.outcome }}"
+          echo "DIFF::o_caret=${{ steps.caret.outcome }}"
+          echo "DIFF::o_chars=${{ steps.chars.outcome }}"
+          echo "DIFF::o_nul=${{ steps.nul.outcome }}"
+          echo "DIFF::o_blank=${{ steps.blank.outcome }}"
+          echo "DIFF::o_blank2=${{ steps.blank2.outcome }}"
+          echo "DIFF::o_call1=${{ steps.call1.outcome }}"
+          echo "DIFF::o_call2=${{ steps.call2.outcome }}"
+          echo "DIFF::o_call3=${{ steps.call3.outcome }}"
+          echo "DIFF::o_fcw=${{ steps.fcw.outcome }}"
+          echo "DIFF::o_stdin=${{ steps.stdin.outcome }}"
+          echo "DIFF::o_wdc=${{ steps.wdc.outcome }}"
+          echo "DIFF::o_wdd=${{ steps.wdd.outcome }}"
+          echo "DIFF::o_comp=${{ steps.comp.outcome }}"
+  lin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "DIFF::lin_ver=$(cat src/version.txt)"
