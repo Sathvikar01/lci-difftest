@@ -1,0 +1,13 @@
+name: arith
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - env:
+          U: ${{ 1 + 2 }}
+        shell: bash
+        run: echo "DIFF::U=$U"

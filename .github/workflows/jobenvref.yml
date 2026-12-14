@@ -1,0 +1,15 @@
+name: jobenvref
+on: push
+env:
+  W: wf
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      W2: job-${{ env.W }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::W2=$W2"

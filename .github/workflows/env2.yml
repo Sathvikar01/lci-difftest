@@ -1,0 +1,85 @@
+name: env2
+on: push
+env:
+  W: wf
+  WREF: wf-${{ github.event_name }}
+jobs:
+  selfref:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      J: job
+    steps:
+      - id: o
+        shell: bash
+        run: |
+          echo "out=o1" >> "$GITHUB_OUTPUT"
+          echo "FROMFILE=ff" >> "$GITHUB_ENV"
+      - name: self
+        env:
+          A: step-a
+          B: ${{ env.A }}|${{ env.J }}|${{ env.W }}
+          J: step-j
+          C: ${{ env.J }}
+          D: ${{ steps.o.outputs.out }}
+          E: ${{ env.FROMFILE }}
+          FROMFILE: step-ff
+          G: ${{ env.FROMFILE }}
+        shell: bash
+        run: |
+          echo "DIFF::B=$B"
+          echo "DIFF::C=$C"
+          echo "DIFF::D=$D"
+          echo "DIFF::E=$E"
+          echo "DIFF::G=$G"
+          echo "DIFF::W=$W"
+          echo "DIFF::WREF=$WREF"
+          echo "DIFF::FROMFILE=$FROMFILE"
+          echo "DIFF::ctx_in_run=${{ env.A }}|${{ env.J }}|${{ env.FROMFILE }}"
+      - name: name-${{ env.A }}-${{ env.J }}
+        id: nm
+        shell: bash
+        run: echo "DIFF::nm=ran"
+      - name: ${{ fromJSON('x') }}
+        id: badname
+        shell: bash
+        run: echo "DIFF::badname_ran=yes"
+      - name: after-badname
+        if: always()
+        shell: bash
+        run: echo "DIFF::badname=${{ steps.badname.outcome }}"
+  eqsign:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: values
+        env:
+          SP: '  lead and trail  '
+          EQ: a=b=c
+          QT: 'it''s "q"'
+          DOLLAR: $HOME
+          PCT: '%PATH%'
+          BS: 'a\b\\c'
+          UNI: 'ü€😀'
+          TAB: "a\tb"
+          CRLF: "a\r\nb"
+          EMPTYEXPR: ${{ '' }}
+        shell: python
+        run: |
+          import os
+          for k in "SP EQ QT DOLLAR PCT BS UNI TAB CRLF EMPTYEXPR".split():
+              v = os.environ.get(k)
+              print("DIFF::v_" + k + "=" + ("<unset>" if v is None else ascii(v)))
+      - name: pct-cmd
+        if: runner.os == 'Windows'
+        env:
+          PCT: '%PATH%'
+        shell: cmd
+        run: |
+          if "%PCT%"=="%%PATH%%" (echo DIFF::cmd_pct=literal) else (echo DIFF::cmd_pct=other)
