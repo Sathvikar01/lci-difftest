@@ -1,0 +1,117 @@
+name: ci
+on: push
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+jobs:
+  shells:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet build app -tl:off -v:q
+      - id: b
+        continue-on-error: true
+        run: dotnet run --project app --no-build -- exit 7
+      - id: b2
+        continue-on-error: true
+        run: dotnet run --project app --no-build -- exitnow 300
+      - id: b3
+        continue-on-error: true
+        run: dotnet run --project app --no-build -- throw
+      - id: p
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          dotnet run --project app --no-build -- exit 9
+          Write-Output "DIFF::pwsh_lastexit=$LASTEXITCODE"
+      - id: p2
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $o = dotnet run --project app --no-build -- exit 0 2>&1
+          Write-Output "DIFF::pwsh_capture_types=$(($o | ForEach-Object { $_.GetType().Name }) -join ',')"
+          Write-Output "DIFF::pwsh_capture_count=$($o.Count)"
+      - id: c
+        if: runner.os == 'Windows'
+        shell: cmd
+        continue-on-error: true
+        run: |
+          dotnet run --project app --no-build -- exit 5
+          echo DIFF::cmd_errorlevel=%ERRORLEVEL%
+      - id: c2
+        if: runner.os == 'Windows'
+        shell: cmd
+        continue-on-error: true
+        run: dotnet run --project app --no-build -- exit 6
+      - if: always()
+        run: |
+          echo "DIFF::b=${{ steps.b.outcome }}"
+          echo "DIFF::b2=${{ steps.b2.outcome }}"
+          echo "DIFF::b3=${{ steps.b3.outcome }}"
+          echo "DIFF::p=${{ steps.p.outcome }}"
+          echo "DIFF::p2=${{ steps.p2.outcome }}"
+          echo "DIFF::c=${{ steps.c.outcome }}"
+          echo "DIFF::c2=${{ steps.c2.outcome }}"
+
+  output:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet build app -tl:off -v:q
+      - run: |
+          echo "DIFF::utf_md5=$(dotnet run --project app --no-build -- utf | md5sum | cut -c1-32)"
+          echo "DIFF::utf_bytes=$(dotnet run --project app --no-build -- utf | wc -c | tr -d ' ')"
+          echo "DIFF::utf_hex=$(dotnet run --project app --no-build -- utf | od -An -tx1 | tr -d ' \n')"
+          echo "DIFF::enc=$(dotnet run --project app --no-build -- inenc | tr -d '\r')"
+          echo "DIFF::stdin=$(dotnet run --project app --no-build -- stdin | tr -d '\r')"
+          echo "DIFF::stdin_pipe=$(echo hi | dotnet run --project app --no-build -- stdin | tr -d '\r')"
+          dotnet run --project app --no-build -- interleave > io.log 2>&1
+          echo "DIFF::interleave_lines=$(wc -l < io.log | tr -d ' ')"
+          echo "DIFF::stderr_only=$(dotnet run --project app --no-build -- exit 0 2>&1 >/dev/null | tr -d '\r')"
+      - name: utf to log
+        run: dotnet run --project app --no-build -- utf
+      - name: pwsh utf
+        shell: pwsh
+        run: |
+          $o = dotnet run --project app --no-build -- utf
+          Write-Output "DIFF::pwsh_utf_len=$($o.Length)"
+          Write-Output "DIFF::pwsh_utf_cps=$(($o.ToCharArray() | ForEach-Object { [int]$_ }) -join ',')"
+          Write-Output "DIFF::pwsh_outenc=$([Console]::OutputEncoding.WebName)"
+      - name: env passthrough
+        env:
+          MYV: 'a b "c" $x'
+        run: echo "DIFF::env=$(dotnet run --project app --no-build -- env | tr -d '\r')"
+      - name: set-output via stdout
+        id: g
+        run: |
+          echo "val=$(dotnet run --project app --no-build -- exit 0 2>/dev/null | tr -d '\r')" >> "$GITHUB_OUTPUT"
+      - run: echo "DIFF::out=${{ steps.g.outputs.val }}"
+
+  ok:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet run --project app -tl:off -- exit 0
+      - run: echo "DIFF::ok=1"
