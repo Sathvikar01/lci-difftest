@@ -1,0 +1,57 @@
+name: ss-min-mxhex2
+on: push
+jobs:
+  inc:
+    name: inc ${{ matrix.os }} ${{ toJSON(matrix.v) }} ${{ matrix.tag }}
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: [4294967295, -1]
+        include:
+          - {v: '0xFFFFFFFF', tag: hex}
+    steps:
+      - shell: bash
+        run: echo "DIFF::inc=${{ strategy.job-total }}"
+  exc:
+    name: exc ${{ matrix.os }} ${{ toJSON(matrix.v) }}
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: [4294967295, -1, 2147483648]
+        exclude:
+          - v: '0xFFFFFFFF'
+          - v: '0x80000000'
+    steps:
+      - shell: bash
+        run: echo "DIFF::exc=${{ strategy.job-total }}"
+  oct:
+    name: oct ${{ matrix.os }} ${{ toJSON(matrix.v) }} ${{ matrix.tag }}
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: [4294967295, 8]
+        include:
+          - {v: '0o37777777777', tag: oct-big}
+          - {v: '0o10', tag: oct-8}
+    steps:
+      - shell: bash
+        run: echo "DIFF::oct=${{ strategy.job-total }}"
+  # job if: (server) with the same octal text
+  ifoct:
+    if: ${{ '0o37777777777' == 4294967295 }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ifoct=ran"
+  ifoct8:
+    if: ${{ '0o10' == 8 }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ifoct8=ran"
