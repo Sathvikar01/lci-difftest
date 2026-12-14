@@ -1,0 +1,21 @@
+name: t
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: cut
+        run: |
+          echo '::notice::S0 before'
+          printf '::notice::S1-%s\xf0\x9f\x98\x80tail\n' "$(head -c 4092 /dev/zero | tr '\0' x)"
+          echo 'DIFF::done=1'
+      - name: next
+        run: |
+          echo '::notice::S2 next step'
