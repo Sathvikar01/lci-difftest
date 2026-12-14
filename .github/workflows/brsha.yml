@@ -1,0 +1,17 @@
+name: rb min brsha
+on:
+  push:
+    branches: ['fx/**']
+jobs:
+  twice:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - shell: bash
+        run: echo "DIFF::branches=$(git branch --format='%(refname)' | tr '\n' ' ')"
