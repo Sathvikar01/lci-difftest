@@ -1,0 +1,25 @@
+name: sm-min-setsid
+on: push
+jobs:
+  setsid:
+    runs-on: ubuntu-latest
+    steps:
+      - name: group
+        run: echo "DIFF::step_is_group_leader=$([ "$(ps -o pgid= -p $$ | tr -d ' ')" = "$$" ] && echo y || echo n)"
+      - name: exec setsid
+        id: es
+        continue-on-error: true
+        run: exec setsid sh -c 'exit 5'
+      - name: setsid shell
+        id: ss
+        continue-on-error: true
+        shell: setsid bash -e {0}
+        run: exit 4
+      - name: report
+        run: |
+          echo "DIFF::es=${{ steps.es.outcome }}"
+          echo "DIFF::ss=${{ steps.ss.outcome }}"
+  green:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::green=y"
