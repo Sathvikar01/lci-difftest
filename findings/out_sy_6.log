@@ -1,0 +1,94 @@
+pushed tag fxtag-sy-c1 af02529e87
+Note: switching to 'af02529e878e3f5a08321a4dc868635b33288fc7'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+win done
+Note: switching to 'af02529e878e3f5a08321a4dc868635b33288fc7'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+linux done
+gh sy-tagc 13 jobs
+# sy-tagc
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49224435188, https://github.com/sankalphs/lci-difftest/actions/runs/49224435042, https://github.com/sankalphs/lci-difftest/actions/runs/49224435077, https://github.com/sankalphs/lci-difftest/actions/runs/49224434167, https://github.com/sankalphs/lci-difftest/actions/runs/49224434158, https://github.com/sankalphs/lci-difftest/actions/runs/49224434166
+
+## windows (lci exit 0, 1.9s, 6 GitHub jobs)
+
+- `create.yml/j-create-windows-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `create.yml/j-create-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `create.yml/j-create-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `pt.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `pt.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `pt.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `pt.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `ptc.yml/j-create-windows-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `ptc.yml/j-create-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `ptc.yml/j-create-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `pti.yml/j-create-windows-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `pti.yml/j-create-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `pti.yml/j-create-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `ptv.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `ptv.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `ptv.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `ptv.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `ptvv.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `ptvv.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `ptvv.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `ptvv.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "create.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pt.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pt.yml/fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ptc.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pti.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ptv.yml/j", "reason": "ski
+
+## linux (lci exit 1, 1.0s, 7 GitHub jobs)
+
+- `create.yml/j-create-ubuntu-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `create.yml/j-create-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `create.yml/j-create-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `pt.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `pt.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `pt.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `pt.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `ptc.yml/j-create-ubuntu-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `ptc.yml/j-create-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `ptc.yml/j-create-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `pti.yml/j-create-ubuntu-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `pti.yml/j-create-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `pti.yml/j-create-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `ptv.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `ptv.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `ptv.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `ptv.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `ptvv.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `ptvv.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `ptvv.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `ptvv.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "create.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pt.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ptc.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pti.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ptv.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ptvv.yml/j", "reason":
+

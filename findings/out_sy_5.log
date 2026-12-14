@@ -1,0 +1,64 @@
+published sy-onforms 652aec5baf
+published sy-min-create 25190939b8
+published sy-min-username cdc632a169
+win sy-min-create done
+win sy-onforms done
+linux sy-onforms done
+win sy-min-username done
+linux sy-min-create done
+linux sy-min-username done
+gh sy-min-username 2 jobs
+gh sy-min-create 3 jobs
+gh sy-onforms 7 jobs
+# sy-onforms
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49224101624, https://github.com/sankalphs/lci-difftest/actions/runs/49224101480, https://github.com/sankalphs/lci-difftest/actions/runs/49224101564, https://github.com/sankalphs/lci-difftest/actions/runs/49224101606, https://github.com/sankalphs/lci-difftest/actions/runs/49224101676, https://github.com/sankalphs/lci-difftest/actions/runs/49224101695, https://github.com/sankalphs/lci-difftest/actions/runs/49224101725, https://github.com/sankalphs/lci-difftest/actions/runs/49224099913, https://github.com/sankalphs/lci-difftest/actions/runs/49224097332, https://github.com/sankalphs/lci-difftest/actions/runs/49224098666, https://github.com/sankalphs/lci-difftest/actions/runs/49224096117, https://github.com/sankalphs/lci-difftest/actions/runs/49224094691, https://github.com/sankalphs/lci-difftest/actions/runs/49224093329, https://github.com/sankalphs/lci-difftest/actions/runs/49224091794, https://github.com/sankalphs/lci-difftest/actions/runs/49224090281, https://github.com/sankalphs/lci-difftest/actions/runs/49224087417, https://github.com/sankalphs/lci-difftest/actions/runs/49224088862, https://github.com/sankalphs/lci-difftest/actions/runs/49224086172, https://github.com/sankalphs/lci-difftest/actions/runs/49224083474, https://github.com/sankalphs/lci-difftest/actions/runs/49224084828, https://github.com/sankalphs/lci-difftest/actions/runs/49224083999
+
+## windows (lci exit 1, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a-dup-list.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ctl.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "f-scalar-br.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "g-scalar-paths.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "i-br-tags.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job":
+
+## linux (lci exit 1, 0.2s, 7 GitHub jobs)
+
+- `p-push-str-null.yml/j`: only in lci (success )
+- `q-wd-str.yml/j`: only in lci (success )
+- `r-create-push.yml/j` marker `ran`: GitHub='create' lci='push'
+
+# sy-min-create
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49224090034, https://github.com/sankalphs/lci-difftest/actions/runs/49224090784
+
+## windows (lci exit 0, 0.4s, 1 GitHub jobs)
+
+- `create.yml/show (windows-latest)` marker `description`: GitHub='Differential test fixtures: lci vs GitHub Actions' lci='null'
+- `create.yml/show (windows-latest)` marker `has_description`: GitHub='true' lci='false'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "create.yml/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ctl.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 2 GitHub jobs)
+
+- `create.yml/show (ubuntu-latest)` marker `description`: GitHub='Differential test fixtures: lci vs GitHub Actions' lci='null'
+- `create.yml/show (ubuntu-latest)` marker `has_description`: GitHub='true' lci='false'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "create.yml/show", "reason": "skip:os-mismatch"}]
+
+# sy-min-username
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49224098031
+
+## windows (lci exit 0, 0.4s, 1 GitHub jobs)
+
+- `user.yml/show (windows-latest)` marker `author_username`: GitHub='null' lci=''
+- `user.yml/show (windows-latest)` marker `committer_username`: GitHub='null' lci=''
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "user.yml/show", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `user.yml/show (ubuntu-latest)` marker `author_username`: GitHub='null' lci=''
+- `user.yml/show (ubuntu-latest)` marker `committer_username`: GitHub='null' lci=''
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "user.yml/show", "reason": "skip:os-mismatch"}]
+

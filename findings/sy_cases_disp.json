@@ -1,0 +1,6 @@
+[
+ {"label": "def", "workflow": "d.yml", "inputs": {}, "lci_args": ["--parallel", "1"]},
+ {"label": "given", "workflow": "d.yml", "inputs": {"s": "", "b": "false", "bq": "true", "n": "1.50", "nq": "01.5", "c": "1.50", "r": "given"}, "lci_args": ["--parallel", "1"]},
+ {"label": "ctrue", "workflow": "d.yml", "inputs": {"c": "true", "b": "true", "n": "-0", "s": " x "}, "lci_args": ["--parallel", "1"]},
+ {"label": "reqempty", "workflow": "d.yml", "inputs": {"r": "", "c": "red", "nq": ""}, "lci_args": ["--parallel", "1"]}
+]

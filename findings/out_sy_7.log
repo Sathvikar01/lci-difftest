@@ -1,0 +1,89 @@
+gh sy-disp--badc dispatch 1 could not create workflow dispatch event: HTTP 422: Provided value 'blue' for input 'c' not in the list of allowed value 0 jobs
+linux sy-disp--nocase done
+gh sy-disp--wsval dispatch 0 https://github.com/sankalphs/lci-difftest/actions/runs/49225191353 2 jobs
+gh sy-disp--nocase dispatch 0 https://github.com/sankalphs/lci-difftest/actions/runs/49225190591 2 jobs
+linux sy-disp--badc done
+win sy-disp--nocase done
+linux sy-disp--wsval done
+win sy-disp--badc done
+win sy-disp--wsval done
+# sy-disp--nocase
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49225190591
+
+## windows (lci exit 0, 0.4s, 1 GitHub jobs)
+
+- `d.yml/j-workflow_dispatch-windows-latest` marker `E_INPUTS`: GitHub='{\\n  "s": "dflt",\\n  "b": "true",\\n  "bq": "false",\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": "true",\\n  "bq": "false",\\n  "c": "green",\\n  "case": null,\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "dflt"\\n}'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `INPUTS`: GitHub='{\\n  "s": "dflt",\\n  "b": true,\\n  "bq": false,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": true,\\n  "bq": false,\\n  "c": "green",\\n  "case": null,\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "dflt"\\n}'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `IN_KEYS`: GitHub='dflt,true,false,1.5,1.50,green,rdef' lci='true,false,green,,,1.5,1.50,rdef,dflt'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `E_INPUTS`: GitHub='{\\n  "s": "dflt",\\n  "b": "true",\\n  "bq": "false",\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": "true",\\n  "bq": "false",\\n  "c": "green",\\n  "case": null,\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "dflt"\\n}'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `INPUTS`: GitHub='{\\n  "s": "dflt",\\n  "b": true,\\n  "bq": false,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": true,\\n  "bq": false,\\n  "c": "green",\\n  "case": null,\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "dflt"\\n}'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `IN_KEYS`: GitHub='dflt,true,false,1.5,1.50,green,rdef' lci='true,false,green,,,1.5,1.50,rdef,dflt'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d.yml/j", "reason": "skip:os-mismatch"}]
+
+Case nocase: inputs {}
+GitHub dispatch exit 0: https://github.com/sankalphs/lci-difftest/actions/runs/49225190591
+
+
+# sy-disp--badc
+
+GitHub runs: 
+
+## windows (lci exit 2, 0.1s, 0 GitHub jobs)
+
+- lci error: {"code": "usage.flag_value", "message": ".github/workflows/d.yml: input c is choice: \"blue\" is not one of red, green, 1.50, true", "hint": "lci help --json", "details": {"flag": "--inputs", "input": "c"}}
+
+## linux (lci exit 2, 0.1s, 0 GitHub jobs)
+
+- lci error: {"code": "usage.flag_value", "message": ".github/workflows/d.yml: input c is choice: \"blue\" is not one of red, green, 1.50, true", "hint": "lci help --json", "details": {"flag": "--inputs", "input": "c"}}
+
+Case badc: inputs {"c": "blue"}
+GitHub dispatch exit 1: could not create workflow dispatch event: HTTP 422: Provided value 'blue' for input 'c' not in the list of allowed values (https://api.github.com/repos/sankalphs/lci-difftest/actions/workflows/443006557/dispatches)
+
+
+# sy-disp--wsval
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49225191353
+
+## windows (lci exit 0, 0.3s, 1 GitHub jobs)
+
+- `d.yml/j-workflow_dispatch-windows-latest` marker `E_INPUTS`: GitHub='{\\n  "case": "wsval",\\n  "s": "dflt",\\n  "b": "true",\\n  "bq": "false",\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": "true",\\n  "bq": "false",\\n  "c": "green",\\n  "case": "wsval",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "  ",\\n  "s": "   "\\n}'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `G_R`: GitHub='"rdef"' lci='"  "'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `G_S`: GitHub='"dflt"' lci='"   "'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `INPUTS`: GitHub='{\\n  "case": "wsval",\\n  "s": "dflt",\\n  "b": true,\\n  "bq": false,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": true,\\n  "bq": false,\\n  "c": "green",\\n  "case": "wsval",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "  ",\\n  "s": "   "\\n}'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `IN_KEYS`: GitHub='wsval,dflt,true,false,1.5,1.50,green,rdef' lci='true,false,green,wsval,,1.5,1.50,  ,   '
+- `d.yml/j-workflow_dispatch-windows-latest` marker `I_R`: GitHub='"rdef"' lci='"  "'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `I_S`: GitHub='"dflt"' lci='"   "'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `E_INPUTS`: GitHub='{\\n  "case": "wsval",\\n  "s": "dflt",\\n  "b": "true",\\n  "bq": "false",\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": "true",\\n  "bq": "false",\\n  "c": "green",\\n  "case": "wsval",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "  ",\\n  "s": "   "\\n}'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `G_R`: GitHub='"rdef"' lci='"  "'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `G_S`: GitHub='"dflt"' lci='"   "'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `INPUTS`: GitHub='{\\n  "case": "wsval",\\n  "s": "dflt",\\n  "b": true,\\n  "bq": false,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": true,\\n  "bq": false,\\n  "c": "green",\\n  "case": "wsval",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "  ",\\n  "s": "   "\\n}'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `IN_KEYS`: GitHub='wsval,dflt,true,false,1.5,1.50,green,rdef' lci='true,false,green,wsval,,1.5,1.50,  ,   '
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `I_R`: GitHub='"rdef"' lci='"  "'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `I_S`: GitHub='"dflt"' lci='"   "'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d.yml/j", "reason": "skip:os-mismatch"}]
+
+Case wsval: inputs {"s": "   ", "r": "  "}
+GitHub dispatch exit 0: https://github.com/sankalphs/lci-difftest/actions/runs/49225191353
+
+

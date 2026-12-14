@@ -1,0 +1,4 @@
+[
+ {"label": "tagl", "workflow": "d.yml", "ref": "fxtag-sy-t1", "inputs": {"s": "t"}, "lci_args": ["--tag", "fxtag-sy-t1", "--parallel", "1"]},
+ {"label": "taga", "workflow": "d.yml", "ref": "fxtag-sy-a1", "inputs": {"b": "false"}, "lci_args": ["--tag", "fxtag-sy-a1", "--parallel", "1"]}
+]

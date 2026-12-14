@@ -1,0 +1,90 @@
+published sy-ev1 cca9d2d396
+linux sy-ev1 done
+win sy-ev1 done
+gh sy-ev1 23 jobs
+# sy-ev1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49222830817, https://github.com/sankalphs/lci-difftest/actions/runs/49222830974, https://github.com/sankalphs/lci-difftest/actions/runs/49222830634, https://github.com/sankalphs/lci-difftest/actions/runs/49222830760, https://github.com/sankalphs/lci-difftest/actions/runs/49222830815, https://github.com/sankalphs/lci-difftest/actions/runs/49222829859, https://github.com/sankalphs/lci-difftest/actions/runs/49222830020, https://github.com/sankalphs/lci-difftest/actions/runs/49222829956, https://github.com/sankalphs/lci-difftest/actions/runs/49222829931, https://github.com/sankalphs/lci-difftest/actions/runs/49222830172, https://github.com/sankalphs/lci-difftest/actions/runs/49222829858
+
+## windows (lci exit 0, 1.4s, 11 GitHub jobs)
+
+- `a-str.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `a-str.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `a-str.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `a-str.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `b-list.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `b-list.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `b-list.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `b-list.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `c-mapnull.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `c-mapnull.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `c-mapnull.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `c-mapnull.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `d-create.yml/j-create-windows-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `d-create.yml/j-create-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d-create.yml/j-create-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `e-createmap.yml/j-create-windows-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `e-createmap.yml/j-create-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `e-createmap.yml/j-create-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `f-createtags.yml/j-create-windows-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `f-createtags.yml/j-create-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `f-createtags.yml/j-create-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `g-pc.yml/j-create-windows-latest`: only on GitHub (success)
+- `g-pc.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `g-pc.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `g-pc.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `g-pc.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `i-createlist.yml/j-create-windows-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `i-createlist.yml/j-create-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `i-createlist.yml/j-create-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `m-createbr.yml/j-create-windows-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `m-createbr.yml/j-create-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `m-createbr.yml/j-create-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `n-ghpaths.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `n-ghpaths.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `n-ghpaths.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `n-ghpaths.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a-str.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "a-str.yml/fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "b-list.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "c-mapnull.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d-create.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "e-createm
+
+## linux (lci exit 1, 0.5s, 12 GitHub jobs)
+
+- `a-str.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `a-str.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `a-str.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `a-str.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `b-list.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `b-list.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `b-list.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `b-list.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `c-mapnull.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `c-mapnull.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `c-mapnull.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `c-mapnull.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `d-create.yml/j-create-ubuntu-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `d-create.yml/j-create-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d-create.yml/j-create-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `e-createmap.yml/j-create-ubuntu-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `e-createmap.yml/j-create-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `e-createmap.yml/j-create-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `f-createtags.yml/j-create-ubuntu-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `f-createtags.yml/j-create-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `f-createtags.yml/j-create-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `g-pc.yml/j-create-ubuntu-latest`: only on GitHub (success)
+- `g-pc.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `g-pc.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `g-pc.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `g-pc.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `i-createlist.yml/j-create-ubuntu-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `i-createlist.yml/j-create-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `i-createlist.yml/j-create-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `m-createbr.yml/j-create-ubuntu-latest` marker `E_DESC`: GitHub='"Differential test fixtures: lci vs GitHub Actions"' lci='null'
+- `m-createbr.yml/j-create-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `m-createbr.yml/j-create-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `n-ghpaths.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `n-ghpaths.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `n-ghpaths.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `n-ghpaths.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "a-str.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "b-list.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "c-mapnull.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d-create.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "e-createmap.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "
+

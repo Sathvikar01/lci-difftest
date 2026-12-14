@@ -1,0 +1,62 @@
+linux sy-disp--tagl done
+win sy-disp--tagl done
+gh sy-disp--taga dispatch 0 https://github.com/sankalphs/lci-difftest/actions/runs/49223926041 2 jobs
+gh sy-disp--tagl dispatch 0 https://github.com/sankalphs/lci-difftest/actions/runs/49223928127 2 jobs
+win sy-disp--taga done
+linux sy-disp--taga done
+# sy-disp--tagl
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49223928127
+
+## windows (lci exit 0, 1.2s, 1 GitHub jobs)
+
+- `d.yml/j-workflow_dispatch-windows-latest` marker `E_INPUTS`: GitHub='{\\n  "case": "tagl",\\n  "s": "t",\\n  "b": "true",\\n  "bq": "false",\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": "true",\\n  "bq": "false",\\n  "c": "green",\\n  "case": "tagl",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "t"\\n}'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `INPUTS`: GitHub='{\\n  "case": "tagl",\\n  "s": "t",\\n  "b": true,\\n  "bq": false,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": true,\\n  "bq": false,\\n  "c": "green",\\n  "case": "tagl",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "t"\\n}'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `IN_KEYS`: GitHub='tagl,t,true,false,1.5,1.50,green,rdef' lci='true,false,green,tagl,,1.5,1.50,rdef,t'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `E_INPUTS`: GitHub='{\\n  "case": "tagl",\\n  "s": "t",\\n  "b": "true",\\n  "bq": "false",\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": "true",\\n  "bq": "false",\\n  "c": "green",\\n  "case": "tagl",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "t"\\n}'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `INPUTS`: GitHub='{\\n  "case": "tagl",\\n  "s": "t",\\n  "b": true,\\n  "bq": false,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": true,\\n  "bq": false,\\n  "c": "green",\\n  "case": "tagl",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "t"\\n}'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `IN_KEYS`: GitHub='tagl,t,true,false,1.5,1.50,green,rdef' lci='true,false,green,tagl,,1.5,1.50,rdef,t'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d.yml/j", "reason": "skip:os-mismatch"}]
+
+Case tagl: inputs {"s": "t"}
+GitHub dispatch exit 0: https://github.com/sankalphs/lci-difftest/actions/runs/49223928127
+
+
+# sy-disp--taga
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49223926041
+
+## windows (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `d.yml/j-workflow_dispatch-windows-latest` marker `E_INPUTS`: GitHub='{\\n  "case": "taga",\\n  "s": "dflt",\\n  "b": "false",\\n  "bq": "false",\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": "false",\\n  "bq": "false",\\n  "c": "green",\\n  "case": "taga",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "dflt"\\n}'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `INPUTS`: GitHub='{\\n  "case": "taga",\\n  "s": "dflt",\\n  "b": false,\\n  "bq": false,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": false,\\n  "bq": false,\\n  "c": "green",\\n  "case": "taga",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "dflt"\\n}'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `IN_KEYS`: GitHub='taga,dflt,false,false,1.5,1.50,green,rdef' lci='false,false,green,taga,,1.5,1.50,rdef,dflt'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d.yml/j-workflow_dispatch-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `E_INPUTS`: GitHub='{\\n  "case": "taga",\\n  "s": "dflt",\\n  "b": "false",\\n  "bq": "false",\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": "false",\\n  "bq": "false",\\n  "c": "green",\\n  "case": "taga",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "dflt"\\n}'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `INPUTS`: GitHub='{\\n  "case": "taga",\\n  "s": "dflt",\\n  "b": false,\\n  "bq": false,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "c": "green",\\n  "r": "rdef"\\n}' lci='{\\n  "b": false,\\n  "bq": false,\\n  "c": "green",\\n  "case": "taga",\\n  "e": null,\\n  "n": "1.5",\\n  "nq": "1.50",\\n  "r": "rdef",\\n  "s": "dflt"\\n}'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `IN_KEYS`: GitHub='taga,dflt,false,false,1.5,1.50,green,rdef' lci='false,false,green,taga,,1.5,1.50,rdef,dflt'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='false' lci='true'
+- `d.yml/j-workflow_dispatch-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d.yml/j", "reason": "skip:os-mismatch"}]
+
+Case taga: inputs {"b": "false"}
+GitHub dispatch exit 0: https://github.com/sankalphs/lci-difftest/actions/runs/49223926041
+
+

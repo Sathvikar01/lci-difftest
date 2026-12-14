@@ -1,0 +1,50 @@
+published sy-upd 6f3e2e2b6e 4a95644e4a 98ed9d918d
+win sy-upd done
+linux sy-upd done
+gh sy-upd 9 jobs
+# sy-upd
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49223672546, https://github.com/sankalphs/lci-difftest/actions/runs/49223672556, https://github.com/sankalphs/lci-difftest/actions/runs/49223672415, https://github.com/sankalphs/lci-difftest/actions/runs/49223672502
+
+## windows (lci exit 0, 1.9s, 4 GitHub jobs)
+
+- `ctl.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `ctl.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `ctl.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `ctl.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `p-file.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `p-file.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `p-file.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `p-file.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `p-gh.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `p-gh.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `p-gh.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `p-gh.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `p-ghstar.yml/j-push-windows-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `p-ghstar.yml/j-push-windows-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `p-ghstar.yml/j-push-windows-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `p-ghstar.yml/j-push-windows-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ctl.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ctl.yml/fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "p-file.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "p-gh.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "p-ghstar.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.3s, 5 GitHub jobs)
+
+- `ctl.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `ctl.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `ctl.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `ctl.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `p-file.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `p-file.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `p-file.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `p-file.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `p-gh.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `p-gh.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `p-gh.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `p-gh.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+- `p-ghstar.yml/j-push-ubuntu-latest` marker `E_HCAU`: GitHub='null' lci='""'
+- `p-ghstar.yml/j-push-ubuntu-latest` marker `E_REPO_MB`: GitHub='"main"' lci='null'
+- `p-ghstar.yml/j-push-ubuntu-latest` marker `PUSHER_ACTOR`: GitHub='true' lci='false'
+- `p-ghstar.yml/j-push-ubuntu-latest` marker `SENDER_TYPE`: GitHub='"User"' lci='null'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ctl.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "p-file.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "p-gh.yml/j", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "p-ghstar.yml/j", "reason": "skip:os-mismatch"}]
+

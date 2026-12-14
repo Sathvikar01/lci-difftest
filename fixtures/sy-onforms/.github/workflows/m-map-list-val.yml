@@ -1,0 +1,7 @@
+on:
+  push: [branches]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=${{ github.event_name }}"

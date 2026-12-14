@@ -1,0 +1,5 @@
+[
+ {"label": "nocase", "workflow": "d.yml", "inputs": {}, "omit_case": true, "title": "q workflow_dispatch", "lci_args": ["--parallel", "1"]},
+ {"label": "badc", "workflow": "d.yml", "inputs": {"c": "blue"}, "lci_args": ["--parallel", "1"]},
+ {"label": "wsval", "workflow": "d.yml", "inputs": {"s": "   ", "r": "  "}, "lci_args": ["--parallel", "1"]}
+]

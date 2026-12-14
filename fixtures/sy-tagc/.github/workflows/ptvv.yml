@@ -1,0 +1,64 @@
+on:
+  push:
+    tags: ['fxtag-sy-c**']
+jobs:
+  j:
+    name: j-${{ github.event_name }}-${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: ctx
+        shell: bash
+        env:
+          X_EV: ${{ github.event_name }}
+          X_REF: ${{ github.ref }}
+          X_REFN: ${{ github.ref_name }}
+          X_REFT: ${{ github.ref_type }}
+          X_REFP: ${{ github.ref_protected }}
+          X_BASE: ${{ github.base_ref }}
+          X_HEAD: ${{ github.head_ref }}
+          X_SHA_AFTER: ${{ github.sha == github.event.after }}
+          X_SHA_HC: ${{ github.sha == github.event.head_commit.id }}
+          X_E_REF: ${{ github.event.ref }}
+          X_E_REFT: ${{ toJSON(github.event.ref_type) }}
+          X_E_MB: ${{ toJSON(github.event.master_branch) }}
+          X_E_DESC: ${{ toJSON(github.event.description) }}
+          X_E_PT: ${{ toJSON(github.event.pusher_type) }}
+          X_E_ACTION: ${{ toJSON(github.event.action) }}
+          X_E_BEFORE: ${{ toJSON(github.event.before) }}
+          X_E_AFTER_SHA: ${{ github.event.after == github.sha }}
+          X_E_CREATED: ${{ toJSON(github.event.created) }}
+          X_E_DELETED: ${{ toJSON(github.event.deleted) }}
+          X_E_FORCED: ${{ toJSON(github.event.forced) }}
+          X_E_BASEREF: ${{ toJSON(github.event.base_ref) }}
+          X_E_CMP: ${{ github.event.compare }}
+          X_E_CIDS: ${{ join(github.event.commits.*.id, ',') }}
+          X_E_CMSG: ${{ join(github.event.commits.*.message, '|') }}
+          X_E_CDIST: ${{ join(github.event.commits.*.distinct, ',') }}
+          X_E_HCMSG: ${{ github.event.head_commit.message }}
+          X_E_HCAN: ${{ github.event.head_commit.author.name }}
+          X_E_HCAE_SET: ${{ github.event.head_commit.author.email != '' }}
+          X_E_HCAU: ${{ toJSON(github.event.head_commit.author.username) }}
+          X_E_HCCN: ${{ github.event.head_commit.committer.name }}
+          X_E_HCDIST: ${{ toJSON(github.event.head_commit.distinct) }}
+          X_E_HCURL: ${{ contains(github.event.head_commit.url, '/commit/') }}
+          X_E_HCTREE_SET: ${{ github.event.head_commit.tree_id != '' }}
+          X_PUSHER_ACTOR: ${{ github.event.pusher.name == github.actor }}
+          X_PUSHER_EMAIL_SET: ${{ github.event.pusher.email != null && github.event.pusher.email != '' }}
+          X_SENDER_ACTOR: ${{ github.event.sender.login == github.actor }}
+          X_SENDER_TYPE: ${{ toJSON(github.event.sender.type) }}
+          X_E_INPUTS: ${{ toJSON(github.event.inputs) }}
+          X_INPUTS: ${{ toJSON(inputs) }}
+          X_E_WF: ${{ toJSON(github.event.workflow) }}
+          X_E_REPO_FULL: ${{ github.event.repository.full_name }}
+          X_E_REPO_DEF: ${{ toJSON(github.event.repository.default_branch) }}
+          X_E_REPO_MB: ${{ toJSON(github.event.repository.master_branch) }}
+          X_TRIG_ACTOR: ${{ github.triggering_actor == github.actor }}
+          X_WF_REF: ${{ github.workflow_ref }}
+        run: |
+          sha="$GITHUB_SHA"
+          for k in EV REF REFN REFT REFP BASE HEAD SHA_AFTER SHA_HC E_REF E_REFT E_MB E_DESC E_PT E_ACTION E_BEFORE E_AFTER_SHA E_CREATED E_DELETED E_FORCED E_BASEREF E_CMP E_CIDS E_CMSG E_CDIST E_HCMSG E_HCAN E_HCAE_SET E_HCAU E_HCCN E_HCDIST E_HCURL E_HCTREE_SET PUSHER_ACTOR PUSHER_EMAIL_SET SENDER_ACTOR SENDER_TYPE E_INPUTS INPUTS E_WF E_REPO_FULL E_REPO_DEF E_REPO_MB TRIG_ACTOR WF_REF; do v="X_$k"; v="${!v}"; v="${v//$sha/<SHA>}"; v="${v//${sha:0:12}/<SHA12>}"; v="${v//$'\n'/\\n}"; echo "DIFF::$k=$v"; done
+          for k in GITHUB_EVENT_NAME GITHUB_REF GITHUB_REF_NAME GITHUB_REF_TYPE GITHUB_REF_PROTECTED GITHUB_BASE_REF GITHUB_HEAD_REF; do if [ -n "${!k+x}" ]; then echo "DIFF::ENV_$k=${!k}"; else echo "DIFF::ENV_$k=<unset>"; fi; done
