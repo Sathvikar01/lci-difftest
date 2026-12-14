@@ -1,0 +1,94 @@
+name: probe
+on: push
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: proc
+        if: runner.os == 'Linux'
+        run: |
+          echo "DIFF::umask=$(umask)"
+          echo "DIFF::nice=$(nice)"
+          echo "DIFF::ulimit_s=$(ulimit -s)"
+          echo "raw nofile=$(ulimit -n) hard=$(ulimit -Hn) nproc=$(ulimit -u) core=$(ulimit -c) stack_h=$(ulimit -Hs)"
+          echo "DIFF::sigign=$(awk '/^SigIgn/{print $2}' /proc/self/status)"
+          echo "DIFF::sigblk=$(awk '/^SigBlk/{print $2}' /proc/self/status)"
+          echo "DIFF::shsigign=$(awk '/^SigIgn/{print $2}' /proc/$$/status)"
+          echo "DIFF::fds=$(ls /proc/self/fd | tr '\n' ' ')"
+          echo "DIFF::shfds=$(ls /proc/$$/fd | tr '\n' ' ')"
+          for f in 0 1 2; do echo "DIFF::fd${f}type=$(readlink /proc/$$/fd/$f | sed -e 's/:\[.*//' -e 's#^/dev/pts/.*#pts#')"; done
+          if [ /proc/$$/fd/1 -ef /proc/$$/fd/2 ]; then echo "DIFF::out_eq_err=yes"; else echo "DIFF::out_eq_err=no"; fi
+          echo "DIFF::stdin_bytes=$(cat | wc -c)"
+          echo "DIFF::tty=$(tty 2>&1)"
+          if [ -t 0 ]; then echo "DIFF::t0=y"; else echo "DIFF::t0=n"; fi
+          if [ -t 1 ]; then echo "DIFF::t1=y"; else echo "DIFF::t1=n"; fi
+          ( : </dev/tty ) 2>/dev/null && echo "DIFF::devtty=open" || echo "DIFF::devtty=fail"
+          echo "DIFF::flags=$-"
+          echo "DIFF::pipefail=$(set -o | awk '$1=="pipefail"{print $2}')"
+          echo "DIFF::dollar0_dir_is_temp=$([ "$(dirname "$0")" = "$RUNNER_TEMP" ] && echo y || echo n)"
+          echo "DIFF::dollar0_abs=$(case $0 in /*) echo y;; *) echo n;; esac)"
+          echo "DIFF::dollar0_ext=${0##*.}"
+          echo "DIFF::bash_source_eq=$([ "${BASH_SOURCE[0]}" = "$0" ] && echo y || echo n)"
+          echo "DIFF::script_mode=$(stat -c %a "$0")"
+          echo "DIFF::script_owner_me=$([ "$(stat -c %U "$0")" = "$(id -un)" ] && echo y || echo n)"
+          echo "DIFF::script_lines=$(wc -l < "$0")"
+          echo "DIFF::BASH=$BASH"
+          echo "DIFF::cmdline=$(tr '\0' ' ' < /proc/$$/cmdline | sed "s#$0#SCRIPT#")"
+          echo "DIFF::exe=$(readlink /proc/$$/exe)"
+          echo "raw SHLVL=$SHLVL OLDPWD=${OLDPWD-unset} LANG=${LANG-unset} LC_ALL=${LC_ALL-unset} TZ=${TZ-unset} TERM=${TERM-unset} TMPDIR=${TMPDIR-unset}"
+          echo "raw ppid_comm=$(cat /proc/$PPID/comm) pgid_eq_pid=$([ "$(ps -o pgid= -p $$ | tr -d ' ')" = "$$" ] && echo y || echo n) sid=$(ps -o sid= -p $$ | tr -d ' ') pid=$$"
+          echo "raw date_Z=$(date +%Z) id=$(id -u):$(id -g) groups=$(id -Gn | wc -w)"
+          echo "raw names=$(env -0 | cut -z -d= -f1 | tr '\0' '\n' | sort | tr '\n' ' ')"
+          echo "DIFF::ghnames=$(env -0 | cut -z -d= -f1 | tr '\0' '\n' | grep -E '^(GITHUB_|RUNNER_|ACTIONS_|CI$|Image)' | grep -vE '^ACTIONS_(RUNTIME|RESULTS|CACHE|ID_TOKEN|ORCHESTRATION)' | sort | tr '\n' ' ')"
+          echo "raw temp_list=$(ls -A "$RUNNER_TEMP" | sed 's/[0-9a-f-]\{36\}/UUID/' | sort | tr '\n' ' ')"
+          echo "$0" > "$RUNNER_TEMP/ri-prev"
+          cd /tmp
+          export RIX=1
+      - name: explicit bash
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          echo "DIFF::bflags=$-"
+          echo "DIFF::bpipefail=$(set -o | awk '$1=="pipefail"{print $2}')"
+          echo "DIFF::bcmdline=$(tr '\0' ' ' < /proc/$$/cmdline | sed "s#$0#SCRIPT#")"
+          echo "DIFF::prev_script_exists=$([ -e "$(cat "$RUNNER_TEMP/ri-prev")" ] && echo y || echo n)"
+          echo "DIFF::cwd_is_ws=$([ "$(pwd)" = "$GITHUB_WORKSPACE" ] && echo y || echo n)"
+          echo "DIFF::rix=${RIX-unset}"
+          echo "raw OLDPWD=${OLDPWD-unset}"
+          f() { false; echo "in-f"; }
+          f || true
+          g() { false; echo "in-g"; }
+          if g; then echo "DIFF::g=ok"; fi
+          echo "DIFF::subst=$(false; echo still)"
+      - name: sh
+        if: runner.os == 'Linux'
+        shell: sh
+        run: |
+          echo "DIFF::shflags=$-"
+          echo "DIFF::shexe=$(readlink -f /proc/$$/exe)"
+          echo "DIFF::shcmdline=$(tr '\0' ' ' < /proc/$$/cmdline | sed "s#$0#SCRIPT#")"
+          echo "DIFF::sh0ext=${0##*.}"
+          echo "DIFF::shsigign=$(awk '/^SigIgn/{print $2}' /proc/self/status)"
+          x=$(echo a | false | echo b); echo "DIFF::shpipe=$x"
+      - name: python
+        if: runner.os == 'Linux'
+        shell: python
+        run: |
+          import os, sys, stat
+          print("DIFF::py0ext=" + os.path.splitext(sys.argv[0])[1])
+          print("DIFF::pymode=" + oct(stat.S_IMODE(os.stat(sys.argv[0]).st_mode)))
+          print("DIFF::pystdin=" + str(sys.stdin.isatty()) + "/" + repr(sys.stdin.read()))
+          print("DIFF::pyfds=" + " ".join(sorted(os.listdir("/proc/self/fd"), key=int)))
+          print("DIFF::pyenc=" + sys.stdout.encoding + "/" + sys.getfilesystemencoding())
+      - name: generic (both OS)
+        shell: bash
+        run: |
+          echo "DIFF::g_flags=$-"
+          echo "DIFF::g_stdin=$(cat | wc -c)"
+          echo "DIFF::g_ext=${0##*.}"
+          if [ -t 0 ]; then echo "DIFF::g_t0=y"; else echo "DIFF::g_t0=n"; fi
+          if [ -t 1 ]; then echo "DIFF::g_t1=y"; else echo "DIFF::g_t1=n"; fi

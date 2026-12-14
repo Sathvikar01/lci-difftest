@@ -1,0 +1,35 @@
+name: sig
+on: push
+jobs:
+  sig:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [term, kill, segv, int, hup, quit, abrt, usr1, alrm, pipe, tstp, ttin, shterm, exit256, exitneg, subsegv]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: signal
+        timeout-minutes: 1
+        run: |
+          echo "DIFF::start=${{ matrix.case }}"
+          case "${{ matrix.case }}" in
+            term) kill -TERM $$ ;;
+            kill) kill -KILL $$ ;;
+            segv) kill -SEGV $$ ;;
+            int) kill -INT $$ ;;
+            hup) kill -HUP $$ ;;
+            quit) kill -QUIT $$ ;;
+            abrt) kill -ABRT $$ ;;
+            usr1) kill -USR1 $$ ;;
+            alrm) kill -ALRM $$ ;;
+            pipe) kill -PIPE $$ ;;
+            tstp) kill -TSTP $$ ;;
+            ttin) kill -TTIN $$ ;;
+            shterm) sh -c 'kill -TERM $$' ;;
+            exit256) exit 256 ;;
+            exitneg) exit -1 ;;
+            subsegv) sh -c 'kill -SEGV $$' ;;
+          esac
+          sleep 1
+          echo "DIFF::survived=${{ matrix.case }}"
