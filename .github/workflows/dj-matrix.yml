@@ -1,0 +1,12 @@
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        s: [bash]
+    defaults:
+      run:
+        shell: ${{ matrix.s }}
+    steps:
+      - run: echo "DIFF::c=ok"

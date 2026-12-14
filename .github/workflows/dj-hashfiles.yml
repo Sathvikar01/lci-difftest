@@ -1,0 +1,9 @@
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: ${{ hashFiles('x') || 'bash' }}
+    steps:
+      - run: echo "DIFF::c=ok"

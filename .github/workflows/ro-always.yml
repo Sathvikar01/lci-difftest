@@ -1,0 +1,6 @@
+on: push
+jobs:
+  j:
+    runs-on: ${{ always() && 'ubuntu-latest' }}
+    steps:
+      - run: echo "DIFF::c=ok"

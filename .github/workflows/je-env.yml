@@ -1,0 +1,10 @@
+on: push
+env:
+  A: a
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      B: ${{ env.A }}
+    steps:
+      - run: echo "DIFF::c=ok"
