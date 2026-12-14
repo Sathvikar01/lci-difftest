@@ -1,0 +1,25 @@
+name: rw-min-walk
+on: push
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - name: make tree
+        run: |
+          rm -rf t && mkdir -p t/locked && echo a > t/a.txt && echo l > t/locked/l.txt
+          chmod 000 t/locked
+          ln -s loop t/loop
+      # No pattern can match below t/locked or t/loop.
+      - id: u
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: rw-min-walk
+          path: t/*.txt
+      - run: echo "DIFF::u=${{ steps.u.outcome }}"
+      - if: always()
+        run: chmod 755 t/locked
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=yes"
