@@ -1,0 +1,199 @@
+name: sr-art2
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  up:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      id1: ${{ steps.v1.outputs.artifact-id }}
+      id2: ${{ steps.v2.outputs.artifact-id }}
+    steps:
+      - name: make files
+        run: |
+          rm -rf g
+          mkdir -p g/sub g/.hd g/keep
+          echo a > g/a.txt
+          echo b > g/sub/b.txt
+          echo h > g/.hidden
+          echo hh > g/.hd/h.txt
+          echo l > g/x.log
+          echo k > g/keep/k.txt
+          if [ "$RUNNER_OS" = Linux ]; then
+            ln -s a.txt g/link.txt
+            ln -s sub g/linkdir
+            ln -s nowhere g/dangling
+          fi
+      - name: v1 explicit hidden file
+        id: v1
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v1-${{ runner.os }}
+          path: g/.hidden
+      - name: v2 hidden dir as root
+        id: v2
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v2-${{ runner.os }}
+          path: g/.hd
+      - name: v3 lca with missing line
+        id: v3
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v3-${{ runner.os }}
+          path: |
+            g/sub/b.txt
+            g/missing/x.txt
+      - name: v4 lca with missing line outside
+        id: v4
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v4-${{ runner.os }}
+          path: |
+            g/sub/b.txt
+            other/nothere
+      - name: v5 exclude before include
+        id: v5
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v5-${{ runner.os }}
+          path: |
+            !g/x.log
+            g/**
+      - name: v6 include then exclude dir then include file
+        id: v6
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v6-${{ runner.os }}
+          path: |
+            g
+            !g/keep
+            g/keep/k.txt
+      - name: v7 dot slash prefix
+        id: v7
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v7-${{ runner.os }}
+          path: ./g/sub
+      - name: v8 symlinks dir
+        id: v8
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v8-${{ runner.os }}
+          path: g
+      - name: v9 name with space and unicode
+        id: v9
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr v9 ü ${{ runner.os }}
+          path: g/a.txt
+      - name: v10 error missing
+        id: v10
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v10-${{ runner.os }}
+          path: g/none.txt
+          if-no-files-found: error
+      - name: v11 compression 10
+        id: v11
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v11-${{ runner.os }}
+          path: g/a.txt
+          compression-level: 10
+      - name: v12 retention 100000
+        id: v12
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v12-${{ runner.os }}
+          path: g/a.txt
+          retention-days: 100000
+      - name: v13 two lines same file
+        id: v13
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-v13-${{ runner.os }}
+          path: |
+            g/a.txt
+            g/*.txt
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::up=${{ steps.v1.outcome }} ${{ steps.v2.outcome }} ${{ steps.v3.outcome }} ${{ steps.v4.outcome }} ${{ steps.v5.outcome }} ${{ steps.v6.outcome }} ${{ steps.v7.outcome }} ${{ steps.v8.outcome }} ${{ steps.v9.outcome }} ${{ steps.v10.outcome }} ${{ steps.v11.outcome }} ${{ steps.v12.outcome }} ${{ steps.v13.outcome }}"
+          echo "DIFF::ids_set=${{ steps.v1.outputs.artifact-id != '' }} ${{ steps.v2.outputs.artifact-id != '' }} ${{ steps.v3.outputs.artifact-id != '' }} ${{ steps.v4.outputs.artifact-id != '' }} ${{ steps.v10.outputs.artifact-id != '' }} ${{ steps.v11.outputs.artifact-id != '' }} ${{ steps.v12.outputs.artifact-id != '' }}"
+
+  down:
+    needs: up
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf all ids np nm ni
+      - name: all
+        id: all
+        uses: actions/download-artifact@v4
+        with:
+          path: all
+      - name: by ids
+        id: ids
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.up.outputs.id1 }},${{ needs.up.outputs.id2 }}
+          path: ids
+      - name: name and pattern
+        id: np
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-v7-${{ runner.os }}
+          pattern: sr-v1-*
+          path: np
+      - name: name and merge
+        id: nm
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-v7-${{ runner.os }}
+          merge-multiple: true
+          path: nm
+      - name: name and ids
+        id: ni
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-v7-${{ runner.os }}
+          artifact-ids: ${{ needs.up.outputs.id1 }}
+          path: ni
+      - name: report
+        if: always()
+        run: |
+          for x in np nm ni; do echo "DIFF::dl_$x=$(cd $x 2>/dev/null && find . -type f | LC_ALL=C sort | tr '\n' '|')"; done
+          echo "DIFF::dl_outcomes=${{ steps.np.outcome }} ${{ steps.nm.outcome }} ${{ steps.ni.outcome }}"
+          for d in all/*${{ runner.os }}; do
+            n=$(basename "$d")
+            echo "DIFF::art_${n// /_}=$(cd "$d" && find . \( -type f -o -type l \) | LC_ALL=C sort | while read f; do printf '%s=%s;' "$f" "$(cat "$f" 2>/dev/null)"; done)"
+          done
+          echo "DIFF::ids=${{ steps.ids.outcome }}/$(cd ids 2>/dev/null && find . -type f | LC_ALL=C sort | tr '\n' '|')"
