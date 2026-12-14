@@ -1,0 +1,142 @@
+name: d-expr2
+on: push
+env:
+  WF_ENV: wfval
+  Mixed_Case: mc
+jobs:
+  ex:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        Flavor: [Vanilla]
+    runs-on: ${{ matrix.os }}
+    env:
+      JOB_ENV: jobval
+      NUM_ENV: "10"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: case insensitive contexts
+        run: |
+          echo "DIFF::matrix_upper=${{ matrix.FLAVOR }}"
+          echo "DIFF::matrix_OS=${{ matrix.OS == matrix.os }}"
+          echo "DIFF::env_lower=${{ env.mixed_case }}"
+          echo "DIFF::env_upper=${{ env.WF_ENV }}|${{ env.wf_env }}"
+          echo "DIFF::index_ci=${{ github['Event_Name'] }}"
+      - name: step env in own if
+        if: env.STEP_ONLY == 'yes'
+        env:
+          STEP_ONLY: "yes"
+        run: echo "DIFF::step_env_in_own_if=ran"
+      - name: job env in if
+        if: env.JOB_ENV == 'jobval' && env.NUM_ENV == 10
+        run: echo "DIFF::job_env_if=ran"
+      - name: env compare num
+        if: env.NUM_ENV > 9
+        run: echo "DIFF::env_num_gt=ran"
+      - name: comparisons
+        run: |
+          echo "DIFF::c1=${{ '0x10' == 16 }}"
+          echo "DIFF::c2=${{ ' 1 ' == 1 }}"
+          echo "DIFF::c3=${{ '' == 0 }}"
+          echo "DIFF::c4=${{ null == 0 }}"
+          echo "DIFF::c5=${{ 'abc' < 'ABD' }}"
+          echo "DIFF::c6=${{ '1e2' == 100 }}"
+          echo "DIFF::c8=${{ '-0' == 0 }}"
+          echo "DIFF::c9=${{ '+5' == 5 }}"
+          echo "DIFF::c10=${{ '.5' == 0.5 }}"
+          echo "DIFF::c11=${{ '5.' == 5 }}"
+          echo "DIFF::c12=${{ 'true' == true }}"
+          echo "DIFF::c13=${{ true == 1 }}"
+          echo "DIFF::c14=${{ fromJSON('[]') == fromJSON('[]') }}"
+          echo "DIFF::c15=${{ 'a' == 'A' }}"
+          echo "DIFF::c16=${{ 'ı' == 'I' }}"
+          echo "DIFF::c17=${{ 'ß' == 'SS' }}"
+          echo "DIFF::c18=${{ '0b11' == 3 }}"
+          echo "DIFF::c19=${{ '0o7' == 7 }}"
+          echo "DIFF::c20=${{ '1_000' == 1000 }}"
+          echo "DIFF::c21=${{ 2 > '10' }}"
+          echo "DIFF::c22=${{ 'b' > 'a' }}"
+          echo "DIFF::c23=${{ '\t1\n' == 1 }}"
+      - name: number formatting
+        run: |
+          echo "DIFF::n1=${{ fromJSON('1e3') }}"
+          echo "DIFF::n2=${{ fromJSON('1.50') }}"
+          echo "DIFF::n3=${{ fromJSON('123456789012345678') }}"
+          echo "DIFF::n4=${{ fromJSON('0.1') }}"
+          echo "DIFF::n5=${{ fromJSON('-0') }}"
+          echo "DIFF::n7=${{ fromJSON('1e-7') }}"
+          echo "DIFF::n8=${{ fromJSON('1e21') }}"
+          echo "DIFF::n9=${{ 1.0 }}"
+          echo "DIFF::n10=${{ toJSON(fromJSON('1.0')) }}"
+          echo "DIFF::n11=${{ toJSON(1e3) }}"
+          echo "DIFF::n12=${{ format('{0}', 2.50) }}"
+          echo "DIFF::n13=${{ fromJSON('true') && 'T' || 'F' }}"
+          echo "DIFF::n14=${{ fromJSON('false') && 'T' || 'F' }}"
+          echo "DIFF::n15=${{ fromJSON('"str"') }}"
+          echo "DIFF::n16=${{ 9007199254740993 }}"
+          echo "DIFF::n17=${{ fromJSON('1E2') }}"
+      - name: format braces
+        run: |
+          echo "DIFF::f1=${{ format('{{0}}', 'x') }}"
+          echo "DIFF::f2=${{ format('{0}{{}}{1}', 'a', 'b') }}"
+          echo "DIFF::f3=${{ format('{{{0}}}', 'z') }}"
+          echo "DIFF::f4=${{ format('{1}-{0}-{1}', 'p', 'q') }}"
+          echo "DIFF::f6=${{ format('{0}', fromJSON('null')) }}|"
+          echo "DIFF::f7=${{ format('{0}', true) }}"
+      - name: contains on arrays
+        run: |
+          echo "DIFF::a1=${{ contains(fromJSON('[1,2,3]'), '2') }}"
+          echo "DIFF::a2=${{ contains(fromJSON('["a","B"]'), 'b') }}"
+          echo "DIFF::a3=${{ contains(fromJSON('[true]'), 'true') }}"
+          echo "DIFF::a4=${{ contains(fromJSON('[["x"]]'), 'x') }}"
+          echo "DIFF::a5=${{ contains(fromJSON('[null]'), '') }}"
+          echo "DIFF::a6=${{ contains(fromJSON('{"k":"v"}'), 'v') }}"
+          echo "DIFF::a7=${{ contains(fromJSON('[1.0]'), '1') }}"
+          echo "DIFF::a8=${{ contains(123, 2) }}"
+          echo "DIFF::a9=${{ startsWith(123, 1) }}"
+          echo "DIFF::a10=${{ endsWith(true, 'UE') }}"
+          echo "DIFF::a11=${{ join(fromJSON('[1,true,null,"s"]'), '-') }}"
+          echo "DIFF::a12=${{ join('abc') }}"
+          echo "DIFF::a13=${{ join(fromJSON('[{"a":1},{"a":2},{"b":3}]').*.a, ',') }}"
+          echo "DIFF::a14=${{ join(fromJSON('{"x":{"a":1},"y":{"a":2}}').*.a, ',') }}"
+      - name: risky f5
+        id: r_f5
+        continue-on-error: true
+        run: echo "DIFF::f5=${{ format('}}') }}"
+      - name: risky f5 outcome
+        if: always()
+        run: echo "DIFF::f5_outcome=${{ steps.r_f5.outcome }}"
+      - name: risky f8
+        id: r_f8
+        continue-on-error: true
+        run: echo "DIFF::f8=${{ format('{0:D2}', 1) }}"
+      - name: risky f8 outcome
+        if: always()
+        run: echo "DIFF::f8_outcome=${{ steps.r_f8.outcome }}"
+      - name: risky f9
+        id: r_f9
+        continue-on-error: true
+        run: echo "DIFF::f9=${{ format('{0} {1}', 'only') }}"
+      - name: risky f9 outcome
+        if: always()
+        run: echo "DIFF::f9_outcome=${{ steps.r_f9.outcome }}"
+      - name: risky f10
+        id: r_f10
+        continue-on-error: true
+        run: echo "DIFF::f10=${{ format('{2147483648}', 'a') }}"
+      - name: risky f10 outcome
+        if: always()
+        run: echo "DIFF::f10_outcome=${{ steps.r_f10.outcome }}"
+      - name: planted failure
+        run: test "${{ matrix.flavor }}" = "Chocolate"
+  ok:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ok=green"

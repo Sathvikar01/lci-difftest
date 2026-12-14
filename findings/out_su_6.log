@@ -1,0 +1,21 @@
+published su-min-ws b936899030
+linux su-min-ws done
+win su-min-ws done
+gh su-min-ws 4 jobs
+# su-min-ws
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49212917371, https://github.com/sankalphs/lci-difftest/actions/runs/49212917431
+
+## windows (lci exit 1, 0.5s, 2 GitHub jobs)
+
+- `ws.yml/j (windows-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "other.yml/k", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 2 GitHub jobs)
+
+- `ws.yml/j (ubuntu-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "other.yml/k", "reason": "skip:os-mismatch"}]
+
+exit=0

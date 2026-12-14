@@ -1,0 +1,310 @@
+name: g-neg0
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: eneg0000
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0000
+          V: "${{ toJSON(0 || -0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0000
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(0 || -0) }}\u000aSU_EOF\u000a); K=tneg0000; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0001
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0001
+          V: "${{ format('{0}', 0 || -0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0001
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 0 || -0) }}\u000aSU_EOF\u000a); K=tneg0001; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0002
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0002
+          V: "${{ toJSON(true && -0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0002
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(true && -0) }}\u000aSU_EOF\u000a); K=tneg0002; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0003
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0003
+          V: "${{ toJSON(-0 || -0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0003
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(-0 || -0) }}\u000aSU_EOF\u000a); K=tneg0003; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0004
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0004
+          V: "${{ toJSON(fromJSON('[]') && -0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0004
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[]') && -0) }}\u000aSU_EOF\u000a); K=tneg0004; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0005
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0005
+          V: "${{ toJSON(false || -0.0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0005
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(false || -0.0) }}\u000aSU_EOF\u000a); K=tneg0005; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0006
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0006
+          V: "${{ toJSON(case(true, -0, 1)) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0006
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(case(true, -0, 1)) }}\u000aSU_EOF\u000a); K=tneg0006; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0007
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0007
+          V: "${{ startsWith(0 || -0, '-') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0007
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ startsWith(0 || -0, '-') }}\u000aSU_EOF\u000a); K=tneg0007; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0008
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0008
+          V: "${{ toJSON((-0)) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0008
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON((-0)) }}\u000aSU_EOF\u000a); K=tneg0008; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0009
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0009
+          V: "${{ toJSON(-0 == 0 && -0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0009
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(-0 == 0 && -0) }}\u000aSU_EOF\u000a); K=tneg0009; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0010
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0010
+          V: "${{ toJSON(fromJSON('[1,2]')[0] && -0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0010
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[1,2]')[0] && -0) }}\u000aSU_EOF\u000a); K=tneg0010; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0011
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0011
+          V: "${{ toJSON(null || -0.0e0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0011
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(null || -0.0e0) }}\u000aSU_EOF\u000a); K=tneg0011; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0012
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0012
+          V: "${{ toJSON('' || -0 || 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0012
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON('' || -0 || 1) }}\u000aSU_EOF\u000a); K=tneg0012; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0013
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0013
+          V: "${{ 0 || -0 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0013
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ 0 || -0 }}\u000aSU_EOF\u000a); K=tneg0013; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0014
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0014
+          V: "${{ -0 && 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0014
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ -0 && 1 }}\u000aSU_EOF\u000a); K=tneg0014; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0015
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0015
+          V: "${{ join(fromJSON('[1]'), 0 || -0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0015
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ join(fromJSON('[1]'), 0 || -0) }}\u000aSU_EOF\u000a); K=tneg0015; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0016
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0016
+          V: "${{ contains(0 || -0, '-') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0016
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ contains(0 || -0, '-') }}\u000aSU_EOF\u000a); K=tneg0016; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0017
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0017
+          V: "${{ toJSON(fromJSON(toJSON(0 || -0))) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0017
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON(toJSON(0 || -0))) }}\u000aSU_EOF\u000a); K=tneg0017; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0018
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0018
+          V: "${{ toJSON(!(0 || -0)) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0018
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(!(0 || -0)) }}\u000aSU_EOF\u000a); K=tneg0018; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0019
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0019
+          V: "${{ toJSON(1 && -0.0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0019
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(1 && -0.0) }}\u000aSU_EOF\u000a); K=tneg0019; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0020
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0020
+          V: "${{ toJSON(-0.0 || 0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0020
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(-0.0 || 0) }}\u000aSU_EOF\u000a); K=tneg0020; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0021
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0021
+          V: "${{ toJSON(0 || -1e-400) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0021
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(0 || -1e-400) }}\u000aSU_EOF\u000a); K=tneg0021; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0022
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0022
+          V: "${{ toJSON(-1e-400 && 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0022
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(-1e-400 && 1) }}\u000aSU_EOF\u000a); K=tneg0022; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0023
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0023
+          V: "${{ toJSON(fromJSON('-0.0') || 0) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0023
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('-0.0') || 0) }}\u000aSU_EOF\u000a); K=tneg0023; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0024
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0024
+          V: "${{ toJSON(0 || fromJSON('-0.0')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0024
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(0 || fromJSON('-0.0')) }}\u000aSU_EOF\u000a); K=tneg0024; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0025
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0025
+          V: "${{ toJSON(true && fromJSON('-1e-400')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0025
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(true && fromJSON('-1e-400')) }}\u000aSU_EOF\u000a); K=tneg0025; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eneg0026
+        if: always()
+        continue-on-error: true
+        env:
+          K: eneg0026
+          V: "${{ toJSON(case(false, 1, -0)) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tneg0026
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(case(false, 1, -0)) }}\u000aSU_EOF\u000a); K=tneg0026; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

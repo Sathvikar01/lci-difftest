@@ -1,0 +1,14 @@
+name: ld-f06
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        continue-on-error: true
+        name: "s ${{ always() }}"
+        run: "v=${V-unset}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::f06=%s\\n' \"$v\"\u000a"

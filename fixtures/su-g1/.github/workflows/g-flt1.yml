@@ -1,0 +1,79 @@
+name: g-flt1
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: eflt060
+        if: always()
+        continue-on-error: true
+        env:
+          K: eflt060
+          V: "${{ toJSON(strategy['FAIL-FAST']) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tflt060
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(strategy['FAIL-FAST']) }}\u000aSU_EOF\u000a); K=tflt060; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eflt061
+        if: always()
+        continue-on-error: true
+        env:
+          K: eflt061
+          V: "${{ toJSON(strategy.Job-Index) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tflt061
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(strategy.Job-Index) }}\u000aSU_EOF\u000a); K=tflt061; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eflt062
+        if: always()
+        continue-on-error: true
+        env:
+          K: eflt062
+          V: "${{ toJSON(github.event.*.nope) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tflt062
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(github.event.*.nope) }}\u000aSU_EOF\u000a); K=tflt062; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eflt063
+        if: always()
+        continue-on-error: true
+        env:
+          K: eflt063
+          V: "${{ toJSON(fromJSON('{\"a\":1}').*[0]) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tflt063
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"a\":1}').*[0]) }}\u000aSU_EOF\u000a); K=tflt063; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eflt064
+        if: always()
+        continue-on-error: true
+        env:
+          K: eflt064
+          V: "${{ toJSON(fromJSON('[[1],[2]]')[0].*) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tflt064
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[[1],[2]]')[0].*) }}\u000aSU_EOF\u000a); K=tflt064; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: eflt065
+        if: always()
+        continue-on-error: true
+        env:
+          K: eflt065
+          V: "${{ toJSON((fromJSON('[[1],[2]]').*)[1]) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tflt065
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON((fromJSON('[[1],[2]]').*)[1]) }}\u000aSU_EOF\u000a); K=tflt065; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

@@ -1,0 +1,232 @@
+name: server
+on: push
+jobs:
+  mx:
+    name: mx
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        k00: ["${{ toJSON(toJSON('<&>')) }}"]
+        k01: ["${{ toJSON(toJSON('''')) }}"]
+        k02: ["${{ toJSON(toJSON(fromJSON('{\"<\":\">\"}'))) }}"]
+        k03: ["${{ toJSON(toJSON(fromJSON('[\"&\"]'))) }}"]
+        k04: ["${{ toJSON(toJSON(1e-7)) }}"]
+        k05: ["${{ toJSON(toJSON(0.1)) }}"]
+        k06: ["${{ toJSON(format('{0}', 1e21)) }}"]
+        k07: ["${{ toJSON(format('{0}', fromJSON('{}'))) }}"]
+        k08: ["${{ toJSON(join(fromJSON('{\"a\":1}'))) }}"]
+        k09: ["${{ toJSON(startsWith(fromJSON('[1]'), 'Arr')) }}"]
+        k10: ["${{ toJSON('_' < 'a') }}"]
+        k11: ["${{ toJSON(fromJSON('[1,]')[0]) }}"]
+        k12: ["${{ toJSON(fromJSON('{\"A\":1,\"a\":2}').A) }}"]
+        k13: ["${{ toJSON(fromJSON('{\"a\":1,\"A\":2,\"a\":3}').A) }}"]
+        k14: ["${{ toJSON(join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-')) }}"]
+        k15: ["${{ toJSON(1 == '(1)') }}"]
+        k16: ["${{ toJSON(contains(fromJSON('[\"x\"]'), 'X')) }}"]
+        k17: ["${{ toJSON(fromJSON('[5,6]')[1.5]) }}"]
+        k18: ["${{ toJSON(toJSON(fromJSON('{\"b\":1,\"a\":2}'))) }}"]
+        k19: ["${{ toJSON(format('{0}', 1)) }}"]
+        k20: ["${{ toJSON(toJSON(fromJSON('\"\\u0085\"'))) }}"]
+        k21: ["${{ toJSON(toJSON(fromJSON('\"\\u2028\"'))) }}"]
+        k22: ["${{ toJSON(contains('Σ', 'ς')) }}"]
+        k23: ["${{ toJSON(fromJSON('18446744073709551615') == 18446744073709551616) }}"]
+        k24: ["${{ toJSON(toJSON(fromJSON('{}'))) }}"]
+        k25: ["${{ toJSON(toJSON(fromJSON('[1,[2,{\"a\":[]}]]'))) }}"]
+        k26: ["${{ toJSON(toJSON('\\\"/')) }}"]
+        k27: ["${{ toJSON(format('{0}', 0.30000000000000004)) }}"]
+        k28: ["${{ toJSON(toJSON(fromJSON('1.0'))) }}"]
+        k29: ["${{ toJSON(toJSON(github.event_name)) }}"]
+        k30: ["${{ toJSON(toJSON(fromJSON('\"\\u001f\\u007f\"'))) }}"]
+    steps:
+      - shell: bash
+        env:
+          ZD_srvm00: ${{ matrix.k00 }}
+          ZD_srvm01: ${{ matrix.k01 }}
+          ZD_srvm02: ${{ matrix.k02 }}
+          ZD_srvm03: ${{ matrix.k03 }}
+          ZD_srvm04: ${{ matrix.k04 }}
+          ZD_srvm05: ${{ matrix.k05 }}
+          ZD_srvm06: ${{ matrix.k06 }}
+          ZD_srvm07: ${{ matrix.k07 }}
+          ZD_srvm08: ${{ matrix.k08 }}
+          ZD_srvm09: ${{ matrix.k09 }}
+          ZD_srvm10: ${{ matrix.k10 }}
+          ZD_srvm11: ${{ matrix.k11 }}
+          ZD_srvm12: ${{ matrix.k12 }}
+          ZD_srvm13: ${{ matrix.k13 }}
+          ZD_srvm14: ${{ matrix.k14 }}
+          ZD_srvm15: ${{ matrix.k15 }}
+          ZD_srvm16: ${{ matrix.k16 }}
+          ZD_srvm17: ${{ matrix.k17 }}
+          ZD_srvm18: ${{ matrix.k18 }}
+          ZD_srvm19: ${{ matrix.k19 }}
+          ZD_srvm20: ${{ matrix.k20 }}
+          ZD_srvm21: ${{ matrix.k21 }}
+          ZD_srvm22: ${{ matrix.k22 }}
+          ZD_srvm23: ${{ matrix.k23 }}
+          ZD_srvm24: ${{ matrix.k24 }}
+          ZD_srvm25: ${{ matrix.k25 }}
+          ZD_srvm26: ${{ matrix.k26 }}
+          ZD_srvm27: ${{ matrix.k27 }}
+          ZD_srvm28: ${{ matrix.k28 }}
+          ZD_srvm29: ${{ matrix.k29 }}
+          ZD_srvm30: ${{ matrix.k30 }}
+          ZD_srvr00: "${{ toJSON(toJSON('<&>')) }}"
+          ZD_srvr01: "${{ toJSON(toJSON('''')) }}"
+          ZD_srvr02: "${{ toJSON(toJSON(fromJSON('{\"<\":\">\"}'))) }}"
+          ZD_srvr03: "${{ toJSON(toJSON(fromJSON('[\"&\"]'))) }}"
+          ZD_srvr04: "${{ toJSON(toJSON(1e-7)) }}"
+          ZD_srvr05: "${{ toJSON(toJSON(0.1)) }}"
+          ZD_srvr06: "${{ toJSON(format('{0}', 1e21)) }}"
+          ZD_srvr07: "${{ toJSON(format('{0}', fromJSON('{}'))) }}"
+          ZD_srvr08: "${{ toJSON(join(fromJSON('{\"a\":1}'))) }}"
+          ZD_srvr09: "${{ toJSON(startsWith(fromJSON('[1]'), 'Arr')) }}"
+          ZD_srvr10: "${{ toJSON('_' < 'a') }}"
+          ZD_srvr11: "${{ toJSON(fromJSON('[1,]')[0]) }}"
+          ZD_srvr12: "${{ toJSON(fromJSON('{\"A\":1,\"a\":2}').A) }}"
+          ZD_srvr13: "${{ toJSON(fromJSON('{\"a\":1,\"A\":2,\"a\":3}').A) }}"
+          ZD_srvr14: "${{ toJSON(join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-')) }}"
+          ZD_srvr15: "${{ toJSON(1 == '(1)') }}"
+          ZD_srvr16: "${{ toJSON(contains(fromJSON('[\"x\"]'), 'X')) }}"
+          ZD_srvr17: "${{ toJSON(fromJSON('[5,6]')[1.5]) }}"
+          ZD_srvr18: "${{ toJSON(toJSON(fromJSON('{\"b\":1,\"a\":2}'))) }}"
+          ZD_srvr19: "${{ toJSON(format('{0}', 1)) }}"
+          ZD_srvr20: "${{ toJSON(toJSON(fromJSON('\"\\u0085\"'))) }}"
+          ZD_srvr21: "${{ toJSON(toJSON(fromJSON('\"\\u2028\"'))) }}"
+          ZD_srvr22: "${{ toJSON(contains('Σ', 'ς')) }}"
+          ZD_srvr23: "${{ toJSON(fromJSON('18446744073709551615') == 18446744073709551616) }}"
+          ZD_srvr24: "${{ toJSON(toJSON(fromJSON('{}'))) }}"
+          ZD_srvr25: "${{ toJSON(toJSON(fromJSON('[1,[2,{\"a\":[]}]]'))) }}"
+          ZD_srvr26: "${{ toJSON(toJSON('\\\"/')) }}"
+          ZD_srvr27: "${{ toJSON(format('{0}', 0.30000000000000004)) }}"
+          ZD_srvr28: "${{ toJSON(toJSON(fromJSON('1.0'))) }}"
+          ZD_srvr29: "${{ toJSON(toJSON(github.event_name)) }}"
+          ZD_srvr30: "${{ toJSON(toJSON(fromJSON('\"\\u001f\\u007f\"'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+  nm00:
+    name: "nm0=${{ toJSON(toJSON('<&>')) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm00=ran"
+  nm01:
+    name: "nm1=${{ toJSON(toJSON('''')) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm01=ran"
+  nm02:
+    name: "nm2=${{ toJSON(toJSON(fromJSON('{\"<\":\">\"}'))) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm02=ran"
+  nm03:
+    name: "nm3=${{ toJSON(toJSON(fromJSON('[\"&\"]'))) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm03=ran"
+  nm04:
+    name: "nm4=${{ toJSON(toJSON(1e-7)) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm04=ran"
+  nm05:
+    name: "nm5=${{ toJSON(toJSON(0.1)) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm05=ran"
+  nm06:
+    name: "nm6=${{ toJSON(format('{0}', 1e21)) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm06=ran"
+  nm07:
+    name: "nm7=${{ toJSON(format('{0}', fromJSON('{}'))) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm07=ran"
+  nm08:
+    name: "nm8=${{ toJSON(join(fromJSON('{\"a\":1}'))) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm08=ran"
+  nm09:
+    name: "nm9=${{ toJSON(startsWith(fromJSON('[1]'), 'Arr')) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm09=ran"
+  nm10:
+    name: "nm10=${{ toJSON('_' < 'a') }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm10=ran"
+  nm11:
+    name: "nm11=${{ toJSON(fromJSON('[1,]')[0]) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm11=ran"
+  nm12:
+    name: "nm12=${{ toJSON(fromJSON('{\"A\":1,\"a\":2}').A) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm12=ran"
+  nm13:
+    name: "nm13=${{ toJSON(fromJSON('{\"a\":1,\"A\":2,\"a\":3}').A) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm13=ran"
+  nm14:
+    name: "nm14=${{ toJSON(join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-')) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm14=ran"
+  nm15:
+    name: "nm15=${{ toJSON(1 == '(1)') }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm15=ran"
+  nm16:
+    name: "nm16=${{ toJSON(contains(fromJSON('[\"x\"]'), 'X')) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm16=ran"
+  nm17:
+    name: "nm17=${{ toJSON(fromJSON('[5,6]')[1.5]) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm17=ran"
+  nm18:
+    name: "nm18=${{ toJSON(toJSON(fromJSON('{\"b\":1,\"a\":2}'))) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm18=ran"
+  nm19:
+    name: "nm19=${{ toJSON(format('{0}', 1)) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm19=ran"

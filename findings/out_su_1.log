@@ -1,0 +1,250 @@
+published su-r-c-expr d047c1ff91
+published su-r-d-expr2 e4c83f6f02
+published su-r-j-expr-cmp 2dbb326f3f
+published su-r-j-expr-fmt b697da5027
+published su-r-j-expr-json fd01a1e0fb
+published su-r-yw-expr1 c0615c3852
+published su-r-xz-sites2 1407416e92
+published su-r-xz-server2 e5bedfdf96
+win su-r-d-expr2 done
+win su-r-c-expr done
+linux su-r-c-expr done
+linux su-r-d-expr2 done
+gh su-r-c-expr 2 jobs
+gh su-r-j-expr-cmp 2 jobs
+gh su-r-d-expr2 4 jobs
+win su-r-j-expr-cmp done
+gh su-r-j-expr-fmt 2 jobs
+linux su-r-j-expr-cmp done
+win su-r-j-expr-fmt done
+win su-r-j-expr-json done
+gh su-r-j-expr-json 2 jobs
+linux su-r-j-expr-fmt done
+linux su-r-j-expr-json done
+linux su-r-yw-expr1 done
+win su-r-xz-sites2 done
+win su-r-yw-expr1 done
+linux su-r-xz-sites2 done
+win su-r-xz-server2 done
+linux su-r-xz-server2 done
+gh su-r-yw-expr1 28 jobs
+gh su-r-xz-sites2 37 jobs
+gh su-r-xz-server2 61 jobs
+# su-r-c-expr
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209828074
+
+## windows (lci exit 1, 1.1s, 1 GitHub jobs)
+
+- `expr.yml/expr (windows-latest, Mint)` marker `matrix_json`: GitHub='{|  "os": "windows-latest",|  "flavor": "Mint"|}' lci='{|  "flavor": "Mint",|  "os": "windows-latest"|}'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "expr.yml/expr", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 1 GitHub jobs)
+
+- `expr.yml/expr (ubuntu-latest, Mint)` marker `matrix_json`: GitHub='{|  "os": "ubuntu-latest",|  "flavor": "Mint"|}' lci='{|  "flavor": "Mint",|  "os": "ubuntu-latest"|}'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "expr.yml/expr", "reason": "skip:os-mismatch"}]
+
+# su-r-d-expr2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209834292
+
+## windows (lci exit 1, 1.4s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "expr2.yml/ex", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "expr2.yml/ok", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "expr2.yml/ex", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "expr2.yml/ok", "reason": "skip:os-mismatch"}]
+
+# su-r-j-expr-cmp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209839427
+
+## windows (lci exit 1, 1.4s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cmp.yml/cmp", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cmp.yml/cmp", "reason": "skip:os-mismatch"}]
+
+# su-r-j-expr-fmt
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209845596
+
+## windows (lci exit 1, 1.3s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "fmt.yml/fmt", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "fmt.yml/fmt", "reason": "skip:os-mismatch"}]
+
+# su-r-j-expr-json
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209851894
+
+## windows (lci exit 1, 3.6s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "json.yml/fj", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.4s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "json.yml/fj", "reason": "skip:os-mismatch"}]
+
+# su-r-yw-expr1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209857190, https://github.com/sankalphs/lci-difftest/actions/runs/49209857238, https://github.com/sankalphs/lci-difftest/actions/runs/49209857247, https://github.com/sankalphs/lci-difftest/actions/runs/49209857205, https://github.com/sankalphs/lci-difftest/actions/runs/49209857304, https://github.com/sankalphs/lci-difftest/actions/runs/49209857187
+
+## windows (lci exit 1, 5.1s, 14 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cmp.yml/cmp", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cmp.yml/cmp2", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cmp3.yml/cmp3", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cmp3.yml/evalstr", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cmp3.yml/nullcmp", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cmp3.ym
+
+## linux (lci exit 1, 1.1s, 14 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cmp.yml/cmp", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cmp.yml/cmp2", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cmp3.yml/cmp3", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cmp3.yml/evalstr", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cmp3.yml/nullcmp", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "c
+
+# su-r-xz-sites2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209863848, https://github.com/sankalphs/lci-difftest/actions/runs/49209864016, https://github.com/sankalphs/lci-difftest/actions/runs/49209863992, https://github.com/sankalphs/lci-difftest/actions/runs/49209863789, https://github.com/sankalphs/lci-difftest/actions/runs/49209863782
+
+## windows (lci exit 2, 0.4s, 0 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/server.yml:9: job mx: expression \"toJSON(format('{0:}', 1))\": The following format string is invalid: '{0:}'", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/server.yml", "job": "mx", "line": 9}}
+
+## linux (lci exit 2, 0.1s, 37 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/server.yml:9: job mx: expression \"toJSON(format('{0:}', 1))\": The following format string is invalid: '{0:}'", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/server.yml", "job": "mx", "line": 9}}
+- `json.yml/js`: only on GitHub (failure)
+- `server.yml/nm0="\"\\u003c\\u0026\\u003e\""`: only on GitHub (success)
+- `server.yml/nm10=false`: only on GitHub (success)
+- `server.yml/nm11=1`: only on GitHub (success)
+- `server.yml/nm12=1`: only on GitHub (success)
+- `server.yml/nm13=1`: only on GitHub (success)
+- `server.yml/nm14="1-2"`: only on GitHub (success)
+- `server.yml/nm15=false`: only on GitHub (success)
+- `server.yml/nm16=true`: only on GitHub (success)
+- `server.yml/nm17=6`: only on GitHub (success)
+- `server.yml/nm18="{\n  \"b\": 1,\n  \"a\": 2\n}"`: only on GitHub (success)
+- `server.yml/nm1="\"'\""`: only on GitHub (success)
+- `server.yml/nm2="{\n  \"\\u003c\": \"\\u003e\"\n}"`: only on GitHub (success)
+- `server.yml/nm3="[\n  \"\\u0026\"\n]"`: only on GitHub (success)
+- `server.yml/nm4="1E-07"`: only on GitHub (success)
+- `server.yml/nm5="0.1"`: only on GitHub (success)
+- `server.yml/nm6="1E+21"`: only on GitHub (success)
+- `server.yml/nm7="Object"`: only on GitHub (success)
+- `server.yml/nm8=""`: only on GitHub (success)
+- `server.yml/nm9=false`: only on GitHub (success)
+- `serverif.yml/ji0`: only on GitHub (skipped)
+- `serverif.yml/ji1`: only on GitHub (skipped)
+- `serverif.yml/ji2`: only on GitHub (success)
+- `serverif.yml/ji3`: only on GitHub (success)
+- `serverif.yml/ji4`: only on GitHub (success)
+- `serverif.yml/ji5`: only on GitHub (success)
+- `serverif.yml/jx`: only on GitHub (failure)
+- `serverif.yml/jxafter`: only on GitHub (success)
+- `sites.yml/a`: only on GitHub (success)
+- `sites.yml/b`: only on GitHub (skipped)
+- `sites.yml/call / cj`: only on GitHub (skipped)
+- `sites.yml/callout`: only on GitHub (skipped)
+- `sites.yml/mx ("\u003c\u0026\u003e"|Object||false|1E-07|false|1|1|1-2|false|true|6)`: only on GitHub (success)
+- `sites.yml/nd`: only on GitHub (success)
+- `sites.yml/ndj`: only on GitHub (success)
+- `sites.yml/nm-"\u003c\u0026\u003e"|Object||false|1E-07|false|1|1|1-2|false|true|6`: only on GitHub (success)
+- `status.yml/st`: only on GitHub (failure)
+
+# su-r-xz-server2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49209870211
+
+## windows (lci exit 2, 0.3s, 0 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/server2.yml:484: job s19: expression \"toJSON(format('{0:}', 1))\": The following format string is invalid: '{0:}'", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/server2.yml", "job": "s19", "line": 484}}
+
+## linux (lci exit 2, 0.1s, 61 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/server2.yml:484: job s19: expression \"toJSON(format('{0:}', 1))\": The following format string is invalid: '{0:}'", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/server2.yml", "job": "s19", "line": 484}}
+- `server2.yml/i00`: only on GitHub (success)
+- `server2.yml/i01`: only on GitHub (success)
+- `server2.yml/i02`: only on GitHub (success)
+- `server2.yml/i03`: only on GitHub (success)
+- `server2.yml/i04`: only on GitHub (success)
+- `server2.yml/i05`: only on GitHub (success)
+- `server2.yml/i06`: only on GitHub (success)
+- `server2.yml/i07`: only on GitHub (success)
+- `server2.yml/i08`: only on GitHub (success)
+- `server2.yml/i09`: only on GitHub (success)
+- `server2.yml/i10`: only on GitHub (success)
+- `server2.yml/i11`: only on GitHub (success)
+- `server2.yml/i12`: only on GitHub (success)
+- `server2.yml/i13`: only on GitHub (success)
+- `server2.yml/i14`: only on GitHub (success)
+- `server2.yml/i15`: only on GitHub (success)
+- `server2.yml/i16`: only on GitHub (success)
+- `server2.yml/i17`: only on GitHub (success)
+- `server2.yml/i18`: only on GitHub (success)
+- `server2.yml/i19`: only on GitHub (skipped)
+- `server2.yml/i20`: only on GitHub (success)
+- `server2.yml/i21`: only on GitHub (success)
+- `server2.yml/i22`: only on GitHub (success)
+- `server2.yml/i23`: only on GitHub (success)
+- `server2.yml/i24`: only on GitHub (success)
+- `server2.yml/i25`: only on GitHub (success)
+- `server2.yml/i26`: only on GitHub (success)
+- `server2.yml/i27`: only on GitHub (success)
+- `server2.yml/i28`: only on GitHub (success)
+- `server2.yml/i29`: only on GitHub (success)
+- `server2.yml/i30`: only on GitHub (success)
+- `server2.yml/s00 ("\"\\u003c\\u0026\\u003e\"")`: only on GitHub (success)
+- `server2.yml/s01 ("\"'\"")`: only on GitHub (success)
+- `server2.yml/s02 ("{\n  \"\\u003c\": \"\\u003e\"\n}")`: only on GitHub (success)
+- `server2.yml/s03 ("[\n  \"\\u0026\"\n]")`: only on GitHub (success)
+- `server2.yml/s04 ("1E-07")`: only on GitHub (success)
+- `server2.yml/s05 ("0.1")`: only on GitHub (success)
+- `server2.yml/s06 ("1E+21")`: only on GitHub (success)
+- `server2.yml/s07 ("Object")`: only on GitHub (success)
+- `server2.yml/s08 ("")`: only on GitHub (success)
+- `server2.yml/s09 (false)`: only on GitHub (success)
+- `server2.yml/s10 (false)`: only on GitHub (success)
+- `server2.yml/s11 (1)`: only on GitHub (success)
+- `server2.yml/s12 (1)`: only on GitHub (success)
+- `server2.yml/s13 (1)`: only on GitHub (success)
+- `server2.yml/s14 ("1-2")`: only on GitHub (success)
+- `server2.yml/s15 (false)`: only on GitHub (success)
+- `server2.yml/s16 (true)`: only on GitHub (success)
+- `server2.yml/s17 (6)`: only on GitHub (success)
+- `server2.yml/s18 ("{\n  \"b\": 1,\n  \"a\": 2\n}")`: only on GitHub (success)
+- `server2.yml/s20 ("\"^E\"")`: only on GitHub (success)
+- `server2.yml/s21 ("\"\\u2028\"")`: only on GitHub (success)
+- `server2.yml/s22 (false)`: only on GitHub (success)
+- `server2.yml/s23 (true)`: only on GitHub (success)
+- `server2.yml/s24 ("{}")`: only on GitHub (success)
+- `server2.yml/s25 ("[\n  1,\n  [\n    2,\n    {\n      \"a\": []\n    }\n  ]\n]")`: only on GitHub (success)
+- `server2.yml/s26 ("\"\\\\\\\"/\"")`: only on GitHub (success)
+- `server2.yml/s27 ("0.3")`: only on GitHub (success)
+- `server2.yml/s28 ("1")`: only on GitHub (success)
+- `server2.yml/s29 ("\"push\"")`: only on GitHub (success)
+- `server2.yml/s30 ("\"\\^_\"")`: only on GitHub (success)
+

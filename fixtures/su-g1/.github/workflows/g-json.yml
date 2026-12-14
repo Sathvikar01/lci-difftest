@@ -1,0 +1,673 @@
+name: g-json
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: ejson000
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson000
+          V: "${{ fromJSON('{\"a\":1,\"a\":2}').a }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson000
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ fromJSON('{\"a\":1,\"a\":2}').a }}\u000aSU_EOF\u000a); K=tjson000; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson001
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson001
+          V: "${{ toJSON(fromJSON('{\"a\":1,\"a\":2}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson001
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"a\":1,\"a\":2}')) }}\u000aSU_EOF\u000a); K=tjson001; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson002
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson002
+          V: "${{ toJSON(fromJSON('{\"a\":{\"b\":1},\"a\":{\"c\":2}}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson002
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"a\":{\"b\":1},\"a\":{\"c\":2}}')) }}\u000aSU_EOF\u000a); K=tjson002; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson003
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson003
+          V: "${{ toJSON(fromJSON('{\"a\":1,\"b\":2,\"a\":3}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson003
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"a\":1,\"b\":2,\"a\":3}')) }}\u000aSU_EOF\u000a); K=tjson003; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson004
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson004
+          V: "${{ toJSON(fromJSON('9007199254740993')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson004
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('9007199254740993')) }}\u000aSU_EOF\u000a); K=tjson004; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson005
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson005
+          V: "${{ toJSON(fromJSON('18446744073709551616')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson005
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('18446744073709551616')) }}\u000aSU_EOF\u000a); K=tjson005; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson006
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson006
+          V: "${{ toJSON(fromJSON('-9223372036854775809')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson006
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('-9223372036854775809')) }}\u000aSU_EOF\u000a); K=tjson006; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson007
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson007
+          V: "${{ toJSON(fromJSON('9223372036854775807')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson007
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('9223372036854775807')) }}\u000aSU_EOF\u000a); K=tjson007; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson008
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson008
+          V: "${{ toJSON(fromJSON('9223372036854775808')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson008
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('9223372036854775808')) }}\u000aSU_EOF\u000a); K=tjson008; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson009
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson009
+          V: "${{ toJSON(fromJSON('-1e-400')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson009
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('-1e-400')) }}\u000aSU_EOF\u000a); K=tjson009; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson010
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson010
+          V: "${{ toJSON(fromJSON('-0.0')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson010
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('-0.0')) }}\u000aSU_EOF\u000a); K=tjson010; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson011
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson011
+          V: "${{ toJSON(fromJSON('1.0')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson011
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('1.0')) }}\u000aSU_EOF\u000a); K=tjson011; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson012
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson012
+          V: "${{ toJSON(fromJSON('0.1')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson012
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('0.1')) }}\u000aSU_EOF\u000a); K=tjson012; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson013
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson013
+          V: "${{ toJSON(fromJSON('1.7976931348623157e308')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson013
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('1.7976931348623157e308')) }}\u000aSU_EOF\u000a); K=tjson013; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson014
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson014
+          V: "${{ toJSON(fromJSON('5e-324')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson014
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('5e-324')) }}\u000aSU_EOF\u000a); K=tjson014; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson015
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson015
+          V: "${{ toJSON(fromJSON('[0.30000000000000004]')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson015
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[0.30000000000000004]')) }}\u000aSU_EOF\u000a); K=tjson015; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson016
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson016
+          V: "${{ toJSON(fromJSON('1e15')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson016
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('1e15')) }}\u000aSU_EOF\u000a); K=tjson016; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson017
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson017
+          V: "${{ toJSON(fromJSON('1e16')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson017
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('1e16')) }}\u000aSU_EOF\u000a); K=tjson017; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson018
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson018
+          V: "${{ toJSON(fromJSON('1.5e300')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson018
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('1.5e300')) }}\u000aSU_EOF\u000a); K=tjson018; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson019
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson019
+          V: "${{ toJSON(fromJSON('-1e-7')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson019
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('-1e-7')) }}\u000aSU_EOF\u000a); K=tjson019; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson020
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson020
+          V: "${{ toJSON(fromJSON('123456789012345678')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson020
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('123456789012345678')) }}\u000aSU_EOF\u000a); K=tjson020; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson021
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson021
+          V: "${{ toJSON(fromJSON('1E400')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson021
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('1E400')) }}\u000aSU_EOF\u000a); K=tjson021; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson022
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson022
+          V: "${{ toJSON(fromJSON('2.5E-3')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson022
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('2.5E-3')) }}\u000aSU_EOF\u000a); K=tjson022; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson023
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson023
+          V: "${{ toJSON(fromJSON('\"\\ud83d\\ude00\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson023
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\\ud83d\\ude00\"')) }}\u000aSU_EOF\u000a); K=tjson023; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson024
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson024
+          V: "${{ toJSON(fromJSON('\"\\ud800\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson024
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\\ud800\"')) }}\u000aSU_EOF\u000a); K=tjson024; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson025
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson025
+          V: "${{ toJSON(fromJSON('\"\\udc00x\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson025
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\\udc00x\"')) }}\u000aSU_EOF\u000a); K=tjson025; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson026
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson026
+          V: "${{ fromJSON('\"\\ud800\"') == fromJSON('\"\\udbff\"') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson026
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ fromJSON('\"\\ud800\"') == fromJSON('\"\\udbff\"') }}\u000aSU_EOF\u000a); K=tjson026; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson027
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson027
+          V: "${{ startsWith(fromJSON('\"\\ud83d\\ude00\"'), fromJSON('\"\\ud83d\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson027
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ startsWith(fromJSON('\"\\ud83d\\ude00\"'), fromJSON('\"\\ud83d\"')) }}\u000aSU_EOF\u000a); K=tjson027; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson028
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson028
+          V: "${{ endsWith(fromJSON('\"\\ud83d\\ude00\"'), fromJSON('\"\\ude00\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson028
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ endsWith(fromJSON('\"\\ud83d\\ude00\"'), fromJSON('\"\\ude00\"')) }}\u000aSU_EOF\u000a); K=tjson028; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson029
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson029
+          V: "${{ contains(fromJSON('\"a\\ud83d\\ude00\"'), fromJSON('\"\\ude00\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson029
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ contains(fromJSON('\"a\\ud83d\\ude00\"'), fromJSON('\"\\ude00\"')) }}\u000aSU_EOF\u000a); K=tjson029; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson030
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson030
+          V: "${{ toJSON(fromJSON('\"\\u0041\\/\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson030
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\\u0041\\/\"')) }}\u000aSU_EOF\u000a); K=tjson030; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson031
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson031
+          V: "${{ toJSON(fromJSON('\"\\u00E9\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson031
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\\u00E9\"')) }}\u000aSU_EOF\u000a); K=tjson031; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson032
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson032
+          V: "${{ toJSON(fromJSON('\"\\uFEFF\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson032
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\\uFEFF\"')) }}\u000aSU_EOF\u000a); K=tjson032; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson033
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson033
+          V: "${{ toJSON(fromJSON('\"\\u2028\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson033
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\\u2028\"')) }}\u000aSU_EOF\u000a); K=tjson033; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson034
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson034
+          V: "${{ toJSON(fromJSON('\"\\u001f\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson034
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\\u001f\"')) }}\u000aSU_EOF\u000a); K=tjson034; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson035
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson035
+          V: "${{ toJSON(fromJSON('\"\\b\\f\\r\\t\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson035
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\\b\\f\\r\\t\"')) }}\u000aSU_EOF\u000a); K=tjson035; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson036
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson036
+          V: "${{ toJSON(fromJSON('{\"a\":[1,{\"b\":[]}],\"c\":{}}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson036
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"a\":[1,{\"b\":[]}],\"c\":{}}')) }}\u000aSU_EOF\u000a); K=tjson036; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson037
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson037
+          V: "${{ toJSON(fromJSON('[[[]]]')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson037
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[[[]]]')) }}\u000aSU_EOF\u000a); K=tjson037; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson038
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson038
+          V: "${{ toJSON(fromJSON('{\"a\":null}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson038
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"a\":null}')) }}\u000aSU_EOF\u000a); K=tjson038; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson039
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson039
+          V: "${{ toJSON(fromJSON('[1.5, -0.0, 1e2]')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson039
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[1.5, -0.0, 1e2]')) }}\u000aSU_EOF\u000a); K=tjson039; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson040
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson040
+          V: "${{ toJSON(fromJSON('{\"k\\\"\":\"v\\n\"}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson040
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"k\\\"\":\"v\\n\"}')) }}\u000aSU_EOF\u000a); K=tjson040; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson041
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson041
+          V: "${{ toJSON(fromJSON('{\"é\":1}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson041
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"é\":1}')) }}\u000aSU_EOF\u000a); K=tjson041; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson042
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson042
+          V: "${{ toJSON(fromJSON('[{},[],{\"a\":[{}]}]')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson042
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[{},[],{\"a\":[{}]}]')) }}\u000aSU_EOF\u000a); K=tjson042; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson043
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson043
+          V: "${{ toJSON(fromJSON('{\"\":{\"\":[]}}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson043
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"\":{\"\":[]}}')) }}\u000aSU_EOF\u000a); K=tjson043; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson044
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson044
+          V: "${{ toJSON(fromJSON('[true,false,null]')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson044
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[true,false,null]')) }}\u000aSU_EOF\u000a); K=tjson044; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson045
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson045
+          V: "${{ toJSON(fromJSON('[\"\\u0000\"]')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson045
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[\"\\u0000\"]')) }}\u000aSU_EOF\u000a); K=tjson045; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson046
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson046
+          V: "${{ toJSON(fromJSON('  {\"a\" : 1 }  ')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson046
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('  {\"a\" : 1 }  ')) }}\u000aSU_EOF\u000a); K=tjson046; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson047
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson047
+          V: "${{ toJSON(fromJSON('[1,\u000a2]')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson047
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[1,\u000a2]')) }}\u000aSU_EOF\u000a); K=tjson047; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson048
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson048
+          V: "${{ toJSON(fromJSON(' \"x\" ')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson048
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON(' \"x\" ')) }}\u000aSU_EOF\u000a); K=tjson048; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson049
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson049
+          V: "${{ toJSON(fromJSON('\"\"')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson049
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('\"\"')) }}\u000aSU_EOF\u000a); K=tjson049; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson050
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson050
+          V: "${{ toJSON(fromJSON('{\"A\":1,\"a\":2}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson050
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"A\":1,\"a\":2}')) }}\u000aSU_EOF\u000a); K=tjson050; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson051
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson051
+          V: "${{ fromJSON('{\"A\":1,\"a\":2}').a }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson051
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ fromJSON('{\"A\":1,\"a\":2}').a }}\u000aSU_EOF\u000a); K=tjson051; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson052
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson052
+          V: "${{ fromJSON('{\"a\":1,\"A\":2}').A }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson052
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ fromJSON('{\"a\":1,\"A\":2}').A }}\u000aSU_EOF\u000a); K=tjson052; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson053
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson053
+          V: "${{ toJSON(fromJSON('{\"a\":{\"x\":1},\"A\":{\"y\":2}}').a) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson053
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('{\"a\":{\"x\":1},\"A\":{\"y\":2}}').a) }}\u000aSU_EOF\u000a); K=tjson053; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson054
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson054
+          V: "${{ toJSON(toJSON(fromJSON('{\"a\":[1]}'))) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson054
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(toJSON(fromJSON('{\"a\":[1]}'))) }}\u000aSU_EOF\u000a); K=tjson054; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson055
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson055
+          V: "${{ toJSON(fromJSON(toJSON('x'))) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson055
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON(toJSON('x'))) }}\u000aSU_EOF\u000a); K=tjson055; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson056
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson056
+          V: "${{ toJSON(fromJSON(toJSON(fromJSON('[1,{}]')))) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson056
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON(toJSON(fromJSON('[1,{}]')))) }}\u000aSU_EOF\u000a); K=tjson056; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson057
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson057
+          V: "${{ toJSON(fromJSON('[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]')) != '' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson057
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]')) != '' }}\u000aSU_EOF\u000a); K=tjson057; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson058
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson058
+          V: "${{ toJSON(fromJSON('[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]')) != '' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson058
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]')) != '' }}\u000aSU_EOF\u000a); K=tjson058; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ejson059
+        if: always()
+        continue-on-error: true
+        env:
+          K: ejson059
+          V: "${{ toJSON(fromJSON('[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]')) != '' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tjson059
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(fromJSON('[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]')) != '' }}\u000aSU_EOF\u000a); K=tjson059; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

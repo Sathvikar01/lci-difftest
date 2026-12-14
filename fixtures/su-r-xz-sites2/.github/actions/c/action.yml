@@ -1,0 +1,24 @@
+name: c
+inputs:
+  v:
+    default: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+outputs:
+  out:
+    value: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+  inner:
+    value: ${{ steps.i.outputs.v }}
+runs:
+  using: composite
+  steps:
+    - id: i
+      shell: bash
+      env:
+        IN: ${{ inputs.v }}
+        CE: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+      run: |
+        echo "DIFF::comp_${{ inputs.v == '"<&>"|Object||false|1E-07|false|1|2|1-2|false|true|6' && 'eq' || 'ne' }}_in=$IN"
+        echo "DIFF::comp_env_${{ github.action }}=$CE"
+        echo 'v=${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{"a":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{"A":1,"a":2}').A, join(fromJSON('[{"a":1},{"a":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('["x"]'), 'X'), fromJSON('[5,6]')[1.5]) }}' >> "$GITHUB_OUTPUT"
+    - if: "format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) == '\"<&>\"|Object||false|1E-07|false|1|2|1-2|false|true|6'"
+      shell: bash
+      run: echo "DIFF::comp_if_${{ github.action }}=ran"

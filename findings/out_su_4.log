@@ -1,0 +1,113 @@
+published su-s2 07c68eef82
+published su-min-neg0 5fada778a0
+published su-min-json400 5675735b33
+published su-min-nul f0ec201d6c
+win su-min-neg0 done
+linux su-s2 done
+win su-s2 done
+linux su-min-neg0 done
+win su-min-json400 done
+linux su-min-json400 done
+gh su-min-json400 2 jobs
+win su-min-nul done
+gh su-s2 2 jobs
+gh su-min-neg0 2 jobs
+gh su-min-nul 4 jobs
+linux su-min-nul done
+# su-s2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49211892708
+
+## windows (lci exit 0, 7.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "withs.yml/w", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 3.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "withs.yml/w", "reason": "skip:os-mismatch"}]
+
+# su-min-neg0
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49211898797
+
+## windows (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `n.yml/nz (windows-latest)`: conclusion GitHub=failure lci=success
+- `n.yml/nz (windows-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::a=-0"', 'success'], ['planted check', 'failure']]
+  - lci:    [['Run echo "DIFF::a=0"', 'success', ''], ['planted check', 'success', '']]
+- `n.yml/nz (windows-latest)`: failing exit codes GitHub=[1] lci=[]
+- `n.yml/nz (windows-latest)` marker `a`: GitHub='-0' lci='0'
+- `n.yml/nz (windows-latest)` marker `b`: GitHub='-0' lci='0'
+- `n.yml/nz (windows-latest)` marker `c`: GitHub='-0' lci='0'
+- `n.yml/nz (windows-latest)` marker `d`: GitHub='-0' lci='0'
+- `n.yml/nz (windows-latest)` marker `e`: GitHub='true' lci='false'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "n.yml/nz", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `n.yml/nz (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `n.yml/nz (ubuntu-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::a=-0"', 'success'], ['planted check', 'failure']]
+  - lci:    [['Run echo "DIFF::a=0"', 'success', ''], ['planted check', 'success', '']]
+- `n.yml/nz (ubuntu-latest)`: failing exit codes GitHub=[1] lci=[]
+- `n.yml/nz (ubuntu-latest)` marker `a`: GitHub='-0' lci='0'
+- `n.yml/nz (ubuntu-latest)` marker `b`: GitHub='-0' lci='0'
+- `n.yml/nz (ubuntu-latest)` marker `c`: GitHub='-0' lci='0'
+- `n.yml/nz (ubuntu-latest)` marker `d`: GitHub='-0' lci='0'
+- `n.yml/nz (ubuntu-latest)` marker `e`: GitHub='true' lci='false'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "n.yml/nz", "reason": "skip:os-mismatch"}]
+
+# su-min-json400
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49211905492
+
+## windows (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `j.yml/j (windows-latest)`: conclusion GitHub=failure lci=success
+- `j.yml/j (windows-latest)`: steps differ
+  - GitHub: [['Run for k in A B C D E; do v=${!k}; echo "DIFF::$k=${v//$\'\\n\'/|}"; done', 'success'], ['planted check', 'failure']]
+  - lci:    [['Run for k in A B C D E; do v=${!k}; echo "DIFF::$k=${v//$\'\\n\'/|}"; done', 'success', ''], ['planted check', 'success', '']]
+- `j.yml/j (windows-latest)`: failing exit codes GitHub=[1] lci=[]
+- `j.yml/j (windows-latest)` marker `A`: GitHub='Infinity' lci='1e400'
+- `j.yml/j (windows-latest)` marker `B`: GitHub='{|  "a": [|    Infinity,|    -Infinity,|    Infinity|  ]|}' lci='{|  "a": [|    1e400,|    -1e400,|    1E999|  ]|}'
+- `j.yml/j (windows-latest)` marker `E`: GitHub='{|  "a": Infinity|}' lci='{|  "a": 1e400|}'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "j.yml/j", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `j.yml/j (ubuntu-latest)`: conclusion GitHub=failure lci=success
+- `j.yml/j (ubuntu-latest)`: steps differ
+  - GitHub: [['Run for k in A B C D E; do v=${!k}; echo "DIFF::$k=${v//$\'\\n\'/|}"; done', 'success'], ['planted check', 'failure']]
+  - lci:    [['Run for k in A B C D E; do v=${!k}; echo "DIFF::$k=${v//$\'\\n\'/|}"; done', 'success', ''], ['planted check', 'success', '']]
+- `j.yml/j (ubuntu-latest)`: failing exit codes GitHub=[1] lci=[]
+- `j.yml/j (ubuntu-latest)` marker `A`: GitHub='Infinity' lci='1e400'
+- `j.yml/j (ubuntu-latest)` marker `B`: GitHub='{|  "a": [|    Infinity,|    -Infinity,|    Infinity|  ]|}' lci='{|  "a": [|    1e400,|    -1e400,|    1E999|  ]|}'
+- `j.yml/j (ubuntu-latest)` marker `E`: GitHub='{|  "a": Infinity|}' lci='{|  "a": 1e400|}'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "j.yml/j", "reason": "skip:os-mismatch"}]
+
+# su-min-nul
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49211912854, https://github.com/sankalphs/lci-difftest/actions/runs/49211912830
+
+## windows (lci exit 1, 0.4s, 2 GitHub jobs)
+
+- `z.yml/j (windows-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "other.yml/k", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 2 GitHub jobs)
+
+- `z.yml/j (ubuntu-latest)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "other.yml/k", "reason": "skip:os-mismatch"}]
+
+exit=0

@@ -1,0 +1,29 @@
+name: called
+on:
+  workflow_call:
+    inputs:
+      v:
+        type: string
+        required: true
+    outputs:
+      o:
+        value: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+      inner:
+        value: ${{ jobs.cj.outputs.x }}
+jobs:
+  cj:
+    runs-on: ubuntu-latest
+    if: "format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) == '\"<&>\"|Object||false|1E-07|false|1|2|1-2|false|true|6'"
+    env:
+      CJ: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+    outputs:
+      x: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+    steps:
+      - shell: bash
+        env:
+          IN: ${{ inputs.v }}
+          SE: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+        run: |
+          echo "DIFF::call_in=$IN"
+          echo "DIFF::call_job_env=$CJ"
+          echo "DIFF::call_step_env=$SE"

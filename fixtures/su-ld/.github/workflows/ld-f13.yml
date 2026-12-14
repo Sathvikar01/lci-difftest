@@ -1,0 +1,14 @@
+name: ld-f13
+on: push
+jobs:
+  j:
+    if: "hashFiles('x') == ''"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        continue-on-error: true
+        run: "v=${V-unset}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::f13=%s\\n' \"$v\"\u000a"

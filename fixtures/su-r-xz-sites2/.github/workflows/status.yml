@@ -1,0 +1,126 @@
+name: status
+on: push
+jobs:
+  st:
+    runs-on: ubuntu-latest
+    steps:
+      - id: f
+        shell: bash
+        run: exit 3
+      - if: "ALWAYS()"
+        shell: bash
+        run: echo "DIFF::st00=ran"
+      - if: "Always()"
+        shell: bash
+        run: echo "DIFF::st01=ran"
+      - if: "FAILURE()"
+        shell: bash
+        run: echo "DIFF::st02=ran"
+      - if: "Failure() && true"
+        shell: bash
+        run: echo "DIFF::st03=ran"
+      - if: "'always()' != ''"
+        shell: bash
+        run: echo "DIFF::st04=ran"
+      - if: "format('{0}', 'failure()') != ''"
+        shell: bash
+        run: echo "DIFF::st05=ran"
+      - if: "contains('failure()', 'fail')"
+        shell: bash
+        run: echo "DIFF::st06=ran"
+      - if: "toJSON(always())"
+        shell: bash
+        run: echo "DIFF::st07=ran"
+      - if: "always() && false"
+        shell: bash
+        run: echo "DIFF::st08=ran"
+      - if: "!cancelled()"
+        shell: bash
+        run: echo "DIFF::st09=ran"
+      - if: "cancelled() == false"
+        shell: bash
+        run: echo "DIFF::st10=ran"
+      - if: "success() || failure()"
+        shell: bash
+        run: echo "DIFF::st11=ran"
+      - if: "${{ failure() }}"
+        shell: bash
+        run: echo "DIFF::st12=ran"
+      - if: "failure() && contains(steps.*.outcome, 'FAILURE')"
+        shell: bash
+        run: echo "DIFF::st13=ran"
+      - if: "failure() && steps.f.outcome == 'FAILURE'"
+        shell: bash
+        run: echo "DIFF::st14=ran"
+      - if: "always() && job.status == 'FAILURE'"
+        shell: bash
+        run: echo "DIFF::st15=ran"
+      - if: "always() && contains(job.status, 'FAIL')"
+        shell: bash
+        run: echo "DIFF::st16=ran"
+      - if: "always() && startsWith(job.status, 'f')"
+        shell: bash
+        run: echo "DIFF::st17=ran"
+      - if: "always() && format('{0}', job.status) == 'failure'"
+        shell: bash
+        run: echo "DIFF::st18=ran"
+      - if: "always() && toJSON(steps.f.outcome) == '\"failure\"'"
+        shell: bash
+        run: echo "DIFF::st19=ran"
+      - if: "always() && join(steps.*.outcome) == 'failure'"
+        shell: bash
+        run: echo "DIFF::st20=ran"
+      - if: "always() && contains(toJSON(steps), 'failure')"
+        shell: bash
+        run: echo "DIFF::st21=ran"
+      - if: "format('{0}', failure()) == 'true'"
+        shell: bash
+        run: echo "DIFF::st22=ran"
+      - if: "toJSON(failure()) == 'true'"
+        shell: bash
+        run: echo "DIFF::st23=ran"
+      - if: "join(fromJSON('[1]'), failure()) == '1'"
+        shell: bash
+        run: echo "DIFF::st24=ran"
+      - if: "contains(format('{0}', always()), 'true')"
+        shell: bash
+        run: echo "DIFF::st25=ran"
+      - if: "startsWith(toJSON(cancelled()), 'f')"
+        shell: bash
+        run: echo "DIFF::st26=ran"
+      - if: "fromJSON(toJSON(failure()))"
+        shell: bash
+        run: echo "DIFF::st27=ran"
+      - if: "fromJSON('[true]')[0] && failure()"
+        shell: bash
+        run: echo "DIFF::st28=ran"
+      - if: "(failure())"
+        shell: bash
+        run: echo "DIFF::st29=ran"
+      - if: "!(!failure())"
+        shell: bash
+        run: echo "DIFF::st30=ran"
+      - if: "failure() == 'TRUE'"
+        shell: bash
+        run: echo "DIFF::st31=ran"
+      - if: "failure() == 1"
+        shell: bash
+        run: echo "DIFF::st32=ran"
+      - if: "always() != always()"
+        shell: bash
+        run: echo "DIFF::st33=ran"
+      - if: "steps.f.conclusion == 'failure' && always()"
+        shell: bash
+        run: echo "DIFF::st34=ran"
+      - if: "github.event_name == 'push' || always()"
+        shell: bash
+        run: echo "DIFF::st35=ran"
+      - if: "success() == false"
+        shell: bash
+        run: echo "DIFF::st36=ran"
+      - if: "failure() || false"
+        shell: bash
+        run: echo "DIFF::st37=ran"
+      - if: "!success()"
+        shell: bash
+        run: echo "DIFF::st38=ran"

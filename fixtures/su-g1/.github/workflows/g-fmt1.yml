@@ -1,0 +1,24 @@
+name: g-fmt1
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: efmt060
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt060
+          V: "${{ toJSON(format('{0}', fromJSON('{\"a\":1}'))) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt060
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ toJSON(format('{0}', fromJSON('{\"a\":1}'))) }}\u000aSU_EOF\u000a); K=tfmt060; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

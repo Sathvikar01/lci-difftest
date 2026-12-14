@@ -1,0 +1,73 @@
+published su-g1 b6717ce191
+published su-r-xz-server2 da12e400e9
+published su-r-xz-sites2 8cf73f509e
+win su-r-xz-server2 done
+linux su-r-xz-server2 done
+linux su-g1 done
+win su-r-xz-sites2 done
+linux su-r-xz-sites2 done
+gh su-g1 30 jobs
+gh su-r-xz-sites2 39 jobs
+win su-g1 done
+gh su-r-xz-server2 62 jobs
+# su-g1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49210478074, https://github.com/sankalphs/lci-difftest/actions/runs/49210478128, https://github.com/sankalphs/lci-difftest/actions/runs/49210478183, https://github.com/sankalphs/lci-difftest/actions/runs/49210478114, https://github.com/sankalphs/lci-difftest/actions/runs/49210478115, https://github.com/sankalphs/lci-difftest/actions/runs/49210478099, https://github.com/sankalphs/lci-difftest/actions/runs/49210478211, https://github.com/sankalphs/lci-difftest/actions/runs/49210478130, https://github.com/sankalphs/lci-difftest/actions/runs/49210478034, https://github.com/sankalphs/lci-difftest/actions/runs/49210478056, https://github.com/sankalphs/lci-difftest/actions/runs/49210478111, https://github.com/sankalphs/lci-difftest/actions/runs/49210478071, https://github.com/sankalphs/lci-difftest/actions/runs/49210478163, https://github.com/sankalphs/lci-difftest/actions/runs/49210478035, https://github.com/sankalphs/lci-difftest/actions/runs/49210478096
+
+## windows (lci exit 1, 122.2s, 15 GitHub jobs)
+
+- `g-cmp1.yml/r (windows-latest)`: only on GitHub (success)
+- `g-logic.yml/r (windows-latest)` marker `elogic019`: GitHub='-0' lci='0'
+- `g-logic.yml/r (windows-latest)` marker `elogic020`: GitHub='-0' lci='0'
+- `g-logic.yml/r (windows-latest)` marker `elogic039`: GitHub='-0' lci='0'
+- `g-logic.yml/r (windows-latest)` marker `tlogic019`: GitHub='-0' lci='0'
+- `g-logic.yml/r (windows-latest)` marker `tlogic020`: GitHub='-0' lci='0'
+- `g-logic.yml/r (windows-latest)` marker `tlogic039`: GitHub='-0' lci='0'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "g-cmp.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "g-flt.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "g-flt1.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "g-fmt.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "g-fmt1.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "g-fn.yml/r", "reas
+
+## linux (lci exit 1, 11.8s, 15 GitHub jobs)
+
+- `g-cmp1.yml/r (ubuntu-latest)`: only on GitHub (success)
+- `g-logic.yml/r (ubuntu-latest)` marker `elogic019`: GitHub='-0' lci='0'
+- `g-logic.yml/r (ubuntu-latest)` marker `elogic020`: GitHub='-0' lci='0'
+- `g-logic.yml/r (ubuntu-latest)` marker `elogic039`: GitHub='-0' lci='0'
+- `g-logic.yml/r (ubuntu-latest)` marker `tlogic019`: GitHub='-0' lci='0'
+- `g-logic.yml/r (ubuntu-latest)` marker `tlogic020`: GitHub='-0' lci='0'
+- `g-logic.yml/r (ubuntu-latest)` marker `tlogic039`: GitHub='-0' lci='0'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "g-cmp.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "g-flt.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "g-flt1.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "g-fmt.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "g-fmt1.yml/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "g-fn.yml/r",
+
+# su-r-xz-server2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49210484555
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server2.yml/s00", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server2.yml/i00", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server2.yml/s01", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server2.yml/i01", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server2.yml/s02", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "
+
+## linux (lci exit 0, 1.3s, 62 GitHub jobs)
+
+- `server2.yml/s20 ("\"^E\"")`: only on GitHub (success)
+- `server2.yml/s20 ("\"\"")`: only in lci (success )
+- `server2.yml/s30 ("\"\\^_\"")`: only on GitHub (success)
+- `server2.yml/s30 ("\"\\u001f\"")`: only in lci (success )
+
+# su-r-xz-sites2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49210491186, https://github.com/sankalphs/lci-difftest/actions/runs/49210491087, https://github.com/sankalphs/lci-difftest/actions/runs/49210491084, https://github.com/sankalphs/lci-difftest/actions/runs/49210491127, https://github.com/sankalphs/lci-difftest/actions/runs/49210491117
+
+## windows (lci exit 0, 0.6s, 0 GitHub jobs)
+
+- `sites.yml/call`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "json.yml/js", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server.yml/mx", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server.yml/nm00", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server.yml/nm01", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server.yml/nm02", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "server
+
+## linux (lci exit 1, 3.5s, 39 GitHub jobs)
+
+- `json.yml/js` marker `n_obj400`: GitHub='Infinity' lci='1e400'
+- `sites.yml/call`: only in lci (skipped skip:needs-skipped)
+- `sites.yml/nd` marker `N037`: GitHub='"[\\\\n  151388901407,\\\\n  \\\\"sankalphs/lci-difftest/.github/workflows/sites.yml@refs/heads/fx/su-r-xz-sites2\\\\",\\\\n  \\\\"8cf73f509e26dc1fc98bb00e0618687ffa13c3a7\\\\",\\\\n  \\\\"sankalphs/lci-difftest\\\\",\\\\n  \\\\".github/workflows/sites.yml\\\\",\\\\n  \\\\"success\\\\"\\\\n]"' lci='"[\\\\n  15818440054,\\\\n  \\\\"success\\\\",\\\\n  \\\\".github/workflows/sites.yml\\\\",\\\\n  \\\\"sankalphs/lci-difftest/.github/workflows/sites.yml@refs/heads/fx/su-r-xz-sites2\\\\",\\\\n  \\\\"sankalphs/lci-difftest\\\\",\\\\n  \\\\"8cf73f509e26dc1fc98bb00e0618687ffa13c3a7\\\\"\\\\n]"'
+

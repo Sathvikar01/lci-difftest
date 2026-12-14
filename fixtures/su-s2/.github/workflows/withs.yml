@@ -1,0 +1,571 @@
+name: withs
+on: push
+jobs:
+  w:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: c00
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c00
+          v: "${{ 1.0 }}"
+          m: "<${{ 1.0 }}>"
+      - name: c01
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c01
+          v: "${{ -0 }}"
+          m: "<${{ -0 }}>"
+      - name: c02
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c02
+          v: "${{ 1e21 }}"
+          m: "<${{ 1e21 }}>"
+      - name: c03
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c03
+          v: "${{ 0.1 }}"
+          m: "<${{ 0.1 }}>"
+      - name: c04
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c04
+          v: "${{ fromJSON('0.30000000000000004') }}"
+          m: "<${{ fromJSON('0.30000000000000004') }}>"
+      - name: c05
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c05
+          v: "${{ fromJSON('1e-7') }}"
+          m: "<${{ fromJSON('1e-7') }}>"
+      - name: c06
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c06
+          v: "${{ null }}"
+          m: "<${{ null }}>"
+      - name: c07
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c07
+          v: "${{ true }}"
+          m: "<${{ true }}>"
+      - name: c08
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c08
+          v: "${{ false }}"
+          m: "<${{ false }}>"
+      - name: c09
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c09
+          v: "${{ '' }}"
+          m: "<${{ '' }}>"
+      - name: c10
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c10
+          v: "${{ '0' }}"
+          m: "<${{ '0' }}>"
+      - name: c11
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c11
+          v: "${{ fromJSON('NaN') }}"
+          m: "<${{ fromJSON('NaN') }}>"
+      - name: c12
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c12
+          v: "${{ fromJSON('-0.0') }}"
+          m: "<${{ fromJSON('-0.0') }}>"
+      - name: c13
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c13
+          v: "${{ fromJSON('Infinity') }}"
+          m: "<${{ fromJSON('Infinity') }}>"
+      - name: c14
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c14
+          v: "${{ Infinity }}"
+          m: "<${{ Infinity }}>"
+      - name: c15
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c15
+          v: "${{ NaN }}"
+          m: "<${{ NaN }}>"
+      - name: c16
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c16
+          v: "${{ 0x10 }}"
+          m: "<${{ 0x10 }}>"
+      - name: c17
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c17
+          v: "${{ github.nope }}"
+          m: "<${{ github.nope }}>"
+      - name: c18
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c18
+          v: "${{ fromJSON('123456789012345678') }}"
+          m: "<${{ fromJSON('123456789012345678') }}>"
+      - name: c19
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c19
+          v: "${{ 1e-400 }}"
+          m: "<${{ 1e-400 }}>"
+      - name: c20
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c20
+          v: "${{ fromJSON('\"\"') }}"
+          m: "<${{ fromJSON('\"\"') }}>"
+      - name: c21
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c21
+          v: "${{ fromJSON('\" \"') }}"
+          m: "<${{ fromJSON('\" \"') }}>"
+      - name: c22
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c22
+          v: "${{ fromJSON('\"false\"') }}"
+          m: "<${{ fromJSON('\"false\"') }}>"
+      - name: c23
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c23
+          v: "${{ -0.0 }}"
+          m: "<${{ -0.0 }}>"
+      - name: c24
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c24
+          v: "${{ toJSON(fromJSON('{\"a\":[1]}')) }}"
+          m: "<${{ toJSON(fromJSON('{\"a\":[1]}')) }}>"
+      - name: c25
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c25
+          v: "${{ format('{0}', fromJSON('[1]')) }}"
+          m: "<${{ format('{0}', fromJSON('[1]')) }}>"
+      - name: c26
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c26
+          v: "${{ ' x ' }}"
+          m: "<${{ ' x ' }}>"
+      - name: c27
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c27
+          v: "${{ 'l1\u000al2' }}"
+          m: "<${{ 'l1\u000al2' }}>"
+      - name: c28
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c28
+          v: "${{ 007 }}"
+          m: "<${{ 007 }}>"
+      - name: c29
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c29
+          v: "${{ .5 }}"
+          m: "<${{ .5 }}>"
+      - name: c30
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c30
+          v: "${{ 1 == 1 }}"
+          m: "<${{ 1 == 1 }}>"
+      - name: c31
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c31
+          v: "${{ 'a' == 'A' }}"
+          m: "<${{ 'a' == 'A' }}>"
+      - name: c32
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c32
+          v: "${{ fromJSON('1.50') }}"
+          m: "<${{ fromJSON('1.50') }}>"
+      - name: c33
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c33
+          v: "${{ fromJSON('100') }}"
+          m: "<${{ fromJSON('100') }}>"
+      - name: c34
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c34
+          v: "${{ 2147483648 }}"
+          m: "<${{ 2147483648 }}>"
+      - name: c35
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c35
+          v: "${{ 0.000001 }}"
+          m: "<${{ 0.000001 }}>"
+      - name: c36
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c36
+          v: "${{ 1e-7 }}"
+          m: "<${{ 1e-7 }}>"
+      - name: c37
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c37
+          v: "${{ fromJSON('[1,2]') }}"
+          m: "<${{ fromJSON('[1,2]') }}>"
+      - name: c38
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c38
+          v: "${{ fromJSON('{\"a\":1}') }}"
+          m: "<${{ fromJSON('{\"a\":1}') }}>"
+      - name: c39
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c39
+          v: "${{ fromJSON('[]') }}"
+          m: "<${{ fromJSON('[]') }}>"
+      - name: n00
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n00
+          v: "${{ 1.0 }}"
+          m: "<${{ 1.0 }}>"
+      - name: n01
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n01
+          v: "${{ -0 }}"
+          m: "<${{ -0 }}>"
+      - name: n02
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n02
+          v: "${{ 1e21 }}"
+          m: "<${{ 1e21 }}>"
+      - name: n03
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n03
+          v: "${{ 0.1 }}"
+          m: "<${{ 0.1 }}>"
+      - name: n04
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n04
+          v: "${{ fromJSON('0.30000000000000004') }}"
+          m: "<${{ fromJSON('0.30000000000000004') }}>"
+      - name: n05
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n05
+          v: "${{ fromJSON('1e-7') }}"
+          m: "<${{ fromJSON('1e-7') }}>"
+      - name: n06
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n06
+          v: "${{ null }}"
+          m: "<${{ null }}>"
+      - name: n07
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n07
+          v: "${{ true }}"
+          m: "<${{ true }}>"
+      - name: n08
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n08
+          v: "${{ false }}"
+          m: "<${{ false }}>"
+      - name: n09
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n09
+          v: "${{ '' }}"
+          m: "<${{ '' }}>"
+      - name: n10
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n10
+          v: "${{ '0' }}"
+          m: "<${{ '0' }}>"
+      - name: n11
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n11
+          v: "${{ fromJSON('NaN') }}"
+          m: "<${{ fromJSON('NaN') }}>"
+      - name: n12
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n12
+          v: "${{ fromJSON('-0.0') }}"
+          m: "<${{ fromJSON('-0.0') }}>"
+      - name: n13
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n13
+          v: "${{ fromJSON('Infinity') }}"
+          m: "<${{ fromJSON('Infinity') }}>"
+      - name: n14
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n14
+          v: "${{ Infinity }}"
+          m: "<${{ Infinity }}>"
+      - name: n15
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n15
+          v: "${{ NaN }}"
+          m: "<${{ NaN }}>"
+      - name: n16
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n16
+          v: "${{ 0x10 }}"
+          m: "<${{ 0x10 }}>"
+      - name: n17
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n17
+          v: "${{ github.nope }}"
+          m: "<${{ github.nope }}>"
+      - name: n18
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n18
+          v: "${{ fromJSON('123456789012345678') }}"
+          m: "<${{ fromJSON('123456789012345678') }}>"
+      - name: n19
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n19
+          v: "${{ 1e-400 }}"
+          m: "<${{ 1e-400 }}>"
+      - name: n20
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n20
+          v: "${{ fromJSON('\"\"') }}"
+          m: "<${{ fromJSON('\"\"') }}>"
+      - name: n21
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n21
+          v: "${{ fromJSON('\" \"') }}"
+          m: "<${{ fromJSON('\" \"') }}>"
+      - name: n22
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n22
+          v: "${{ fromJSON('\"false\"') }}"
+          m: "<${{ fromJSON('\"false\"') }}>"
+      - name: n23
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n23
+          v: "${{ -0.0 }}"
+          m: "<${{ -0.0 }}>"
+      - name: n24
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n24
+          v: "${{ toJSON(fromJSON('{\"a\":[1]}')) }}"
+          m: "<${{ toJSON(fromJSON('{\"a\":[1]}')) }}>"
+      - name: n25
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n25
+          v: "${{ format('{0}', fromJSON('[1]')) }}"
+          m: "<${{ format('{0}', fromJSON('[1]')) }}>"
+      - name: n26
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n26
+          v: "${{ ' x ' }}"
+          m: "<${{ ' x ' }}>"
+      - name: n27
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n27
+          v: "${{ 'l1\u000al2' }}"
+          m: "<${{ 'l1\u000al2' }}>"
+      - name: n28
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n28
+          v: "${{ 007 }}"
+          m: "<${{ 007 }}>"
+      - name: n29
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n29
+          v: "${{ .5 }}"
+          m: "<${{ .5 }}>"
+      - name: n30
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n30
+          v: "${{ 1 == 1 }}"
+          m: "<${{ 1 == 1 }}>"
+      - name: n31
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n31
+          v: "${{ 'a' == 'A' }}"
+          m: "<${{ 'a' == 'A' }}>"
+      - name: n32
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n32
+          v: "${{ fromJSON('1.50') }}"
+          m: "<${{ fromJSON('1.50') }}>"
+      - name: n33
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n33
+          v: "${{ fromJSON('100') }}"
+          m: "<${{ fromJSON('100') }}>"
+      - name: n34
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n34
+          v: "${{ 2147483648 }}"
+          m: "<${{ 2147483648 }}>"
+      - name: n35
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n35
+          v: "${{ 0.000001 }}"
+          m: "<${{ 0.000001 }}>"
+      - name: n36
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n36
+          v: "${{ 1e-7 }}"
+          m: "<${{ 1e-7 }}>"
+      - name: n37
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n37
+          v: "${{ fromJSON('[1,2]') }}"
+          m: "<${{ fromJSON('[1,2]') }}>"
+      - name: n38
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n38
+          v: "${{ fromJSON('{\"a\":1}') }}"
+          m: "<${{ fromJSON('{\"a\":1}') }}>"
+      - name: n39
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n39
+          v: "${{ fromJSON('[]') }}"
+          m: "<${{ fromJSON('[]') }}>"

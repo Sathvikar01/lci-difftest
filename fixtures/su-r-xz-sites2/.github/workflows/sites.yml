@@ -1,0 +1,187 @@
+name: sites
+on: push
+env:
+  WFV: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    env:
+      JOBV: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+    outputs:
+      o: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+      p: ${{ steps.s.outputs.v }}
+    defaults:
+      run:
+        working-directory: ${{ (toJSON('<&>') == '"<&>"') && '.' || 'nope-dir' }}
+    timeout-minutes: ${{ fromJSON('[5,]')[0] }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        shell: bash
+        env:
+          STEPV: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+        run: |
+          echo "DIFF::step_env=$STEPV"
+          echo "DIFF::job_env=$JOBV"
+          echo "DIFF::wf_env=$WFV"
+          echo 'DIFF::run_text=${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{"a":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{"A":1,"a":2}').A, join(fromJSON('[{"a":1},{"a":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('["x"]'), 'X'), fromJSON('[5,6]')[1.5]) }}'
+          echo 'v=${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{"a":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{"A":1,"a":2}').A, join(fromJSON('[{"a":1},{"a":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('["x"]'), 'X'), fromJSON('[5,6]')[1.5]) }}' >> "$GITHUB_OUTPUT"
+          echo 'GV=${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{"a":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{"A":1,"a":2}').A, join(fromJSON('[{"a":1},{"a":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('["x"]'), 'X'), fromJSON('[5,6]')[1.5]) }}' >> "$GITHUB_ENV"
+      - shell: bash
+        run: echo "DIFF::github_env=$GV"
+      - if: "format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) == '\"<&>\"|Object||false|1E-07|false|1|2|1-2|false|true|6'"
+        shell: bash
+        run: echo "DIFF::step_if=ran"
+      - if: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) == '\"<&>\"|Object||false|1E-07|false|1|2|1-2|false|true|6' }}"
+        shell: bash
+        run: echo "DIFF::step_if_wrapped=ran"
+      - shell: bash
+        working-directory: ${{ startsWith(fromJSON('[1]'), 'Arr') && 'nope-dir' || '.' }}
+        run: echo "DIFF::step_wd=ok"
+      - shell: bash
+        timeout-minutes: ${{ fromJSON('[3,]')[0] }}
+        run: echo "DIFF::step_timeout=ok"
+      - id: c
+        uses: ./.github/actions/c
+        with:
+          v: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+      - shell: bash
+        env:
+          CO: ${{ steps.c.outputs.out }}
+          CI: ${{ steps.c.outputs.inner }}
+        run: |
+          echo "DIFF::comp_out=$CO"
+          echo "DIFF::comp_out_inner=$CI"
+      - id: d
+        uses: ./.github/actions/c
+      - shell: bash
+        env:
+          CO: ${{ steps.d.outputs.out }}
+        run: echo "DIFF::comp_default_out=$CO"
+      - id: f
+        continue-on-error: ${{ startsWith(fromJSON('[1]'), 'Arr') }}
+        shell: bash
+        run: exit 0
+  b:
+    needs: a
+    runs-on: ubuntu-latest
+    if: "format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) == '\"<&>\"|Object||false|1E-07|false|1|2|1-2|false|true|6'"
+    steps:
+      - shell: bash
+        env:
+          O: ${{ needs.a.outputs.o }}
+          P: ${{ needs.a.outputs.p }}
+        run: |
+          echo "DIFF::job_out=$O"
+          echo "DIFF::job_out_step=$P"
+          echo "DIFF::job_if=ran"
+  mx:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: "${{ fromJSON(format('[{0}]', toJSON(format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5])))) }}"
+    steps:
+      - shell: bash
+        env:
+          V: ${{ matrix.v }}
+        run: echo "DIFF::matrix_v=$V"
+  nm:
+    name: "nm-${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::nm=ran"
+  call:
+    uses: ./.github/workflows/_called.yml
+    with:
+      v: "${{ format('{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|{9}|{10}|{11}', toJSON('<&>'), format('{0}', fromJSON('{}')), join(fromJSON('{\"a\":1}')), startsWith(fromJSON('[1]'), 'Arr'), toJSON(1e-7), '_' < 'a', fromJSON('[1,]')[0], fromJSON('{\"A\":1,\"a\":2}').A, join(fromJSON('[{\"a\":1},{\"a\":2}]').*.a, '-'), 1 == '(1)', contains(fromJSON('[\"x\"]'), 'X'), fromJSON('[5,6]')[1.5]) }}"
+  callout:
+    needs: call
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          O: ${{ needs.call.outputs.o }}
+          I: ${{ needs.call.outputs.inner }}
+        run: |
+          echo "DIFF::call_out=$O"
+          echo "DIFF::call_out_inner=$I"
+  nd:
+    needs: [a, nm]
+    runs-on: ubuntu-latest
+    steps:
+      - id: x
+        shell: bash
+        run: echo hi
+      - shell: bash
+        env:
+          ZD_N000: "${{ toJSON(contains(needs.*.result, 'SUCCESS')) }}"
+          ZD_N001: "${{ toJSON(contains(needs.*.result, 'success')) }}"
+          ZD_N002: "${{ toJSON(contains(steps.*.outcome, 'Success')) }}"
+          ZD_N003: "${{ toJSON(contains(steps.*.conclusion, 'success')) }}"
+          ZD_N004: "${{ toJSON(join(needs.*.result, '+')) }}"
+          ZD_N005: "${{ toJSON(join(steps.*.outcome)) }}"
+          ZD_N006: "${{ toJSON(toJSON(needs.*.result)) }}"
+          ZD_N007: "${{ toJSON(contains(needs.*.outputs.o, 'x')) }}"
+          ZD_N008: "${{ toJSON(needs.*.result[0]) }}"
+          ZD_N009: "${{ toJSON(toJSON(steps.*.outcome[0])) }}"
+          ZD_N010: "${{ toJSON(contains(needs.a.result, 'SUCC')) }}"
+          ZD_N011: "${{ toJSON(startsWith(needs.a.result, 'S')) }}"
+          ZD_N012: "${{ toJSON(needs.A.RESULT == 'SUCCESS') }}"
+          ZD_N013: "${{ toJSON(contains(toJSON(needs), 'outputs')) }}"
+          ZD_N014: "${{ toJSON(format('{0}', needs.a)) }}"
+          ZD_N015: "${{ toJSON(format('{0}', needs.*.result)) }}"
+          ZD_N016: "${{ toJSON(format('{0}', steps.x)) }}"
+          ZD_N017: "${{ toJSON(join(steps.x)) }}"
+          ZD_N018: "${{ toJSON(contains(steps.x, 'success')) }}"
+          ZD_N019: "${{ toJSON(startsWith(steps, 'O')) }}"
+          ZD_N020: "${{ toJSON(format('{0}', job)) }}"
+          ZD_N021: "${{ toJSON(format('{0}', runner)) }}"
+          ZD_N022: "${{ toJSON(format('{0}', strategy)) }}"
+          ZD_N023: "${{ toJSON(format('{0}', github.event)) }}"
+          ZD_N024: "${{ toJSON(contains(github, 'push')) }}"
+          ZD_N025: "${{ toJSON(contains(runner, 'Linux')) }}"
+          ZD_N026: "${{ toJSON(contains(job, 'success')) }}"
+          ZD_N027: "${{ toJSON(contains(strategy, 0)) }}"
+          ZD_N028: "${{ toJSON(join(github)) }}"
+          ZD_N029: "${{ toJSON(join(runner)) }}"
+          ZD_N030: "${{ toJSON(join(job)) }}"
+          ZD_N031: "${{ toJSON(join(strategy, '-')) }}"
+          ZD_N032: "${{ toJSON(toJSON(strategy.*)) }}"
+          ZD_N033: "${{ toJSON(contains(strategy.*, 1)) }}"
+          ZD_N034: "${{ toJSON(contains(runner.*, 'Linux')) }}"
+          ZD_N035: "${{ toJSON(contains(job.*, 'success')) }}"
+          ZD_N036: "${{ toJSON(contains(github.*, 'push')) }}"
+          ZD_N037: "${{ toJSON(toJSON(job.*)) }}"
+          ZD_N038: "${{ toJSON(toJSON(steps.x.*)) }}"
+          ZD_N039: "${{ toJSON(toJSON(needs.a.*)) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - if: "contains(needs.*.result, 'SUCCESS')"
+        shell: bash
+        run: echo "DIFF::nd_if0=ran"
+      - if: "contains(steps.*.outcome, 'SUCCESS')"
+        shell: bash
+        run: echo "DIFF::nd_if1=ran"
+      - if: "needs.a.result == 'SUCCESS'"
+        shell: bash
+        run: echo "DIFF::nd_if2=ran"
+      - if: "contains(needs.*.result, 'failure')"
+        shell: bash
+        run: echo "DIFF::nd_if3=ran"
+      - if: "startsWith(job.status, 'S')"
+        shell: bash
+        run: echo "DIFF::nd_if4=ran"
+  ndj:
+    needs: [a, nm]
+    if: contains(needs.*.result, 'SUCCESS')
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::ndj=ran"

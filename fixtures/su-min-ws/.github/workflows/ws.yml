@@ -1,0 +1,17 @@
+name: ws
+on: push
+jobs:
+  j:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          A: "${{ 'a' == 'a' }}"
+          B: "${{ 'a'　== 'a' }}"
+          C: "${{ 'a'\f== 'a' }}"
+          D: "${{ 'a'\v== 'a' }}"
+        run: for k in A B C D; do echo "DIFF::$k=${!k}"; done

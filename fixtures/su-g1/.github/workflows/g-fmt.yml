@@ -1,0 +1,673 @@
+name: g-fmt
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: efmt000
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt000
+          V: "${{ format('{0}{1}{2}{3}{4}{5}{6}{7}{8}{9}{10}', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt000
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}{1}{2}{3}{4}{5}{6}{7}{8}{9}{10}', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10) }}\u000aSU_EOF\u000a); K=tfmt000; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt001
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt001
+          V: "${{ format('{10}', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 't') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt001
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{10}', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 't') }}\u000aSU_EOF\u000a); K=tfmt001; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt002
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt002
+          V: "${{ format('{11}', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 't') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt002
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{11}', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 't') }}\u000aSU_EOF\u000a); K=tfmt002; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt003
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt003
+          V: "${{ format('{19}{0}', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 'n') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt003
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{19}{0}', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 'n') }}\u000aSU_EOF\u000a); K=tfmt003; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt004
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt004
+          V: "${{ format('{{{0}}}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt004
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{{{0}}}', 1) }}\u000aSU_EOF\u000a); K=tfmt004; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt005
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt005
+          V: "${{ format('{{0}}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt005
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{{0}}', 1) }}\u000aSU_EOF\u000a); K=tfmt005; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt006
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt006
+          V: "${{ format('}}{{', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt006
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('}}{{', 1) }}\u000aSU_EOF\u000a); K=tfmt006; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt007
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt007
+          V: "${{ format('{{', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt007
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{{', 1) }}\u000aSU_EOF\u000a); K=tfmt007; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt008
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt008
+          V: "${{ format('{0}}}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt008
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}}}', 1) }}\u000aSU_EOF\u000a); K=tfmt008; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt009
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt009
+          V: "${{ format('{{{0}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt009
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{{{0}', 1) }}\u000aSU_EOF\u000a); K=tfmt009; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt010
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt010
+          V: "${{ format('{0', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt010
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0', 1) }}\u000aSU_EOF\u000a); K=tfmt010; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt011
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt011
+          V: "${{ format('0}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt011
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('0}', 1) }}\u000aSU_EOF\u000a); K=tfmt011; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt012
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt012
+          V: "${{ format('{0:}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt012
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0:}', 1) }}\u000aSU_EOF\u000a); K=tfmt012; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt013
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt013
+          V: "${{ format('{0:D3}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt013
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0:D3}', 1) }}\u000aSU_EOF\u000a); K=tfmt013; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt014
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt014
+          V: "${{ format('{0,3}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt014
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0,3}', 1) }}\u000aSU_EOF\u000a); K=tfmt014; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt015
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt015
+          V: "${{ format('{0}', fromJSON('[1]')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt015
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('[1]')) }}\u000aSU_EOF\u000a); K=tfmt015; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt016
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt016
+          V: "${{ format('{0}', fromJSON('{}')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt016
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('{}')) }}\u000aSU_EOF\u000a); K=tfmt016; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt017
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt017
+          V: "${{ format('{0}', 1e21) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt017
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 1e21) }}\u000aSU_EOF\u000a); K=tfmt017; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt018
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt018
+          V: "${{ format('{0}', 0.1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt018
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 0.1) }}\u000aSU_EOF\u000a); K=tfmt018; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt019
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt019
+          V: "${{ format(1, 2) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt019
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format(1, 2) }}\u000aSU_EOF\u000a); K=tfmt019; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt020
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt020
+          V: "${{ format(null) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt020
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format(null) }}\u000aSU_EOF\u000a); K=tfmt020; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt021
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt021
+          V: "${{ format(true, 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt021
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format(true, 1) }}\u000aSU_EOF\u000a); K=tfmt021; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt022
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt022
+          V: "${{ format(fromJSON('[1]')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt022
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format(fromJSON('[1]')) }}\u000aSU_EOF\u000a); K=tfmt022; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt023
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt023
+          V: "${{ format('{0}', fromJSON('0.30000000000000004')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt023
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('0.30000000000000004')) }}\u000aSU_EOF\u000a); K=tfmt023; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt024
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt024
+          V: "${{ format('{0}', fromJSON('1e-7')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt024
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('1e-7')) }}\u000aSU_EOF\u000a); K=tfmt024; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt025
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt025
+          V: "${{ format('{0}', fromJSON('123456789012345678')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt025
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('123456789012345678')) }}\u000aSU_EOF\u000a); K=tfmt025; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt026
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt026
+          V: "${{ format('{0}', fromJSON('1.5e300')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt026
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('1.5e300')) }}\u000aSU_EOF\u000a); K=tfmt026; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt027
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt027
+          V: "${{ format('{0}', fromJSON('-1e-300')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt027
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('-1e-300')) }}\u000aSU_EOF\u000a); K=tfmt027; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt028
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt028
+          V: "${{ format(format('{{0}}{0}', 'x'), 'y') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt028
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format(format('{{0}}{0}', 'x'), 'y') }}\u000aSU_EOF\u000a); K=tfmt028; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt029
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt029
+          V: "${{ format('{0}', null, 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt029
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', null, 1) }}\u000aSU_EOF\u000a); K=tfmt029; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt030
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt030
+          V: "${{ format('{1}{0}', 'a') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt030
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{1}{0}', 'a') }}\u000aSU_EOF\u000a); K=tfmt030; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt031
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt031
+          V: "${{ format('{}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt031
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{}', 1) }}\u000aSU_EOF\u000a); K=tfmt031; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt032
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt032
+          V: "${{ format('{{}}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt032
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{{}}', 1) }}\u000aSU_EOF\u000a); K=tfmt032; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt033
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt033
+          V: "${{ format('{a}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt033
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{a}', 1) }}\u000aSU_EOF\u000a); K=tfmt033; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt034
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt034
+          V: "${{ format('{0}{', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt034
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}{', 1) }}\u000aSU_EOF\u000a); K=tfmt034; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt035
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt035
+          V: "${{ format('}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt035
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('}', 1) }}\u000aSU_EOF\u000a); K=tfmt035; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt036
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt036
+          V: "${{ format('{', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt036
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{', 1) }}\u000aSU_EOF\u000a); K=tfmt036; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt037
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt037
+          V: "${{ format('{0}}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt037
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}}', 1) }}\u000aSU_EOF\u000a); K=tfmt037; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt038
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt038
+          V: "${{ format('a}}b{{c', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt038
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('a}}b{{c', 1) }}\u000aSU_EOF\u000a); K=tfmt038; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt039
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt039
+          V: "${{ format('{01}', 'a', 'b') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt039
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{01}', 'a', 'b') }}\u000aSU_EOF\u000a); K=tfmt039; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt040
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt040
+          V: "${{ format('{0}', fromJSON('-0')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt040
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('-0')) }}\u000aSU_EOF\u000a); K=tfmt040; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt041
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt041
+          V: "${{ format('{0}', fromJSON('-0.0')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt041
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('-0.0')) }}\u000aSU_EOF\u000a); K=tfmt041; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt042
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt042
+          V: "${{ format('{0}', fromJSON('1e400')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt042
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('1e400')) }}\u000aSU_EOF\u000a); K=tfmt042; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt043
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt043
+          V: "${{ format('{0}', fromJSON('NaN')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt043
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('NaN')) }}\u000aSU_EOF\u000a); K=tfmt043; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt044
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt044
+          V: "${{ format('{0}', fromJSON('9007199254740993')) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt044
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', fromJSON('9007199254740993')) }}\u000aSU_EOF\u000a); K=tfmt044; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt045
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt045
+          V: "${{ format('{0}', 2147483648) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt045
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 2147483648) }}\u000aSU_EOF\u000a); K=tfmt045; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt046
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt046
+          V: "${{ format('{0}', 4294967296) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt046
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 4294967296) }}\u000aSU_EOF\u000a); K=tfmt046; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt047
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt047
+          V: "${{ format('{0}', 1e-5) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt047
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 1e-5) }}\u000aSU_EOF\u000a); K=tfmt047; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt048
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt048
+          V: "${{ format('{0}', 1e-4) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt048
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 1e-4) }}\u000aSU_EOF\u000a); K=tfmt048; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt049
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt049
+          V: "${{ format('{0}', 123456789012345) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt049
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 123456789012345) }}\u000aSU_EOF\u000a); K=tfmt049; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt050
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt050
+          V: "${{ format('{0}', 1234567890123456) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt050
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 1234567890123456) }}\u000aSU_EOF\u000a); K=tfmt050; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt051
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt051
+          V: "${{ format('{0}', 0.1 == 0.1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt051
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', 0.1 == 0.1) }}\u000aSU_EOF\u000a); K=tfmt051; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt052
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt052
+          V: "${{ format('{0}{1}', fromJSON('[1]')[0], null) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt052
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}{1}', fromJSON('[1]')[0], null) }}\u000aSU_EOF\u000a); K=tfmt052; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt053
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt053
+          V: "${{ format('{0:x}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt053
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0:x}', 1) }}\u000aSU_EOF\u000a); K=tfmt053; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt054
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt054
+          V: "${{ format('{0:X4}', 255) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt054
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0:X4}', 255) }}\u000aSU_EOF\u000a); K=tfmt054; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt055
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt055
+          V: "${{ format('{0:N2}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt055
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0:N2}', 1) }}\u000aSU_EOF\u000a); K=tfmt055; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt056
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt056
+          V: "${{ format('{0:0.00}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt056
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0:0.00}', 1) }}\u000aSU_EOF\u000a); K=tfmt056; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt057
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt057
+          V: "${{ format('{0,-3}|', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt057
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0,-3}|', 1) }}\u000aSU_EOF\u000a); K=tfmt057; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt058
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt058
+          V: "${{ format('{0:yyyy}', 1) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt058
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0:yyyy}', 1) }}\u000aSU_EOF\u000a); K=tfmt058; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efmt059
+        if: always()
+        continue-on-error: true
+        env:
+          K: efmt059
+          V: "${{ format('{0}', format('{0}', format('{0}', 'deep'))) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfmt059
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ format('{0}', format('{0}', format('{0}', 'deep'))) }}\u000aSU_EOF\u000a); K=tfmt059; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

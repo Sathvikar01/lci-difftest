@@ -1,0 +1,90 @@
+name: g-fn1
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: efn060
+        if: always()
+        continue-on-error: true
+        env:
+          K: efn060
+          V: "${{ endsWith(true, 'E') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfn060
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ endsWith(true, 'E') }}\u000aSU_EOF\u000a); K=tfn060; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efn061
+        if: always()
+        continue-on-error: true
+        env:
+          K: efn061
+          V: "${{ startsWith(1e-7, '1E-0') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfn061
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ startsWith(1e-7, '1E-0') }}\u000aSU_EOF\u000a); K=tfn061; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efn062
+        if: always()
+        continue-on-error: true
+        env:
+          K: efn062
+          V: "${{ endsWith(fromJSON('NaN'), 'n') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfn062
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ endsWith(fromJSON('NaN'), 'n') }}\u000aSU_EOF\u000a); K=tfn062; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efn063
+        if: always()
+        continue-on-error: true
+        env:
+          K: efn063
+          V: "${{ startsWith(fromJSON('Infinity'), 'inf') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfn063
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ startsWith(fromJSON('Infinity'), 'inf') }}\u000aSU_EOF\u000a); K=tfn063; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efn064
+        if: always()
+        continue-on-error: true
+        env:
+          K: efn064
+          V: "${{ startsWith('Äbc', 'ä') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfn064
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ startsWith('Äbc', 'ä') }}\u000aSU_EOF\u000a); K=tfn064; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efn065
+        if: always()
+        continue-on-error: true
+        env:
+          K: efn065
+          V: "${{ endsWith('aı', 'I') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfn065
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ endsWith('aı', 'I') }}\u000aSU_EOF\u000a); K=tfn065; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: efn066
+        if: always()
+        continue-on-error: true
+        env:
+          K: efn066
+          V: "${{ startsWith('𐐨x', '𐐀') }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tfn066
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ startsWith('𐐨x', '𐐀') }}\u000aSU_EOF\u000a); K=tfn066; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"

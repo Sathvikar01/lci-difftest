@@ -1,0 +1,8 @@
+name: js
+inputs:
+  k: {required: true}
+  v: {required: false}
+  m: {required: false}
+runs:
+  using: node20
+  main: index.js

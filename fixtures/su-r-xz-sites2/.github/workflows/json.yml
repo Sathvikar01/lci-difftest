@@ -1,0 +1,1254 @@
+name: json
+on: push
+env:
+  DA62: "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+  DO62: "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+  DA63: "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+  DO63: "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+  DA64: "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+  DO64: "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+  DA65: "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+  DO65: "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+  DA66: "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+  DO66: "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+  DA100: "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+  DO100: "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+  DA1000: "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+  DO1000: "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - name: depth_DA62
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DA62: "${{ toJSON(toJSON(fromJSON(env.DA62)) != '') }}"
+          ZH_hex_depth_DA62: "${{ toJSON(fromJSON(env.DA62)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DO62
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DO62: "${{ toJSON(toJSON(fromJSON(env.DO62)) != '') }}"
+          ZH_hex_depth_DO62: "${{ toJSON(fromJSON(env.DO62)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DA63
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DA63: "${{ toJSON(toJSON(fromJSON(env.DA63)) != '') }}"
+          ZH_hex_depth_DA63: "${{ toJSON(fromJSON(env.DA63)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DO63
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DO63: "${{ toJSON(toJSON(fromJSON(env.DO63)) != '') }}"
+          ZH_hex_depth_DO63: "${{ toJSON(fromJSON(env.DO63)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DA64
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DA64: "${{ toJSON(toJSON(fromJSON(env.DA64)) != '') }}"
+          ZH_hex_depth_DA64: "${{ toJSON(fromJSON(env.DA64)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DO64
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DO64: "${{ toJSON(toJSON(fromJSON(env.DO64)) != '') }}"
+          ZH_hex_depth_DO64: "${{ toJSON(fromJSON(env.DO64)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DA65
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DA65: "${{ toJSON(toJSON(fromJSON(env.DA65)) != '') }}"
+          ZH_hex_depth_DA65: "${{ toJSON(fromJSON(env.DA65)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DO65
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DO65: "${{ toJSON(toJSON(fromJSON(env.DO65)) != '') }}"
+          ZH_hex_depth_DO65: "${{ toJSON(fromJSON(env.DO65)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DA66
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DA66: "${{ toJSON(toJSON(fromJSON(env.DA66)) != '') }}"
+          ZH_hex_depth_DA66: "${{ toJSON(fromJSON(env.DA66)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DO66
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DO66: "${{ toJSON(toJSON(fromJSON(env.DO66)) != '') }}"
+          ZH_hex_depth_DO66: "${{ toJSON(fromJSON(env.DO66)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DA100
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DA100: "${{ toJSON(toJSON(fromJSON(env.DA100)) != '') }}"
+          ZH_hex_depth_DA100: "${{ toJSON(fromJSON(env.DA100)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DO100
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DO100: "${{ toJSON(toJSON(fromJSON(env.DO100)) != '') }}"
+          ZH_hex_depth_DO100: "${{ toJSON(fromJSON(env.DO100)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DA1000
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DA1000: "${{ toJSON(toJSON(fromJSON(env.DA1000)) != '') }}"
+          ZH_hex_depth_DA1000: "${{ toJSON(fromJSON(env.DA1000)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_DO1000
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_DO1000: "${{ toJSON(toJSON(fromJSON(env.DO1000)) != '') }}"
+          ZH_hex_depth_DO1000: "${{ toJSON(fromJSON(env.DO1000)) != '' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_tojson_DA64
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_tojson_DA64: "${{ toJSON(contains(toJSON(fromJSON(env.DA64)), '1')) }}"
+          ZH_hex_depth_tojson_DA64: "${{ contains(toJSON(fromJSON(env.DA64)), '1') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_tojson_DA65
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_tojson_DA65: "${{ toJSON(contains(toJSON(fromJSON(env.DA65)), '1')) }}"
+          ZH_hex_depth_tojson_DA65: "${{ contains(toJSON(fromJSON(env.DA65)), '1') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: depth_tojson_DA100
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_depth_tojson_DA100: "${{ toJSON(contains(toJSON(fromJSON(env.DA100)), '1')) }}"
+          ZH_hex_depth_tojson_DA100: "${{ contains(toJSON(fromJSON(env.DA100)), '1') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_eq_d800_dbff
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_eq_d800_dbff: "${{ toJSON(fromJSON('\"\\ud800\"') == fromJSON('\"\\udbff\"')) }}"
+          ZH_hex_sur_eq_d800_dbff: "${{ fromJSON('\"\\ud800\"') == fromJSON('\"\\udbff\"') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_eq_d800_fffd
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_eq_d800_fffd: "${{ toJSON(fromJSON('\"\\ud800\"') == fromJSON('\"\\ufffd\"')) }}"
+          ZH_hex_sur_eq_d800_fffd: "${{ fromJSON('\"\\ud800\"') == fromJSON('\"\\ufffd\"') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_eq_d800_lit
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_eq_d800_lit: "${{ toJSON(fromJSON('\"\\ud800\"') == '�') }}"
+          ZH_hex_sur_eq_d800_lit: "${{ fromJSON('\"\\ud800\"') == '�' }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_starts_half
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_starts_half: "${{ toJSON(startsWith(fromJSON('\"\\ud83d\\ude00\"'), fromJSON('\"\\ud83d\"'))) }}"
+          ZH_hex_sur_starts_half: "${{ startsWith(fromJSON('\"\\ud83d\\ude00\"'), fromJSON('\"\\ud83d\"')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_ends_half
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_ends_half: "${{ toJSON(endsWith(fromJSON('\"\\ud83d\\ude00\"'), fromJSON('\"\\ude00\"'))) }}"
+          ZH_hex_sur_ends_half: "${{ endsWith(fromJSON('\"\\ud83d\\ude00\"'), fromJSON('\"\\ude00\"')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_contains
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_contains: "${{ toJSON(contains(fromJSON('\"a\\udc00b\"'), fromJSON('\"\\udc00\"'))) }}"
+          ZH_hex_sur_contains: "${{ contains(fromJSON('\"a\\udc00b\"'), fromJSON('\"\\udc00\"')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_cmp
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_cmp: "${{ toJSON(fromJSON('\"\\ud800\"') < fromJSON('\"\\ue000\"')) }}"
+          ZH_hex_sur_cmp: "${{ fromJSON('\"\\ud800\"') < fromJSON('\"\\ue000\"') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_cmp2
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_cmp2: "${{ toJSON(fromJSON('\"\\ud800\"') > fromJSON('\"\\uffff\"')) }}"
+          ZH_hex_sur_cmp2: "${{ fromJSON('\"\\ud800\"') > fromJSON('\"\\uffff\"') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_arr
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_arr: "${{ toJSON(contains(fromJSON('[\"\\ud800\"]'), fromJSON('\"\\udbff\"'))) }}"
+          ZH_hex_sur_arr: "${{ contains(fromJSON('[\"\\ud800\"]'), fromJSON('\"\\udbff\"')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_key
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_key: "${{ toJSON(fromJSON('{\"\\ud800\":1,\"\\udbff\":2}')[fromJSON('\"\\ud800\"')]) }}"
+          ZH_hex_sur_key: "${{ fromJSON('{\"\\ud800\":1,\"\\udbff\":2}')[fromJSON('\"\\ud800\"')] }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: sur_upper
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_sur_upper: "${{ toJSON(fromJSON('\"\\uD800\"') == fromJSON('\"\\ud800\"')) }}"
+          ZH_hex_sur_upper: "${{ fromJSON('\"\\uD800\"') == fromJSON('\"\\ud800\"') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: ws_nbsp
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_ws_nbsp: "${{ toJSON(fromJSON(' 1')) }}"
+          ZH_hex_ws_nbsp: "${{ fromJSON(' 1') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: ws_ideo
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_ws_ideo: "${{ toJSON(fromJSON('1　')) }}"
+          ZH_hex_ws_ideo: "${{ fromJSON('1　') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: ws_vt
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_ws_vt: "${{ toJSON(fromJSON('\u000b1')) }}"
+          ZH_hex_ws_vt: "${{ fromJSON('\u000b1') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: ws_ff
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_ws_ff: "${{ toJSON(fromJSON('\f1')) }}"
+          ZH_hex_ws_ff: "${{ fromJSON('\f1') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: ws_bom
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_ws_bom: "${{ toJSON(fromJSON('﻿1')) }}"
+          ZH_hex_ws_bom: "${{ fromJSON('﻿1') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: ws_nul
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_ws_nul: "${{ toJSON(fromJSON(format('1{0}', fromJSON('\"\\u0000\"')))) }}"
+          ZH_hex_ws_nul: "${{ fromJSON(format('1{0}', fromJSON('\"\\u0000\"'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_400_401
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_400_401: "${{ toJSON(fromJSON('1e400') == fromJSON('1e401')) }}"
+          ZH_hex_n_400_401: "${{ fromJSON('1e400') == fromJSON('1e401') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_neg400
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_neg400: "${{ toJSON(fromJSON('-1e400')) }}"
+          ZH_hex_n_neg400: "${{ fromJSON('-1e400') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_small
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_small: "${{ toJSON(fromJSON('1e-400')) }}"
+          ZH_hex_n_small: "${{ fromJSON('1e-400') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_small_neg
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_small_neg: "${{ toJSON(fromJSON('-1e-400') == 0) }}"
+          ZH_hex_n_small_neg: "${{ fromJSON('-1e-400') == 0 }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_arr400
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_arr400: "${{ toJSON(fromJSON('[1e400]')[0]) }}"
+          ZH_hex_n_arr400: "${{ fromJSON('[1e400]')[0] }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_obj400
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_obj400: "${{ toJSON(fromJSON('{\"a\":1e400}').a) }}"
+          ZH_hex_n_obj400: "${{ fromJSON('{\"a\":1e400}').a }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_bigint30
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_bigint30: "${{ toJSON(fromJSON('123456789012345678901234567890')) }}"
+          ZH_hex_n_bigint30: "${{ fromJSON('123456789012345678901234567890') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_bigint_eq
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_bigint_eq: "${{ toJSON(fromJSON('123456789012345678901234567890') == 1.2345678901234568e29) }}"
+          ZH_hex_n_bigint_eq: "${{ fromJSON('123456789012345678901234567890') == 1.2345678901234568e29 }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_1e0
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_1e0: "${{ toJSON(fromJSON('1.0e0')) }}"
+          ZH_hex_n_1e0: "${{ fromJSON('1.0e0') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_E0
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_E0: "${{ toJSON(fromJSON('1E+0')) }}"
+          ZH_hex_n_E0: "${{ fromJSON('1E+0') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_01e1
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_01e1: "${{ toJSON(fromJSON('0.1e1')) }}"
+          ZH_hex_n_01e1: "${{ fromJSON('0.1e1') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_u64
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_u64: "${{ toJSON(fromJSON('18446744073709551615')) }}"
+          ZH_hex_n_u64: "${{ fromJSON('18446744073709551615') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_u64p1
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_u64p1: "${{ toJSON(fromJSON('18446744073709551616')) }}"
+          ZH_hex_n_u64p1: "${{ fromJSON('18446744073709551616') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_i64min
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_i64min: "${{ toJSON(fromJSON('-9223372036854775808')) }}"
+          ZH_hex_n_i64min: "${{ fromJSON('-9223372036854775808') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_i64min1
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_i64min1: "${{ toJSON(fromJSON('-9223372036854775809')) }}"
+          ZH_hex_n_i64min1: "${{ fromJSON('-9223372036854775809') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_frac_long
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_frac_long: "${{ toJSON(fromJSON('0.1000000000000000055511151231257827')) }}"
+          ZH_hex_n_frac_long: "${{ fromJSON('0.1000000000000000055511151231257827') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: n_dec_big
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_n_dec_big: "${{ toJSON(fromJSON('79228162514264337593543950336.5')) }}"
+          ZH_hex_n_dec_big: "${{ fromJSON('79228162514264337593543950336.5') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup_nested
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup_nested: "${{ toJSON(toJSON(fromJSON('{\"a\":{\"b\":1},\"A\":{\"c\":2}}'))) }}"
+          ZH_hex_dup_nested: "${{ toJSON(fromJSON('{\"a\":{\"b\":1},\"A\":{\"c\":2}}')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup_three
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup_three: "${{ toJSON(fromJSON('{\"a\":1,\"A\":2,\"a\":3}').A) }}"
+          ZH_hex_dup_three: "${{ fromJSON('{\"a\":1,\"A\":2,\"a\":3}').A }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup_arr
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup_arr: "${{ toJSON(toJSON(fromJSON('[{\"k\":1,\"K\":2},{\"k\":3}]'))) }}"
+          ZH_hex_dup_arr: "${{ toJSON(fromJSON('[{\"k\":1,\"K\":2},{\"k\":3}]')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: esc_slash
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_esc_slash: "${{ toJSON(fromJSON('\"\\/\"')) }}"
+          ZH_hex_esc_slash: "${{ fromJSON('\"\\/\"') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: esc_nul
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_esc_nul: "${{ toJSON(toJSON(fromJSON('\"a\\u0000b\"'))) }}"
+          ZH_hex_esc_nul: "${{ toJSON(fromJSON('\"a\\u0000b\"')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: esc_upper
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_esc_upper: "${{ toJSON(fromJSON('\"\\u00E9\"') == fromJSON('\"\\u00e9\"')) }}"
+          ZH_hex_esc_upper: "${{ fromJSON('\"\\u00E9\"') == fromJSON('\"\\u00e9\"') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: str_ctrl_raw
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_str_ctrl_raw: "${{ toJSON(fromJSON(format('\"{0}\"', fromJSON('\"\\t\"')))) }}"
+          ZH_hex_str_ctrl_raw: "${{ fromJSON(format('\"{0}\"', fromJSON('\"\\t\"'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: top_str_ws
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_top_str_ws: "${{ toJSON(fromJSON(' \"a\" ')) }}"
+          ZH_hex_top_str_ws: "${{ fromJSON(' \"a\" ') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: empty_obj_ws
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_empty_obj_ws: "${{ toJSON(toJSON(fromJSON('{ }'))) }}"
+          ZH_hex_empty_obj_ws: "${{ toJSON(fromJSON('{ }')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: nested_empty
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_nested_empty: "${{ toJSON(toJSON(fromJSON('[[ ],{ }]'))) }}"
+          ZH_hex_nested_empty: "${{ toJSON(fromJSON('[[ ],{ }]')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup2_A
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup2_A: "${{ toJSON(fromJSON('{\"A\":1,\"a\":2,\"A\":3}').a) }}"
+          ZH_hex_dup2_A: "${{ fromJSON('{\"A\":1,\"a\":2,\"A\":3}').a }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup2_A_json
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup2_A_json: "${{ toJSON(toJSON(fromJSON('{\"A\":1,\"a\":2,\"A\":3}'))) }}"
+          ZH_hex_dup2_A_json: "${{ toJSON(fromJSON('{\"A\":1,\"a\":2,\"A\":3}')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup2_aaA
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup2_aaA: "${{ toJSON(fromJSON('{\"a\":1,\"a\":2,\"A\":3}').a) }}"
+          ZH_hex_dup2_aaA: "${{ fromJSON('{\"a\":1,\"a\":2,\"A\":3}').a }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup2_three_json
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup2_three_json: "${{ toJSON(toJSON(fromJSON('{\"a\":1,\"A\":2,\"a\":3}'))) }}"
+          ZH_hex_dup2_three_json: "${{ toJSON(fromJSON('{\"a\":1,\"A\":2,\"a\":3}')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup2_order
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup2_order: "${{ toJSON(toJSON(fromJSON('{\"a\":1,\"b\":2,\"a\":3}'))) }}"
+          ZH_hex_dup2_order: "${{ toJSON(fromJSON('{\"a\":1,\"b\":2,\"a\":3}')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup2_order_star
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup2_order_star: "${{ toJSON(join(fromJSON('{\"a\":1,\"b\":2,\"a\":3}').*, ',')) }}"
+          ZH_hex_dup2_order_star: "${{ join(fromJSON('{\"a\":1,\"b\":2,\"a\":3}').*, ',') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup2_nested
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup2_nested: "${{ toJSON(toJSON(fromJSON('{\"x\":{\"a\":1,\"A\":2,\"a\":3}}').x)) }}"
+          ZH_hex_dup2_nested: "${{ toJSON(fromJSON('{\"x\":{\"a\":1,\"A\":2,\"a\":3}}').x) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: dup2_exact_obj
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_dup2_exact_obj: "${{ toJSON(toJSON(fromJSON('{\"a\":{\"p\":1},\"a\":{\"q\":2}}'))) }}"
+          ZH_hex_dup2_exact_obj: "${{ toJSON(fromJSON('{\"a\":{\"p\":1},\"a\":{\"q\":2}}')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_u64max_eq
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_u64max_eq: "${{ toJSON(fromJSON('18446744073709551615') == 18446744073709551616) }}"
+          ZH_hex_big_u64max_eq: "${{ fromJSON('18446744073709551615') == 18446744073709551616 }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_2p63_2047
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_2p63_2047: "${{ toJSON(fromJSON('9223372036854777855') == 9223372036854777856) }}"
+          ZH_hex_big_2p63_2047: "${{ fromJSON('9223372036854777855') == 9223372036854777856 }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_2p63_2047_eq0
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_2p63_2047_eq0: "${{ toJSON(fromJSON('9223372036854777855') == fromJSON('9223372036854775808')) }}"
+          ZH_hex_big_2p63_2047_eq0: "${{ fromJSON('9223372036854777855') == fromJSON('9223372036854775808') }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_2p63_2047_fmt
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_2p63_2047_fmt: "${{ toJSON(format('{0}', fromJSON('9223372036854777855'))) }}"
+          ZH_hex_big_2p63_2047_fmt: "${{ format('{0}', fromJSON('9223372036854777855')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_1e20
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_1e20: "${{ toJSON(fromJSON('100000000000000016385') == 100000000000000016384) }}"
+          ZH_hex_big_1e20: "${{ fromJSON('100000000000000016385') == 100000000000000016384 }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_neg
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_neg: "${{ toJSON(fromJSON('-9223372036854777855') == -9223372036854777856) }}"
+          ZH_hex_big_neg: "${{ fromJSON('-9223372036854777855') == -9223372036854777856 }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_arr
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_arr: "${{ toJSON(fromJSON('[18446744073709551615]')[0] == 18446744073709551616) }}"
+          ZH_hex_big_arr: "${{ fromJSON('[18446744073709551615]')[0] == 18446744073709551616 }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_u64_str
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_u64_str: "${{ toJSON(format('{0}', fromJSON('18446744073709551615'))) }}"
+          ZH_hex_big_u64_str: "${{ format('{0}', fromJSON('18446744073709551615')) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_lit
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_lit: "${{ toJSON(18446744073709551615 == 18446744073709551616) }}"
+          ZH_hex_big_lit: "${{ 18446744073709551615 == 18446744073709551616 }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: big_dec
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_big_dec: "${{ toJSON(fromJSON('18446744073709551615.0') == 18446744073709551616) }}"
+          ZH_hex_big_dec: "${{ fromJSON('18446744073709551615.0') == 18446744073709551616 }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: ctrl_raw_nl
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_ctrl_raw_nl: "${{ toJSON(fromJSON(format('\"a{0}b\"', fromJSON('\"\\n\"')))) }}"
+          ZH_hex_ctrl_raw_nl: "${{ fromJSON(format('\"a{0}b\"', fromJSON('\"\\n\"'))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: ctrl_raw_nul
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_ctrl_raw_nul: "${{ toJSON(toJSON(fromJSON(format('\"a{0}b\"', fromJSON('\"\\u0000\"'))))) }}"
+          ZH_hex_ctrl_raw_nul: "${{ toJSON(fromJSON(format('\"a{0}b\"', fromJSON('\"\\u0000\"')))) }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - name: flat_json
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          ZD_flat_json: "${{ toJSON(fromJSON('[{\"o\":{\"x\":1}},{\"o\":{\"y\":2}}]').*.o.*) }}"
+          ZH_hex_flat_json: "${{ fromJSON('[{\"o\":{\"x\":1}},{\"o\":{\"y\":2}}]').*.o.* }}"
+        run: |
+          for k in $(compgen -e | grep -E '^Z[DHK]_' | sort); do
+            v="${!k}"
+            if [[ $k == ZH_* ]]; then v="$(printf %s "$v" | od -An -tx1 | tr -d ' \n')";
+            elif [[ $k == ZK_* ]]; then v="$(printf %s "$v" | { grep -oE '^  "[^"]+"' || true; } | tr -d ' "' | sort | paste -sd, -)";
+            else v="${v//\\/\\\\}"; v="${v//$'\n'/\\n}"; v="${v//$'\r'/\\r}"; fi
+            printf 'DIFF::%s=%s\n' "${k#Z?_}" "$v"
+          done
+      - if: always()
+        shell: bash
+        run: echo "DIFF::after_json=ok"

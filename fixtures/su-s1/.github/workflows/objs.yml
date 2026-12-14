@@ -1,0 +1,123 @@
+name: objs
+on: push
+jobs:
+  je0:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      M_v: "${{ fromJSON('[1,2]') }}"
+      M_m: "<${{ fromJSON('[1,2]') }}>"
+    steps:
+      - shell: bash
+        env:
+          T_v: ${{ toJSON(env.M_v) }}
+        run: "for n in $(compgen -e | grep -E '^(W|J|N|T|M)_' | sort); do v=${!n}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$n\" \"$v\"; done\u000a"
+  jo0:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o: "${{ fromJSON('[1,2]') }}"
+      m: "<${{ fromJSON('[1,2]') }}>"
+    steps:
+      - shell: bash
+        run: echo DIFF::x=1
+  jc0:
+    needs: jo0
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          N_o: ${{ needs.jo0.outputs.o }}
+          N_m: ${{ needs.jo0.outputs.m }}
+          T_o: ${{ toJSON(needs.jo0.outputs) }}
+        run: "for n in $(compgen -e | grep -E '^(W|J|N|T|M)_' | sort); do v=${!n}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$n\" \"$v\"; done\u000a"
+  je1:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      M_v: "${{ fromJSON('{\"a\":1}') }}"
+      M_m: "<${{ fromJSON('{\"a\":1}') }}>"
+    steps:
+      - shell: bash
+        env:
+          T_v: ${{ toJSON(env.M_v) }}
+        run: "for n in $(compgen -e | grep -E '^(W|J|N|T|M)_' | sort); do v=${!n}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$n\" \"$v\"; done\u000a"
+  jo1:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o: "${{ fromJSON('{\"a\":1}') }}"
+      m: "<${{ fromJSON('{\"a\":1}') }}>"
+    steps:
+      - shell: bash
+        run: echo DIFF::x=1
+  jc1:
+    needs: jo1
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          N_o: ${{ needs.jo1.outputs.o }}
+          N_m: ${{ needs.jo1.outputs.m }}
+          T_o: ${{ toJSON(needs.jo1.outputs) }}
+        run: "for n in $(compgen -e | grep -E '^(W|J|N|T|M)_' | sort); do v=${!n}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$n\" \"$v\"; done\u000a"
+  je2:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      M_v: "${{ fromJSON('[]') }}"
+      M_m: "<${{ fromJSON('[]') }}>"
+    steps:
+      - shell: bash
+        env:
+          T_v: ${{ toJSON(env.M_v) }}
+        run: "for n in $(compgen -e | grep -E '^(W|J|N|T|M)_' | sort); do v=${!n}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$n\" \"$v\"; done\u000a"
+  jo2:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o: "${{ fromJSON('[]') }}"
+      m: "<${{ fromJSON('[]') }}>"
+    steps:
+      - shell: bash
+        run: echo DIFF::x=1
+  jc2:
+    needs: jo2
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          N_o: ${{ needs.jo2.outputs.o }}
+          N_m: ${{ needs.jo2.outputs.m }}
+          T_o: ${{ toJSON(needs.jo2.outputs) }}
+        run: "for n in $(compgen -e | grep -E '^(W|J|N|T|M)_' | sort); do v=${!n}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$n\" \"$v\"; done\u000a"

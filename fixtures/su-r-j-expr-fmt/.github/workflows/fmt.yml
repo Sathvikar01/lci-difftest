@@ -1,0 +1,109 @@
+name: j-expr-fmt
+on: push
+jobs:
+  fmt:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        if: always()
+        run: |
+          echo "DIFF::l_1e21=${{ 1e21 }}"
+          echo "DIFF::l_1e20=${{ 1e20 }}"
+          echo "DIFF::l_1e15=${{ 1e15 }}"
+          echo "DIFF::l_1e14=${{ 1e14 }}"
+          echo "DIFF::l_15d=${{ 123456789012345 }}"
+          echo "DIFF::l_16d=${{ 1234567890123456 }}"
+          echo "DIFF::l_18d=${{ 123456789012345678 }}"
+          echo "DIFF::l_15e=${{ 1.5e-7 }}"
+          echo "DIFF::l_1e5n=${{ 0.00001 }}"
+          echo "DIFF::l_1e4n=${{ 0.0001 }}"
+          echo "DIFF::l_m10=${{ -1.0 }}"
+          echo "DIFF::l_250=${{ 2.50 }}"
+          echo "DIFF::l_third=${{ 0.3333333333333333 }}"
+          echo "DIFF::l_pt3=${{ 0.30000000000000004 }}"
+          echo "DIFF::l_2675=${{ 2.675 }}"
+          echo "DIFF::l_round=${{ 0.1234567890123456789 }}"
+          echo "DIFF::l_999=${{ 999999999999999.9 }}"
+          echo "DIFF::l_exp_up=${{ 1E3 }}"
+      - shell: bash
+        if: always()
+        run: |
+          echo "DIFF::f_1e21=${{ format('{0}', 1e21) }}"
+          echo "DIFF::f_10=${{ format('{0}', 1.0) }}"
+          echo "DIFF::f_15e=${{ format('{0}', 1.5e-7) }}"
+          echo "DIFF::f_18d=${{ format('{0}', 123456789012345678) }}"
+          echo "DIFF::f_bool=${{ format('{0}{1}', true, null) }}"
+          echo "DIFF::f_rep=${{ format('{0}{0}{1}', 'a', 'b') }}"
+          echo "DIFF::f_lead=${{ format('{1}', 'a', 'b') }}"
+          echo "DIFF::f_nested=${{ format('{{{0}}}', 'x') }}"
+      - shell: bash
+        if: always()
+        env:
+          TJ: ${{ toJSON(fromJSON('[1.0, 2.50, 1e21, 1.5e-7, 0.1, 123456789012345678, -1.0, 1e15, 1e16, 0.30000000000000004]')) }}
+          TL: ${{ toJSON(1.5e-7) }}
+          TB: ${{ toJSON(1e21) }}
+          TD: ${{ toJSON(123456789012345678) }}
+          TF: ${{ toJSON(0.30000000000000004) }}
+          JN: ${{ join(fromJSON('[1.0, 2.50, 1e21, 1.5e-7, true, null]'), ';') }}
+        run: |
+          echo "DIFF::tj=$(printf '%s' "$TJ" | tr -d ' \n')"
+          echo "DIFF::tl=$TL"
+          echo "DIFF::tb=$TB"
+          echo "DIFF::td=$TD"
+          echo "DIFF::tf=$TF"
+          echo "DIFF::jn=$JN"
+      - shell: bash
+        if: always()
+        run: |
+          echo "DIFF::fj_big=${{ fromJSON('123456789012345678') }}"
+          echo "DIFF::fj_neg_small=${{ fromJSON('-1.5e-7') }}"
+          echo "DIFF::fj_exp_case=${{ fromJSON('2E+2') }}"
+      - id: r_l_max
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::l_max=${{ 1.7976931348623157e308 }}"
+      - id: r_l_hexbig
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::l_hexbig=${{ 0xFFFFFFFF }}"
+      - id: r_f_arr
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::f_arr=${{ format('{0}', fromJSON('[1]')) }}"
+      - id: r_f_obj
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::f_obj=${{ format('{0}', fromJSON('{"a":1}')) }}"
+      - id: r_fj_1e400
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::fj_1e400=${{ fromJSON('[1e400]')[0] }}"
+      - id: r_interp_arr
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::interp_arr=${{ fromJSON('[1,2]') }}"
+      - id: r_interp_obj
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::interp_obj=${{ fromJSON('{"a":1}') }}"
+      - name: planted failure
+        shell: bash
+        run: test "${{ 1.0 }}" = "1.0"

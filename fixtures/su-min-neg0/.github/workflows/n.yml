@@ -1,0 +1,22 @@
+name: n
+on: push
+jobs:
+  nz:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: |
+          echo "DIFF::a=${{ 0 || -0 }}"
+          echo "DIFF::b=${{ -0 && 1 }}"
+          echo "DIFF::c=${{ toJSON(false || -0.0) }}"
+          echo "DIFF::d=${{ format('{0}', '' || -0) }}"
+          echo "DIFF::e=${{ startsWith(0 || -0, '-') }}"
+          echo "DIFF::f=${{ -0 }}"
+      - name: planted check
+        run: test "${{ 0 || -0 }}" = "0"
