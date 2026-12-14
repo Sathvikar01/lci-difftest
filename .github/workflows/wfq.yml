@@ -1,0 +1,15 @@
+name: wfq
+on: push
+concurrency:
+  group: rc-qcip-wf-${{ github.ref }}
+  queue: max
+  cancel-in-progress: true
+jobs:
+  a:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::wfq=ran"
+        shell: bash
