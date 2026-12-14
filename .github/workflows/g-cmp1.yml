@@ -1,0 +1,519 @@
+name: g-cmp1
+on: push
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: ecmp060
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp060
+          V: "${{ '😀' < 'ｚ' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp060
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '😀' < 'ｚ' }}\u000aSU_EOF\u000a); K=tcmp060; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp061
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp061
+          V: "${{ 'ｚ' > '😀' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp061
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ 'ｚ' > '😀' }}\u000aSU_EOF\u000a); K=tcmp061; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp062
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp062
+          V: "${{ '😀' == '😀' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp062
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '😀' == '😀' }}\u000aSU_EOF\u000a); K=tcmp062; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp063
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp063
+          V: "${{ 'a' < 'a\u0000' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp063
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ 'a' < 'a\u0000' }}\u000aSU_EOF\u000a); K=tcmp063; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp064
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp064
+          V: "${{ 'é' == 'é' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp064
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ 'é' == 'é' }}\u000aSU_EOF\u000a); K=tcmp064; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp065
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp065
+          V: "${{ '𐐨' == '𐐀' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp065
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '𐐨' == '𐐀' }}\u000aSU_EOF\u000a); K=tcmp065; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp066
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp066
+          V: "${{ 'ẞ' == 'ß' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp066
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ 'ẞ' == 'ß' }}\u000aSU_EOF\u000a); K=tcmp066; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp067
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp067
+          V: "${{ github == github }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp067
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ github == github }}\u000aSU_EOF\u000a); K=tcmp067; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp068
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp068
+          V: "${{ github.event == github['event'] }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp068
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ github.event == github['event'] }}\u000aSU_EOF\u000a); K=tcmp068; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp069
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp069
+          V: "${{ github.event == github.event }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp069
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ github.event == github.event }}\u000aSU_EOF\u000a); K=tcmp069; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp070
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp070
+          V: "${{ env == env }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp070
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ env == env }}\u000aSU_EOF\u000a); K=tcmp070; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp071
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp071
+          V: "${{ matrix == matrix }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp071
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ matrix == matrix }}\u000aSU_EOF\u000a); K=tcmp071; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp072
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp072
+          V: "${{ steps == steps }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp072
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ steps == steps }}\u000aSU_EOF\u000a); K=tcmp072; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp073
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp073
+          V: "${{ job == job }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp073
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ job == job }}\u000aSU_EOF\u000a); K=tcmp073; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp074
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp074
+          V: "${{ runner == runner }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp074
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ runner == runner }}\u000aSU_EOF\u000a); K=tcmp074; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp075
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp075
+          V: "${{ strategy == strategy }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp075
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ strategy == strategy }}\u000aSU_EOF\u000a); K=tcmp075; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp076
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp076
+          V: "${{ github.event.repository == github.event.repository }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp076
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ github.event.repository == github.event.repository }}\u000aSU_EOF\u000a); K=tcmp076; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp077
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp077
+          V: "${{ github == fromJSON(toJSON(github.event)) }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp077
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ github == fromJSON(toJSON(github.event)) }}\u000aSU_EOF\u000a); K=tcmp077; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp078
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp078
+          V: "${{ matrix.os == matrix['OS'] }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp078
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ matrix.os == matrix['OS'] }}\u000aSU_EOF\u000a); K=tcmp078; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp079
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp079
+          V: "${{ 1 == '1.0' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp079
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ 1 == '1.0' }}\u000aSU_EOF\u000a); K=tcmp079; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp080
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp080
+          V: "${{ 1 == ' 0x1 ' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp080
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ 1 == ' 0x1 ' }}\u000aSU_EOF\u000a); K=tcmp080; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp081
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp081
+          V: "${{ 16 == '0x10 ' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp081
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ 16 == '0x10 ' }}\u000aSU_EOF\u000a); K=tcmp081; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp082
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp082
+          V: "${{ '0x10' == '16' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp082
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '0x10' == '16' }}\u000aSU_EOF\u000a); K=tcmp082; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp083
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp083
+          V: "${{ '1e3' == 1000 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp083
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '1e3' == 1000 }}\u000aSU_EOF\u000a); K=tcmp083; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp084
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp084
+          V: "${{ ' 1 ' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp084
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ ' 1 ' == 1 }}\u000aSU_EOF\u000a); K=tcmp084; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp085
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp085
+          V: "${{ '0x10' == 16 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp085
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '0x10' == 16 }}\u000aSU_EOF\u000a); K=tcmp085; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp086
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp086
+          V: "${{ '0X10' == 16 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp086
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '0X10' == 16 }}\u000aSU_EOF\u000a); K=tcmp086; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp087
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp087
+          V: "${{ '1E3' == 1000 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp087
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '1E3' == 1000 }}\u000aSU_EOF\u000a); K=tcmp087; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp088
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp088
+          V: "${{ '1e3' == '1000' }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp088
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '1e3' == '1000' }}\u000aSU_EOF\u000a); K=tcmp088; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp089
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp089
+          V: "${{ '0x1F' == 31 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp089
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '0x1F' == 31 }}\u000aSU_EOF\u000a); K=tcmp089; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp090
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp090
+          V: "${{ '0xg' == 0 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp090
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '0xg' == 0 }}\u000aSU_EOF\u000a); K=tcmp090; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp091
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp091
+          V: "${{ '0x-1' == -1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp091
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '0x-1' == -1 }}\u000aSU_EOF\u000a); K=tcmp091; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp092
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp092
+          V: "${{ '-0x1' == -1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp092
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '-0x1' == -1 }}\u000aSU_EOF\u000a); K=tcmp092; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp093
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp093
+          V: "${{ '+0x1' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp093
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '+0x1' == 1 }}\u000aSU_EOF\u000a); K=tcmp093; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp094
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp094
+          V: "${{ '0o17' == 15 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp094
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '0o17' == 15 }}\u000aSU_EOF\u000a); K=tcmp094; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp095
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp095
+          V: "${{ '0O17' == 15 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp095
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '0O17' == 15 }}\u000aSU_EOF\u000a); K=tcmp095; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp096
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp096
+          V: "${{ '1.' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp096
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '1.' == 1 }}\u000aSU_EOF\u000a); K=tcmp096; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp097
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp097
+          V: "${{ '.1' == 0.1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp097
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '.1' == 0.1 }}\u000aSU_EOF\u000a); K=tcmp097; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp098
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp098
+          V: "${{ '1d' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp098
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '1d' == 1 }}\u000aSU_EOF\u000a); K=tcmp098; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp099
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp099
+          V: "${{ '1f' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp099
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '1f' == 1 }}\u000aSU_EOF\u000a); K=tcmp099; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp100
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp100
+          V: "${{ '1,5' == 15 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp100
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '1,5' == 15 }}\u000aSU_EOF\u000a); K=tcmp100; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp101
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp101
+          V: "${{ '١' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp101
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '١' == 1 }}\u000aSU_EOF\u000a); K=tcmp101; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp102
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp102
+          V: "${{ '１' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp102
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '１' == 1 }}\u000aSU_EOF\u000a); K=tcmp102; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp103
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp103
+          V: "${{ '1 ' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp103
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '1 ' == 1 }}\u000aSU_EOF\u000a); K=tcmp103; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp104
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp104
+          V: "${{ ' 1' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp104
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ ' 1' == 1 }}\u000aSU_EOF\u000a); K=tcmp104; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: ecmp105
+        if: always()
+        continue-on-error: true
+        env:
+          K: ecmp105
+          V: "${{ '　1' == 1 }}"
+        run: "v=$V; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
+      - id: tcmp105
+        if: always()
+        continue-on-error: true
+        run: "v=$(cat <<'SU_EOF'\u000a${{ '　1' == 1 }}\u000aSU_EOF\u000a); K=tcmp105; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$K\" \"$v\"\u000a"
