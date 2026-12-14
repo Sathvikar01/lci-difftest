@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "space",
+      "pattern": [
+        {
+          "regexp": "^RV1\\s(.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "warning"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "dot",
+      "pattern": [
+        {
+          "regexp": "^RD1 (.)x$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}
