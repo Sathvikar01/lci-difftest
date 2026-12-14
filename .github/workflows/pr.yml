@@ -14,6 +14,7 @@ jobs:
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
           PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY_JSON: ${{ toJSON(github.event.pull_request.body) }}
         run: |
           echo "DIFF::event=${{ github.event_name }}"
           echo "DIFF::action=${{ github.event.action }}"
@@ -44,7 +45,7 @@ jobs:
           echo "DIFF::labels=${{ join(github.event.pull_request.labels.*.name, ',') }}"
           echo "DIFF::user_login_set=${{ github.event.pull_request.user.login != '' }}"
           echo "DIFF::html_url_ok=${{ endsWith(github.event.pull_request.html_url, format('/pull/{0}', github.event.number)) }}"
-          echo "DIFF::body_json=${{ toJSON(github.event.pull_request.body) }}"
+          echo "DIFF::body_json=$PR_BODY_JSON"
           echo "DIFF::title=$PR_TITLE"
           echo "DIFF::body_lines=$(printf '%s' "$PR_BODY" | wc -l | tr -d ' ')"
           echo "DIFF::label_obj=${{ toJSON(github.event.label) }}"
