@@ -1,0 +1,34 @@
+name: rk-pswidth
+on: push
+jobs:
+  p:
+    runs-on: windows-latest
+    env:
+      S: ${{ secrets.RK_PW }}
+    steps:
+      - shell: pwsh
+        run: |
+          Write-Output "DIFF::bufw=$($Host.UI.RawUI.BufferSize.Width)"
+          Write-Output "DIFF::redir=$([Console]::IsOutputRedirected),$([Console]::IsErrorRedirected),$([Console]::IsInputRedirected)"
+          try { $w = [Console]::WindowWidth } catch { $w = 'err' }
+          Write-Output "DIFF::winw=$w"
+          $i = 0
+          [pscustomobject]@{Name = 'n'; Value = ('v' * 100) + $env:S + ('w' * 40)} | Format-Table | Out-String -Stream | ForEach-Object { $i++; Write-Output "DIFF::ft$i=[$_]" }
+          $i = 0
+          [pscustomobject]@{Name = 'n'; Value = ('v' * 60) + $env:S} | Format-List | Out-String -Stream | ForEach-Object { $i++; Write-Output "DIFF::fl$i=[$_]" }
+      - shell: pwsh
+        run: |
+          [pscustomobject]@{Name = 'n'; Value = ('v' * 100) + $env:S + ('w' * 40)} | Format-Table
+          [pscustomobject]@{Name = 'n'; Value = ('v' * 60) + $env:S} | Format-List
+      - shell: cmd
+        run: |
+          mode con | findstr /i "Columns Lines"
+      - id: e
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Write-Error (('e' * 100) + $env:S + ('f' * 30))
+      - shell: powershell
+        run: |
+          Write-Output "DIFF::ps5bufw=$($Host.UI.RawUI.BufferSize.Width)"
+          [pscustomobject]@{Name = 'n'; Value = ('v' * 100) + $env:S + ('w' * 40)} | Format-Table
