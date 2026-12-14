@@ -1,0 +1,114 @@
+# Upstream: https://github.com/jllorencetti/pytest-deadfixtures .github/workflows/ci.yaml at 4639f64b (MIT).
+# Changes for the difftest fixture:
+# - on: push without the branch filter (fixture branches are fx/*); pull_request dropped.
+# - matrix trimmed: os [ubuntu-latest, windows-latest] (no macOS), python-version ["3.12", "3.13"].
+# - a first step points HATCH_DATA_DIR, HATCH_CACHE_DIR, PIPX_HOME, PIPX_BIN_DIR, PIP_CACHE_DIR and
+#   UV_CACHE_DIR to runner.temp (no writes to the real home on lci, ADR 0087).
+# - lint: "pip install pipx" before "pipx install hatch" (the WSL host has no pipx; GitHub has it).
+# - tests: pypa/hatch@install only on Linux; Windows legs "pip install hatch" (the Windows host has no 7z,
+#   which the action needs for the .zip; GitHub has 7z).
+# - DIFF:: marker steps added.
+name: Tests
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Run linters
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Keep tool homes under runner.temp
+        shell: bash
+        run: |
+          {
+            echo "HATCH_DATA_DIR=$RUNNER_TEMP/hatch-data"
+            echo "HATCH_CACHE_DIR=$RUNNER_TEMP/hatch-cache"
+            echo "PIPX_HOME=$RUNNER_TEMP/pipx-home"
+            echo "PIPX_BIN_DIR=$RUNNER_TEMP/pipx-bin"
+            echo "PIP_CACHE_DIR=$RUNNER_TEMP/pip-cache"
+            echo "UV_CACHE_DIR=$RUNNER_TEMP/uv-cache"
+          } >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/pipx-bin" >> "$GITHUB_PATH"
+
+      - name: Setup Hatch
+        run: |
+          python -m pip install --quiet pipx
+          pipx install hatch
+
+      - name: Run static analysis
+        run: hatch check code
+
+      - name: Verify formatting
+        run: hatch check fmt
+
+  tests:
+    name: Python ${{ matrix.python-version }} on ${{ startsWith(matrix.os, 'macos-') && 'macOS' || startsWith(matrix.os, 'windows-') && 'Windows' || 'Linux' }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python ${{ matrix.python-version }}
+        id: py
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Keep tool homes under runner.temp
+        shell: bash
+        run: |
+          {
+            echo "HATCH_DATA_DIR=$RUNNER_TEMP/hatch-data"
+            echo "HATCH_CACHE_DIR=$RUNNER_TEMP/hatch-cache"
+            echo "PIP_CACHE_DIR=$RUNNER_TEMP/pip-cache"
+            echo "UV_CACHE_DIR=$RUNNER_TEMP/uv-cache"
+          } >> "$GITHUB_ENV"
+          echo "DIFF::py_minor=$(python -c 'import sys;print("%d.%d" % sys.version_info[:2])')"
+          echo "DIFF::cache_hit_set=${{ steps.py.outputs.cache-hit != '' }}"
+
+      - name: Install Hatch
+        if: runner.os != 'Windows'
+        uses: pypa/hatch@install
+
+      - name: Install Hatch (Windows)
+        if: runner.os == 'Windows'
+        run: python -m pip install --quiet hatch
+
+      - name: Hatch version
+        shell: bash
+        run: echo "DIFF::hatch_major=$(hatch --version | sed -E 's/^Hatch, version ([0-9]+)\..*/\1/')"
+
+      - name: Run tests
+        run: hatch test -i py=${{ matrix.python-version }} --cover
+
+      - name: Coverage files
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::coverage_xml=$(test -f coverage.xml && echo yes || echo no)"
+          echo "DIFF::dot_coverage=$(ls -a | grep -c '^\.coverage' || true)"
