@@ -1,0 +1,4 @@
+name: js
+runs:
+  using: node24
+  main: index.js

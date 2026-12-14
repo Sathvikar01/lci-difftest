@@ -1,0 +1,58 @@
+name: henv
+on: push
+defaults:
+  run:
+    shell: bash
+# Each job passes only when the host env var SK_HOST_OK is set (GitHub: unset, so every job fails).
+jobs:
+  # Control: $NAME form (in the key).
+  h_dollar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: test -n "$SK_HOST_OK"
+  h_len:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: test ${#SK_HOST_OK} -gt 0
+  h_arith:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: test $((SK_HOST_OK)) -eq 1
+  h_v:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: '[[ -v SK_HOST_OK ]]'
+  h_printenv:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: printenv SK_HOST_OK
+  h_defined:
+    runs-on: windows-latest
+    steps:
+      - shell: cmd
+        run: if not defined SK_HOST_OK exit 1
+  h_getenv:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: if (-not [Environment]::GetEnvironmentVariable('SK_HOST_OK')) { exit 1 }

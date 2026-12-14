@@ -1,0 +1,5 @@
+# sk-act: remote action ref moved between two lci runs at one commit (Windows, state %TEMP%\sk-state\act)
+action fx/sk-act A1 664b6393406e804e3c2a5404f7c40673fb316821 -> A2 131549c1c601d9aed475f04aef04bcf25e215f21; fixture fx/sk-actuse 199415e44f31d54b42a31a9032d522a60a8c4f08
+GitHub (after the move): run 49195547122 job ract 151340497526 failure, DIFF::act=v2, downloaded SHA 131549c1
+run1: ok=True cache={'off': '', 'stored': 1} warnings=['task cache: ci.yml/ract: off: step 3 uses sankalphs/lci-difftest@fx/sk-act: an action can read and write what the key does not see'] jobs=[('ci.yml/ract', 'success', [''])] remote=[('fx/sk-act', '664b6393406e804e3c2a5404f7c40673fb316821')]
+run2: ok=False cache={'off': '', 'stored': 0} warnings=['task cache: ci.yml/ract: off: step 3 uses sankalphs/lci-difftest@fx/sk-act: an action can read and write what the key does not see'] jobs=[('ci.yml/ract', 'failure', [''])] remote=[('fx/sk-act', '131549c1c601d9aed475f04aef04bcf25e215f21')]

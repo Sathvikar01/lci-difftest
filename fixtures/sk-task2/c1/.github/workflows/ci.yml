@@ -1,0 +1,62 @@
+name: ci
+on: push
+jobs:
+  # A custom shell: reads $GITHUB_SHA (the guard scans only run:).
+  shsha:
+    runs-on: ubuntu-latest
+    outputs:
+      s: ${{ steps.x.outputs.s }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat src/a.txt
+      - id: x
+        shell: bash -c "echo s=$GITHUB_SHA >> $GITHUB_OUTPUT; bash {0}"
+        run: echo stamped
+  shsha_check:
+    needs: shsha
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::shsha_is_head=${{ needs.shsha.outputs.s == github.sha }}"
+          test "${{ needs.shsha.outputs.s }}" = "${{ github.sha }}"
+  # A job-level default custom shell that reads $GITHUB_SHA.
+  dshsha:
+    runs-on: ubuntu-latest
+    outputs:
+      s: ${{ steps.x.outputs.s }}
+    defaults:
+      run:
+        shell: bash -c "echo s=$GITHUB_SHA >> $GITHUB_OUTPUT; bash {0}"
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: cat src/a.txt
+  dshsha_check:
+    needs: dshsha
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::dshsha_is_head=${{ needs.dshsha.outputs.s == github.sha }}"
+          test "${{ needs.dshsha.outputs.s }}" = "${{ github.sha }}"
+  # Control: the same read in run: (guarded, off).
+  runsha:
+    runs-on: ubuntu-latest
+    outputs:
+      s: ${{ steps.x.outputs.s }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: echo "s=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+  runsha_check:
+    needs: runsha
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::runsha_is_head=${{ needs.runsha.outputs.s == github.sha }}"
+          test "${{ needs.runsha.outputs.s }}" = "${{ github.sha }}"
+  # A custom shell that reads a host env var (GitHub: unset, the job fails).
+  shenv:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash -c "[ x$SK_HOST_OK = x1 ] && bash {0}"
+        run: echo host-ok

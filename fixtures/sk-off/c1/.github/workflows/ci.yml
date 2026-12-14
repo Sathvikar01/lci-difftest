@@ -1,0 +1,59 @@
+name: ci
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  lcomp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/comp
+  ljs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/js
+  rcall:
+    uses: ./.github/workflows/callee.yml
+  hf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ hashFiles('src/a.txt') }}"
+  evif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - if: github.event.head_commit.message != 'x'
+        run: cat src/a.txt
+  gitd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git describe --always
+  wdexpr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: ${{ github.workspace }}/sub
+        run: cat keep.txt
+  vars:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "DIFF::v=${{ vars.SK_V }}"
+          test "${{ vars.SK_V }}" = one
+  refn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "DIFF::ref=${{ github.ref_name }}"
+          test "${{ github.ref_name }}" = fx/sk-off
+  outside:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat ../sk-outside.txt

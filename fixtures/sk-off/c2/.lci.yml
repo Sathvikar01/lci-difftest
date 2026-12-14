@@ -1,0 +1,25 @@
+vars:
+  SK_V: two
+task_cache:
+  - job: ci.yml/lcomp
+    inputs: [src/a.txt]
+  - job: ci.yml/ljs
+    inputs: [src/a.txt]
+  - job: ci.yml/rcall
+    inputs: [src/a.txt]
+  - job: callee.yml/inner
+    inputs: [src/a.txt]
+  - job: ci.yml/hf
+    inputs: [src/a.txt]
+  - job: ci.yml/evif
+    inputs: [src/a.txt]
+  - job: ci.yml/gitd
+    inputs: [src/a.txt]
+  - job: ci.yml/wdexpr
+    inputs: [src/a.txt]
+  - job: ci.yml/vars
+    inputs: [src/a.txt]
+  - job: ci.yml/refn
+    inputs: [src/a.txt]
+  - job: ci.yml/outside
+    inputs: [src/a.txt]

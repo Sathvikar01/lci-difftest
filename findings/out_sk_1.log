@@ -1,0 +1,381 @@
+# sk-task
+GitHub c1 fbc4f62a15: https://github.com/sankalphs/lci-difftest/actions/runs/49195239012 failure, https://github.com/sankalphs/lci-difftest/actions/runs/49195238881 success
+GitHub c2 7f37e54a1e: https://github.com/sankalphs/lci-difftest/actions/runs/49195288276 failure, https://github.com/sankalphs/lci-difftest/actions/runs/49195288285 failure
+
+## scr run 1: c1 +SK_HOST_OK exit 0 cache={"off": "", "stored": 41} dirty=''
+  warn: task cache: ci.yml/envword: miss: no stored pass yet
+  warn: task cache: ci.yml/gitfile: off: .git/HEAD exists but git does not track it (a folder on its path can be a symlink)
+  warn: task cache: ci.yml/mxword: miss: no stored pass yet
+  warn: task cache: ci.yml/nvm: off: step 2 asks for node ".nvmrc": with toolchains: download it can resolve to a new release; pin x.y.z or use toolchains: local
+  warn: task cache: ci.yml/plainword: miss: no stored pass yet
+  warn: task cache: ci.yml/wsbrace: miss: no stored pass yet
+  warn: task cache: ci.yml/wsenv: miss: no stored pass yet
+  warn: task cache: ci.yml/wsexpr: miss: no stored pass yet
+  warn: task cache: henv.yml/h_arith: miss: no stored pass yet
+  warn: task cache: henv.yml/h_defined: miss: no stored pass yet
+  warn: task cache: henv.yml/h_dollar: miss: no stored pass yet
+  warn: task cache: henv.yml/h_getenv: miss: no stored pass yet
+  warn: task cache: henv.yml/h_len: miss: no stored pass yet
+  warn: task cache: henv.yml/h_printenv: miss: no stored pass yet
+  warn: task cache: henv.yml/h_v: miss: no stored pass yet
+  ok   ci.yml/envword (windows-latest): success    
+  ok   ci.yml/gitfile (windows-latest): success    
+  ok   ci.yml/mxword (windows-latest, m1): success    
+  ok   ci.yml/nvm (windows-latest): success    
+  ok   ci.yml/plainword (windows-latest): success    
+  ok   ci.yml/wsbrace (windows-latest): success    
+  ok   ci.yml/wsenv (windows-latest): success    
+  ok   ci.yml/wsexpr (windows-latest): success    
+  DIFF henv.yml/h_arith (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_defined: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_dollar (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_getenv: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (windows-latest): success   CONCLUSION gh=failure 
+
+## scr run 2: c1  exit 1 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/envword: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: ci.yml/gitfile: off: .git/HEAD exists but git does not track it (a folder on its path can be a symlink)
+  warn: task cache: ci.yml/mxword: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: ci.yml/nvm: off: step 2 asks for node ".nvmrc": with toolchains: download it can resolve to a new release; pin x.y.z or use toolchains: local
+  warn: task cache: ci.yml/plainword: hit: reused the pass of run 20261214T015649Z-cd3f (3 input files unchanged)
+  warn: task cache: ci.yml/wsbrace: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: ci.yml/wsenv: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: ci.yml/wsexpr: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_arith: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_defined: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_dollar: miss: changed: env SK_HOST_OK
+  warn: task cache: henv.yml/h_getenv: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_len: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_printenv: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_v: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  ok   ci.yml/envword (windows-latest): success success:cached (from 20261214T015649Z-cd3f)  
+  ok   ci.yml/gitfile (windows-latest): success success:cached (from 20261214T015649Z-cd3f)  
+  ok   ci.yml/mxword (windows-latest, m1): success success:cached (from 20261214T015649Z-cd3f)  
+  ok   ci.yml/nvm (windows-latest): success success:cached (from 20261214T015649Z-cd3f)  
+  ok   ci.yml/plainword (windows-latest): success success:cached (from 20261214T015649Z-cd3f)  
+  ok   ci.yml/wsbrace (windows-latest): success success:cached (from 20261214T015649Z-cd3f)  
+  ok   ci.yml/wsenv (windows-latest): success success:cached (from 20261214T015649Z-cd3f)  
+  ok   ci.yml/wsexpr (windows-latest): success success:cached (from 20261214T015649Z-cd3f)  
+  DIFF henv.yml/h_arith (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_defined: success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  ok   henv.yml/h_dollar (windows-latest): failure    
+  DIFF henv.yml/h_getenv: success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+
+## scr run 3: c2 +SK_HOST_OK exit 1 cache={"off": "", "stored": 1} dirty=''
+  warn: task cache: ci.yml/envword: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: ci.yml/gitfile: off: .git/HEAD exists but git does not track it (a folder on its path can be a symlink)
+  warn: task cache: ci.yml/mxword: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: ci.yml/nvm: off: step 2 asks for node ".nvmrc": with toolchains: download it can resolve to a new release; pin x.y.z or use toolchains: local
+  warn: task cache: ci.yml/plainword: miss: 1 input file(s) changed: ci/p.sh
+  warn: task cache: ci.yml/wsbrace: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: ci.yml/wsenv: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: ci.yml/wsexpr: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_arith: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_defined: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_dollar: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_getenv: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_len: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_printenv: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  warn: task cache: henv.yml/h_v: hit: reused the pass of run 20261214T015649Z-cd3f (2 input files unchanged)
+  DIFF ci.yml/envword (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  ok   ci.yml/gitfile (windows-latest): success    
+  DIFF ci.yml/mxword (windows-latest, m1): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  ok   ci.yml/nvm (windows-latest): failure    
+  ok   ci.yml/plainword (windows-latest): failure    
+  DIFF ci.yml/wsbrace (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF ci.yml/wsenv (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF ci.yml/wsexpr (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_arith (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_defined: success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_dollar (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_getenv: success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (windows-latest): success success:cached (from 20261214T015649Z-cd3f) CONCLUSION gh=failure 
+
+## scr run 4: c2 --no-cache +SK_HOST_OK exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/envword, ci.yml/gitfile, ci.yml/mxword, ci.yml/nvm, ci.yml/plainword, ci.yml/wsbrace, ci.yml/wsenv, ci.yml/wsexpr, henv.yml/h_arith, henv.yml/h_defined, henv.yml/h_dollar, henv.yml/h_getenv, henv.yml/h_len, henv.yml/h_printenv, henv.yml/h_v: the cache is off (no-cache)
+  ok   ci.yml/envword (windows-latest): failure    
+  ok   ci.yml/gitfile (windows-latest): success    
+  ok   ci.yml/mxword (windows-latest, m1): failure    
+  ok   ci.yml/nvm (windows-latest): failure    
+  ok   ci.yml/plainword (windows-latest): failure    
+  ok   ci.yml/wsbrace (windows-latest): failure    
+  ok   ci.yml/wsenv (windows-latest): failure    
+  ok   ci.yml/wsexpr (windows-latest): failure    
+  DIFF henv.yml/h_arith (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_defined: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_dollar (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_getenv: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (windows-latest): success   CONCLUSION gh=failure 
+
+## win run 1: c1 +SK_HOST_OK exit 0 cache={"off": "", "stored": 41} dirty=''
+  warn: task cache: ci.yml/envword: miss: no stored pass yet
+  warn: task cache: ci.yml/gitfile: off: .git/HEAD exists but git does not track it (a folder on its path can be a symlink)
+  warn: task cache: ci.yml/mxword: miss: no stored pass yet
+  warn: task cache: ci.yml/nvm: off: step 2 asks for node ".nvmrc": with toolchains: download it can resolve to a new release; pin x.y.z or use toolchains: local
+  warn: task cache: ci.yml/plainword: miss: no stored pass yet
+  warn: task cache: ci.yml/wsbrace: miss: no stored pass yet
+  warn: task cache: ci.yml/wsenv: miss: no stored pass yet
+  warn: task cache: ci.yml/wsexpr: miss: no stored pass yet
+  warn: task cache: henv.yml/h_arith: miss: no stored pass yet
+  warn: task cache: henv.yml/h_defined: miss: no stored pass yet
+  warn: task cache: henv.yml/h_dollar: miss: no stored pass yet
+  warn: task cache: henv.yml/h_getenv: miss: no stored pass yet
+  warn: task cache: henv.yml/h_len: miss: no stored pass yet
+  warn: task cache: henv.yml/h_printenv: miss: no stored pass yet
+  warn: task cache: henv.yml/h_v: miss: no stored pass yet
+  ok   ci.yml/envword (windows-latest): success    
+  ok   ci.yml/gitfile (windows-latest): success    
+  ok   ci.yml/mxword (windows-latest, m1): success    
+  ok   ci.yml/nvm (windows-latest): success    
+  ok   ci.yml/plainword (windows-latest): success    
+  ok   ci.yml/wsbrace (windows-latest): success    
+  ok   ci.yml/wsenv (windows-latest): success    
+  ok   ci.yml/wsexpr (windows-latest): success    
+  DIFF henv.yml/h_arith (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_defined: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_dollar (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_getenv: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (windows-latest): success   CONCLUSION gh=failure 
+
+## win run 2: c1  exit 1 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/envword: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: ci.yml/gitfile: off: .git/HEAD exists but git does not track it (a folder on its path can be a symlink)
+  warn: task cache: ci.yml/mxword: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: ci.yml/nvm: off: step 2 asks for node ".nvmrc": with toolchains: download it can resolve to a new release; pin x.y.z or use toolchains: local
+  warn: task cache: ci.yml/plainword: hit: reused the pass of run 20261214T020017Z-8c21 (3 input files unchanged)
+  warn: task cache: ci.yml/wsbrace: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: ci.yml/wsenv: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: ci.yml/wsexpr: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_arith: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_defined: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_dollar: miss: changed: env SK_HOST_OK
+  warn: task cache: henv.yml/h_getenv: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_len: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_printenv: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_v: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  ok   ci.yml/envword (windows-latest): success success:cached (from 20261214T020017Z-8c21)  
+  ok   ci.yml/gitfile (windows-latest): success success:cached (from 20261214T020017Z-8c21)  
+  ok   ci.yml/mxword (windows-latest, m1): success success:cached (from 20261214T020017Z-8c21)  
+  ok   ci.yml/nvm (windows-latest): success success:cached (from 20261214T020017Z-8c21)  
+  ok   ci.yml/plainword (windows-latest): success success:cached (from 20261214T020017Z-8c21)  
+  ok   ci.yml/wsbrace (windows-latest): success success:cached (from 20261214T020017Z-8c21)  
+  ok   ci.yml/wsenv (windows-latest): success success:cached (from 20261214T020017Z-8c21)  
+  ok   ci.yml/wsexpr (windows-latest): success success:cached (from 20261214T020017Z-8c21)  
+  DIFF henv.yml/h_arith (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_defined: success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  ok   henv.yml/h_dollar (windows-latest): failure    
+  DIFF henv.yml/h_getenv: success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+
+## win run 3: c2 +SK_HOST_OK exit 1 cache={"off": "", "stored": 1} dirty=''
+  warn: task cache: ci.yml/envword: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: ci.yml/gitfile: off: .git/HEAD exists but git does not track it (a folder on its path can be a symlink)
+  warn: task cache: ci.yml/mxword: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: ci.yml/nvm: off: step 2 asks for node ".nvmrc": with toolchains: download it can resolve to a new release; pin x.y.z or use toolchains: local
+  warn: task cache: ci.yml/plainword: miss: 1 input file(s) changed: ci/p.sh
+  warn: task cache: ci.yml/wsbrace: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: ci.yml/wsenv: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: ci.yml/wsexpr: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_arith: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_defined: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_dollar: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_getenv: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_len: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_printenv: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  warn: task cache: henv.yml/h_v: hit: reused the pass of run 20261214T020017Z-8c21 (2 input files unchanged)
+  DIFF ci.yml/envword (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  ok   ci.yml/gitfile (windows-latest): success    
+  DIFF ci.yml/mxword (windows-latest, m1): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  ok   ci.yml/nvm (windows-latest): failure    
+  ok   ci.yml/plainword (windows-latest): failure    
+  DIFF ci.yml/wsbrace (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF ci.yml/wsenv (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF ci.yml/wsexpr (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_arith (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_defined: success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_dollar (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_getenv: success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (windows-latest): success success:cached (from 20261214T020017Z-8c21) CONCLUSION gh=failure 
+
+## win run 4: c2 --no-cache +SK_HOST_OK exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/envword, ci.yml/gitfile, ci.yml/mxword, ci.yml/nvm, ci.yml/plainword, ci.yml/wsbrace, ci.yml/wsenv, ci.yml/wsexpr, henv.yml/h_arith, henv.yml/h_defined, henv.yml/h_dollar, henv.yml/h_getenv, henv.yml/h_len, henv.yml/h_printenv, henv.yml/h_v: the cache is off (no-cache)
+  ok   ci.yml/envword (windows-latest): failure    
+  ok   ci.yml/gitfile (windows-latest): success    
+  ok   ci.yml/mxword (windows-latest, m1): failure    
+  ok   ci.yml/nvm (windows-latest): failure    
+  ok   ci.yml/plainword (windows-latest): failure    
+  ok   ci.yml/wsbrace (windows-latest): failure    
+  ok   ci.yml/wsenv (windows-latest): failure    
+  ok   ci.yml/wsexpr (windows-latest): failure    
+  DIFF henv.yml/h_arith (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_defined: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_dollar (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_getenv: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (windows-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (windows-latest): success   CONCLUSION gh=failure 
+
+## win run 5: c1 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/envword, ci.yml/gitfile, ci.yml/mxword, ci.yml/nvm, ci.yml/plainword, ci.yml/wsbrace, ci.yml/wsenv, ci.yml/wsexpr, henv.yml/h_arith, henv.yml/h_defined, henv.yml/h_dollar, henv.yml/h_getenv, henv.yml/h_len, henv.yml/h_printenv, henv.yml/h_v: the cache is off (no-cache)
+  ok   ci.yml/envword (windows-latest): success    
+  ok   ci.yml/gitfile (windows-latest): success    
+  ok   ci.yml/mxword (windows-latest, m1): success    
+  ok   ci.yml/nvm (windows-latest): success    
+  ok   ci.yml/plainword (windows-latest): success    
+  ok   ci.yml/wsbrace (windows-latest): success    
+  ok   ci.yml/wsenv (windows-latest): success    
+  ok   ci.yml/wsexpr (windows-latest): success    
+  ok   henv.yml/h_arith (windows-latest): failure    
+  ok   henv.yml/h_defined: failure    
+  ok   henv.yml/h_dollar (windows-latest): failure    
+  ok   henv.yml/h_getenv: failure    
+  ok   henv.yml/h_len (windows-latest): failure    
+  ok   henv.yml/h_printenv (windows-latest): failure    
+  ok   henv.yml/h_v (windows-latest): failure    
+
+## linux run 1: c1 +SK_HOST_OK exit 1 cache={"off": "", "stored": 38} dirty=''
+  warn: task cache: ci.yml/envword: miss: no stored pass yet
+  warn: task cache: ci.yml/gitfile: off: .git/HEAD exists but git does not track it (a folder on its path can be a symlink)
+  warn: task cache: ci.yml/mxword: miss: no stored pass yet
+  warn: task cache: ci.yml/nvm: off: step 2 asks for node ".nvmrc": with toolchains: download it can resolve to a new release; pin x.y.z or use toolchains: local
+  warn: task cache: ci.yml/plainword: miss: no stored pass yet
+  warn: task cache: ci.yml/wsbrace: miss: no stored pass yet
+  warn: task cache: ci.yml/wsenv: miss: no stored pass yet
+  warn: task cache: ci.yml/wsexpr: miss: no stored pass yet
+  warn: task cache: henv.yml/h_arith: miss: no stored pass yet
+  warn: task cache: henv.yml/h_defined: miss: no stored pass yet
+  warn: task cache: henv.yml/h_dollar: miss: no stored pass yet
+  warn: task cache: henv.yml/h_getenv: miss: no stored pass yet
+  warn: task cache: henv.yml/h_len: miss: no stored pass yet
+  warn: task cache: henv.yml/h_printenv: miss: no stored pass yet
+  warn: task cache: henv.yml/h_v: miss: no stored pass yet
+  ok   ci.yml/envword (ubuntu-latest): success    
+  ok   ci.yml/gitfile (ubuntu-latest): success    
+  ok   ci.yml/mxword (ubuntu-latest, m1): success    
+  ok   ci.yml/nvm (ubuntu-latest): success    
+  ok   ci.yml/plainword (ubuntu-latest): success    
+  ok   ci.yml/wsbrace (ubuntu-latest): success    
+  ok   ci.yml/wsenv (ubuntu-latest): success    
+  ok   ci.yml/wsexpr (ubuntu-latest): success    
+  DIFF henv.yml/h_arith (ubuntu-latest): success   CONCLUSION gh=failure 
+  ok   henv.yml/h_defined: failure    
+  DIFF henv.yml/h_dollar (ubuntu-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_getenv: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (ubuntu-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (ubuntu-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (ubuntu-latest): success   CONCLUSION gh=failure 
+
+## linux run 2: c1  exit 1 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/envword: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: ci.yml/gitfile: off: .git/HEAD exists but git does not track it (a folder on its path can be a symlink)
+  warn: task cache: ci.yml/mxword: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: ci.yml/nvm: off: step 2 asks for node ".nvmrc": with toolchains: download it can resolve to a new release; pin x.y.z or use toolchains: local
+  warn: task cache: ci.yml/plainword: hit: reused the pass of run 20261214T020042Z-b225 (3 input files unchanged)
+  warn: task cache: ci.yml/wsbrace: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: ci.yml/wsenv: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: ci.yml/wsexpr: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_arith: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_defined: miss: no stored pass yet
+  warn: task cache: henv.yml/h_dollar: miss: changed: env SK_HOST_OK
+  warn: task cache: henv.yml/h_getenv: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_len: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_printenv: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_v: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  ok   ci.yml/envword (ubuntu-latest): success success:cached (from 20261214T020042Z-b225)  
+  ok   ci.yml/gitfile (ubuntu-latest): success success:cached (from 20261214T020042Z-b225)  
+  ok   ci.yml/mxword (ubuntu-latest, m1): success success:cached (from 20261214T020042Z-b225)  
+  ok   ci.yml/nvm (ubuntu-latest): success success:cached (from 20261214T020042Z-b225)  
+  ok   ci.yml/plainword (ubuntu-latest): success success:cached (from 20261214T020042Z-b225)  
+  ok   ci.yml/wsbrace (ubuntu-latest): success success:cached (from 20261214T020042Z-b225)  
+  ok   ci.yml/wsenv (ubuntu-latest): success success:cached (from 20261214T020042Z-b225)  
+  ok   ci.yml/wsexpr (ubuntu-latest): success success:cached (from 20261214T020042Z-b225)  
+  DIFF henv.yml/h_arith (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  ok   henv.yml/h_defined: failure    
+  ok   henv.yml/h_dollar (ubuntu-latest): failure    
+  DIFF henv.yml/h_getenv: success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+
+## linux run 3: c2 +SK_HOST_OK exit 1 cache={"off": "", "stored": 1} dirty=''
+  warn: task cache: ci.yml/envword: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: ci.yml/gitfile: off: .git/HEAD exists but git does not track it (a folder on its path can be a symlink)
+  warn: task cache: ci.yml/mxword: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: ci.yml/nvm: off: step 2 asks for node ".nvmrc": with toolchains: download it can resolve to a new release; pin x.y.z or use toolchains: local
+  warn: task cache: ci.yml/plainword: miss: 1 input file(s) changed: ci/p.sh
+  warn: task cache: ci.yml/wsbrace: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: ci.yml/wsenv: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: ci.yml/wsexpr: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_arith: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_defined: miss: no stored pass yet
+  warn: task cache: henv.yml/h_dollar: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_getenv: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_len: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_printenv: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  warn: task cache: henv.yml/h_v: hit: reused the pass of run 20261214T020042Z-b225 (2 input files unchanged)
+  DIFF ci.yml/envword (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  ok   ci.yml/gitfile (ubuntu-latest): success    
+  DIFF ci.yml/mxword (ubuntu-latest, m1): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  ok   ci.yml/nvm (ubuntu-latest): failure    
+  ok   ci.yml/plainword (ubuntu-latest): failure    
+  DIFF ci.yml/wsbrace (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF ci.yml/wsenv (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF ci.yml/wsexpr (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF henv.yml/h_arith (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  ok   henv.yml/h_defined: failure    
+  DIFF henv.yml/h_dollar (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF henv.yml/h_getenv: success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (ubuntu-latest): success success:cached (from 20261214T020042Z-b225) CONCLUSION gh=failure 
+
+## linux run 4: c2 --no-cache +SK_HOST_OK exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/envword, ci.yml/gitfile, ci.yml/mxword, ci.yml/nvm, ci.yml/plainword, ci.yml/wsbrace, ci.yml/wsenv, ci.yml/wsexpr, henv.yml/h_arith, henv.yml/h_defined, henv.yml/h_dollar, henv.yml/h_getenv, henv.yml/h_len, henv.yml/h_printenv, henv.yml/h_v: the cache is off (no-cache)
+  ok   ci.yml/envword (ubuntu-latest): failure    
+  ok   ci.yml/gitfile (ubuntu-latest): success    
+  ok   ci.yml/mxword (ubuntu-latest, m1): failure    
+  ok   ci.yml/nvm (ubuntu-latest): failure    
+  ok   ci.yml/plainword (ubuntu-latest): failure    
+  ok   ci.yml/wsbrace (ubuntu-latest): failure    
+  ok   ci.yml/wsenv (ubuntu-latest): failure    
+  ok   ci.yml/wsexpr (ubuntu-latest): failure    
+  DIFF henv.yml/h_arith (ubuntu-latest): success   CONCLUSION gh=failure 
+  ok   henv.yml/h_defined: failure    
+  DIFF henv.yml/h_dollar (ubuntu-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_getenv: success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_len (ubuntu-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_printenv (ubuntu-latest): success   CONCLUSION gh=failure 
+  DIFF henv.yml/h_v (ubuntu-latest): success   CONCLUSION gh=failure 
+
+## linux run 5: c1 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/envword, ci.yml/gitfile, ci.yml/mxword, ci.yml/nvm, ci.yml/plainword, ci.yml/wsbrace, ci.yml/wsenv, ci.yml/wsexpr, henv.yml/h_arith, henv.yml/h_defined, henv.yml/h_dollar, henv.yml/h_getenv, henv.yml/h_len, henv.yml/h_printenv, henv.yml/h_v: the cache is off (no-cache)
+  ok   ci.yml/envword (ubuntu-latest): success    
+  ok   ci.yml/gitfile (ubuntu-latest): success    
+  ok   ci.yml/mxword (ubuntu-latest, m1): success    
+  ok   ci.yml/nvm (ubuntu-latest): success    
+  ok   ci.yml/plainword (ubuntu-latest): success    
+  ok   ci.yml/wsbrace (ubuntu-latest): success    
+  ok   ci.yml/wsenv (ubuntu-latest): success    
+  ok   ci.yml/wsexpr (ubuntu-latest): success    
+  ok   henv.yml/h_arith (ubuntu-latest): failure    
+  ok   henv.yml/h_defined: failure    
+  ok   henv.yml/h_dollar (ubuntu-latest): failure    
+  ok   henv.yml/h_getenv: failure    
+  ok   henv.yml/h_len (ubuntu-latest): failure    
+  ok   henv.yml/h_printenv (ubuntu-latest): failure    
+  ok   henv.yml/h_v (ubuntu-latest): failure    

@@ -1,0 +1,22 @@
+name: ci
+on: push
+jobs:
+  outside:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: grep -q o1 ../sk-outside.txt
+  nodex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18.17.1
+      - run: test "$(node -v)" = v18.17.1
+  shgit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash -c "git rev-parse HEAD; bash {0}"
+        run: cat src/a.txt

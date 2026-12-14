@@ -1,0 +1,4 @@
+remote_actions: true
+task_cache:
+  - job: ci.yml/ract
+    inputs: [src/a.txt]

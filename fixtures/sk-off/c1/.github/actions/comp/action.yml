@@ -1,0 +1,6 @@
+name: comp
+runs:
+  using: composite
+  steps:
+    - run: cat "$GITHUB_ACTION_PATH/data.txt"
+      shell: bash

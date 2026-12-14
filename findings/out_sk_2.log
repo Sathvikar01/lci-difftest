@@ -1,0 +1,111 @@
+# sk-task2
+GitHub c1 531a42d2fc: https://github.com/sankalphs/lci-difftest/actions/runs/49195414923 failure
+GitHub c2 166eb038fc: https://github.com/sankalphs/lci-difftest/actions/runs/49195474114 failure
+
+## scr run 1: c1 +SK_HOST_OK exit 1 cache={"off": "", "stored": 2} dirty=''
+  warn: task cache: ci.yml/dshsha: miss: no stored pass yet
+  warn: task cache: ci.yml/runsha: off: step 2 reads $GITHUB_SHA, which changes with each commit
+  warn: task cache: ci.yml/shenv: miss: no stored pass yet
+  warn: task cache: ci.yml/shsha: miss: no stored pass yet
+  DIFF ci.yml/dshsha: failure   CONCLUSION gh=success 
+  DIFF ci.yml/dshsha_check: skipped skip:needs-failed  CONCLUSION gh=success; dshsha_is_head: gh='true' lci=None 
+  ok   ci.yml/runsha: success    
+  ok   ci.yml/runsha_check: success    
+  ok   ci.yml/shenv: failure    
+  DIFF ci.yml/shsha: failure   CONCLUSION gh=success 
+  DIFF ci.yml/shsha_check: skipped skip:needs-failed  CONCLUSION gh=success; shsha_is_head: gh='true' lci=None 
+
+## scr run 2: c2  exit 1 cache={"off": "", "stored": 2} dirty=''
+  warn: task cache: ci.yml/dshsha: miss: no stored pass yet
+  warn: task cache: ci.yml/runsha: off: step 2 reads $GITHUB_SHA, which changes with each commit
+  warn: task cache: ci.yml/shenv: miss: no stored pass yet
+  warn: task cache: ci.yml/shsha: miss: no stored pass yet
+  DIFF ci.yml/dshsha: failure   CONCLUSION gh=success 
+  DIFF ci.yml/dshsha_check: skipped skip:needs-failed  CONCLUSION gh=success; dshsha_is_head: gh='true' lci=None 
+  ok   ci.yml/runsha: success    
+  ok   ci.yml/runsha_check: success    
+  ok   ci.yml/shenv: failure    
+  DIFF ci.yml/shsha: failure   CONCLUSION gh=success 
+  DIFF ci.yml/shsha_check: skipped skip:needs-failed  CONCLUSION gh=success; shsha_is_head: gh='true' lci=None 
+
+## scr run 3: c2 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/dshsha, ci.yml/runsha, ci.yml/shenv, ci.yml/shsha: the cache is off (no-cache)
+  DIFF ci.yml/dshsha: failure   CONCLUSION gh=success 
+  DIFF ci.yml/dshsha_check: skipped skip:needs-failed  CONCLUSION gh=success; dshsha_is_head: gh='true' lci=None 
+  ok   ci.yml/runsha: success    
+  ok   ci.yml/runsha_check: success    
+  ok   ci.yml/shenv: failure    
+  DIFF ci.yml/shsha: failure   CONCLUSION gh=success 
+  DIFF ci.yml/shsha_check: skipped skip:needs-failed  CONCLUSION gh=success; shsha_is_head: gh='true' lci=None 
+
+## scrl run 1: c1 +SK_HOST_OK exit 0 cache={"off": "", "stored": 13} dirty=''
+  warn: task cache: ci.yml/dshsha: miss: no stored pass yet
+  warn: task cache: ci.yml/runsha: off: step 2 reads $GITHUB_SHA, which changes with each commit
+  warn: task cache: ci.yml/shenv: miss: no stored pass yet
+  warn: task cache: ci.yml/shsha: miss: no stored pass yet
+  ok   ci.yml/dshsha: success    
+  ok   ci.yml/dshsha_check: success    
+  ok   ci.yml/runsha: success    
+  ok   ci.yml/runsha_check: success    
+  DIFF ci.yml/shenv: success   CONCLUSION gh=failure 
+  ok   ci.yml/shsha: success    
+  ok   ci.yml/shsha_check: success    
+
+## scrl run 2: c2  exit 1 cache={"off": "", "stored": 2} dirty=''
+  warn: task cache: ci.yml/dshsha: hit: reused the pass of run 20261214T015954Z-11fe (2 input files unchanged)
+  warn: task cache: ci.yml/runsha: off: step 2 reads $GITHUB_SHA, which changes with each commit
+  warn: task cache: ci.yml/shenv: hit: reused the pass of run 20261214T015954Z-11fe (2 input files unchanged)
+  warn: task cache: ci.yml/shsha: hit: reused the pass of run 20261214T015954Z-11fe (2 input files unchanged)
+  ok   ci.yml/dshsha: success success:cached (from 20261214T015954Z-11fe)  
+  DIFF ci.yml/dshsha_check: failure   CONCLUSION gh=success; dshsha_is_head: gh='true' lci='false' 
+  ok   ci.yml/runsha: success    
+  ok   ci.yml/runsha_check: success    
+  DIFF ci.yml/shenv: success success:cached (from 20261214T015954Z-11fe) CONCLUSION gh=failure 
+  ok   ci.yml/shsha: success success:cached (from 20261214T015954Z-11fe)  
+  DIFF ci.yml/shsha_check: failure   CONCLUSION gh=success; shsha_is_head: gh='true' lci='false' 
+
+## scrl run 3: c2 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/dshsha, ci.yml/runsha, ci.yml/shenv, ci.yml/shsha: the cache is off (no-cache)
+  ok   ci.yml/dshsha: success    
+  ok   ci.yml/dshsha_check: success    
+  ok   ci.yml/runsha: success    
+  ok   ci.yml/runsha_check: success    
+  ok   ci.yml/shenv: failure    
+  ok   ci.yml/shsha: success    
+  ok   ci.yml/shsha_check: success    
+
+## linux run 1: c1 +SK_HOST_OK exit 0 cache={"off": "", "stored": 13} dirty=''
+  warn: task cache: ci.yml/dshsha: miss: no stored pass yet
+  warn: task cache: ci.yml/runsha: off: step 2 reads $GITHUB_SHA, which changes with each commit
+  warn: task cache: ci.yml/shenv: miss: no stored pass yet
+  warn: task cache: ci.yml/shsha: miss: no stored pass yet
+  ok   ci.yml/dshsha: success    
+  ok   ci.yml/dshsha_check: success    
+  ok   ci.yml/runsha: success    
+  ok   ci.yml/runsha_check: success    
+  DIFF ci.yml/shenv: success   CONCLUSION gh=failure 
+  ok   ci.yml/shsha: success    
+  ok   ci.yml/shsha_check: success    
+
+## linux run 2: c2  exit 1 cache={"off": "", "stored": 2} dirty=''
+  warn: task cache: ci.yml/dshsha: hit: reused the pass of run 20261214T020213Z-ecd5 (2 input files unchanged)
+  warn: task cache: ci.yml/runsha: off: step 2 reads $GITHUB_SHA, which changes with each commit
+  warn: task cache: ci.yml/shenv: hit: reused the pass of run 20261214T020213Z-ecd5 (2 input files unchanged)
+  warn: task cache: ci.yml/shsha: hit: reused the pass of run 20261214T020213Z-ecd5 (2 input files unchanged)
+  ok   ci.yml/dshsha: success success:cached (from 20261214T020213Z-ecd5)  
+  DIFF ci.yml/dshsha_check: failure   CONCLUSION gh=success; dshsha_is_head: gh='true' lci='false' 
+  ok   ci.yml/runsha: success    
+  ok   ci.yml/runsha_check: success    
+  DIFF ci.yml/shenv: success success:cached (from 20261214T020213Z-ecd5) CONCLUSION gh=failure 
+  ok   ci.yml/shsha: success success:cached (from 20261214T020213Z-ecd5)  
+  DIFF ci.yml/shsha_check: failure   CONCLUSION gh=success; shsha_is_head: gh='true' lci='false' 
+
+## linux run 3: c2 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/dshsha, ci.yml/runsha, ci.yml/shenv, ci.yml/shsha: the cache is off (no-cache)
+  ok   ci.yml/dshsha: success    
+  ok   ci.yml/dshsha_check: success    
+  ok   ci.yml/runsha: success    
+  ok   ci.yml/runsha_check: success    
+  ok   ci.yml/shenv: failure    
+  ok   ci.yml/shsha: success    
+  ok   ci.yml/shsha_check: success    

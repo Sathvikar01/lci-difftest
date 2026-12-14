@@ -1,0 +1,7 @@
+task_cache:
+  - job: ci.yml/outside
+    inputs: [src/a.txt]
+  - job: ci.yml/nodex
+    inputs: [src/a.txt]
+  - job: ci.yml/shgit
+    inputs: [src/a.txt]

@@ -1,0 +1,102 @@
+=== out/sk/sk-off/report.md
+# sk-off
+
+## scr run 1: c1  exit 0 cache={"off": "", "stored": 17} dirty=''
+  warn: task cache: ci.yml/evif: off: step 2 reads github.event, which changes with each commit, event or secret
+  warn: task cache: ci.yml/gitd: off: step 2 runs git: it can read the history or the network, or have side effects
+  warn: task cache: ci.yml/hf: off: step 2 reads hashFiles(, which changes with each commit, event or secret
+  warn: task cache: ci.yml/lcomp: off: step 2 uses ./.github/actions/comp: an action can read and write what the key does not see
+  warn: task cache: ci.yml/ljs: off: step 2 uses ./.github/actions/js: an action can read and write what the key does not see
+  warn: task cache: ci.yml/outside: miss: no stored pass yet
+  warn: task cache: ci.yml/rcall: off: a reusable workflow call or a called job
+  warn: task cache: ci.yml/refn: miss: no stored pass yet
+  warn: task cache: ci.yml/vars: miss: no stored pass yet
+  warn: task cache: ci.yml/wdexpr: off: step 2 has a working-directory that cannot be resolved
+  warn: ci.yml/gitd step 2 reads git history (git describe), but actions/checkout fetches 1 commit without fetch-depth: 0; lci gives the job the full local history, and GitHub does not. Fix: set fetch-depth: 0 on actions/checkout
+  ok   ci.yml/evif: success    
+  ok   ci.yml/gitd: success    
+  ok   ci.yml/hf: success    
+  ok   ci.yml/lcomp: success    
+  ok   ci.yml/ljs: success    
+  ok   ci.yml/outside: success    
+  ok   ci.yml/rcall: success    
+  ok   ci.yml/rcall / inner: success    
+  ok   ci.yml/refn: success    
+  ok   ci.yml/vars: success    
+  ok   ci.yml/wdexpr: success    
+
+## scr run 2: c1 @fx/sk-off-b exit 1 cache={"off": "", "stored": 14} dirty=''
+  warn: task cache: ci.yml/evif: off: step 2 reads github.event, which changes with each commit, event or secret
+  warn: task cache: ci.yml/gitd: off: step 2 runs git: it can read the history or the network, or have side effects
+  warn: task cache: ci.yml/hf: off: step 2 reads hashFiles(, which changes with each commit, event or secret
+  warn: task cache: ci.yml/lcomp: off: step 2 uses ./.github/actions/comp: an action can read and write what the key does not see
+  warn: task cache: ci.yml/ljs: off: step 2 uses ./.github/actions/js: an action can read and write what the key does not see
+  warn: task cache: ci.yml/outside: miss: no stored pass yet
+  warn: task cache: ci.yml/rcall: off: a reusable workflow call or a called job
+  warn: task cache: ci.yml/refn: miss: no stored pass yet
+  warn: task cache: ci.yml/vars: miss: no stored pass yet
+  warn: task cache: ci.yml/wdexpr: off: step 2 has a working-directory that cannot be resolved
+  warn: ci.yml/gitd step 2 reads git history (git describe), but actions/checkout fetches 1 commit without fetch-depth: 0; lci gives the job the full local history, and GitHub does not. Fix: set fetch-depth: 0 on actions/checkout
+  ok   ci.yml/evif: success    
+  ok   ci.yml/gitd: success    
+  ok   ci.yml/hf: success    
+  ok   ci.yml/lcomp: success    
+  ok   ci.yml/ljs: success    
+  ok   ci.yml/outside: success    
+  ok   ci.yml/rcall: success    
+  ok   ci.yml/rcall / inner: success    
+  ok   ci.yml/refn: failure    
+  ok   ci.yml/vars: success    
+  ok   ci.yml/wdexpr: success    
+
+## scr run 3: c2  exit 1 cache={"off": "", "stored": 14} dirty=''
+  warn: task cache: ci.yml/evif: off: step 2 reads github.event, which changes with each commit, event or secret
+  warn: task cache: ci.yml/gitd: off: step 2 runs git: it can read the history or the network, or have side effects
+  warn: task cache: ci.yml/hf: off: step 2 reads hashFiles(, which changes with each commit, event or secret
+  warn: task cache: ci.yml/lcomp: off: step 2 uses ./.github/actions/comp: an action can read and write what the key does not see
+  warn: task cache: ci.yml/ljs: off: step 2 uses ./.github/actions/js: an action can read and write what the key does not see
+  warn: task cache: ci.yml/outside: miss: no stored pass yet
+  warn: task cache: ci.yml/rcall: off: a reusable workflow call or a called job
+  warn: task cache: ci.yml/refn: miss: no stored pass yet
+  warn: task cache: ci.yml/vars: miss: no stored pass yet
+  warn: task cache: ci.yml/wdexpr: off: step 2 has a working-directory that cannot be resolved
+  warn: ci.yml/gitd step 2 reads git history (git describe), but actions/checkout fetches 1 commit without fetch-depth: 0; lci gives the job the full local history, and GitHub does not. Fix: set fetch-depth: 0 on actions/checkout
+  ok   ci.yml/evif: success    
+  ok   ci.yml/gitd: success    
+  ok   ci.yml/hf: success    
+  ok   ci.yml/lcomp: success    
+  ok   ci.yml/ljs: success    
+  ok   ci.yml/outside: success    
+  ok   ci.yml/rcall: success    
+  ok   ci.yml/rcall / inner: success    
+  ok   ci.yml/refn: success    
+  ok   ci.yml/vars: failure    
+  ok   ci.yml/wdexpr: success    
+=== out/sk/sk-off2/report.md
+# sk-off2
+
+## scrl run 1: c1  exit 1 cache={"off": "", "stored": 6} dirty=''
+  warn: task cache: ci.yml/nodex: miss: no stored pass yet
+  warn: task cache: ci.yml/outside: miss: no stored pass yet
+  warn: task cache: ci.yml/shgit: miss: no stored pass yet
+  ok   ci.yml/nodex: success    
+  ok   ci.yml/outside: failure    
+  ok   ci.yml/shgit: success    
+
+## scrl run 2: c2  exit 1 cache={"off": "", "stored": 0} dirty=''
+  warn: task cache: ci.yml/nodex: hit: reused the pass of run 20261214T020755Z-efd0 (2 input files unchanged)
+  warn: task cache: ci.yml/outside: miss: no stored pass yet
+  warn: task cache: ci.yml/shgit: hit: reused the pass of run 20261214T020755Z-efd0 (2 input files unchanged)
+  ok   ci.yml/nodex: success success:cached (from 20261214T020755Z-efd0)  
+  ok   ci.yml/outside: failure    
+  ok   ci.yml/shgit: success success:cached (from 20261214T020755Z-efd0)  
+
+## scrl run 3: c2 --no-cache exit 1 cache={"off": "no-cache", "stored": 0} dirty=''
+  warn: task cache: off for ci.yml/nodex, ci.yml/outside, ci.yml/shgit: the cache is off (no-cache)
+  ok   ci.yml/nodex: success    
+  ok   ci.yml/outside: failure    
+  ok   ci.yml/shgit: success    
+=== out/sk/sk-off2/outside.txt
+outside file o1 [] exit 1: task cache: ci.yml/outside: miss: no stored pass yet | ci.yml/nodex=success , ci.yml/outside=success , ci.yml/shgit=failure 
+outside file o2 [] exit 1: task cache: ci.yml/outside: hit: reused the pass of run 20261214T020748Z-060b (2 input files unchanged) | ci.yml/nodex=success success:cached, ci.yml/outside=success success:cached, ci.yml/shgit=failure 
+outside file o2 ['--no-cache'] exit 1: task cache: off for ci.yml/nodex, ci.yml/outside, ci.yml/shgit: the cache is off (no-cache) | ci.yml/nodex=success , ci.yml/outside=failure , ci.yml/shgit=failure 
