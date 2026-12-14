@@ -1,0 +1,16 @@
+name: wn-comp
+description: composite whose inner steps write file-command content
+inputs:
+  content: {description: printf format written to the file, required: true}
+  file: {description: GITHUB_STATE or GITHUB_ENV, default: GITHUB_STATE}
+  case: {description: case for the inner node action, default: ok}
+  tag: {description: marker tag, default: x}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: printf '${{ inputs.content }}' >> "${{ inputs.file == 'GITHUB_ENV' && '$GITHUB_ENV' || '$GITHUB_STATE' }}"
+    - shell: bash
+      run: echo "DIFF::comp_${{ inputs.tag }}_after_inner=ran"
+    - uses: sankalphs/lci-difftest/.github/actions/st@fx/wn-state
+      with: {case: '${{ inputs.case }}', tag: 'cin_${{ inputs.tag }}'}
