@@ -1,0 +1,11 @@
+name: own
+description: local action of the caller repository
+inputs:
+  tag:
+    description: prefix
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::${{ inputs.tag }}.own=caller"

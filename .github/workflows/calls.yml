@@ -1,0 +1,97 @@
+name: sq-calls2
+on: push
+jobs:
+  c_br_u:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: c_br
+      os: ubuntu-latest
+    secrets: inherit
+  c_br_w:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: c_br
+      os: windows-latest
+    secrets: inherit
+  c_lw_u:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fxtag-sq-wlw
+    with:
+      tag: c_lw
+      os: ubuntu-latest
+    secrets: inherit
+  c_lw_w:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fxtag-sq-wlw
+    with:
+      tag: c_lw
+      os: windows-latest
+    secrets: inherit
+  c_ann_u:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fxtag-sq-wann
+    with:
+      tag: c_ann
+      os: ubuntu-latest
+    secrets: inherit
+  c_ann_w:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fxtag-sq-wann
+    with:
+      tag: c_ann
+      os: windows-latest
+    secrets: inherit
+  c_sha_u:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd15bfc4918c75620d00e106f03e033a7a64
+    with:
+      tag: c_sha
+      os: ubuntu-latest
+    secrets: inherit
+  c_sha_w:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd15bfc4918c75620d00e106f03e033a7a64
+    with:
+      tag: c_sha
+      os: windows-latest
+    secrets: inherit
+  c_map_u:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: c_map
+      os: ubuntu-latest
+    secrets:
+      s: ${{ secrets.SQ_DUMMY }}
+  c_map_w:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: c_map
+      os: windows-latest
+    secrets:
+      s: ${{ secrets.SQ_DUMMY }}
+  c_none_u:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: c_none
+      os: ubuntu-latest
+  c_none_w:
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: c_none
+      os: windows-latest
+  report:
+    needs: [c_br_u, c_br_w, c_lw_u, c_lw_w, c_ann_u, c_ann_w, c_sha_u, c_sha_w, c_map_u, c_map_w, c_none_u, c_none_w]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          A: ${{ needs.c_br_u.outputs.wref }}
+          B: ${{ needs.c_ann_w.outputs.wref }}
+          C: ${{ needs.c_sha_u.outputs.wref }}
+          D: ${{ needs.c_lw_w.outputs.wref }}
+          R: ${{ needs.c_br_u.result }},${{ needs.c_br_w.result }},${{ needs.c_lw_u.result }},${{ needs.c_lw_w.result }},${{ needs.c_ann_u.result }},${{ needs.c_ann_w.result }},${{ needs.c_sha_u.result }},${{ needs.c_sha_w.result }},${{ needs.c_map_u.result }},${{ needs.c_map_w.result }},${{ needs.c_none_u.result }},${{ needs.c_none_w.result }}
+        run: |
+          echo "DIFF::report.br=$A"
+          echo "DIFF::report.ann=$B"
+          echo "DIFF::report.sha=$C"
+          echo "DIFF::report.lw=$D"
+          echo "DIFF::report.results=$R"
