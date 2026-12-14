@@ -1,0 +1,128 @@
+# SG plant variant: see findings/sg.md Fixtures.
+name: build
+
+# SG fixture of golang-jwt/jwt build.yml (upstream commit fbcecfe9). Changes: push on any branch; go matrix cut to
+# 1.21/1.27 and an os axis (ubuntu/windows) added; defaults.run.shell bash; tparse into RUNNER_TEMP (not ~/.local/bin;
+# Windows builds it with go install, upstream has no Windows asset); -race only on Linux (Windows host has no gcc);
+# Coveralls upload dropped (external service); DIFF:: marker lines added.
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ["1.21", "1.27"]
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: sg caches under runner.temp
+        shell: bash
+        run: |
+          t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+          for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+            echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          if [ "$RUNNER_OS" = Linux ]; then
+            mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            mkdir -p "$t/appdata" "$t/localappdata"
+            echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+            echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+          fi
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Go
+        id: setup
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "${{ matrix.go }}"
+          check-latest: true
+      - name: Check Go code formatting
+        id: fmt
+        run: |
+          if [ "$(gofmt -s -l . | wc -l)" -gt 0 ]; then
+            gofmt -s -l .
+            echo "Please format Go code by running: go fmt ./..."
+            exit 1
+          fi
+      - name: Install tparse
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          if [ "$RUNNER_OS" = Linux ]; then
+            curl -sSL -o "$RUNNER_TEMP/bin/tparse" https://github.com/mfridman/tparse/releases/download/v0.20.0/tparse_linux_x86_64
+            chmod +x "$RUNNER_TEMP/bin/tparse"
+          else
+            GOBIN="$(cygpath -w "$RUNNER_TEMP/bin")" GOTOOLCHAIN=local go install github.com/mfridman/tparse@v0.20.0 || echo "DIFF::tparse_install=failed"
+          fi
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Build
+        id: build
+        run: |
+          go vet ./...
+          go test -v ${{ runner.os == 'Linux' && '-race' || '' }} -count=1 -json -cover ./... | tee output.json | tparse -follow -notests || true
+          tparse -format markdown -file output.json -all > $GITHUB_STEP_SUMMARY
+          go build ./...
+          echo "DIFF::pass_${{ matrix.go }}=$(grep -c '"Action":"pass","Package":"[^"]*","Test"' output.json)"
+          echo "DIFF::fail_${{ matrix.go }}=$(grep -c '"Action":"fail","Package":"[^"]*","Test"' output.json)"
+          echo "DIFF::summary_has_table_${{ matrix.go }}=$(grep -c '^|' $GITHUB_STEP_SUMMARY | awk '{print ($1>0)?"yes":"no"}')"
+      - name: markers
+        if: always()
+        run: |
+          echo "DIFF::go_minor_${{ matrix.go }}=$(go env GOVERSION | cut -d. -f1-2)"
+          echo "DIFF::outcomes_${{ matrix.go }}=${{ steps.setup.outcome }},${{ steps.fmt.outcome }},${{ steps.build.outcome }}"
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: sg caches under runner.temp
+        shell: bash
+        run: |
+          t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+          for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+            echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          if [ "$RUNNER_OS" = Linux ]; then
+            mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            mkdir -p "$t/appdata" "$t/localappdata"
+            echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+            echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+          fi
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27"
+          check-latest: true
+      - name: Coverage
+        run: |
+          go test -v -covermode=count -coverprofile=coverage.cov . ./request
+          echo "DIFF::cov_total=$(go tool cover -func=coverage.cov | tail -1 | awk '{print $NF}')"
