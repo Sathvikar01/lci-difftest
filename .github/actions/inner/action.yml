@@ -1,0 +1,10 @@
+name: inner
+description: prints GITHUB_ACTION inside
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "DIFF::in1_${{ github.action }}=$GITHUB_ACTION"
+    - id: named
+      shell: bash
+      run: echo "DIFF::in2_${{ github.action }}=$GITHUB_ACTION"

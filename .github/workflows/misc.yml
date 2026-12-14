@@ -1,0 +1,91 @@
+name: misc
+on: push
+jobs:
+  stmo:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: t
+        timeout-minutes: 1
+        shell: bash
+        run: sleep 75
+      - id: f
+        if: failure()
+        shell: bash
+        run: echo "DIFF::f_job=${{ job.status }}|${{ steps.t.outcome }}/${{ steps.t.conclusion }}"
+      - id: c
+        if: cancelled()
+        shell: bash
+        run: echo "DIFF::c_ran=yes"
+      - id: a
+        if: always() && steps.t.outcome == 'failure'
+        shell: bash
+        run: echo "DIFF::a_ran=yes"
+      - id: s
+        if: success()
+        shell: bash
+        run: echo "DIFF::s_ran=yes"
+      - id: r
+        if: always()
+        shell: bash
+        run: echo "DIFF::r=${{ steps.f.outcome }} ${{ steps.c.outcome }} ${{ steps.a.outcome }} ${{ steps.s.outcome }} ${{ job.status }}"
+  act:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: echo "DIFF::s1=$GITHUB_ACTION|${{ github.action }}"
+      - id: Upper-Case_1
+        shell: bash
+        run: echo "DIFF::s2=$GITHUB_ACTION|${{ github.action }}"
+      - name: named no id
+        shell: bash
+        run: echo "DIFF::s3=$GITHUB_ACTION|${{ github.action }}"
+      - id: comp
+        uses: ./.github/actions/inner
+      - uses: ./.github/actions/inner
+      - shell: bash
+        run: echo "DIFF::s6=$GITHUB_ACTION|${{ github.action }}"
+  dirs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: dir with space/x
+        shell: bash
+        run: echo "DIFF::sp=$(basename "$(dirname "$PWD")")"
+      - working-directory: dirü/x
+        shell: bash
+        run: echo "DIFF::uni_ok=$([ -f k.txt ] && echo yes || echo no)"
+      - working-directory: a&b/x
+        shell: bash
+        run: echo "DIFF::amp=$(basename "$(dirname "$PWD")")"
+      - working-directory: pct%x/y
+        shell: bash
+        run: echo "DIFF::pct=$(basename "$(dirname "$PWD")")"
+      - if: runner.os == 'Windows'
+        working-directory: dir with space/x
+        shell: cmd
+        run: if exist k.txt (echo DIFF::cmd_sp=yes) else (echo DIFF::cmd_sp=no)
+      - if: runner.os == 'Windows'
+        working-directory: a&b/x
+        shell: cmd
+        run: if exist k.txt (echo DIFF::cmd_amp=yes) else (echo DIFF::cmd_amp=no)
+      - if: runner.os == 'Windows'
+        working-directory: pct%x/y
+        shell: pwsh
+        run: Write-Output "DIFF::pwsh_pct=$(Test-Path k.txt)"
+      - if: runner.os == 'Windows'
+        working-directory: dirü/x
+        shell: pwsh
+        run: Write-Output "DIFF::pwsh_uni=$(Test-Path k.txt)"
