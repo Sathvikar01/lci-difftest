@@ -1,0 +1,4 @@
+[
+ {"label": "dd", "workflow": "sn.yml", "inputs": {}},
+ {"label": "dg", "workflow": "sn.yml", "inputs": {"s": "hello", "b": "true", "c": "b", "n": "007"}}
+]

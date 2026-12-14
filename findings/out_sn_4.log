@@ -1,0 +1,117 @@
+published sn-min-callmp fa39dff7fc
+published sn-min-rtvars ca652e46b9
+published sn-min-evpath d826a5c206
+published sn-min-outact 09eea15987
+free commit MB before win sn-min-callmp: 19708
+win sn-min-callmp done
+free commit MB before win sn-min-rtvars: 20570
+win sn-min-rtvars done
+free commit MB before win sn-min-evpath: 20822
+win sn-min-evpath done
+free commit MB before win sn-min-outact: 20934
+win sn-min-outact done
+free commit MB before linux sn-min-callmp: 20975
+linux sn-min-callmp done
+free commit MB before linux sn-min-rtvars: 21022
+linux sn-min-rtvars done
+free commit MB before linux sn-min-evpath: 21010
+linux sn-min-evpath done
+free commit MB before linux sn-min-outact: 21046
+linux sn-min-outact done
+gh sn-min-callmp 16 jobs
+gh sn-min-rtvars 3 jobs
+gh sn-min-evpath 2 jobs
+gh sn-min-outact 4 jobs
+# sn-min-callmp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202095687
+
+## windows (lci exit 0, 0.9s, 8 GitHub jobs)
+
+- `mp.yml/cm`: only in lci (unsupported unsupported:reusable-workflow)
+- `mp.yml/cm (windows-latest) / own (1)`: only on GitHub (success)
+- `mp.yml/cm (windows-latest) / own (2)`: only on GitHub (success)
+- `mp.yml/cm (windows-latest) / own (3)`: only on GitHub (success)
+- `mp.yml/cm (windows-latest) / plain`: only on GitHub (success)
+- `mp.yml/cpu`: only in lci (skipped skip:needs-skipped)
+- `mp.yml/cpw`: only in lci (success )
+
+lci gaps: [{"id": "job:mp.yml/cm", "kind": "job", "job": "mp.yml/cm", "reason": "unsupported:reusable-workflow"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mp.yml/cpu/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mp.yml/cpu/own", "reason": "skip:os-mismatch"}, {"id": "job:mp.yml/cpu", "kind": "job", "job": "mp.yml/cpu", "reason": "skip:needs-skipped"}]
+
+## linux (lci exit 0, 0.2s, 8 GitHub jobs)
+
+- `mp.yml/cm`: only in lci (unsupported unsupported:reusable-workflow)
+- `mp.yml/cm (ubuntu-latest) / own (1)`: only on GitHub (success)
+- `mp.yml/cm (ubuntu-latest) / own (2)`: only on GitHub (success)
+- `mp.yml/cm (ubuntu-latest) / own (3)`: only on GitHub (success)
+- `mp.yml/cm (ubuntu-latest) / plain`: only on GitHub (success)
+- `mp.yml/cpu`: only in lci (success )
+- `mp.yml/cpw`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "job:mp.yml/cm", "kind": "job", "job": "mp.yml/cm", "reason": "unsupported:reusable-workflow"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "mp.yml/cpw/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "mp.yml/cpw/own", "reason": "skip:os-mismatch"}, {"id": "job:mp.yml/cpw", "kind": "job", "job": "mp.yml/cpw", "reason": "skip:needs-skipped"}]
+
+# sn-min-rtvars
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202101151
+
+## windows (lci exit 1, 0.7s, 1 GitHub jobs)
+
+- `rt.yml/rt (windows-latest)`: conclusion GitHub=success lci=failure
+- `rt.yml/rt (windows-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::rd_env=${GITHUB_RETENTION_DAYS-unset}"', 'success'], ['Run echo "DIFF::rd_user=${GITHUB_RETENTION_DAYS-unset}"', 'success'], ['set -u script', 'success']]
+  - lci:    [['Run echo "DIFF::rd_env=${GITHUB_RETENTION_DAYS-unset}"', 'success', ''], ['Run echo "DIFF::rd_user=${GITHUB_RETENTION_DAYS-unset}"', 'success', ''], ['set -u script', 'failure', '']]
+- `rt.yml/rt (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `rt.yml/rt (windows-latest)` marker `ap_json`: GitHub='null' lci=''
+- `rt.yml/rt (windows-latest)` marker `rd_env`: GitHub='90' lci='unset'
+- `rt.yml/rt (windows-latest)` marker `rd_setu`: GitHub='90' lci=None
+- `rt.yml/rt (windows-latest)` marker `rd_user`: GitHub='90' lci='5'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rt.yml/rt", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rt.yml/fail", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 2 GitHub jobs)
+
+- `rt.yml/rt (ubuntu-latest)`: conclusion GitHub=success lci=failure
+- `rt.yml/rt (ubuntu-latest)`: steps differ
+  - GitHub: [['Run echo "DIFF::rd_env=${GITHUB_RETENTION_DAYS-unset}"', 'success'], ['Run echo "DIFF::rd_user=${GITHUB_RETENTION_DAYS-unset}"', 'success'], ['set -u script', 'success']]
+  - lci:    [['Run echo "DIFF::rd_env=${GITHUB_RETENTION_DAYS-unset}"', 'success', ''], ['Run echo "DIFF::rd_user=${GITHUB_RETENTION_DAYS-unset}"', 'success', ''], ['set -u script', 'failure', '']]
+- `rt.yml/rt (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `rt.yml/rt (ubuntu-latest)` marker `ap_json`: GitHub='null' lci=''
+- `rt.yml/rt (ubuntu-latest)` marker `rd_env`: GitHub='90' lci='unset'
+- `rt.yml/rt (ubuntu-latest)` marker `rd_setu`: GitHub='90' lci=None
+- `rt.yml/rt (ubuntu-latest)` marker `rd_user`: GitHub='90' lci='5'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rt.yml/rt", "reason": "skip:os-mismatch"}]
+
+# sn-min-evpath
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202108504
+
+## windows (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `ev.yml/ev (windows-latest)` marker `s1`: GitHub='false|false|false|true|null|"__run"|null' lci='true|true|true|true|""|"__run"|'
+- `ev.yml/ev (windows-latest)` marker `s2`: GitHub='false|false|true|true|null|"__run_2"|null' lci='true|true|true|true|""|"__run_2"|'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ev.yml/ev", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `ev.yml/ev (ubuntu-latest)` marker `s1`: GitHub='false|false|false|true|null|"__run"|null' lci='true|true|true|true|""|"__run"|'
+- `ev.yml/ev (ubuntu-latest)` marker `s2`: GitHub='false|false|true|true|null|"__run_2"|null' lci='true|true|true|true|""|"__run_2"|'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ev.yml/ev", "reason": "skip:os-mismatch"}]
+
+# sn-min-outact
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202114732
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "oa.yml/withco", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "oa.yml/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "oa.yml/localpost", "reason": "skip:os-mismatch"}, {"id": "job:oa.yml/read", "kind": "job", "job": "oa.yml/read", "reason": "skip:needs-skipped"}]
+
+## linux (lci exit 0, 0.2s, 4 GitHub jobs)
+
+- `oa.yml/read` marker `localpost`: GitHub='__actions_checkout|actions/checkout|v4' lci='__self||'
+- `oa.yml/read` marker `withco`: GitHub='__actions_checkout|actions/checkout|v4' lci='r||'
+

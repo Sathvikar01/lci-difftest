@@ -1,0 +1,28 @@
+on: push
+jobs:
+  rt:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::rd_env=${GITHUB_RETENTION_DAYS-unset}"
+          echo "DIFF::rd_ctx=${{ toJSON(github.retention_days) }}"
+          echo "DIFF::ap_json=${{ toJSON(github.action_path) }}"
+          echo "DIFF::ap_eqnull=${{ github.action_path == null }}"
+          echo "DIFF::ap_fmt=[${{ format('{0}', github.action_path) }}]"
+      - shell: bash
+        env:
+          GITHUB_RETENTION_DAYS: '5'
+        run: echo "DIFF::rd_user=${GITHUB_RETENTION_DAYS-unset}"
+      - name: set -u script
+        shell: bash
+        run: |
+          set -u
+          echo "DIFF::rd_setu=$GITHUB_RETENTION_DAYS"
+  fail:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1

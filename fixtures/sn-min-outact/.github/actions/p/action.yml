@@ -1,0 +1,6 @@
+name: p
+description: node action with a post
+runs:
+  using: node24
+  main: main.js
+  post: post.js

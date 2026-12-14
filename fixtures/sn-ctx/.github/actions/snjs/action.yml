@@ -1,0 +1,10 @@
+name: snjs
+description: sn js
+inputs:
+  ji:
+    description: x
+    default: d
+runs:
+  using: node20
+  main: main.js
+  post: post.js

@@ -1,0 +1,20 @@
+name: sncompv
+description: sn composite vars
+runs:
+  using: composite
+  steps:
+    - name: report cpv
+      shell: bash
+      run: |
+        cat > "$RUNNER_TEMP/sn_cpv.txt" <<'SNEOF'
+        @@vars.SN_V
+        ${{ toJSON(vars.SN_V) }}
+        @@vars.SN_N
+        ${{ toJSON(vars.SN_N) }}
+        @@vars.SN_B
+        ${{ toJSON(vars.SN_B) }}
+        @@vars.SN_NOPE
+        ${{ toJSON(vars.SN_NOPE) }}
+        SNEOF
+        if [ "$RUNNER_OS" = Windows ]; then PY=python; else PY=python3; fi
+        "$PY" "$GITHUB_WORKSPACE/rep.py" cpv "$RUNNER_TEMP/sn_cpv.txt"

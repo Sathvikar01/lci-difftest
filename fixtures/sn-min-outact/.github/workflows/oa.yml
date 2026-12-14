@@ -1,0 +1,34 @@
+on: push
+jobs:
+  withco:
+    runs-on: ubuntu-latest
+    outputs:
+      a: ${{ github.action }}|${{ github.action_repository }}|${{ github.action_ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo hi
+  plain:
+    runs-on: ubuntu-latest
+    outputs:
+      a: ${{ github.action }}|${{ github.action_repository }}|${{ github.action_ref }}
+    steps:
+      - id: r
+        run: echo hi
+  localpost:
+    runs-on: ubuntu-latest
+    outputs:
+      a: ${{ github.action }}|${{ github.action_repository }}|${{ github.action_ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/p
+      - id: r
+        run: echo hi
+  read:
+    needs: [withco, plain, localpost]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::withco=${{ needs.withco.outputs.a }}"
+          echo "DIFF::plain=${{ needs.plain.outputs.a }}"
+          echo "DIFF::localpost=${{ needs.localpost.outputs.a }}"

@@ -1,0 +1,48 @@
+published sn-min-callmp2 acec84bbf0
+published sn-min-tokgap c514d2c9ec
+free commit MB before win sn-min-callmp2: 21850
+win sn-min-callmp2 done
+free commit MB before win sn-min-tokgap: 21576
+win sn-min-tokgap done
+free commit MB before linux sn-min-callmp2: 21756
+linux sn-min-callmp2 done
+free commit MB before linux sn-min-tokgap: 21322
+linux sn-min-tokgap done
+gh sn-min-callmp2 3 jobs
+gh sn-min-tokgap 2 jobs
+# sn-min-callmp2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202674357
+
+## windows (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `mp.yml/cm`: only in lci (success )
+- `mp.yml/cm (windows-latest) / plain` marker `cm.plain`: GitHub='1/1/0/true' lci='0/1/0/true'
+- `mp.yml/cp`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mp.yml/cm/plain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mp.yml/cp/plain", "reason": "skip:os-mismatch"}, {"id": "job:mp.yml/cp", "kind": "job", "job": "mp.yml/cp", "reason": "skip:needs-skipped"}]
+
+## linux (lci exit 0, 0.2s, 2 GitHub jobs)
+
+- `mp.yml/cm`: only in lci (success )
+- `mp.yml/cm (ubuntu-latest) / plain` marker `cm.plain`: GitHub='1/1/0/true' lci='0/1/0/true'
+- `mp.yml/cp`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "mp.yml/cm/plain", "reason": "skip:os-mismatch"}]
+
+# sn-min-tokgap
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49202680952
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tok.yml/tok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tok.yml/plain", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 2 GitHub jobs)
+
+- `tok.yml/tok` marker `tokset`: GitHub='true' lci='false'
+
+lci gaps: [{"id": "vars:GITHUB_TOKEN", "kind": "vars", "job": "tok.yml/tok", "reason": "unsupported:var-not-set"}]
+
