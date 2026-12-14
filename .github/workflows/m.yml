@@ -1,0 +1,70 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: python mk.py
+      - name: l01
+        id: l01
+        if: always()
+        continue-on-error: true
+        env:
+          XS_L01: "${{ hashFiles('l/ld/c.txt') }}"
+        run: python pr.py
+      - name: l02
+        id: l02
+        if: always()
+        continue-on-error: true
+        env:
+          XS_L02: "${{ hashFiles('l/ld/sub/d.txt') }}"
+        run: python pr.py
+      - name: l03
+        id: l03
+        if: always()
+        continue-on-error: true
+        env:
+          XS_L03: "${{ hashFiles('l/ld/sub') }}"
+        run: python pr.py
+      - name: l04
+        id: l04
+        if: always()
+        continue-on-error: true
+        env:
+          XS_L04: "${{ hashFiles('l/ld/*.txt') }}"
+        run: python pr.py
+      - name: l05
+        id: l05
+        if: always()
+        continue-on-error: true
+        env:
+          XS_L05: "${{ hashFiles('--follow-symbolic-links', 'l/**') }}"
+        run: python pr.py
+      - name: l06
+        id: l06
+        if: always()
+        continue-on-error: true
+        env:
+          XS_L06: "${{ hashFiles('--follow-symbolic-links', 'l/ld/c.txt') }}"
+        run: python pr.py
+      - name: outcomes all
+        if: always()
+        env:
+          XS_O_L01: ${{ steps.l01.outcome }}
+          XS_O_L02: ${{ steps.l02.outcome }}
+          XS_O_L03: ${{ steps.l03.outcome }}
+          XS_O_L04: ${{ steps.l04.outcome }}
+          XS_O_L05: ${{ steps.l05.outcome }}
+          XS_O_L06: ${{ steps.l06.outcome }}
+        run: python pr.py
+  planted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 6
