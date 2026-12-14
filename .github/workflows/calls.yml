@@ -1,0 +1,85 @@
+name: sq-calls
+on: push
+jobs:
+  c_br:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: c_br
+      os: ${{ matrix.os }}
+    secrets: inherit
+  c_lw:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fxtag-sq-wlw
+    with:
+      tag: c_lw
+      os: ${{ matrix.os }}
+    secrets: inherit
+  c_ann:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fxtag-sq-wann
+    with:
+      tag: c_ann
+      os: ${{ matrix.os }}
+    secrets: inherit
+  c_sha:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@8fe3fd15bfc4918c75620d00e106f03e033a7a64
+    with:
+      tag: c_sha
+      os: ${{ matrix.os }}
+    secrets: inherit
+  c_map:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: c_map
+      os: ${{ matrix.os }}
+    secrets:
+      s: ${{ secrets.SQ_DUMMY }}
+  c_none:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    uses: sankalphs/lci-difftest/.github/workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: c_none
+      os: ${{ matrix.os }}
+  report:
+    needs: [c_br, c_lw, c_ann, c_sha, c_map, c_none]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          A: ${{ needs.c_br.outputs.wref }}
+          B: ${{ needs.c_ann.outputs.wref }}
+          C: ${{ needs.c_sha.outputs.wref }}
+          D: ${{ needs.c_lw.outputs.wref }}
+          R: ${{ needs.c_br.result }},${{ needs.c_lw.result }},${{ needs.c_ann.result }},${{ needs.c_sha.result }},${{ needs.c_map.result }},${{ needs.c_none.result }}
+        run: |
+          echo "DIFF::report.br=$A"
+          echo "DIFF::report.ann=$B"
+          echo "DIFF::report.sha=$C"
+          echo "DIFF::report.lw=$D"
+          echo "DIFF::report.results=$R"
