@@ -1,0 +1,11 @@
+name: k02
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_c_cwexpr.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::k02=plain"

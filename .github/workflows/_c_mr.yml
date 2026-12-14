@@ -1,0 +1,10 @@
+name: c_mr
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions:
+      models: read
+    steps:
+      - run: echo "DIFF::c_mr=ran"

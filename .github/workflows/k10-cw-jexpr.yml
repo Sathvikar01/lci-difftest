@@ -1,0 +1,11 @@
+name: k10
+on: push
+jobs:
+  call:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/_c_jexpr.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::k10=plain"

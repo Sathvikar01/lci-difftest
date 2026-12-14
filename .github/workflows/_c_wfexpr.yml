@@ -1,0 +1,9 @@
+name: c_wfexpr
+on:
+  workflow_call:
+permissions: ${{ 'write-all' }}
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::c_wfexpr=ran"

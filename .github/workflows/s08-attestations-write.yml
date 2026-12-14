@@ -1,0 +1,9 @@
+name: s08
+on: push
+permissions:
+  attestations: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s08=ran"

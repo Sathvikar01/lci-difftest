@@ -1,0 +1,9 @@
+name: s04
+on: push
+permissions:
+  copilot-requests: read
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s04=ran"

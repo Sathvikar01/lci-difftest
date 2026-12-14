@@ -1,0 +1,9 @@
+name: s10
+on: push
+permissions:
+  drives: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s10=ran"

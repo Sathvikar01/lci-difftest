@@ -1,0 +1,9 @@
+name: s16
+on: push
+permissions:
+  copilot: read
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s16=ran"

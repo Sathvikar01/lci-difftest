@@ -1,0 +1,9 @@
+name: s11
+on: push
+permissions:
+  merge-queues: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s11=ran"

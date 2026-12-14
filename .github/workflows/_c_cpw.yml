@@ -1,0 +1,10 @@
+name: c_cpw
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions:
+      copilot-requests: write
+    steps:
+      - run: echo "DIFF::c_cpw=ran"

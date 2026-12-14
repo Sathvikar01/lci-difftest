@@ -1,0 +1,9 @@
+name: s17
+on: push
+permissions:
+  id-token: none
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::s17=ran"

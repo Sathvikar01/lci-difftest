@@ -1,0 +1,9 @@
+name: c_wa
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - run: echo "DIFF::c_wa=ran"

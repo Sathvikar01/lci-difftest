@@ -1,0 +1,11 @@
+name: k09
+on: push
+jobs:
+  call:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/_c_wfexpr.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::k09=plain"

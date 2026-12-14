@@ -1,0 +1,10 @@
+name: k13
+on: push
+jobs:
+  call:
+    permissions: write-all
+    uses: ./.github/workflows/_c_mr.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::k13=plain"
