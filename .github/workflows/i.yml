@@ -1,0 +1,17 @@
+name: ss-min-mxinf
+on: push
+jobs:
+  inf:
+    name: inf ${{ matrix.os }} ${{ matrix.tag }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: [.inf]
+        include:
+          - {v: 'Infinity', tag: Inf}
+          - {v: 'infinity', tag: inf-lower}
+    steps:
+      - shell: bash
+        run: echo "DIFF::inf=${{ strategy.job-total }}/${{ toJSON(matrix.v) }}"
