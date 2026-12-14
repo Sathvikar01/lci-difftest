@@ -1,0 +1,33 @@
+name: latepipe
+on: push
+jobs:
+  late:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: start background writers
+        run: |
+          ( set +e; sleep 8; echo "late-bash"; echo "rc=$?" > "$RUNNER_TEMP/ri-bash" ) &
+          python3 -c '
+          import os, time
+          for i in range(10):
+              print("tick", i, flush=True)
+              time.sleep(1)
+          open(os.environ["RUNNER_TEMP"] + "/ri-py", "w").write("done")
+          ' &
+          echo "started"
+      - name: wait and report
+        run: |
+          sleep 10
+          echo "DIFF::bash=$(cat "$RUNNER_TEMP/ri-bash" 2>/dev/null || echo none)"
+          echo "DIFF::py=$(cat "$RUNNER_TEMP/ri-py" 2>/dev/null || echo none)"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - name: redirected writer (control)
+        run: |
+          ( sleep 6; echo late > /dev/null; echo "rc=$?" > "$RUNNER_TEMP/ri-c" ) >/dev/null 2>&1 &
+          echo started
+      - run: |
+          sleep 7
+          echo "DIFF::control=$(cat "$RUNNER_TEMP/ri-c" 2>/dev/null || echo none)"
