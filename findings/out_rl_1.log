@@ -1,0 +1,158 @@
+=================== rl-sig report.md
+# rl-sig
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49246337352
+
+## windows (lci exit 0, 342.5s, 6 GitHub jobs)
+
+- `sig.yml/pwshfin` marker `pf_dur`: GitHub='70+' lci='66+'
+- `sig.yml/pyclean (windows-latest)` marker `sc_dur`: GitHub='66+' lci='70+'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sig.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sig.yml/pydeaf", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sig.yml/pyclean", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sig.yml/node", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sig.yml/bashtrap", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 278.9s, 5 GitHub jobs)
+
+- `sig.yml/node (ubuntu-latest)` marker `sn_dur`: GitHub='70+' lci='66+'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sig.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sig.yml/pydeaf", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sig.yml/pyclean", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sig.yml/node", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sig.yml/pwshfin", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sig
+=================== rl-jt report.md
+# rl-jt
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49248292661
+
+## windows (lci exit 1, 498.7s, 8 GitHub jobs)
+
+- `jt.yml/inpost (windows-latest)` marker `pa_sees_pb`: GitHub='main|post|start|end' lci='main|post|start|int@0|break@7.5'
+- `jt.yml/inpost (windows-latest)` marker `pb_got_break`: GitHub=None lci='1'
+- `jt.yml/inpost (windows-latest)` marker `pb_got_int`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jt.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jt.yml/jsmain", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jt.yml/inpost", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jt.yml/comp", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jt.yml/bigstep", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jt.yml/jcoe", "
+
+## linux (lci exit 1, 564.8s, 11 GitHub jobs)
+
+- `jt.yml/inpost (ubuntu-latest)` marker `pa_sees_pb`: GitHub='main|post|start|end' lci='main|post|start|int@0|term@7.5'
+- `jt.yml/inpost (ubuntu-latest)` marker `pb_got_int`: GitHub=None lci='1'
+- `jt.yml/inpost (ubuntu-latest)` marker `pb_got_term`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jt.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jt.yml/jsmain", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jt.yml/inpost", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jt.yml/comp", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jt.yml/bigstep", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jt.yml/jc
+=================== rl-ct report.md
+# rl-ct
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49248302340
+
+## windows (lci exit 1, 130.6s, 2 GitHub jobs)
+
+- `ct.yml/ct (windows-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run ./.github/actions/sig', 'success'], ['long', 'cancelled'], ['cleanup', None], ['after', None]]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run ./.github/actions/sig', 'success', ''], ['long', 'cancelled', 'cancelled:timeout'], ['cleanup', 'cancelled', 'cancelled:timeout'], ['after', 'skipped', 'cancelled:timeout']]
+- `ct.yml/ct (windows-latest)` marker `ca_main`: GitHub=None lci='ran'
+- `ct.yml/ct (windows-latest)` marker `ct_got_break`: GitHub=None lci='1'
+- `ct.yml/ct (windows-latest)` marker `ct_got_int`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ct.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ct.yml/ct", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 130.2s, 2 GitHub jobs)
+
+- `ct.yml/ct (ubuntu-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run ./.github/actions/sig', 'success'], ['long', 'cancelled'], ['cleanup', None], ['after', None]]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run ./.github/actions/sig', 'success', ''], ['long', 'cancelled', 'cancelled:timeout'], ['cleanup', 'cancelled', 'cancelled:timeout'], ['after', 'skipped', 'cancelled:timeout']]
+- `ct.yml/ct (ubuntu-latest)` marker `ca_main`: GitHub=None lci='ran'
+- `ct.yml/ct (ubuntu-latest)` marker `ct_got_int`: GitHub=None lci='1'
+- `ct.yml/ct (ubuntu-latest)` marker `ct_got_term`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ct.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ct.yml/ct", "reason": "skip:os-mismatch"}]
+=================== rl-ff report.md
+# rl-ff
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49248312784
+
+## windows (lci exit 1, 81.8s, 5 GitHub jobs)
+
+- `ff.yml/ffpostw (slow)` marker `fpaw-slow_sees_fpb`: GitHub='main|post|start|end' lci='main|post|start|int@0|break@7.5'
+- `ff.yml/ffpostw (slow)` marker `fpb_got_break`: GitHub=None lci='1'
+- `ff.yml/ffpostw (slow)` marker `fpb_got_int`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ffu", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/ffpost", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/agg", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 80.9s, 6 GitHub jobs)
+
+- `ff.yml/agg` marker `agg`: GitHub='failure,failure,failure,failure' lci='failure,skipped,failure,skipped'
+- `ff.yml/ffpost (ubuntu-latest, slow)` marker `fpa-slow_sees_fpb`: GitHub='main|post|start|end' lci='main|post|start|int@0|term@7.5'
+- `ff.yml/ffpost (ubuntu-latest, slow)` marker `fpb_got_int`: GitHub=None lci='1'
+- `ff.yml/ffpost (ubuntu-latest, slow)` marker `fpb_got_term`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ffw", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ff.yml/ffpostw", "reason": "skip:os-mismatch"}]
+=================== rl-min-postto report.md
+# rl-min-postto
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49253133766
+
+## windows (lci exit 1, 140.7s, 2 GitHub jobs)
+
+- `postto.yml/postalways (windows-latest)` marker `pa_sees_pb`: GitHub='main|post|start|end' lci='main|post|start|int@0|break@7.5'
+- `postto.yml/postalways (windows-latest)` marker `pb_got_break`: GitHub=None lci='1'
+- `postto.yml/postalways (windows-latest)` marker `pb_got_int`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "postto.yml/postalways", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "postto.yml/postsuccess", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 140.5s, 2 GitHub jobs)
+
+- `postto.yml/postalways (ubuntu-latest)` marker `pa_sees_pb`: GitHub='main|post|start|end' lci='main|post|start|int@0|term@7.5'
+- `postto.yml/postalways (ubuntu-latest)` marker `pb_got_int`: GitHub=None lci='1'
+- `postto.yml/postalways (ubuntu-latest)` marker `pb_got_term`: GitHub=None lci='1'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "postto.yml/postalways", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "postto.yml/postsuccess", "reason": "skip:os-mismatch"}]
+=================== rl-comp2 report.md
+# rl-comp2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49254809902
+
+## windows (lci exit 1, 216.9s, 4 GitHub jobs)
+
+- `comp2.yml/comppost (windows-latest)` marker `cp_got_break`: GitHub=None lci='1'
+- `comp2.yml/comppost (windows-latest)` marker `cp_got_int`: GitHub=None lci='1'
+- `comp2.yml/comppost (windows-latest)` marker `cr_sees_cp`: GitHub='main|post|start|end' lci='main|post|start|int@0|break@7.5'
+- `comp2.yml/inneralways (windows-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run ./.github/actions/cb', 'failure'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run ./.github/actions/cb', 'cancelled', 'cancelled:timeout'], ['report', 'success', '']]
+- `comp2.yml/inneralways (windows-latest)`: failing exit codes GitHub=[1] lci=[]
+- `comp2.yml/inneralways (windows-latest)` marker `ia_got_break`: GitHub=None lci='1'
+- `comp2.yml/inneralways (windows-latest)` marker `ia_got_int`: GitHub=None lci='1'
+- `comp2.yml/inneralways (windows-latest)` marker `ia_oc`: GitHub='failure/failure' lci='cancelled/cancelled'
+- `comp2.yml/inneralways (windows-latest)` marker `ia_seq`: GitHub='start|end' lci='start|int@0.0|break@7.5'
+- `comp2.yml/inneralways (windows-latest)` marker `ia_sincesig`: GitHub='none' lci='9-13'
+- `comp2.yml/outeralways (windows-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run exit 1', 'failure'], ['Run ./.github/actions/ca', 'cancelled'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run exit 1', 'failure', ''], ['Run ./.github/actions/ca', 'success', ''], ['report', 'success', '']]
+- `comp2.yml/outeralways (windows-latest)` marker `oa_got_break`: GitHub='1' lci=None
+- `comp2.yml/outeralways (windows-latest)` marker `oa_got_int`: GitHub='1' lci=None
+- `comp2.yml/outeralways (windows-latest)` marker `oa_oc`: GitHub='cancelled/cancelled' lci='success/success'
+- `comp2.yml/outeralways (windows-latest)` marker `oa_seq`: GitHub='start|int@0.0|break@7.5' lci='start|end'
+- `comp2.yml/outeralways (windows-latest)` marker `oa_sincesig`: GitHub='9-13' lci='none'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "comp2.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "comp2.yml/outeralways", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "comp2.yml/inneralways", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "comp2.yml/comppost", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 215.7s, 4 GitHub jobs)
+
+- `comp2.yml/comppost (ubuntu-latest)` marker `cp_got_int`: GitHub=None lci='1'
+- `comp2.yml/comppost (ubuntu-latest)` marker `cp_got_term`: GitHub=None lci='1'
+- `comp2.yml/comppost (ubuntu-latest)` marker `cr_sees_cp`: GitHub='main|post|start|end' lci='main|post|start|int@0|term@7.5'
+- `comp2.yml/inneralways (ubuntu-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run ./.github/actions/cb', 'failure'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run ./.github/actions/cb', 'cancelled', 'cancelled:timeout'], ['report', 'success', '']]
+- `comp2.yml/inneralways (ubuntu-latest)`: failing exit codes GitHub=[1] lci=[]
+- `comp2.yml/inneralways (ubuntu-latest)` marker `ia_got_int`: GitHub=None lci='1'
+- `comp2.yml/inneralways (ubuntu-latest)` marker `ia_got_term`: GitHub=None lci='1'
+- `comp2.yml/inneralways (ubuntu-latest)` marker `ia_oc`: GitHub='failure/failure' lci='cancelled/cancelled'
+- `comp2.yml/inneralways (ubuntu-latest)` marker `ia_seq`: GitHub='start|end' lci='start|int@0.0|term@7.5'
+- `comp2.yml/inneralways (ubuntu-latest)` marker `ia_sincesig`: GitHub='none' lci='9-13'
+- `comp2.yml/outeralways (ubuntu-latest)`: steps differ
+  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run exit 1', 'failure'], ['Run ./.github/actions/ca', 'cancelled'], ['report', 'success']]
+  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run exit 1', 'failure', ''], ['Run ./.github/actions/ca', 'success', ''], ['report', 'success', '']]
+- `comp2.yml/outeralways (ubuntu-latest)` marker `oa_got_int`: GitHub='1' lci=None
+- `comp2.yml/outeralways (ubuntu-latest)` marker `oa_got_term`: GitHub='1' lci=None
+- `comp2.yml/outeralways (ubuntu-latest)` marker `oa_oc`: GitHub='cancelled/cancelled' lci='success/success'
+- `comp2.yml/outeralways (ubuntu-latest)` marker `oa_seq`: GitHub='start|int@0.0|term@7.5' lci='start|end'
+- `comp2.yml/outeralways (ubuntu-latest)` marker `oa_sincesig`: GitHub='9-13' lci='none'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "comp2.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "comp2.yml/outeralways", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "comp2.yml/inneralways", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "comp2.yml/comppost", "reason": "skip:os-mismatch"}]

@@ -1,0 +1,10 @@
+name: cc
+description: a node action with a long post inside a composite
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/sig
+      with:
+        tag: cp
+        postmode: sleep
+        st: ${{ job.status }}

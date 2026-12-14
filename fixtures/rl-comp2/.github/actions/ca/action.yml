@@ -1,0 +1,22 @@
+name: ca
+description: default-if inner step runs across the job timeout (outer step is if always())
+outputs:
+  o:
+    description: from the always() inner step
+    value: ${{ steps.al.outputs.v }}
+runs:
+  using: composite
+  steps:
+    - shell: python
+      run: |
+        import runpy, sys, os
+        sys.argv = ['sleeper', 'oa', 'deaf', '75']
+        runpy.run_path(os.path.join(os.environ['GITHUB_WORKSPACE'], 'scripts', 'sleeper.py'), run_name='__main__')
+    - shell: bash
+      run: echo "DIFF::oa_in_default=ran"
+    - id: al
+      if: always()
+      shell: bash
+      run: |
+        echo "DIFF::oa_in_always=${{ job.status }}"
+        echo "v=al-${{ job.status }}" >> "$GITHUB_OUTPUT"

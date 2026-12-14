@@ -1,0 +1,34 @@
+=================== lci (Windows, 138b83f2) rl-min-postto postalways step 4 log
+./.github/actions/sig: running with node 24.24.0 from the lci tool cache
+DIFF::pb_post_st=success
+DIFF::pb_sees_pb=main
+DIFF::pb_got_int=1
+DIFF::pb_got_break=1
+##[error]the job timed out after 1 minutes (timeout-minutes)
+=================== lci (Windows, 138b83f2) rl-min-postto postalways step 5 log
+./.github/actions/sig: running with node 24.24.0 from the lci tool cache
+DIFF::pa_post_st=cancelled
+DIFF::pa_sees_pb=main|post|start|int@0|break@7.5
+=================== lci (Windows, 138b83f2) 20261214T093035Z-0299/comp2.yml/outeralways/1/3.log
+##[group]Run import runpy, sys, os
+##[endgroup]
+##[group]Run echo "DIFF::oa_in_default=ran"
+##[endgroup]
+##[group]Run echo "DIFF::oa_in_always=cancelled"
+DIFF::oa_in_always=cancelled
+##[endgroup]
+=================== lci (Windows, 138b83f2) 20261214T093035Z-0299/comp2.yml/inneralways/1/2.log
+##[group]Run exit 1
+##[error]Process completed with exit code 1.
+##[endgroup]
+##[group]Run import runpy, sys, os
+DIFF::ia_got_int=1
+DIFF::ia_got_break=1
+##[error]the job timed out after 1 minutes (timeout-minutes)
+##[endgroup]
+##[group]Run echo "DIFF::ia_in_default=ran"
+##[endgroup]
+##[group]Run echo "DIFF::ia_in_always=cancelled"
+DIFF::ia_in_always=cancelled
+##[endgroup]
+##[error]step 1 (Run exit 1) of ./.github/actions/cb failed with exit code 1

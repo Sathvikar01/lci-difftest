@@ -1,0 +1,25 @@
+name: cb
+description: inner always() step after an inner failure runs across the job timeout
+outputs:
+  o:
+    description: from the last always() inner step
+    value: ${{ steps.al.outputs.v }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: exit 1
+    - if: always()
+      shell: python
+      run: |
+        import runpy, sys, os
+        sys.argv = ['sleeper', 'ia', 'deaf', '75']
+        runpy.run_path(os.path.join(os.environ['GITHUB_WORKSPACE'], 'scripts', 'sleeper.py'), run_name='__main__')
+    - shell: bash
+      run: echo "DIFF::ia_in_default=ran"
+    - id: al
+      if: always()
+      shell: bash
+      run: |
+        echo "DIFF::ia_in_always=${{ job.status }}"
+        echo "v=al-${{ job.status }}" >> "$GITHUB_OUTPUT"

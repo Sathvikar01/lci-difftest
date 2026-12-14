@@ -1,0 +1,45 @@
+name: rl-ct
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  ok:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - run: echo "DIFF::ok=ran"
+
+  # job timeout 1 min, cancel-timeout 1 min: an always() step that ignores signals runs past it
+  ct:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 1
+    cancel-timeout-minutes: 1
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/sig
+        with:
+          tag: ca
+          st: ${{ job.status }}
+      - name: long
+        run: for i in $(seq 100); do sleep 1; done
+      - name: cleanup
+        id: cl
+        if: always()
+        shell: python
+        run: |
+          import runpy, sys
+          sys.argv = ['sleeper', 'ct', 'deaf']
+          runpy.run_path('scripts/sleeper.py', run_name='__main__')
+      - name: after
+        if: always()
+        env:
+          OC: ${{ steps.cl.outcome }}/${{ steps.cl.conclusion }}
+          JS: ${{ job.status }}
+        run: python scripts/report.py ct

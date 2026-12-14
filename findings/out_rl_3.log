@@ -1,0 +1,87 @@
+Windows reruns with the installed lci (abdb238b) and a 5b2d0a9 build; markers per job
+== out_rl-comp2_5b2d.json exit 1 seconds 181.2
+   comp2.yml/ok (windows-latest) success [('success', '')]
+      ok = ran
+   comp2.yml/outeralways (windows-latest) cancelled [('success', ''), ('failure', ''), ('cancelled', 'cancelled:timeout'), ('success', '')]
+      oa_in_always = failure
+      oa_js = cancelled
+      oa_oc = cancelled/cancelled
+      oa_progress = 0
+      oa_seq = start
+      oa_sincesig = none
+      oa_x1 = al-failure
+   comp2.yml/inneralways (windows-latest) cancelled [('success', ''), ('cancelled', 'cancelled:timeout'), ('success', '')]
+      ia_in_always = success
+      ia_js = cancelled
+      ia_oc = cancelled/cancelled
+      ia_progress = 0
+      ia_seq = start
+      ia_sincesig = none
+      ia_x1 = al-success
+   comp2.yml/comppost (windows-latest) cancelled [('success', ''), ('success', ''), ('success', ''), ('cancelled', 'cancelled:timeout'), ('success', '')]
+      cp_main = ran
+      cp_post_st = success
+      cp_sees_cp = main
+      cr_main = ran
+      cr_post_st = success
+      cr_sees_cp = main|post|start
+== out_rl-comp2_installed.json exit 1 seconds 211.5
+   comp2.yml/ok (windows-latest) success [('success', '')]
+      ok = ran
+   comp2.yml/outeralways (windows-latest) cancelled [('success', ''), ('failure', ''), ('success', ''), ('success', '')]
+      oa_in_always = cancelled
+      oa_js = cancelled
+      oa_oc = success/success
+      oa_progress = 0
+      oa_seq = start|end
+      oa_sincesig = none
+      oa_x1 = al-cancelled
+   comp2.yml/inneralways (windows-latest) cancelled [('success', ''), ('cancelled', 'cancelled:timeout'), ('success', '')]
+      ia_got_int = 1
+      ia_in_always = cancelled
+      ia_js = cancelled
+      ia_oc = cancelled/cancelled
+      ia_progress = 0
+      ia_seq = start|int@0.0
+      ia_sincesig = 5-9
+      ia_x1 = al-cancelled
+   comp2.yml/comppost (windows-latest) cancelled [('success', ''), ('success', ''), ('success', ''), ('cancelled', 'cancelled:timeout'), ('success', '')]
+      cp_got_int = 1
+      cp_main = ran
+      cp_post_st = success
+      cp_sees_cp = main
+      cr_main = ran
+      cr_post_st = cancelled
+      cr_sees_cp = main|post|start|int@0
+== out_rl-min-postto_5b2d.json exit 1 seconds 120.9
+   postto.yml/postalways (windows-latest) cancelled [('success', ''), ('success', ''), ('success', ''), ('cancelled', 'cancelled:timeout'), ('success', '')]
+      pa_main = ran
+      pa_post_st = success
+      pa_sees_pb = main|post|start
+      pb_main = ran
+      pb_post_st = success
+      pb_sees_pb = main
+   postto.yml/postsuccess (windows-latest) cancelled [('success', ''), ('success', ''), ('success', ''), ('cancelled', 'cancelled:timeout'), ('success', '')]
+      pc_main = ran
+      pc_post_st = success
+      pc_sees_pk = main|post|start
+      pk_main = ran
+      pk_post_st = success
+      pk_sees_pk = main
+== out_rl-min-postto_installed.json exit 1 seconds 135.7
+   postto.yml/postalways (windows-latest) cancelled [('success', ''), ('success', ''), ('success', ''), ('cancelled', 'cancelled:timeout'), ('success', '')]
+      pa_main = ran
+      pa_post_st = cancelled
+      pa_sees_pb = main|post|start|int@0
+      pb_got_int = 1
+      pb_main = ran
+      pb_post_st = success
+      pb_sees_pb = main
+   postto.yml/postsuccess (windows-latest) cancelled [('success', ''), ('success', ''), ('success', ''), ('cancelled', 'cancelled:timeout'), ('success', '')]
+      pc_main = ran
+      pc_post_st = cancelled
+      pc_sees_pk = main|post|start|int@0
+      pk_got_int = 1
+      pk_main = ran
+      pk_post_st = success
+      pk_sees_pk = main

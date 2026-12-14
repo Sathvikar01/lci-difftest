@@ -1,0 +1,31 @@
+name: comp
+description: rl difftest composite; the job timeout hits its first inner step
+outputs:
+  o:
+    description: from the always() inner step
+    value: ${{ steps.al.outputs.v }}
+runs:
+  using: composite
+  steps:
+    - shell: python
+      run: |
+        import runpy, sys, os
+        sys.argv = ['sleeper', 'cj', 'deaf']
+        runpy.run_path(os.path.join(os.environ['GITHUB_WORKSPACE'], 'scripts', 'sleeper.py'), run_name='__main__')
+    - shell: bash
+      run: echo "DIFF::cj_in_default=ran"
+    - id: al
+      if: always()
+      shell: bash
+      run: |
+        echo "DIFF::cj_in_always=${{ job.status }}"
+        echo "v=al-${{ job.status }}" >> "$GITHUB_OUTPUT"
+    - if: cancelled()
+      shell: bash
+      run: echo "DIFF::cj_in_cancelled=ran"
+    - if: failure()
+      shell: bash
+      run: echo "DIFF::cj_in_failure=ran"
+    - if: success()
+      shell: bash
+      run: echo "DIFF::cj_in_success=ran"

@@ -1,0 +1,167 @@
+name: rl-sig
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  ok:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - run: echo "DIFF::ok=ran"
+
+  # step timeout: python step process that logs every signal and never exits on one
+  pydeaf:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: python
+        run: |
+          import runpy, sys
+          sys.argv = ['sleeper', 'sd', 'deaf']
+          runpy.run_path('scripts/sleeper.py', run_name='__main__')
+      - name: report
+        if: always()
+        env:
+          OC: ${{ steps.s.outcome }}/${{ steps.s.conclusion }}
+          JS: ${{ job.status }}
+          DUR: '1'
+        run: python scripts/report.py sd
+
+  # step timeout: the SIGINT handler runs a 12 s cleanup (longer than the 7.5 s grace)
+  pyclean:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: python
+        run: |
+          import runpy, sys
+          sys.argv = ['sleeper', 'sc', 'clean']
+          runpy.run_path('scripts/sleeper.py', run_name='__main__')
+      - name: report
+        if: always()
+        env:
+          OC: ${{ steps.s.outcome }}/${{ steps.s.conclusion }}
+          JS: ${{ job.status }}
+          DUR: '1'
+        run: python scripts/report.py sc
+
+  # step timeout: node action main that logs every signal
+  node:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/sig
+        with:
+          tag: sn
+          mode: sleep
+      - name: report
+        if: always()
+        env:
+          OC: ${{ steps.s.outcome }}/${{ steps.s.conclusion }}
+          JS: ${{ job.status }}
+          DUR: '1'
+        run: python scripts/report.py sn
+
+  # Linux: bash INT trap with a 12 s cleanup, TERM trap logs
+  bashtrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        timeout-minutes: 1
+        continue-on-error: true
+        run: |
+          f="$RUNNER_TEMP/rl_sigs"
+          printf 'bt:t0=%s,bt:start,' "$(date +%s.%N)" >> "$f"
+          onint() {
+            printf 'bt:first=%s,bt:int,' "$(date +%s.%N)" >> "$f"
+            for i in $(seq 12); do sleep 1 & wait $!; printf 'bt:p%s,' "$i" >> "$f"; done
+            printf 'bt:cleandone,' >> "$f"
+            exit 0
+          }
+          trap onint INT
+          trap 'printf "bt:term," >> "$f"' TERM
+          for i in $(seq 100); do sleep 1 & wait $!; done
+          printf 'bt:end,' >> "$f"
+      - name: report
+        if: always()
+        env:
+          OC: ${{ steps.s.outcome }}/${{ steps.s.conclusion }}
+          DUR: '1'
+        run: python scripts/report.py bt
+
+  # Windows: pwsh finally block with a 12 s cleanup
+  pwshfin:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $f = "$env:RUNNER_TEMP\rl_sigs"
+          function L($s) { Add-Content -NoNewline -Path $f -Value "pf:$s," }
+          L ("t0=" + ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() / 1000))
+          L 'start'
+          try {
+            Start-Sleep -Seconds 100
+            L 'end'
+          } finally {
+            L ("first=" + ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() / 1000))
+            L 'fin'
+            for ($i = 1; $i -le 12; $i++) { Start-Sleep -Seconds 1; L "p$i" }
+            L 'cleandone'
+          }
+      - name: report
+        if: always()
+        env:
+          OC: ${{ steps.s.outcome }}/${{ steps.s.conclusion }}
+          DUR: '1'
+        run: python scripts/report.py pf
+
+  # Windows: cmd step at a step timeout (Terminate batch job prompt?)
+  cmdto:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: printf 'cm:t0=%s,cm:start,' "$(date +%s.%N)" >> "$RUNNER_TEMP/rl_sigs"
+      - id: s
+        timeout-minutes: 1
+        continue-on-error: true
+        shell: cmd
+        run: |
+          ping -n 100 127.0.0.1 > nul
+          echo DIFF::cm_after_ping=ran
+          echo cm:end,>> "%RUNNER_TEMP%\rl_sigs"
+      - name: report
+        if: always()
+        env:
+          OC: ${{ steps.s.outcome }}/${{ steps.s.conclusion }}
+          DUR: '1'
+        run: python scripts/report.py cm

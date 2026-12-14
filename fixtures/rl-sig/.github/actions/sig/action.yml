@@ -1,0 +1,19 @@
+name: sig
+description: rl difftest node action that records signals in main or post
+inputs:
+  tag:
+    description: tag
+    required: true
+  mode:
+    description: quick or sleep (main)
+    default: quick
+  postmode:
+    description: quick or sleep (post)
+    default: quick
+  st:
+    description: job.status, evaluated again for the post
+    default: ''
+runs:
+  using: node24
+  main: main.js
+  post: post.js
