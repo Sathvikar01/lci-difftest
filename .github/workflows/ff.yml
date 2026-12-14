@@ -1,0 +1,139 @@
+name: rl-ff
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  ok:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - run: echo "DIFF::ok=ran"
+
+  # fail-fast cancels a leg while its python main step runs
+  ffu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        k: [fail, slow]
+    steps:
+      - uses: actions/checkout@v4
+      - id: f1
+        uses: ./.github/actions/sig
+        with:
+          tag: f1u
+          st: ${{ job.status }}
+      - id: s
+        shell: python
+        run: |
+          import runpy, sys, time
+          if '${{ matrix.k }}' == 'fail':
+              time.sleep(30)
+              sys.exit(1)
+          sys.argv = ['sleeper', 'ff', 'deaf']
+          runpy.run_path('scripts/sleeper.py', run_name='__main__')
+      - name: default after
+        run: echo "DIFF::ff_default_${{ matrix.k }}=ran"
+      - name: on failure
+        if: failure()
+        run: echo "DIFF::ff_failure_${{ matrix.k }}=ran"
+      - name: on cancelled
+        if: cancelled()
+        run: echo "DIFF::ff_cancelled_${{ matrix.k }}=ran"
+      - name: report
+        if: always() && matrix.k == 'slow'
+        env:
+          OC: ${{ steps.s.outcome }}/${{ steps.s.conclusion }}
+          JS: ${{ job.status }}
+        run: python scripts/report.py ff
+
+  ffw:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        k: [fail, slow]
+    steps:
+      - uses: actions/checkout@v4
+      - id: f1
+        uses: ./.github/actions/sig
+        with:
+          tag: f1w
+          st: ${{ job.status }}
+      - id: s
+        shell: python
+        run: |
+          import runpy, sys, time
+          if '${{ matrix.k }}' == 'fail':
+              time.sleep(30)
+              sys.exit(1)
+          sys.argv = ['sleeper', 'ff', 'deaf']
+          runpy.run_path('scripts/sleeper.py', run_name='__main__')
+      - name: default after
+        run: echo "DIFF::ffw_default_${{ matrix.k }}=ran"
+      - name: on failure
+        if: failure()
+        run: echo "DIFF::ffw_failure_${{ matrix.k }}=ran"
+      - name: on cancelled
+        if: cancelled()
+        run: echo "DIFF::ffw_cancelled_${{ matrix.k }}=ran"
+      - name: report
+        if: always() && matrix.k == 'slow'
+        env:
+          OC: ${{ steps.s.outcome }}/${{ steps.s.conclusion }}
+          JS: ${{ job.status }}
+        run: python scripts/report.py ff
+
+  # fail-fast cancels a leg while one of its post steps runs
+  ffpost:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+        k: [fail, slow]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/sig
+        with:
+          tag: fpa-${{ matrix.k }}
+          st: ${{ job.status }}
+      - uses: ./.github/actions/sig
+        with:
+          tag: fpb
+          postmode: ${{ matrix.k == 'slow' && 'sleep' || 'quick' }}
+          st: ${{ job.status }}
+      - run: |
+          if [ "${{ matrix.k }}" = fail ]; then sleep 40; exit 1; fi
+          echo "DIFF::fp_main_done=1"
+
+  ffpostw:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        k: [fail, slow]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/sig
+        with:
+          tag: fpaw-${{ matrix.k }}
+          st: ${{ job.status }}
+      - uses: ./.github/actions/sig
+        with:
+          tag: fpb
+          postmode: ${{ matrix.k == 'slow' && 'sleep' || 'quick' }}
+          st: ${{ job.status }}
+      - run: |
+          if [ "${{ matrix.k }}" = fail ]; then sleep 40; exit 1; fi
+          echo "DIFF::fpw_main_done=1"
+
+  agg:
+    needs: [ffu, ffw, ffpost, ffpostw]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::agg=${{ needs.ffu.result }},${{ needs.ffw.result }},${{ needs.ffpost.result }},${{ needs.ffpostw.result }}"
