@@ -1,0 +1,57 @@
+name: order
+on: push
+jobs:
+  o:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      plain: ${{ toJSON(steps.plain.outputs) }}
+      dup: ${{ toJSON(steps.dup.outputs) }}
+    steps:
+      - id: plain
+        run: |
+          echo "zz=1" >> "$GITHUB_OUTPUT"
+          echo "aa=2" >> "$GITHUB_OUTPUT"
+          echo "Mm=3" >> "$GITHUB_OUTPUT"
+      - id: dup
+        run: |
+          echo "zz=1" >> "$GITHUB_OUTPUT"
+          echo "ZZ=2" >> "$GITHUB_OUTPUT"
+          echo "aa=3" >> "$GITHUB_OUTPUT"
+      - id: dupcmd
+        run: |
+          echo "::set-output name=zz::1"
+          echo "::set-output name=ZZ::2"
+          echo "::set-output name=aa::3"
+      - env:
+          P: ${{ toJSON(steps.plain.outputs) }}
+          D: ${{ toJSON(steps.dup.outputs) }}
+          C: ${{ toJSON(steps.dupcmd.outputs) }}
+          F: ${{ toJSON(steps.dup.outputs.*) }}
+        run: |
+          echo "DIFF::plain=$(printf '%s' "$P" | tr -d ' \r\n')"
+          echo "DIFF::dup=$(printf '%s' "$D" | tr -d ' \r\n')"
+          echo "DIFF::dupcmd=$(printf '%s' "$C" | tr -d ' \r\n')"
+          echo "DIFF::dupfilter=$(printf '%s' "$F" | tr -d ' \r\n')"
+          echo "DIFF::dupval=${{ steps.dup.outputs.zz }}"
+  c:
+    needs: o
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - shell: bash
+        env:
+          P: ${{ needs.o.outputs.plain }}
+          D: ${{ needs.o.outputs.dup }}
+        run: |
+          echo "DIFF::jplain=$(printf '%s' "$P" | tr -d ' \r\n')"
+          echo "DIFF::jdup=$(printf '%s' "$D" | tr -d ' \r\n')"
