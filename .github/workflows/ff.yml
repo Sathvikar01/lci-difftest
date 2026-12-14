@@ -1,0 +1,110 @@
+name: ss-ff
+on: push
+jobs:
+  cfg:
+    runs-on: ubuntu-latest
+    outputs:
+      ff: ${{ steps.s.outputs.ff }}
+      mp: ${{ steps.s.outputs.mp }}
+      coe: ${{ steps.s.outputs.coe }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo 'ff=false' >> "$GITHUB_OUTPUT"
+          echo 'mp=1' >> "$GITHUB_OUTPUT"
+          echo 'coe=["a","b"]' >> "$GITHUB_OUTPUT"
+  # a fails under continue-on-error (no fail-fast), b fails (fail-fast cancels c).
+  f1:
+    name: f1-${{ matrix.x }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.x == 'a' }}
+    strategy:
+      max-parallel: 1
+      matrix:
+        x: [a, b, c]
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::f1.st=${{ strategy.fail-fast }}/${{ strategy.max-parallel }}/${{ strategy.job-index }}/${{ strategy.job-total }}"
+          [ "${{ matrix.x }}" = c ]
+  # every failing leg is continue-on-error: job success
+  f2:
+    name: f2-${{ matrix.x }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.x != 'c' }}
+    strategy:
+      max-parallel: 1
+      matrix:
+        x: [a, b, c]
+    steps:
+      - shell: bash
+        run: '[ "${{ matrix.x }}" = c ]'
+  # fail-fast / max-parallel / continue-on-error from needs outputs
+  f3:
+    name: f3-${{ matrix.x }}
+    needs: cfg
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ contains(fromJSON(needs.cfg.outputs.coe), matrix.x) }}
+    strategy:
+      fail-fast: ${{ fromJSON(needs.cfg.outputs.ff) }}
+      max-parallel: ${{ fromJSON(needs.cfg.outputs.mp) }}
+      matrix:
+        x: [a, b, c, d]
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::f3.st=${{ strategy.fail-fast }}/${{ strategy.max-parallel }}/${{ strategy.job-index }}/${{ strategy.job-total }}"
+          [ "${{ matrix.x }}" != c ]
+  # include-added leg with continue-on-error, fail-fast true: the added leg fails first
+  f4:
+    name: f4-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.exp == true }}
+    strategy:
+      max-parallel: 1
+      matrix:
+        x: [a, b]
+        include:
+          - x: a
+            exp: true
+          - x: z
+            exp: false
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::f4.m=${{ matrix.x }}/${{ toJSON(matrix.exp) }}/${{ strategy.job-index }}/${{ strategy.job-total }}"
+          [ "${{ matrix.x }}" != a ]
+  # max-parallel as a literal expression, fail-fast string-ish expression
+  f5:
+    name: f5-${{ matrix.x }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: ${{ 1 == 1 }}
+      max-parallel: ${{ 2 }}
+      matrix:
+        x: [a]
+    steps:
+      - shell: bash
+        run: echo "DIFF::f5.st=${{ strategy.fail-fast }}/${{ strategy.max-parallel }}"
+  report:
+    needs: [f1, f2, f3, f4]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::r=${{ needs.f1.result }}/${{ needs.f2.result }}/${{ needs.f3.result }}/${{ needs.f4.result }}'
+  after2:
+    needs: f2
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo 'DIFF::after2=${{ needs.f2.result }}'
+  after4:
+    needs: f4
+    if: success() || failure()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo 'DIFF::after4=${{ needs.f4.result }}/${{ success() }}/${{ failure() }}'
