@@ -1,0 +1,24 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "first",
+      "severity": "warning",
+      "pattern": [
+        {
+          "regexp": "^MO1 (.*)$",
+          "message": 1
+        }
+      ]
+    },
+    {
+      "owner": "second",
+      "severity": "notice",
+      "pattern": [
+        {
+          "regexp": "^MO1 (.*)$",
+          "message": 1
+        }
+      ]
+    }
+  ]
+}
