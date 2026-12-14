@@ -1,0 +1,78 @@
+# difftest fixture changes: offline = true (no network checks; local file links only) and docs/assets,
+# docs/evals excluded (not copied into the fixture).
+offline = true
+
+# Config for the Link Check workflow (lychee auto-loads ./lychee.toml).
+#
+# Eval fixtures are excluded: they are scenario *data* for tools/evals/run.py,
+# not documentation. Their internal links (e.g. context/index.md ->
+# architecture.md) resolve only after the runner overlays the shared _base
+# fixture at runtime, so checking them as repo files produces false positives.
+# experiments/*/results are per-session transcripts and diffs — data behind an
+# article, not documentation; URLs in them are whatever the agent printed.
+# dashboard/ktw_dashboard/web/ is the dashboard's page, served by its own
+# server (root-relative /static/... links resolve there, not in the repo).
+# dashboard/tests/web/fixture and .../snapshots are the DOM snapshot test's
+# invented project (github.com/acme/widget, acme.example) and the page as it
+# renders it: the links point at a repository that does not exist, by design.
+# docs/evals/runs/ are the runner's per-run summaries, published as written:
+# a URL in them is whatever the judge quoted, often cut off mid-way by the
+# runner's column limit.
+exclude_path = ["tools/evals/fixtures", "experiments/rejected-change/results", "dashboard/ktw_dashboard/web", "docs/evals/runs", "dashboard/tests/web/fixture", "dashboard/tests/web/snapshots"]
+
+# mcpmarket.com rate-limits lychee's request bursts with 429s (seen repeatedly
+# on the "Also listed on" link across README.md/llms.txt/docs/installation.md,
+# unrelated to the link's actual validity) - skip it rather than have Link
+# Check flake red on every push that touches any of those files.
+# x.com answers lychee with 403 Forbidden for the profile link behind the X badge
+# (README.md, lint/README.md) — bot-blocking on their side, not a dead link;
+# opening it in a browser works. Same treatment as mcpmarket.com.
+# keepthewhy.com/dashboard/ (the docs page) and /dashboard/live/ (written into
+# site/ at deploy time by ktw-dashboard --export) exist on the live site only
+# after the deploy that carries them; the tree/main/dashboard link on GitHub
+# only after the merge. Same shape as the CHANGELOG compare-link case.
+# deepwiki.com answers the runners with 429 Too Many Requests and
+# hol.org/registry times out on them (both since 2026-09-29, red on every push
+# and PR); both open fine in a browser and hol.org is known to be flaky —
+# rate limiting and slow hosts on their side, not dead links.
+# www.npmjs.com answers non-browser clients with 403 (bot protection); the
+# package page exists, `npm view keep-the-why` is the check that works.
+# luongnv.com/asm/ (the asm registry's listing, README.md, llms.txt,
+# docs/installation.md) answers 301 to asm.luongnv.com since 2026-10-07, and
+# that name does not resolve — a move on their side that is not finished.
+# The links stay as published; drop this line once the new host answers, and
+# point the links there if the redirect stays.
+# pepy.tech (the download badges in dashboard/README.md and lint/README.md)
+# answers the runners with 503 since 2026-11-02 and turns every PR red; an
+# outage on their side, the badges are real links. Drop this line once
+# pepy.tech answers again.
+exclude = [
+  "/docs/assets/",
+  "/docs/evals/",
+  "^https://pepy\\.tech/",
+  "^https://luongnv\\.com/asm/",
+  "^https://www\\.npmjs\\.com/",
+  "^https://deepwiki\\.com/",
+  "^https://hol\\.org/",
+  "^https://mcpmarket\\.com/",
+  "^https://x\\.com/",
+  "^https://keepthewhy\\.com/dashboard/",
+  "^https://github\\.com/oliver-zehentleitner/keep-the-why/tree/main/dashboard",
+]
+
+# github.com answers a burst of blob-page requests from an Actions runner with
+# 503; the same file at the same ref is checked on raw.githubusercontent.com,
+# which serves it as a plain file and does not throttle that way. Only the
+# file's existence at that ref is checked either way (no line anchors).
+remap = [
+  "^https://github\\.com/([^/]+)/([^/]+)/blob/([^#?]+)(?:[#?].*)?$ https://raw.githubusercontent.com/$1/$2/$3",
+]
+
+# github.com also answers bursts of page requests from a runner with 500
+# (issue pages, a different set on every run, 2026-10-06; all answer 200 from
+# elsewhere and on a re-run). The token lychee-action passes covers API calls,
+# not page fetches. Fewer requests at once (default 128) and a longer wait
+# before lychee's retries take the burst out; the run gets slower, no link is
+# skipped.
+max_concurrency = 16
+retry_wait_time = 5

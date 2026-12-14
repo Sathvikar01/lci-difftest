@@ -1,0 +1,31 @@
+# Upstream: https://github.com/oliver-zehentleitner/keep-the-why .github/workflows/link-check.yml at 6350e8cd (MIT).
+# PLANTED BUGS: docs/faq.md links to ./no-such-page.md (lychee fails); lint/ktw_lint/__init__.py __version__ has 3 segments (test_version fails).
+# Changes for the difftest fixture: on: push without the branch filter; pull_request/schedule/dispatch dropped;
+# lychee.toml sets offline = true (see its header); a DIFF:: marker step added.
+name: Link Check
+
+on:
+  push:
+
+# Read-only token: nothing here writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        id: lychee
+        with:
+          args: --verbose --no-progress .
+          fail: true
+      - name: Report
+        if: always()
+        run: |
+          echo "DIFF::lychee_exit_code=${{ steps.lychee.outputs.exit_code }}"
+          echo "DIFF::lychee_outcome=${{ steps.lychee.outcome }}"
+          echo "DIFF::out_md=$(test -f lychee/out.md && echo yes || echo no)"
+          echo "DIFF::out_has_url_line=$(grep -c 'Full Github Actions output' lychee/out.md || true)"
+          echo "DIFF::errors_line=$(grep -E '^\| .*Errors' lychee/out.md | tr -s ' ' || true)"
