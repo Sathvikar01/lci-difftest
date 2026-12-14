@@ -1,0 +1,13 @@
+name: hello
+inputs:
+  who:
+    required: true
+outputs:
+  greeting:
+    value: ${{ steps.g.outputs.greeting }}
+runs:
+  using: composite
+  steps:
+    - id: g
+      shell: bash
+      run: echo "greeting=hi-${{ inputs.who }}" >> "$GITHUB_OUTPUT"
