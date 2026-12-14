@@ -1,0 +1,31 @@
+task_cache:
+  - job: ci.yml/wsenv
+    inputs: [src/a.txt]
+  - job: ci.yml/wsexpr
+    inputs: [src/a.txt]
+  - job: ci.yml/wsbrace
+    inputs: [src/a.txt]
+  - job: ci.yml/mxword
+    inputs: [src/a.txt]
+  - job: ci.yml/envword
+    inputs: [src/a.txt]
+  - job: ci.yml/plainword
+    inputs: [src/a.txt]
+  - job: ci.yml/nvm
+    inputs: [src/a.txt]
+  - job: ci.yml/gitfile
+    inputs: [src/a.txt]
+  - job: henv.yml/h_dollar
+    inputs: [src/a.txt]
+  - job: henv.yml/h_len
+    inputs: [src/a.txt]
+  - job: henv.yml/h_arith
+    inputs: [src/a.txt]
+  - job: henv.yml/h_v
+    inputs: [src/a.txt]
+  - job: henv.yml/h_printenv
+    inputs: [src/a.txt]
+  - job: henv.yml/h_defined
+    inputs: [src/a.txt]
+  - job: henv.yml/h_getenv
+    inputs: [src/a.txt]

@@ -1,0 +1,100 @@
+name: ci
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  # A script named through $GITHUB_WORKSPACE.
+  wsenv:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat src/a.txt
+      - run: bash "$GITHUB_WORKSPACE/ci/ws1.sh"
+  # A script named through ${{ github.workspace }}.
+  wsexpr:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat src/a.txt
+      - run: python "${{ github.workspace }}/ci/ws2.py"
+  # A script named through ${GITHUB_WORKSPACE}.
+  wsbrace:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat src/a.txt
+      - run: bash "${GITHUB_WORKSPACE}/ci/ws3.sh"
+  # A script named through a matrix value.
+  mxword:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        n: [m1]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat src/a.txt
+      - run: bash ci/${{ matrix.n }}.sh
+  # A script named through a job env variable.
+  envword:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      SK_S: ci/e1.sh
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat src/a.txt
+      - run: bash "$SK_S"
+  # Control: a plain script word.
+  plainword:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat src/a.txt
+      - run: bash ci/p.sh
+  # Control: setup-node version file (c2 changes it).
+  nvm:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: |
+          echo "DIFF::node=$(node -v)"
+          test "$(node -v)" = v18.17.1
+  # A file under .git/ named as a word.
+  gitfile:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat .git/HEAD > /dev/null
