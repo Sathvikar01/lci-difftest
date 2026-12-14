@@ -1,0 +1,21 @@
+on:
+  workflow_call:
+    inputs:
+      v: {type: string, default: dv}
+      empty: {type: string, default: ""}
+jobs:
+  ipad:
+    name: "  ipad ${{ inputs.v }}  "
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ipad=$GITHUB_JOB"
+  iempty:
+    name: ${{ inputs.empty }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::iempty=$GITHUB_JOB"
+  ilong:
+    name: "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ilong=$GITHUB_JOB"

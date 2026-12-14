@@ -1,0 +1,8 @@
+on: push
+jobs:
+  c1:
+    name: "  c1 ${{ github.event_name }}  "
+    uses: ./.github/workflows/callee.yml
+  c2:
+    name: "   "
+    uses: ./.github/workflows/callee.yml
