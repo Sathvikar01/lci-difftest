@@ -1,0 +1,91 @@
+name: fake
+on: push
+jobs:
+  lin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: make fake shells
+        shell: bash
+        run: |
+          d="$RUNNER_TEMP/fk"; mkdir -p "$d"
+          for s in bash sh python; do
+            real=$(command -v $s)
+            printf '#!/bin/sh\necho "DIFF::fake_%s_$FAKECASE=1"\nexec %s "$@"\n' "$s" "$real" > "$d/$s"
+            chmod +x "$d/$s"
+          done
+          echo "$d" >> "$GITHUB_PATH"
+      - name: default
+        continue-on-error: true
+        env: { FAKECASE: default }
+        run: echo "DIFF::ran_default=1"
+      - name: bash
+        continue-on-error: true
+        env: { FAKECASE: bash }
+        shell: bash
+        run: echo "DIFF::ran_bash=1"
+      - name: sh
+        continue-on-error: true
+        env: { FAKECASE: sh }
+        shell: sh
+        run: echo "DIFF::ran_sh=1"
+      - name: python
+        continue-on-error: true
+        env: { FAKECASE: python }
+        shell: python
+        run: print("DIFF::ran_python=1")
+      - name: custom bash
+        continue-on-error: true
+        env: { FAKECASE: custombash }
+        shell: bash -e {0}
+        run: echo "DIFF::ran_custombash=1"
+  win:
+    runs-on: windows-latest
+    steps:
+      - name: make fake shells
+        shell: bash
+        run: |
+          d="$RUNNER_TEMP\\fk"; mkdir -p "$d"
+          for s in bash sh python pwsh cmd powershell; do
+            real=$(cygpath -w "$(command -v $s)")
+            printf '@echo DIFF::fake_%s_%%FAKECASE%%=1\r\n@"%s" %%*\r\n' "$s" "$real" > "$d/$s.cmd"
+          done
+          echo "$d" >> "$GITHUB_PATH"
+      - name: default
+        continue-on-error: true
+        env: { FAKECASE: default }
+        run: Write-Output "DIFF::ran_default=1"
+      - name: bash
+        continue-on-error: true
+        env: { FAKECASE: bash }
+        shell: bash
+        run: echo "DIFF::ran_bash=1"
+      - name: sh
+        continue-on-error: true
+        env: { FAKECASE: sh }
+        shell: sh
+        run: echo "DIFF::ran_sh=1"
+      - name: python
+        continue-on-error: true
+        env: { FAKECASE: python }
+        shell: python
+        run: print("DIFF::ran_python=1")
+      - name: pwsh
+        continue-on-error: true
+        env: { FAKECASE: pwsh }
+        shell: pwsh
+        run: Write-Output "DIFF::ran_pwsh=1"
+      - name: powershell
+        continue-on-error: true
+        env: { FAKECASE: powershell }
+        shell: powershell
+        run: Write-Output "DIFF::ran_powershell=1"
+      - name: cmd
+        continue-on-error: true
+        env: { FAKECASE: cmd }
+        shell: cmd
+        run: echo DIFF::ran_cmd=1
+      - name: custom bash
+        continue-on-error: true
+        env: { FAKECASE: custombash }
+        shell: bash -e {0}
+        run: echo "DIFF::ran_custombash=1"
