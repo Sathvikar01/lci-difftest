@@ -1,0 +1,57 @@
+name: d-hash
+on: push
+jobs:
+  h:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "DIFF::h_all_txt=${{ hashFiles('data/**/*.txt') }}"
+          echo "DIFF::h_neg_then_add=${{ hashFiles('data/**/*.txt', '!data/a/**', 'data/a/keep.txt') }}"
+          echo "DIFF::h_add_then_neg=${{ hashFiles('data/a/keep.txt', 'data/**/*.txt', '!data/a/**') }}"
+          echo "DIFF::h_order1=${{ hashFiles('data/b.txt', 'data/c.txt') }}"
+          echo "DIFF::h_order2=${{ hashFiles('data/c.txt', 'data/b.txt') }}"
+          echo "DIFF::h_dup=${{ hashFiles('data/b.txt', 'data/b.txt') }}"
+          echo "DIFF::h_dir=${{ hashFiles('data/a') }}"
+          echo "DIFF::h_star_dir=${{ hashFiles('data/*') }}"
+          echo "DIFF::h_case=${{ hashFiles('DATA/B.TXT') }}"
+          echo "DIFF::h_dot=${{ hashFiles('./data/b.txt') }}"
+          echo "DIFF::h_hidden=${{ hashFiles('data/**/.hid*') }}"
+          echo "DIFF::h_brace=${{ hashFiles('data/{b,c}.txt') }}"
+          echo "DIFF::h_question=${{ hashFiles('data/?.txt') }}"
+          echo "DIFF::h_class=${{ hashFiles('data/[bc].txt') }}"
+          echo "DIFF::h_crlf=${{ hashFiles('data/crlf.txt') }}"
+          echo "DIFF::h_space=${{ hashFiles('data/with space.txt') }}"
+          echo "DIFF::h_backslash=${{ hashFiles('data\b.txt') }}"
+          echo "DIFF::h_ws_abs=${{ hashFiles(format('{0}/data/b.txt', github.workspace)) }}"
+          echo "DIFF::h_neg_only=[${{ hashFiles('!data/**') }}]"
+          echo "DIFF::h_doublestar_end=${{ hashFiles('data/**') }}"
+      - name: new file after checkout
+        run: |
+          echo "new" > data/new.txt
+          echo "DIFF::h_new=${{ hashFiles('data/new.txt') }}"
+      - name: new file in next step
+        run: echo "DIFF::h_new_next=${{ hashFiles('data/new.txt') }}"
+      - name: planted outside workspace
+        id: outside
+        continue-on-error: true
+        run: echo "${{ hashFiles('../**/*.txt') }}"
+      - if: always()
+        run: echo "DIFF::outside_outcome=${{ steps.outside.outcome }}"
+      - name: planted failure
+        run: test "${{ hashFiles('data/b.txt') }}" = ""
+  ok:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::ok=green"
