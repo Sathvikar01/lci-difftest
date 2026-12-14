@@ -1,0 +1,9 @@
+name: sel-p-docs
+on:
+  pull_request:
+    paths: ['docs/**']
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=sel-p-docs"

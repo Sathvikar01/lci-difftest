@@ -1,0 +1,15 @@
+on: pull_request
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          echo "DIFF::event=${{ github.event_name }}"
+          echo "DIFF::head_sha=${{ github.event.pull_request.head.sha }}"
+          test -f ok.txt

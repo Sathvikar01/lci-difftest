@@ -1,0 +1,9 @@
+name: sel-p-self
+on:
+  pull_request:
+    paths: ['.github/workflows/sel-p-self.yml']
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=sel-p-self"

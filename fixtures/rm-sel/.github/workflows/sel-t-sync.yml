@@ -1,0 +1,9 @@
+name: sel-t-sync
+on:
+  pull_request:
+    types: [synchronize]
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=sel-t-sync"

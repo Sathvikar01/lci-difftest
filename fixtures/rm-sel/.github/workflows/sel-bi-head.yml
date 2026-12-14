@@ -1,0 +1,9 @@
+name: sel-bi-head
+on:
+  pull_request:
+    branches-ignore: ['fx/rm-head-*']
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=sel-bi-head"

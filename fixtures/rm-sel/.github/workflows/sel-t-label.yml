@@ -1,0 +1,9 @@
+name: sel-t-label
+on:
+  pull_request:
+    types: [labeled]
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=sel-t-label"

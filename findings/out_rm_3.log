@@ -1,0 +1,12 @@
+# rm PR sankalphs/lci-difftest#42 (fx/rm-base-3 <- fx/rm-head-3), conflicting (mergeable false, dirty, no refs/pull/42/merge).
+#  c1 edefd92 -> 0 GitHub runs
+--- c1_iso_win.json
+cmd: lci run --json --no-cache --parallel 1 --os-policy strict --pr 42 --isolate
+exit=2 ok=False error=usage.no_merge_commit head=edefd923
+--- c1_plan_win.json
+cmd: lci plan --json --pr 42
+exit=2 ok=False error=usage.no_merge_commit head=edefd923
+--- c1_planplain_win.json
+cmd: lci plan --json --event pull_request
+exit=0 ok=True error=None head=edefd923
+  workflow pr.yml: run  

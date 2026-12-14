@@ -1,0 +1,31 @@
+# rm PR sankalphs/lci-difftest#41 (fx/rm-base-2 <- fx/rm-head-2), fixture rm-min-skippr.
+#  m1 7a790b6 'docs: add notes [skip ci]' (opened) -> 0 runs, 0 check runs
+#     ab33744 'add ok.txt' (control)                -> run 49247978149 (jobs 151510612250 ubuntu, 151510612596 windows), success
+--- m1_ef_win.json
+cmd: lci run --json --no-cache --parallel 1 --os-policy strict --event-file <payload.json>
+exit=1 ok=False error=run.job_failed head=9ae15c19
+  job pr.yml/test: failure 
+--- m1_ef_wsl.json
+exit=None ok=False error=run.job_failed head=
+  job pr.yml/test (ubuntu-latest): failure 
+    DIFF::event=pull_request
+    DIFF::head_sha=7a790b6f11ce7bb044032ac7431017ffb3031354
+  job pr.yml/test (windows-latest): skipped skip:os-mismatch
+--- m1_iso_win.json
+cmd: lci run --json --no-cache --parallel 1 --os-policy strict --pr 41 --isolate
+exit=1 ok=False error=run.job_failed head=7a790b6f
+  job pr.yml/test (ubuntu-latest): skipped skip:os-mismatch
+  job pr.yml/test (windows-latest): failure 
+    DIFF::event=pull_request
+    DIFF::head_sha=7a790b6f11ce7bb044032ac7431017ffb3031354
+--- m1_planplain_win.json
+cmd: lci plan --json --event pull_request
+exit=0 ok=True error=None head=7a790b6f
+  workflow pr.yml: skip skip:marker ['the head commit message has [skip ci]; GitHub starts no workflow for this pull_request']
+--- m1_pr_win.json
+cmd: lci run --json --no-cache --parallel 1 --os-policy strict --pr 41
+exit=1 ok=False error=run.job_failed head=9ae15c19
+  job pr.yml/test (ubuntu-latest): skipped skip:os-mismatch
+  job pr.yml/test (windows-latest): failure 
+    DIFF::event=pull_request
+    DIFF::head_sha=7a790b6f11ce7bb044032ac7431017ffb3031354

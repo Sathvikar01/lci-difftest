@@ -1,0 +1,726 @@
+# rm PR sankalphs/lci-difftest#40 (fx/rm-base-1 <- fx/rm-head-1), fixtures rm-skip + rm-sel. lci Windows abdb238b, WSL 6a2dd183.
+# Head pushes (GitHub runs by head SHA, from GET actions/runs?head_sha=):
+#  s1 544f008 'add feature one' (opened)      -> runs 49246452057 (rm-pr), 49246452049 (rm-depth)
+#  s2 1d188a1 'fix body marker'               -> runs 49246802573 (rm-pr), 49246802586 (rm-depth)
+#  s3 226f23c 'add feature two [skip ci]'     -> 0 runs
+#     3f66330 'add feature three'             -> runs 49247441335 (rm-pr), 49247441299 (rm-depth)
+#  s5 51944fc 'add feature four' + trailer 'skip-checks: true' after two empty lines -> 0 runs
+#  s6 39421bc '[skip ci]' + 996153d plain, pushed together -> 0 runs for 39421bc; runs 49247970631 (rm-pr), 49247970725 (rm-depth) for 996153d
+#  s7 39b8ffd 'add selection workflows' -> GitHub runs: rm-depth rm-pr sel-bi-head sel-bpi sel-br-base sel-p-self sel-p-src sel-t-sync
+# (the event-file payloads were built from GET pulls/40 and have no 'before': has_before/top_keys diffs of *_ef_* are that)
+--- s1_gh.json
+  gh job show (windows-latest) id=151505487632: failure
+    DIFF::event=pull_request
+    DIFF::action=opened
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=false
+    DIFF::after_is_head=false
+    DIFF::head_sha=544f008b0b332c280783ae2437e03fc374c36d71
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=1
+    DIFF::changed_files=1
+    DIFF::additions=1
+    DIFF::deletions=0
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json=Line one of the body.nLine two
+  gh job show (ubuntu-latest) id=151505488044: failure
+    DIFF::event=pull_request
+    DIFF::action=opened
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=false
+    DIFF::after_is_head=false
+    DIFF::head_sha=544f008b0b332c280783ae2437e03fc374c36d71
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=1
+    DIFF::changed_files=1
+    DIFF::additions=1
+    DIFF::deletions=0
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json=Line one of the body.nLine two
+  gh job depth (windows-latest) id=151505487591: success
+    DIFF::d2_shallow=true
+    DIFF::d2_count=3
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=n
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=src/feature.txt 
+  gh job depth (ubuntu-latest) id=151505488018: success
+    DIFF::d2_shallow=true
+    DIFF::d2_count=3
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=n
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=src/feature.txt 
+--- s1_pr_win.json
+cmd: lci run --json --no-cache --parallel 1 --os-policy strict --pr 40
+exit=1 ok=False error=run.job_failed head=6f735dd4
+  job depth.yml/depth (ubuntu-latest): skipped skip:os-mismatch
+  job depth.yml/depth (windows-latest): success 
+    DIFF::d2_shallow=false
+    DIFF::d2_count=3
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=y
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=src/feature.txt 
+  job pr.yml/show (ubuntu-latest): skipped skip:os-mismatch
+  job pr.yml/show (windows-latest): failure 
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=true
+    DIFF::after_is_head=true
+    DIFF::head_sha=544f008b0b332c280783ae2437e03fc374c36d71
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=1
+    DIFF::changed_files=1
+    DIFF::additions=1
+    DIFF::deletions=0
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json=Line one of the body.nLine two
+--- s2_gh.json
+  gh job show (windows-latest) id=151506660173: success
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=true
+    DIFF::after_is_head=true
+    DIFF::head_sha=1d188a1e1932320cb9930cb70297d8326141a37d
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=2
+    DIFF::changed_files=2
+    DIFF::additions=3
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,before,number,pull_request,repository,sender
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+  gh job show (ubuntu-latest) id=151506660677: success
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=true
+    DIFF::after_is_head=true
+    DIFF::head_sha=1d188a1e1932320cb9930cb70297d8326141a37d
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=2
+    DIFF::changed_files=2
+    DIFF::additions=3
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,before,number,pull_request,repository,sender
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+  gh job depth (ubuntu-latest) id=151506661188: success
+    DIFF::d2_shallow=true
+    DIFF::d2_count=3
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=n
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt 
+  gh job depth (windows-latest) id=151506661582: success
+    DIFF::d2_shallow=true
+    DIFF::d2_count=3
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=n
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt 
+--- s2_iso_win.json
+cmd: lci run --json --no-cache --parallel 1 --os-policy strict --pr 40 --isolate
+exit=0 ok=True error=None head=1d188a1e
+  job depth.yml/depth (ubuntu-latest): skipped skip:os-mismatch
+  job depth.yml/depth (windows-latest): success 
+    DIFF::d2_shallow=true
+    DIFF::d2_count=3
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=n
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt 
+  job pr.yml/show (ubuntu-latest): skipped skip:os-mismatch
+  job pr.yml/show (windows-latest): success 
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=true
+    DIFF::after_is_head=true
+    DIFF::head_sha=1d188a1e1932320cb9930cb70297d8326141a37d
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=2
+    DIFF::changed_files=2
+    DIFF::additions=3
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,before,number,pull_request,repository
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+--- s3_ef_wsl.json
+exit=None ok=True error=None head=
+  job depth.yml/depth (ubuntu-latest): success 
+    DIFF::d2_shallow=false
+    DIFF::d2_count=5
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=y
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt src/feature2.txt 
+  job depth.yml/depth (windows-latest): skipped skip:os-mismatch
+  job pr.yml/show (ubuntu-latest): success 
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=false
+    DIFF::after_is_head=true
+    DIFF::head_sha=226f23cdc8a03257277431ce6d0c0ab9b38791bf
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=3
+    DIFF::changed_files=3
+    DIFF::additions=4
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,number,pull_request,repository
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+  job pr.yml/show (windows-latest): skipped skip:os-mismatch
+--- s3_iso_win.json
+cmd: lci run --json --no-cache --parallel 1 --os-policy strict --pr 40 --isolate
+exit=0 ok=True error=None head=226f23cd
+  job depth.yml/depth (ubuntu-latest): skipped skip:os-mismatch
+  job depth.yml/depth (windows-latest): success 
+    DIFF::d2_shallow=true
+    DIFF::d2_count=3
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=n
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt src/feature2.txt 
+  job pr.yml/show (ubuntu-latest): skipped skip:os-mismatch
+  job pr.yml/show (windows-latest): success 
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=true
+    DIFF::after_is_head=true
+    DIFF::head_sha=226f23cdc8a03257277431ce6d0c0ab9b38791bf
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=3
+    DIFF::changed_files=3
+    DIFF::additions=4
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,before,number,pull_request,repository
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+--- s3_plan_win.json
+cmd: lci plan --json --pr 40
+exit=0 ok=True error=None head=226f23cd
+  workflow depth.yml: run  
+  workflow pr.yml: run  
+--- s3_planplain_win.json
+cmd: lci plan --json --event pull_request
+exit=0 ok=True error=None head=226f23cd
+  workflow depth.yml: skip skip:marker ['the head commit message has [skip ci]; GitHub starts no workflow for this pull_request']
+  workflow pr.yml: skip skip:marker ['the head commit message has [skip ci]; GitHub starts no workflow for this pull_request']
+--- s3_planplain_wsl.json
+exit=None ok=True error=None head=
+  workflow depth.yml: skip skip:marker 
+  workflow pr.yml: skip skip:marker 
+--- s3_pr_win.json
+cmd: lci run --json --no-cache --parallel 1 --os-policy strict --pr 40
+exit=0 ok=True error=None head=ed17c60b
+  job depth.yml/depth (ubuntu-latest): skipped skip:os-mismatch
+  job depth.yml/depth (windows-latest): success 
+    DIFF::d2_shallow=false
+    DIFF::d2_count=5
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=y
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt src/feature2.txt 
+  job pr.yml/show (ubuntu-latest): skipped skip:os-mismatch
+  job pr.yml/show (windows-latest): success 
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=true
+    DIFF::after_is_head=true
+    DIFF::head_sha=226f23cdc8a03257277431ce6d0c0ab9b38791bf
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=3
+    DIFF::changed_files=3
+    DIFF::additions=4
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,before,number,pull_request,repository
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+--- s5_plan_win.json
+cmd: lci plan --json --pr 40
+exit=0 ok=True error=None head=51944fc8
+  workflow depth.yml: run  
+  workflow pr.yml: run  
+--- s5_planplain_win.json
+cmd: lci plan --json --event pull_request
+exit=0 ok=True error=None head=51944fc8
+  workflow depth.yml: skip skip:marker ['the head commit message has skip-checks: true; GitHub starts no workflow for this pull_request']
+  workflow pr.yml: skip skip:marker ['the head commit message has skip-checks: true; GitHub starts no workflow for this pull_request']
+--- s6_ef_win.json
+cmd: lci run --json --no-cache --parallel 1 --os-policy strict --event-file <payload.json>
+exit=0 ok=True error=None head=afab7af9
+  job depth.yml/depth (ubuntu-latest): skipped skip:os-mismatch
+  job depth.yml/depth (windows-latest): success 
+    DIFF::d2_shallow=false
+    DIFF::d2_count=9
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=y
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt src/feature2.txt src/feature3.txt src/feature4.txt src/feature5.txt src/feature6.txt 
+  job pr.yml/show (ubuntu-latest): skipped skip:os-mismatch
+  job pr.yml/show (windows-latest): success 
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=false
+    DIFF::after_is_head=true
+    DIFF::head_sha=996153d9c1deaca84a5b9336f757831cb35d45a4
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=7
+    DIFF::changed_files=7
+    DIFF::additions=8
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,number,pull_request,repository
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+--- s6_ef_wsl.json
+exit=None ok=True error=None head=
+  job depth.yml/depth (ubuntu-latest): success 
+    DIFF::d2_shallow=false
+    DIFF::d2_count=9
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=y
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt src/feature2.txt src/feature3.txt src/feature4.txt src/feature5.txt src/feature6.txt 
+  job depth.yml/depth (windows-latest): skipped skip:os-mismatch
+  job pr.yml/show (ubuntu-latest): success 
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=false
+    DIFF::after_is_head=true
+    DIFF::head_sha=996153d9c1deaca84a5b9336f757831cb35d45a4
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=7
+    DIFF::changed_files=7
+    DIFF::additions=8
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,number,pull_request,repository
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+  job pr.yml/show (windows-latest): skipped skip:os-mismatch
+--- s6_gh.json
+  gh job show (windows-latest) id=151510588620: success
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=true
+    DIFF::after_is_head=true
+    DIFF::head_sha=996153d9c1deaca84a5b9336f757831cb35d45a4
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=7
+    DIFF::changed_files=7
+    DIFF::additions=8
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,before,number,pull_request,repository,sender
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+  gh job show (ubuntu-latest) id=151510589172: success
+    DIFF::event=pull_request
+    DIFF::action=synchronize
+    DIFF::ref=refs/pull/40/merge
+    DIFF::ref_name=40/merge
+    DIFF::head_ref=fx/rm-head-1
+    DIFF::base_ref=fx/rm-base-1
+    DIFF::number_eq=true
+    DIFF::has_before=true
+    DIFF::after_is_head=true
+    DIFF::head_sha=996153d9c1deaca84a5b9336f757831cb35d45a4
+    DIFF::sha_is_head=false
+    DIFF::checkout_head_is_sha=y
+    DIFF::commits=7
+    DIFF::changed_files=7
+    DIFF::additions=8
+    DIFF::deletions=1
+    DIFF::merged=false
+    DIFF::merged_at=null
+    DIFF::draft=true
+    DIFF::state=open
+    DIFF::locked=false
+    DIFF::author_association=OWNER
+    DIFF::fork=false
+    DIFF::auto_merge=null
+    DIFF::milestone=null
+    DIFF::reviewers=
+    DIFF::labels=
+    DIFF::user_login_set=true
+    DIFF::html_url_ok=true
+    DIFF::body_json="Line one of the body.\nLine two & \"quotes\"."
+    DIFF::title=rm skip-marker test 1
+    DIFF::body_lines=1
+    DIFF::label_obj=null
+    DIFF::maint_modify=false
+    DIFF::top_keys=action,after,before,number,pull_request,repository,sender
+    DIFF::pr_keys=_links,active_lock_reason,additions,assignee,assignees,author_association,auto_merge,base,body,changed_files,closed_at,comments,comments_url,commits,commits_url,created_at,deletions,diff_url,draft,head,html_url,id,issue_url,labels,locked,maintainer_can_modify,merge_commit_sha,mergeable,mergeable_state,merged,merged_at,merged_by,milestone,node_id,number,patch_url,rebaseable,requested_reviewers,requested_teams,review_comment_url,review_comments,review_comments_url,state,statuses_url,title,updated_at,url,user
+    DIFF::head_keys=label,ref,repo,sha,user
+  gh job depth (windows-latest) id=151510589199: success
+    DIFF::d2_shallow=true
+    DIFF::d2_count=3
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=n
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt src/feature2.txt src/feature3.txt src/feature4.txt src/feature5.txt src/feature6.txt 
+  gh job depth (ubuntu-latest) id=151510589738: success
+    DIFF::d2_shallow=true
+    DIFF::d2_count=3
+    DIFF::d2_parents=3
+    DIFF::d2_p1_is_base=y
+    DIFF::d2_p2_is_head=y
+    DIFF::d2_p2_parent=n
+    DIFF::d2_branch=
+    DIFF::d2_subject=Merge SHA into SHA
+    DIFF::d2_files=.github/workflows/pr.yml src/feature.txt src/feature2.txt src/feature3.txt src/feature4.txt src/feature5.txt src/feature6.txt 
+--- s6_plan_win.json
+cmd: lci plan --json --pr 40
+exit=0 ok=True error=None head=996153d9
+  workflow depth.yml: run  
+  workflow pr.yml: run  
+--- s6_planplain_win.json
+cmd: lci plan --json --event pull_request
+exit=0 ok=True error=None head=996153d9
+  workflow depth.yml: run  
+  workflow pr.yml: run  
+--- s6_planplain_wsl.json
+exit=None ok=True error=None head=
+  workflow depth.yml: run  
+  workflow pr.yml: run  
+--- s7_plan_win.json
+cmd: lci plan --json --pr 40
+exit=0 ok=True error=None head=39b8ffd0
+  workflow depth.yml: run  
+  workflow pr.yml: run  
+  workflow sel-bi-base.yml: skip skip:filter ['branches-ignore: fx/rm-base-1 is ignored']
+  workflow sel-bi-head.yml: run  ['branches-ignore: fx/rm-base-1 is not ignored']
+  workflow sel-bp.yml: skip skip:filter ['branches: fx/rm-base-1 matches', 'paths: no changed file matches [docs/**]']
+  workflow sel-bpi.yml: run  ['branches: fx/rm-base-1 matches', 'paths-ignore: .github/workflows/pr.yml is not ignored']
+  workflow sel-br-base.yml: run  ['branches: fx/rm-base-1 matches']
+  workflow sel-br-head.yml: skip skip:filter ['branches: fx/rm-base-1 does not match [fx/rm-head-*]']
+  workflow sel-br-main.yml: skip skip:filter ['branches: fx/rm-base-1 does not match [main]']
+  workflow sel-p-docs.yml: skip skip:filter ['paths: no changed file matches [docs/**]']
+  workflow sel-p-neg.yml: skip skip:filter ['paths: no changed file matches [src/**, !src/feature*.txt]']
+  workflow sel-p-self.yml: run  ['paths: .github/workflows/sel-p-self.yml matches']
+  workflow sel-p-src.yml: run  ['paths: src/feature.txt matches']
+  workflow sel-pi.yml: skip skip:filter ['paths-ignore: every changed file is ignored']
+  workflow sel-t-label.yml: skip skip:filter ['types: pull_request activity synchronize is not selected']
+  workflow sel-t-open.yml: skip skip:filter ['types: pull_request activity synchronize is not selected']
+  workflow sel-t-sync.yml: run  
+--- s7_planef_wsl.json
+exit=None ok=True error=None head=
+  workflow depth.yml: run  
+  workflow pr.yml: run  
+  workflow sel-bi-base.yml: skip skip:filter 
+  workflow sel-bi-head.yml: run  
+  workflow sel-bp.yml: skip skip:filter 
+  workflow sel-bpi.yml: run  
+  workflow sel-br-base.yml: run  
+  workflow sel-br-head.yml: skip skip:filter 
+  workflow sel-br-main.yml: skip skip:filter 
+  workflow sel-p-docs.yml: skip skip:filter 
+  workflow sel-p-neg.yml: skip skip:filter 
+  workflow sel-p-self.yml: run  
+  workflow sel-p-src.yml: run  
+  workflow sel-pi.yml: skip skip:filter 
+  workflow sel-t-label.yml: skip skip:filter 
+  workflow sel-t-open.yml: skip skip:filter 
+  workflow sel-t-sync.yml: run  

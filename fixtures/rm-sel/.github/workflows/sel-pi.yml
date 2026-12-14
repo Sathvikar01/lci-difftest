@@ -1,0 +1,9 @@
+name: sel-pi
+on:
+  pull_request:
+    paths-ignore: ['.github/**', 'src/**']
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ran=sel-pi"

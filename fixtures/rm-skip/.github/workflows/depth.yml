@@ -1,0 +1,24 @@
+name: rm-depth
+on: pull_request
+jobs:
+  depth:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - shell: bash
+        run: |
+          echo "DIFF::d2_shallow=$(git rev-parse --is-shallow-repository)"
+          echo "DIFF::d2_count=$(git rev-list --count HEAD)"
+          echo "DIFF::d2_parents=$(git rev-list --parents -n 1 HEAD | wc -w | tr -d ' ')"
+          echo "DIFF::d2_p1_is_base=$(test "$(git rev-parse HEAD^1)" = "${{ github.event.pull_request.base.sha }}" && echo y || echo n)"
+          echo "DIFF::d2_p2_is_head=$(test "$(git rev-parse HEAD^2 2>/dev/null)" = "${{ github.event.pull_request.head.sha }}" && echo y || echo n)"
+          echo "DIFF::d2_p2_parent=$(git rev-parse -q --verify HEAD^2^1 >/dev/null && echo y || echo n)"
+          echo "DIFF::d2_branch=$(git branch --show-current)"
+          echo "DIFF::d2_subject=$(git log -1 --format=%s | sed 's/[0-9a-f]\{40\}/SHA/g')"
+          echo "DIFF::d2_files=$(git diff --name-only HEAD^1 HEAD | tr '\n' ' ')"
