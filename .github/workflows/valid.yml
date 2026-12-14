@@ -1,0 +1,27 @@
+name: valid
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: _x
+        shell: bash
+        run: echo "v=u" >> "$GITHUB_OUTPUT"
+      - id: a-b
+        shell: bash
+        run: echo "v=d" >> "$GITHUB_OUTPUT"
+      - id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+        shell: bash
+        run: echo "v=l" >> "$GITHUB_OUTPUT"
+      - id: A1
+        if: false
+        run: echo never
+      - shell: bash
+        run: |
+          echo "DIFF::u=${{ steps._x.outputs.v }}"
+          echo "DIFF::d=${{ steps.a-b.outputs.v }}/${{ steps['a-b'].outputs.v }}"
+          echo "DIFF::l=${{ steps.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.outputs.v }}"
+          echo "DIFF::case=${{ steps.a1.outcome }}/${{ steps.A-B.outputs.v }}"

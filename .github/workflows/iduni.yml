@@ -1,0 +1,14 @@
+name: iduni
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: äbc
+        shell: bash
+        run: echo first
+      - shell: bash
+        run: echo "DIFF::iduni=ran"

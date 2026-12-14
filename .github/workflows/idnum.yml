@@ -1,0 +1,14 @@
+name: idnum
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: 123
+        shell: bash
+        run: echo first
+      - shell: bash
+        run: echo "DIFF::idnum=ran"

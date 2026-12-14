@@ -1,0 +1,17 @@
+name: iddupcase
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: Foo
+        shell: bash
+        run: echo first
+      - id: foo
+        shell: bash
+        run: echo second
+      - shell: bash
+        run: echo "DIFF::iddupcase=ran"

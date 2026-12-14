@@ -1,0 +1,14 @@
+name: iddigit
+on: push
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: 1abc
+        shell: bash
+        run: echo first
+      - shell: bash
+        run: echo "DIFF::iddigit=ran"
