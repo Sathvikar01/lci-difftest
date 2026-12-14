@@ -1,0 +1,41 @@
+name: ss-mx2
+on: push
+jobs:
+  cinf:
+    name: cinf-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [.inf]
+        include:
+          - {a: 'Infinity', t1: y}
+          - {a: 'infinity', t2: y}
+          - {a: '+Infinity', t3: y}
+          - {a: 'inf', t4: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cinf.total=${{ strategy.job-total }}'
+          echo 'DIFF::cinf.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cinf.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}'
+  cnull:
+    name: cnull-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [~]
+        include:
+          - {a: '', t1: y}
+          - {a: 0, t2: y}
+          - {a: false, t3: y}
+          - {a: 'null', t4: y}
+          - {a: '0', t5: y}
+          - {a: 'false', t6: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cnull.total=${{ strategy.job-total }}'
+          echo 'DIFF::cnull.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cnull.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}${{ matrix.t5 && 't5,' || '' }}${{ matrix.t6 && 't6,' || '' }}'

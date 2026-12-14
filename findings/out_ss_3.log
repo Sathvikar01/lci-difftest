@@ -1,0 +1,176 @@
+published ss-min-mxbool2 045d1877b6
+published ss-min-mxhex2 74153246a3
+published ss-min-incos 221f8e91cc
+published ss-strat2 d2716cfdd1
+published ss-ffann c8ab41badc
+linux ss-min-mxbool2 done
+win ss-min-mxbool2 done
+win ss-min-mxhex2 done
+linux ss-min-mxhex2 done
+win ss-min-incos done
+linux ss-min-incos done
+win ss-strat2 done
+gh ss-min-incos 2 jobs
+linux ss-strat2 done
+gh ss-min-mxhex2 13 jobs
+gh ss-min-mxbool2 9 jobs
+win ss-ffann done
+gh ss-strat2 15 jobs
+gh ss-ffann 36 jobs
+linux ss-ffann done
+# ss-min-mxbool2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213197444
+
+## windows (lci exit 0, 0.7s, 4 GitHub jobs)
+
+- `b.yml/exc windows-latest "x"` marker `exc`: GitHub='4' lci='2'
+- `b.yml/exc windows-latest true`: only on GitHub (success)
+- `b.yml/inc windows-latest false `: only in lci (success )
+- `b.yml/inc windows-latest false str-0`: only on GitHub (success)
+- `b.yml/inc windows-latest true str-1`: only on GitHub (success)
+- `b.yml/inc windows-latest true str-true`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "b.yml/inc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "b.yml/exc", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 5 GitHub jobs)
+
+- `b.yml/exc ubuntu-latest "x"` marker `exc`: GitHub='4' lci='2'
+- `b.yml/exc ubuntu-latest true`: only on GitHub (success)
+- `b.yml/inc  "0" str-0`: only in lci (success )
+- `b.yml/inc  "1" str-1`: only in lci (success )
+- `b.yml/inc  "true" str-true`: only on GitHub (success)
+- `b.yml/inc ubuntu-latest false `: only in lci (success )
+- `b.yml/inc ubuntu-latest false str-0`: only on GitHub (success)
+- `b.yml/inc ubuntu-latest true str-1`: only on GitHub (success)
+- `b.yml/inc ubuntu-latest true str-true`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "b.yml/inc", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "b.yml/exc", "reason": "skip:os-mismatch"}]
+
+# ss-min-mxhex2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213203602
+
+## windows (lci exit 0, 0.8s, 5 GitHub jobs)
+
+- `h.yml/exc windows-latest -1`: only on GitHub (success)
+- `h.yml/exc windows-latest 2147483648`: only in lci (success )
+- `h.yml/exc windows-latest 4294967295`: only in lci (success )
+- `h.yml/inc windows-latest -1`: only on GitHub (success)
+- `h.yml/inc windows-latest -1 hex`: only in lci (success )
+- `h.yml/inc windows-latest 4294967295 `: only in lci (success )
+- `h.yml/inc windows-latest 4294967295 hex`: only on GitHub (success)
+- `h.yml/oct windows-latest 4294967295`: only on GitHub (success)
+- `h.yml/oct windows-latest 4294967295 `: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "h.yml/inc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "h.yml/exc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "h.yml/oct", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "h.yml/ifoct", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "h.yml/ifoct8", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 8 GitHub jobs)
+
+- `h.yml/exc ubuntu-latest -1`: only on GitHub (success)
+- `h.yml/exc ubuntu-latest 2147483648`: only in lci (success )
+- `h.yml/exc ubuntu-latest 4294967295`: only in lci (success )
+- `h.yml/ifoct`: conclusion GitHub=skipped lci=success
+- `h.yml/ifoct`: steps differ
+  - GitHub: []
+  - lci:    [['Run echo "DIFF::ifoct=ran"', 'success', '']]
+- `h.yml/ifoct` marker `ifoct`: GitHub=None lci='ran'
+- `h.yml/inc ubuntu-latest -1`: only on GitHub (success)
+- `h.yml/inc ubuntu-latest -1 hex`: only in lci (success )
+- `h.yml/inc ubuntu-latest 4294967295 `: only in lci (success )
+- `h.yml/inc ubuntu-latest 4294967295 hex`: only on GitHub (success)
+- `h.yml/oct ubuntu-latest 4294967295`: only on GitHub (success)
+- `h.yml/oct ubuntu-latest 4294967295 `: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "h.yml/inc", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "h.yml/exc", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "h.yml/oct", "reason": "skip:os-mismatch"}]
+
+# ss-min-incos
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213210834
+
+## windows (lci exit 2, 0.3s, 1 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/incos.yml:5: job inc: runs-on expression gives an empty label, want a non-empty string", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/incos.yml", "job": "inc", "line": 5}}
+- `incos.yml/other (windows-latest)`: only on GitHub (success)
+
+## linux (lci exit 2, 0.1s, 1 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/incos.yml:5: job inc: runs-on expression gives an empty label, want a non-empty string", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/incos.yml", "job": "inc", "line": 5}}
+- `incos.yml/other (ubuntu-latest)`: only on GitHub (success)
+
+# ss-strat2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213216744
+
+## windows (lci exit 0, 0.6s, 0 GitHub jobs)
+
+- `strat.yml/gate3-${{ matrix.x }}`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "strat.yml/gen", "reason": "skip:os-mismatch"}, {"id": "job:strat.yml/gate1", "kind": "job", "job": "strat.yml/gate1", "reason": "skip:needs-skipped"}, {"id": "job:strat.yml/gate2", "kind": "job", "job": "strat.yml/gate2", "reason": "skip:needs-skipped"}, {"id": "job:strat.yml/gate3", "kind": "job", "job": "strat.yml/gate3", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "strat.yml/sj", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "strat.yml/sro", "
+
+## linux (lci exit 1, 0.2s, 15 GitHub jobs)
+
+- `strat.yml/after` marker `after.sj`: GitHub='success/1' lci='success/2'
+
+# ss-ffann
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213222313
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ffann.yml/long", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ffann.yml/digit", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ffann.yml/uni", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ffann.yml/obj", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ffann.yml/arr", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ffann.y
+
+## linux (lci exit 1, 112.4s, 36 GitHub jobs)
+
+- `ffann.yml/Nice slow`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/arr (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/bool (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/dash (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/digit (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/dlong (abcdefghijklmnopqrstuvwxyz1)`: conclusion GitHub=cancelled lci=success
+- `ffann.yml/dlong (abcdefghijklmnopqrstuvwxyz1)`: steps differ
+  - GitHub: [['Run if [ "0" = 0 ]; then sleep 25; else sleep 3; exit 1; fi', 'cancelled']]
+  - lci:    [['Run if [ "0" = 0 ]; then sleep 25; else sleep 3; exit 1; fi', 'success', '']]
+- `ffann.yml/dup (a b)`: conclusion GitHub=cancelled lci=success
+- `ffann.yml/dup (a b)`: steps differ
+  - GitHub: [['Run if [ "0" = 0 ]; then sleep 25; else sleep 3; exit 1; fi', 'cancelled']]
+  - lci:    [['Run if [ "0" = 0 ]; then sleep 25; else sleep 3; exit 1; fi', 'success', '']]
+- `ffann.yml/dupcase (X)`: conclusion GitHub=cancelled lci=success
+- `ffann.yml/dupcase (X)`: steps differ
+  - GitHub: [['Run if [ "0" = 0 ]; then sleep 25; else sleep 3; exit 1; fi', 'cancelled']]
+  - lci:    [['Run if [ "0" = 0 ]; then sleep 25; else sleep 3; exit 1; fi', 'success', '']]
+- `ffann.yml/empty (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/incl (slow)`: conclusion GitHub=cancelled lci=success
+- `ffann.yml/incl (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else sleep 3; exit 1; fi', 'cancelled']]
+  - lci:    [['Run if [ "slow" = slow ]; then sleep 25; else sleep 3; exit 1; fi', 'success', '']]
+- `ffann.yml/long (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/num (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/obj (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/two (ubuntu-latest, slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+- `ffann.yml/uni (slow)`: steps differ
+  - GitHub: [['Run if [ "slow" = slow ]; then sleep 25; else exit 1; fi', 'cancelled']]
+  - lci:    []
+

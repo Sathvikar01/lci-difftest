@@ -1,0 +1,26 @@
+published ss-min-srvoct fafe549c31
+win ss-min-srvoct done
+linux ss-min-srvoct done
+gh ss-min-srvoct 15 jobs
+# ss-min-srvoct
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213683162
+
+## windows (lci exit 0, 1.0s, 4 GitHub jobs)
+
+- `o.yml/o2 (windows-latest)`: only in lci (success )
+- `o.yml/o5 (windows-latest)`: only in lci (success )
+- `o.yml/o6 (windows-latest)`: only in lci (success )
+- `o.yml/o7 (windows-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "o.yml/o1", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "o.yml/o2", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "o.yml/o5", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "o.yml/o6", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "o.yml/o7", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "o.yml/o9", "reason": "skip:os-misma
+
+## linux (lci exit 0, 0.2s, 4 GitHub jobs)
+
+- `o.yml/o2 (ubuntu-latest)`: only in lci (success )
+- `o.yml/o5 (ubuntu-latest)`: only in lci (success )
+- `o.yml/o6 (ubuntu-latest)`: only in lci (success )
+- `o.yml/o7 (ubuntu-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "o.yml/o1", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "o.yml/o2", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "o.yml/o5", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "o.yml/o6", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "o.yml/o7", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "o.yml/o9", "reason": "skip:os
+

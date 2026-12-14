@@ -1,0 +1,210 @@
+published ss-mx bb8e348b00
+published ss-dyn 1bf228bae0
+published ss-out 3955d6a1cc
+published ss-ff fc8e435592
+published ss-to 3bbacd5007
+published ss-coe e5c4228135
+linux ss-mx done
+win ss-dyn done
+win ss-mx done
+linux ss-dyn done
+win ss-out done
+linux ss-out done
+win ss-ff done
+gh ss-dyn 18 jobs
+linux ss-ff done
+gh ss-ff 0 jobs
+win ss-to done
+gh ss-to 8 jobs
+win ss-coe done
+linux ss-coe done
+gh ss-coe 5 jobs
+linux ss-to done
+gh ss-out 11 jobs
+gh ss-mx 52 jobs
+# ss-mx
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49206985445, https://github.com/sankalphs/lci-difftest/actions/runs/49206985468
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mx.yml/cnum", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mx.yml/chex", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mx.yml/cneg", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mx.yml/cbig", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mx.yml/cbool", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "mx.yml/cfalse", "re
+
+## linux (lci exit 0, 0.7s, 52 GitHub jobs)
+
+- `mx.yml/cbig-0` marker `cbig.tags`: GitHub='t1,t2,' lci='t2,'
+- `mx.yml/cbig-0` marker `cbig.total`: GitHub='1' lci='2'
+- `mx.yml/cbig-1`: only in lci (success )
+- `mx.yml/cbool-0` marker `cbool.tags`: GitHub='t4,t5,' lci='t1,t4,'
+- `mx.yml/cbool-1` marker `cbool.a`: GitHub='"true"' lci='"True"'
+- `mx.yml/cbool-1` marker `cbool.tags`: GitHub='t1,' lci='t2,'
+- `mx.yml/cbool-2` marker `cbool.a`: GitHub='"True"' lci='"TRUE"'
+- `mx.yml/cbool-2` marker `cbool.tags`: GitHub='t2,' lci='t3,'
+- `mx.yml/cbool-3` marker `cbool.a`: GitHub='"TRUE"' lci='"1"'
+- `mx.yml/cbool-3` marker `cbool.tags`: GitHub='t3,' lci='t5,'
+- `mx.yml/cempty-0` marker `cempty.tags`: GitHub='t1,t2,t3,' lci='t1,t2,'
+- `mx.yml/cempty-0` marker `cempty.total`: GitHub='4' lci='5'
+- `mx.yml/cempty-1` marker `cempty.a`: GitHub='"null"' lci='false'
+- `mx.yml/cempty-1` marker `cempty.tags`: GitHub='t4,' lci='t3,'
+- `mx.yml/cempty-1` marker `cempty.total`: GitHub='4' lci='5'
+- `mx.yml/cempty-2` marker `cempty.a`: GitHub='" "' lci='"null"'
+- `mx.yml/cempty-2` marker `cempty.tags`: GitHub='t5,' lci='t4,'
+- `mx.yml/cempty-2` marker `cempty.total`: GitHub='4' lci='5'
+- `mx.yml/cempty-3` marker `cempty.a`: GitHub='"0"' lci='" "'
+- `mx.yml/cempty-3` marker `cempty.tags`: GitHub='t6,' lci='t5,'
+- `mx.yml/cempty-3` marker `cempty.total`: GitHub='4' lci='5'
+- `mx.yml/cempty-4`: only in lci (success )
+- `mx.yml/cfalse-0` marker `cfalse.tags`: GitHub='t2,t3,t4,t5,' lci='t1,t2,t5,'
+- `mx.yml/cfalse-0` marker `cfalse.total`: GitHub='4' lci='5'
+- `mx.yml/cfalse-1` marker `cfalse.a`: GitHub='"false"' lci='"0"'
+- `mx.yml/cfalse-1` marker `cfalse.tags`: GitHub='t1,' lci='t3,'
+- `mx.yml/cfalse-1` marker `cfalse.total`: GitHub='4' lci='5'
+- `mx.yml/cfalse-2` marker `cfalse.a`: GitHub='"False"' lci='""'
+- `mx.yml/cfalse-2` marker `cfalse.tags`: GitHub='t6,' lci='t4,'
+- `mx.yml/cfalse-2` marker `cfalse.total`: GitHub='4' lci='5'
+- `mx.yml/cfalse-3` marker `cfalse.a`: GitHub='"null"' lci='"False"'
+- `mx.yml/cfalse-3` marker `cfalse.tags`: GitHub='t7,' lci='t6,'
+- `mx.yml/cfalse-3` marker `cfalse.total`: GitHub='4' lci='5'
+- `mx.yml/cfalse-4`: only in lci (success )
+- `mx.yml/chex-0` marker `chex.tags`: GitHub='t1,t2,t4,' lci='t4,'
+- `mx.yml/chex-0` marker `chex.total`: GitHub='2' lci='4'
+- `mx.yml/chex-1` marker `chex.a`: GitHub='"0o37777777777"' lci='"0xFFFFFFFF"'
+- `mx.yml/chex-1` marker `chex.tags`: GitHub='t3,' lci='t1,'
+- `mx.yml/chex-1` marker `chex.total`: GitHub='2' lci='4'
+- `mx.yml/chex-2`: only in lci (success )
+- `mx.yml/chex-3`: only in lci (success )
+- `mx.yml/cneg-0` marker `cneg.tags`: GitHub='t4,' lci='t1,t2,t4,'
+- `mx.yml/cneg-0` marker `cneg.total`: GitHub='4' lci='2'
+- `mx.yml/cneg-1` marker `cneg.a`: GitHub='"0xFFFFFFFF"' lci='"-0x1"'
+- `mx.yml/cneg-1` marker `cneg.tags`: GitHub='t1,' lci='t3,'
+- `mx.yml/cneg-1` marker `cneg.total`: GitHub='4' lci='2'
+- `mx.yml/cneg-2`: only on GitHub (success)
+- `mx.yml/cneg-3`: only on GitHub (success)
+- `mx.yml/cstrax-0` marker `cstrax.tags`: GitHub='t1,t2,t3,' lci='t1,t2,'
+- `mx.yml/cstrax-0` marker `cstrax.total`: GitHub='3' lci='4'
+- `mx.yml/cstrax-1` marker `cstrax.a`: GitHub='"1.0"' lci='true'
+- `mx.yml/cstrax-1` marker `cstrax.tags`: GitHub='t4,' lci='t3,'
+- `mx.yml/cstrax-1` marker `cstrax.total`: GitHub='3' lci='4'
+- `mx.yml/cstrax-2` marker `cstrax.a`: GitHub='"01"' lci='"1.0"'
+- `mx.yml/cstrax-2` marker `cstrax.tags`: GitHub='t5,' lci='t4,'
+- `mx.yml/cstrax-2` marker `cstrax.total`: GitHub='3' lci='4'
+- `mx.yml/cstrax-3`: only in lci (success )
+- `mx.yml/cstrz-0` marker `cstrz.tags`: GitHub='t1,t2,t3,' lci='t1,t3,'
+- `mx.yml/cstrz-0` marker `cstrz.total`: GitHub='3' lci='4'
+- `mx.yml/cstrz-1` marker `cstrz.a`: GitHub='""' lci='false'
+- `mx.yml/cstrz-1` marker `cstrz.tags`: GitHub='t4,' lci='t2,'
+- `mx.yml/cstrz-1` marker `cstrz.total`: GitHub='3' lci='4'
+- `mx.yml/cstrz-2` marker `cstrz.a`: GitHub='"-0"' lci='""'
+- `mx.yml/cstrz-2` marker `cstrz.tags`: GitHub='t5,' lci='t4,'
+- `mx.yml/cstrz-2` marker `cstrz.total`: GitHub='3' lci='4'
+- `mx.yml/cstrz-3`: only in lci (success )
+- `mx.yml/xbool-0` marker `xbool.a`: GitHub='true' lci='false'
+- `mx.yml/xbool-0` marker `xbool.total`: GitHub='4' lci='3'
+- `mx.yml/xbool-1` marker `xbool.a`: GitHub='false' lci='1'
+- `mx.yml/xbool-1` marker `xbool.total`: GitHub='4' lci='3'
+- `mx.yml/xbool-2` marker `xbool.a`: GitHub='1' lci='0'
+- `mx.yml/xbool-2` marker `xbool.total`: GitHub='4' lci='3'
+- `mx.yml/xbool-3`: only on GitHub (success)
+- `mx.yml/xhex-0` marker `xhex.a`: GitHub='-1' lci='4294967295'
+- `mx2.yml/cinf-0`: conclusion GitHub=failure lci=success
+- `mx2.yml/cinf-0`: steps differ
+  - GitHub: []
+  - lci:    [["Run echo 'DIFF::cinf.total=3'", 'success', '']]
+- `mx2.yml/cinf-0` marker `cinf.a`: GitHub=None lci='"Infinity"'
+- `mx2.yml/cinf-0` marker `cinf.tags`: GitHub=None lci='t1,t2,'
+- `mx2.yml/cinf-0` marker `cinf.total`: GitHub=None lci='3'
+- `mx2.yml/cinf-1` marker `cinf.a`: GitHub='"infinity"' lci='"+Infinity"'
+- `mx2.yml/cinf-1` marker `cinf.tags`: GitHub='t2,' lci='t3,'
+
+# ss-dyn
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49206991453
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- `dyn.yml/dbig-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/dempty-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/dmixed-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/dnested-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/dnul-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/dnum-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/dobj-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/dobjs-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/dstr-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/warr-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/wexc-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/wexcall-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/winc-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/wincempty-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+- `dyn.yml/wnokey-${{ strategy.job-index }}`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "dyn.yml/gen", "reason": "skip:os-mismatch"}, {"id": "job:dyn.yml/dempty", "kind": "job", "job": "dyn.yml/dempty", "reason": "skip:needs-skipped"}, {"id": "job:dyn.yml/dobj", "kind": "job", "job": "dyn.yml/dobj", "reason": "skip:needs-skipped"}, {"id": "job:dyn.yml/dnested", "kind": "job", "job": "dyn.yml/dnested", "reason": "skip:needs-skipped"}, {"id": "job:dyn.yml/dbig", "kind": "job", "job": "dyn.yml/dbig", "reason": "skip:needs-skipped"}, {"id": "job:dyn.yml/dmixed", "kind": "job", "job": "dyn.yml/dmixed", "reason": "skip:needs-sk
+
+## linux (lci exit 1, 0.3s, 18 GitHub jobs)
+
+- `dyn.yml/dbig-${{ strategy.job-index }}`: only in lci (failure )
+- `dyn.yml/dempty-${{ strategy.job-index }}`: only in lci (failure )
+- `dyn.yml/dnul-${{ strategy.job-index }}`: only in lci (failure )
+- `dyn.yml/dnum-${{ strategy.job-index }}`: only in lci (failure )
+- `dyn.yml/dobj-${{ strategy.job-index }}`: only in lci (failure )
+- `dyn.yml/dstr-${{ strategy.job-index }}`: only in lci (failure )
+- `dyn.yml/warr-${{ strategy.job-index }}`: only in lci (failure )
+- `dyn.yml/wincempty-${{ strategy.job-index }}`: only in lci (failure )
+- `dyn.yml/wnokey-${{ strategy.job-index }}`: only in lci (failure )
+
+# ss-out
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49206997631
+
+## windows (lci exit 0, 0.6s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "out.yml/mo", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "out.yml/mf", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "out.yml/mask", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "out.yml/s400", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "out.yml/s600", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "out.yml/s2x300", "r
+
+## linux (lci exit 1, 0.5s, 11 GitHub jobs)
+
+- `out.yml/report` marker `mo.keys`: GitHub='failure,late2,v3,set,one,lit-3, ' lci='late2,set,one,lit-3, ,failure,v3'
+
+# ss-ff
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207003420
+
+## windows (lci exit 2, 0.2s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/ff.yml:110: Unrecognized function: 'success' (column 14)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/ff.yml", "line": 110, "message": "Unrecognized function: 'success' (column 14)"}], "file": ".github/workflows/ff.yml", "line": 
+
+## linux (lci exit 2, 0.0s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/ff.yml:110: Unrecognized function: 'success' (column 14)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"errors": [{"file": ".github/workflows/ff.yml", "line": 110, "message": "Unrecognized function: 'success' (column 14)"}], "file": ".github/workflows/ff.yml", "line": 
+
+# ss-to
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207012502
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "to.yml/tm", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "to.yml/tz", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "to.yml/tneg", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "to.yml/d_fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "to.yml/d_canc", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "to.yml/d_always", "r
+
+## linux (lci exit 1, 72.7s, 8 GitHub jobs)
+
+- MATCH
+
+# ss-coe
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207018656
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "coe.yml/m", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "coe.yml/solo", "reason": "skip:os-mismatch"}, {"id": "job:coe.yml/after", "kind": "job", "job": "coe.yml/after", "reason": "skip:needs-skipped"}]
+
+## linux (lci exit 0, 0.1s, 5 GitHub jobs)
+
+- MATCH
+

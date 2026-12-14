@@ -1,0 +1,65 @@
+name: ss-to
+on: push
+jobs:
+  # Leg a times out (job timeout from a matrix expression); does fail-fast cancel leg b?
+  tm:
+    name: tm-${{ matrix.x }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.x == 'a' && 1 || 5 }}
+    strategy:
+      max-parallel: 1
+      matrix:
+        x: [a, b]
+    outputs:
+      o: ${{ steps.s.outputs.o }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo "o=${{ matrix.x }}" >> "$GITHUB_OUTPUT"
+          echo "DIFF::tm.${{ matrix.x }}=started"
+          if [ "${{ matrix.x }}" = a ]; then sleep 100; fi
+      - if: always()
+        shell: bash
+        run: echo "DIFF::tm.${{ matrix.x }}.always=${{ job.status }}"
+  # timeout-minutes 0 and a negative expression run with the default
+  tz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 0
+    steps:
+      - shell: bash
+        run: echo 'DIFF::tz=ran'
+  tneg:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ -1 }}
+    steps:
+      - shell: bash
+        run: echo 'DIFF::tneg=ran'
+  d_fail:
+    needs: tm
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo 'DIFF::d_fail=${{ needs.tm.result }}'
+  d_canc:
+    needs: tm
+    if: cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo 'DIFF::d_canc=${{ needs.tm.result }}'
+  d_always:
+    needs: tm
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo 'DIFF::d_always=${{ needs.tm.result }}/${{ needs.tm.outputs.o }}'
+  d_notc:
+    needs: tm
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo 'DIFF::d_notc=${{ needs.tm.result }}'

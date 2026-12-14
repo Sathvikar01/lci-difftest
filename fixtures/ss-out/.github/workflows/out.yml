@@ -1,0 +1,129 @@
+name: ss-out
+on: push
+jobs:
+  # Matrix outputs: legs run one at a time (max-parallel 1), so the last leg also ends last on GitHub.
+  mo:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        v: [1, 2, 3]
+    continue-on-error: ${{ matrix.v == 3 }}
+    outputs:
+      x: ${{ steps.s.outputs.x }}
+      e: ${{ steps.s.outputs.e }}
+      sp: ${{ steps.s.outputs.sp }}
+      first: ${{ steps.s.outputs.first }}
+      lit: lit-${{ matrix.v }}
+      st: ${{ job.status }}
+      after: ${{ steps.late.outputs.a }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo "x=v${{ matrix.v }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ matrix.v }}" = 1 ]; then echo "e=set" >> "$GITHUB_OUTPUT"; echo "first=one" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ matrix.v }}" = 2 ]; then echo "e=" >> "$GITHUB_OUTPUT"; echo "sp= " >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ matrix.v }}" = 3 ]; then exit 1; fi
+      - id: late
+        shell: bash
+        run: echo "a=late${{ matrix.v }}" >> "$GITHUB_OUTPUT"
+  # fail-fast: leg 2 fails, leg 3 never starts.
+  mf:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        v: [1, 2, 3]
+    outputs:
+      x: ${{ steps.s.outputs.x }}
+      st: ${{ job.status }}
+      cl: ${{ steps.c.outputs.c }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo "x=v${{ matrix.v }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ matrix.v }}" = 2 ]; then exit 1; fi
+      - id: c
+        if: always()
+        shell: bash
+        run: echo "c=clean${{ matrix.v }}-${{ job.status }}" >> "$GITHUB_OUTPUT"
+  # Masked values in outputs: GitHub skips an output that holds a masked value.
+  mask:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.s.outputs.m }}
+      m2: ${{ steps.s.outputs.m2 }}
+      m3: ${{ steps.s.outputs.m3 }}
+      m4: ${{ steps.s.outputs.m4 }}
+      m5: pre-${{ steps.s.outputs.m }}
+      ok: ${{ steps.s.outputs.ok }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo "::add-mask::ssdummyval42"
+          echo "::add-mask::ss multi word"
+          echo "m=ssdummyval42" >> "$GITHUB_OUTPUT"
+          echo "m2=a-ssdummyval42-b" >> "$GITHUB_OUTPUT"
+          echo "m3=SSDUMMYVAL42" >> "$GITHUB_OUTPUT"
+          echo "m4=x ss multi word y" >> "$GITHUB_OUTPUT"
+          echo "ok=plain" >> "$GITHUB_OUTPUT"
+  # Output size limit: GitHub counts the outputs of a job.
+  s400:
+    runs-on: ubuntu-latest
+    outputs:
+      o: ${{ steps.s.outputs.o }}
+    steps:
+      - id: s
+        shell: bash
+        run: printf 'o=%s\n' "$(head -c 400000 /dev/zero | tr '\0' a)" >> "$GITHUB_OUTPUT"
+  s600:
+    runs-on: ubuntu-latest
+    outputs:
+      o: ${{ steps.s.outputs.o }}
+    steps:
+      - id: s
+        shell: bash
+        run: printf 'o=%s\n' "$(head -c 600000 /dev/zero | tr '\0' a)" >> "$GITHUB_OUTPUT"
+  s2x300:
+    runs-on: ubuntu-latest
+    outputs:
+      o: ${{ steps.s.outputs.o }}
+      p: ${{ steps.s.outputs.o }}
+    steps:
+      - id: s
+        shell: bash
+        run: printf 'o=%s\n' "$(head -c 300000 /dev/zero | tr '\0' a)" >> "$GITHUB_OUTPUT"
+  report:
+    needs: [mo, mf, mask, s400, s600, s2x300]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::mo.result=${{ needs.mo.result }}'
+          echo 'DIFF::mo.x=${{ needs.mo.outputs.x }}'
+          echo 'DIFF::mo.e=${{ needs.mo.outputs.e }}'
+          echo 'DIFF::mo.sp=[${{ needs.mo.outputs.sp }}]'
+          echo 'DIFF::mo.first=${{ needs.mo.outputs.first }}'
+          echo 'DIFF::mo.lit=${{ needs.mo.outputs.lit }}'
+          echo 'DIFF::mo.st=${{ needs.mo.outputs.st }}'
+          echo 'DIFF::mo.after=${{ needs.mo.outputs.after }}'
+          echo 'DIFF::mo.keys=${{ join(needs.mo.outputs.*, ',') }}'
+          echo 'DIFF::mf.result=${{ needs.mf.result }}'
+          echo 'DIFF::mf.x=${{ needs.mf.outputs.x }}'
+          echo 'DIFF::mf.st=${{ needs.mf.outputs.st }}'
+          echo 'DIFF::mf.cl=${{ needs.mf.outputs.cl }}'
+          echo 'DIFF::mask.result=${{ needs.mask.result }}'
+          echo 'DIFF::mask.m=${{ needs.mask.outputs.m == '' }}'
+          echo 'DIFF::mask.m2=${{ needs.mask.outputs.m2 == '' }}'
+          echo 'DIFF::mask.m3=${{ needs.mask.outputs.m3 == '' }}'
+          echo 'DIFF::mask.m4=${{ needs.mask.outputs.m4 == '' }}'
+          echo 'DIFF::mask.m5=${{ needs.mask.outputs.m5 == '' }}'
+          echo 'DIFF::mask.ok=${{ needs.mask.outputs.ok }}'
+          echo "DIFF::s400=${{ needs.s400.result }}/${{ needs.s400.outputs.o != '' }}"
+          echo "DIFF::s600=${{ needs.s600.result }}/${{ needs.s600.outputs.o != '' }}"
+          echo "DIFF::s2x300=${{ needs.s2x300.result }}/${{ needs.s2x300.outputs.o != '' }}/${{ needs.s2x300.outputs.p != '' }}"

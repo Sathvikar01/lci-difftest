@@ -1,0 +1,290 @@
+name: ss-mx
+on: push
+jobs:
+  cnum:
+    name: cnum-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [1]
+        include:
+          - {a: '1', t1: y}
+          - {a: ' 1 ', t2: y}
+          - {a: '0x1', t3: y}
+          - {a: '1e0', t4: y}
+          - {a: '01', t5: y}
+          - {a: '+1', t6: y}
+          - {a: '1.', t7: y}
+          - {a: '0o1', t8: y}
+          - {a: '.1e1', t9: y}
+          - {a: '1_0', t10: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cnum.total=${{ strategy.job-total }}'
+          echo 'DIFF::cnum.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cnum.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}${{ matrix.t5 && 't5,' || '' }}${{ matrix.t6 && 't6,' || '' }}${{ matrix.t7 && 't7,' || '' }}${{ matrix.t8 && 't8,' || '' }}${{ matrix.t9 && 't9,' || '' }}${{ matrix.t10 && 't10,' || '' }}'
+  chex:
+    name: chex-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [4294967295]
+        include:
+          - {a: '0xFFFFFFFF', t1: y}
+          - {a: '0xffffffff', t2: y}
+          - {a: '0o37777777777', t3: y}
+          - {a: '4294967295.0', t4: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::chex.total=${{ strategy.job-total }}'
+          echo 'DIFF::chex.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::chex.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}'
+  cneg:
+    name: cneg-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [-1]
+        include:
+          - {a: '0xFFFFFFFF', t1: y}
+          - {a: '0o37777777777', t2: y}
+          - {a: '-0x1', t3: y}
+          - {a: '-1e0', t4: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cneg.total=${{ strategy.job-total }}'
+          echo 'DIFF::cneg.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cneg.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}'
+  cbig:
+    name: cbig-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [2147483648]
+        include:
+          - {a: '0x80000000', t1: y}
+          - {a: '2147483648', t2: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cbig.total=${{ strategy.job-total }}'
+          echo 'DIFF::cbig.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cbig.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}'
+  cbool:
+    name: cbool-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [true]
+        include:
+          - {a: 'true', t1: y}
+          - {a: 'True', t2: y}
+          - {a: 'TRUE', t3: y}
+          - {a: 1, t4: y}
+          - {a: '1', t5: y}
+          - {a: ' true', t6: y}
+          - {a: 'true ', t7: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cbool.total=${{ strategy.job-total }}'
+          echo 'DIFF::cbool.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cbool.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}${{ matrix.t5 && 't5,' || '' }}${{ matrix.t6 && 't6,' || '' }}${{ matrix.t7 && 't7,' || '' }}'
+  cfalse:
+    name: cfalse-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [false]
+        include:
+          - {a: 'false', t1: y}
+          - {a: 0, t2: y}
+          - {a: '0', t3: y}
+          - {a: '', t4: y}
+          - {a: ~, t5: y}
+          - {a: 'False', t6: y}
+          - {a: 'null', t7: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cfalse.total=${{ strategy.job-total }}'
+          echo 'DIFF::cfalse.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cfalse.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}${{ matrix.t5 && 't5,' || '' }}${{ matrix.t6 && 't6,' || '' }}${{ matrix.t7 && 't7,' || '' }}'
+  cempty:
+    name: cempty-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ['']
+        include:
+          - {a: ~, t1: y}
+          - {a: 0, t2: y}
+          - {a: false, t3: y}
+          - {a: 'null', t4: y}
+          - {a: ' ', t5: y}
+          - {a: '0', t6: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cempty.total=${{ strategy.job-total }}'
+          echo 'DIFF::cempty.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cempty.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}${{ matrix.t5 && 't5,' || '' }}${{ matrix.t6 && 't6,' || '' }}'
+  cstr:
+    name: cstr-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [Alpha]
+        include:
+          - {a: alpha, t1: y}
+          - {a: ' Alpha', t2: y}
+          - {a: ALPHA, t3: y}
+          - {a: 'alpha ', t4: y}
+          - {a: 'İLPHA', t5: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cstr.total=${{ strategy.job-total }}'
+          echo 'DIFF::cstr.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cstr.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}${{ matrix.t5 && 't5,' || '' }}'
+  cflt:
+    name: cflt-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [1.5]
+        include:
+          - {a: '1.50', t1: y}
+          - {a: '1.5e0', t2: y}
+          - {a: '15e-1', t3: y}
+          - {a: 1.50, t4: y}
+          - {a: '0x1.8p0', t5: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cflt.total=${{ strategy.job-total }}'
+          echo 'DIFF::cflt.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cflt.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}${{ matrix.t5 && 't5,' || '' }}'
+  cstrax:
+    name: cstrax-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ['1']
+        include:
+          - {a: 1, t1: y}
+          - {a: 1.0, t2: y}
+          - {a: true, t3: y}
+          - {a: '1.0', t4: y}
+          - {a: '01', t5: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cstrax.total=${{ strategy.job-total }}'
+          echo 'DIFF::cstrax.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cstrax.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}${{ matrix.t5 && 't5,' || '' }}'
+  cstrz:
+    name: cstrz-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ['0']
+        include:
+          - {a: 0, t1: y}
+          - {a: false, t2: y}
+          - {a: ~, t3: y}
+          - {a: '', t4: y}
+          - {a: '-0', t5: y}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::cstrz.total=${{ strategy.job-total }}'
+          echo 'DIFF::cstrz.a=${{ toJSON(matrix.a) }}'
+          echo 'DIFF::cstrz.tags=${{ matrix.t1 && 't1,' || '' }}${{ matrix.t2 && 't2,' || '' }}${{ matrix.t3 && 't3,' || '' }}${{ matrix.t4 && 't4,' || '' }}${{ matrix.t5 && 't5,' || '' }}'
+  xnum:
+    name: xnum-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [1, 2, 3, 4, 5]
+        exclude:
+          - {a: '2'}
+          - {a: ' 3 '}
+          - {a: '0x4'}
+          - {a: '5.0'}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::xnum.total=${{ strategy.job-total }}'
+          echo 'DIFF::xnum.a=${{ toJSON(matrix.a) }}'
+  xbool:
+    name: xbool-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [true, false, 'true', 1, 0]
+        exclude:
+          - {a: 'true'}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::xbool.total=${{ strategy.job-total }}'
+          echo 'DIFF::xbool.a=${{ toJSON(matrix.a) }}'
+  xbool2:
+    name: xbool2-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [true, false, 'false', 1, 0]
+        exclude:
+          - {a: 0}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::xbool2.total=${{ strategy.job-total }}'
+          echo 'DIFF::xbool2.a=${{ toJSON(matrix.a) }}'
+  xnull:
+    name: xnull-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ['', 0, false, 'x']
+        exclude:
+          - {a: ~}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::xnull.total=${{ strategy.job-total }}'
+          echo 'DIFF::xnull.a=${{ toJSON(matrix.a) }}'
+  xhex:
+    name: xhex-${{ strategy.job-index }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [4294967295, -1, 16]
+        exclude:
+          - {a: '0xFFFFFFFF'}
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::xhex.total=${{ strategy.job-total }}'
+          echo 'DIFF::xhex.a=${{ toJSON(matrix.a) }}'

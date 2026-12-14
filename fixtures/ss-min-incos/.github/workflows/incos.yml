@@ -1,0 +1,23 @@
+name: ss-min-incos
+on: push
+jobs:
+  # include {v: 2} matches no leg, so it adds a leg without os: runs-on is empty for that leg
+  inc:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: [1]
+        include:
+          - v: 2
+    steps:
+      - shell: bash
+        run: echo "DIFF::inc=${{ matrix.v }}"
+  other:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - shell: bash
+        run: echo "DIFF::other=ran"

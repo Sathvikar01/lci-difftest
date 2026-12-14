@@ -1,0 +1,98 @@
+published ss-min-mxbool 1ae54514ea
+published ss-min-mxhex b49ebe0f01
+published ss-min-mxinf a9664a5f89
+published ss-ff2 0800ca1a5d
+published ss-strat 6d02cb9851
+win ss-min-mxhex done
+linux ss-min-mxbool done
+win ss-min-mxbool done
+linux ss-min-mxhex done
+gh ss-min-mxbool 4 jobs
+win ss-min-mxinf done
+gh ss-min-mxinf 0 jobs
+linux ss-min-mxinf done
+gh ss-min-mxhex 8 jobs
+win ss-ff2 done
+linux ss-ff2 done
+gh ss-strat 0 jobs
+win ss-strat done
+linux ss-strat done
+gh ss-ff2 18 jobs
+# ss-min-mxbool
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49212781759
+
+## windows (lci exit 2, 0.3s, 2 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/b.yml:5: job inc: runs-on expression gives an empty label, want a non-empty string", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/b.yml", "job": "inc", "line": 5}}
+- `b.yml/exc windows-latest "x"`: only on GitHub (success)
+- `b.yml/exc windows-latest true`: only on GitHub (success)
+
+## linux (lci exit 2, 0.1s, 2 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/b.yml:5: job inc: runs-on expression gives an empty label, want a non-empty string", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/b.yml", "job": "inc", "line": 5}}
+- `b.yml/exc ubuntu-latest "x"`: only on GitHub (success)
+- `b.yml/exc ubuntu-latest true`: only on GitHub (success)
+
+# ss-min-mxhex
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49212788572
+
+## windows (lci exit 2, 0.2s, 3 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/h.yml:31: job oct: runs-on expression gives an empty label, want a non-empty string", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/h.yml", "job": "oct", "line": 31}}
+- `h.yml/exc windows-latest -1`: only on GitHub (success)
+- `h.yml/inc windows-latest -1`: only on GitHub (success)
+- `h.yml/inc windows-latest 4294967295 hex`: only on GitHub (success)
+
+## linux (lci exit 2, 0.1s, 5 GitHub jobs)
+
+- lci error: {"code": "config.expression_invalid", "message": ".github/workflows/h.yml:31: job oct: runs-on expression gives an empty label, want a non-empty string", "hint": "fix the expression at error.details.file line error.details.line, then run: lci plan --json", "details": {"file": ".github/workflows/h.yml", "job": "oct", "line": 31}}
+- `h.yml/exc ubuntu-latest -1`: only on GitHub (success)
+- `h.yml/ifoct`: only on GitHub (skipped)
+- `h.yml/ifoct8`: only on GitHub (success)
+- `h.yml/inc ubuntu-latest -1`: only on GitHub (success)
+- `h.yml/inc ubuntu-latest 4294967295 hex`: only on GitHub (success)
+
+# ss-min-mxinf
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49212795228
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- `i.yml/inf windows-latest inf-lower`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "i.yml/inf", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 0 GitHub jobs)
+
+- `i.yml/inf ubuntu-latest inf-lower`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "i.yml/inf", "reason": "skip:os-mismatch"}]
+
+# ss-ff2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49212803116
+
+## windows (lci exit 0, 0.3s, 0 GitHub jobs)
+
+- `ff.yml/f3-${{ matrix.x }}`: only in lci (skipped skip:needs-skipped)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/cfg", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/f1", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/f2", "reason": "skip:os-mismatch"}, {"id": "job:ff.yml/f3", "kind": "job", "job": "ff.yml/f3", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/f4", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ff.yml/f5", "reason": "skip:os-mismatch
+
+## linux (lci exit 1, 0.3s, 18 GitHub jobs)
+
+- MATCH
+
+# ss-strat
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49212810408
+
+## windows (lci exit 2, 0.1s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/strat.yml:53: Failed to parse: got unexpected character '+' while lexing expression, expecting 'a'..'z', 'A'..'Z', '_', '0'..'9', ''', '}', '(', ')', '[', ']', '.', '!', '<', '>', '=', '&', '|', '*', ',', ' ' (column 22)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"e
+
+## linux (lci exit 2, 0.0s, 0 GitHub jobs)
+
+- lci error: {"code": "config.workflow_invalid", "message": ".github/workflows/strat.yml:53: Failed to parse: got unexpected character '+' while lexing expression, expecting 'a'..'z', 'A'..'Z', '_', '0'..'9', ''', '}', '(', ')', '[', ']', '.', '!', '<', '>', '=', '&', '|', '*', ',', ' ' (column 22)", "hint": "fix the file at error.details.file line error.details.line, then run: lci plan --json", "details": {"e
+

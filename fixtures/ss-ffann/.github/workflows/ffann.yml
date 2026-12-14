@@ -1,0 +1,152 @@
+name: ss-ffann
+on: push
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ['abcdefghijklmnopqrstuvwxyz0123', slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  digit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ['3.10', slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  uni:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ['é x𝄞', slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  obj:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [{a: 1, b: x}, slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  arr:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [[1, two], slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  bool:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [true, slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  empty:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ['', slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  nul:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [~, slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  dash:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ['-x', slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  under:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ['__x', slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  num:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [1.50, slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  dup:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ['a b', 'a.b']
+    steps:
+      - shell: bash
+        run: if [ "${{ strategy.job-index }}" = 0 ]; then sleep 25; else sleep 3; exit 1; fi
+  dupcase:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ['X', 'x']
+    steps:
+      - shell: bash
+        run: if [ "${{ strategy.job-index }}" = 0 ]; then sleep 25; else sleep 3; exit 1; fi
+  dlong:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: ['abcdefghijklmnopqrstuvwxyz1', 'abcdefghijklmnopqrstuvwxyz2']
+    steps:
+      - shell: bash
+        run: if [ "${{ strategy.job-index }}" = 0 ]; then sleep 25; else sleep 3; exit 1; fi
+  two:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+        node: [20, 'slow']
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.node }}" = slow ]; then sleep 25; else exit 1; fi
+  incl:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [slow]
+        include:
+          - {v: fast, extra: yes}
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else sleep 3; exit 1; fi
+  named:
+    name: Nice ${{ matrix.v }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [bad, slow]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = slow ]; then sleep 25; else exit 1; fi
+  queued:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        v: [bad, later]
+    steps:
+      - shell: bash
+        run: if [ "${{ matrix.v }}" = later ]; then sleep 5; else exit 1; fi
