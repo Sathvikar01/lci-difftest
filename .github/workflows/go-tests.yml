@@ -1,0 +1,134 @@
+# SG plant variant: see findings/sg.md Fixtures.
+name: go-tests
+
+# SG fixture of hashicorp/go-version go-tests.yml (upstream 5ca63ba4). Changes: push on any branch; os axis
+# (ubuntu/windows) added; defaults.run.shell bash; actions/cache path ~/go/pkg/mod -> ${{ env.GOMODCACHE }} (set under
+# runner.temp by the first step, never the real home); TEST_RESULTS is set under runner.temp on Windows legs by the
+# first step; -race only on Linux (Windows host has no gcc); DIFF:: marker lines added.
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+
+env:
+  TEST_RESULTS: /tmp/test-results
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  go-tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        go-version: [ 'stable', 'oldstable' ]
+        os: [ ubuntu-latest, windows-latest ]
+
+    steps:
+      - name: sg caches under runner.temp
+        shell: bash
+        run: |
+          t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+          for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+            echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+          if [ "$RUNNER_OS" = Linux ]; then
+            mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            mkdir -p "$t/appdata" "$t/localappdata"
+            echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+            echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+          fi
+      - name: Setup go
+        id: setup
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: ${{ matrix.go-version }}
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Create test directory
+        run: |
+          mkdir -p ${{ env.TEST_RESULTS }}
+
+      - name: Download go modules
+        run: go mod download
+
+      - name: Cache / restore go modules
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: |
+            ${{ env.GOMODCACHE }}
+          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-go-
+
+      # Check go fmt output because it does not report non-zero when there are fmt changes
+      - name: Run gofmt
+        run: |
+          go fmt ./...
+          files=$(go fmt ./...)
+            if [ -n "$files" ]; then
+              echo "The following file(s) do not conform to go fmt:"
+              echo "$files"
+              exit 1
+            fi
+
+      - name: Run golangci-lint
+        id: lint
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a
+
+      - name: Install gotestsum
+        run: |
+          GTS="gotest.tools/gotestsum@v1.8.2"
+          # We use the go install command to install the gotestsum command; this is a workaround for the
+          # lack of a go install command in Go 1.15.
+          ERROR="Failed to install $GTS"
+          go install "$GTS" || go get "$GTS" || { echo "$ERROR: both 'go install' and 'go get' failed"; exit 1; }
+          command -v gotestsum > /dev/null 2>&1 || { echo "$ERROR: gotestsum command not installed"; exit 1; }
+          echo "OK: Command 'gotestsum' installed ($GTS)"
+
+      - name: Run go tests
+        id: test
+        run: |
+          PACKAGE_NAMES=$(go list ./...)
+          gotestsum --format=short-verbose --junitfile $TEST_RESULTS/gotestsum-report.xml -- ${{ runner.os == 'Linux' && '-race' || '' }} -p 2 -cover -coverprofile=coverage.out $PACKAGE_NAMES
+
+      # Save coverage report parts
+      - name: Upload and save artifacts
+        id: up1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Test Results-${{matrix.go-version}}-${{ runner.os }}
+          path: ${{ env.TEST_RESULTS }}
+
+      - name: Upload coverage report
+        id: up2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          path: coverage.out
+          name: Coverage-report-${{matrix.go-version}}-${{ runner.os }}
+
+      - name: Display coverage report
+        run: |
+          go tool cover -func=coverage.out
+          echo "DIFF::cov_${{ matrix.go-version }}=$(go tool cover -func=coverage.out | tail -1 | awk '{print $NF}')"
+
+      - name: markers
+        if: always()
+        run: |
+          echo "DIFF::outcomes_${{ matrix.go-version }}=${{ steps.setup.outcome }},${{ steps.lint.outcome }},${{ steps.test.outcome }},${{ steps.up1.outcome }},${{ steps.up2.outcome }}"
+          echo "DIFF::up_ids_set_${{ matrix.go-version }}=${{ steps.up1.outputs.artifact-id != '' }},${{ steps.up2.outputs.artifact-id != '' }}"
+          echo "DIFF::junit_tests_${{ matrix.go-version }}=$(grep -o 'tests="[0-9]*"' "$TEST_RESULTS/gotestsum-report.xml" | head -1)"
