@@ -1,0 +1,13 @@
+name: wwnode
+description: node action that writes workflow commands from main and post
+inputs:
+  tag:
+    description: tag
+    default: n
+outputs:
+  o:
+    description: main output
+runs:
+  using: node24
+  main: main.js
+  post: post.js
