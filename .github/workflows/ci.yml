@@ -1,0 +1,59 @@
+name: b-java
+on: push
+jobs:
+  java:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            java: '21'
+          - os: windows-latest
+            java: '25'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        id: j
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: setup outputs
+        shell: bash
+        run: |
+          echo "DIFF::distribution=${{ steps.j.outputs.distribution }}"
+          v='${{ steps.j.outputs.version }}'; echo "DIFF::out_major=${v%%.*}"
+          echo "DIFF::path_set=${{ steps.j.outputs.path != '' }}"
+          echo "DIFF::java_home_matches=$([ "$(cd "$JAVA_HOME" && pwd -P)" = "$(cd '${{ steps.j.outputs.path }}' && pwd -P)" ] && echo yes || echo no)"
+          echo "DIFF::java_home_xx_set=$(env | grep -c "^JAVA_HOME_${{ matrix.java }}_X64=")"
+          echo "DIFF::javac_major=$(javac -version 2>&1 | awk '{print $2}' | cut -d. -f1)"
+      - name: compile
+        run: javac -d out src/App.java
+      - name: run ok
+        run: java -cp out App
+      - name: run throw (planted)
+        id: th
+        continue-on-error: true
+        run: java -cp out App throw
+      - name: compile broken (planted)
+        id: br
+        continue-on-error: true
+        run: javac -d out2 broken/Broken.java
+      - name: single-file source launch
+        shell: bash
+        run: java src/App.java ok | grep '^DIFF::java_feature' | sed 's/feature/srcmode_feature/'
+      - name: run test (planted exit 3)
+        id: t
+        run: java -cp out App test
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::th=${{ steps.th.outcome }}"
+          echo "DIFF::br=${{ steps.br.outcome }}"
+          echo "DIFF::t=${{ steps.t.outcome }}"
+          set +e
+          java -cp out App throw >/dev/null 2>&1; echo "DIFF::throw_rc=$?"
+          javac -d out2 broken/Broken.java > jc.out 2>&1; echo "DIFF::javac_rc=$?"
+          echo "DIFF::javac_errors=$(grep -Eo '^[0-9]+ errors?' jc.out)"
+          exit 0
