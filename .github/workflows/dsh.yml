@@ -1,0 +1,25 @@
+name: dsh
+on: push
+jobs:
+  build:
+    defaults:
+      run:
+        shell: ${{ matrix.sh }}
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [a]
+        include:
+          - v: b
+            sh: bash
+          - v: c
+            sh: ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::build_${{ matrix.v }}=ran"
+  report:
+    needs: [build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::report=${{ needs.build.result }}"
