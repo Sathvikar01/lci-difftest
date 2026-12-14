@@ -1,0 +1,80 @@
+name: sr-rerun
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  up:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        n: [1, 2]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          mkdir -p u
+          echo "n${{ matrix.n }}-a${{ github.run_attempt }}" > u/v.txt
+      - name: upload per leg
+        id: up
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-rr-${{ runner.os }}-${{ matrix.n }}
+          path: u
+      - name: save cache per leg
+        id: cs
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-rr-${{ runner.os }}-${{ github.run_id }}-${{ matrix.n }}
+          path: u
+      - name: report
+        run: echo "DIFF::up_${{ matrix.n }}=${{ steps.up.outcome }}/${{ steps.cs.outcome }}"
+      - name: fail leg 2 on attempt 1
+        if: matrix.n == 2 && github.run_attempt == 1
+        run: exit 1
+  down:
+    needs: up
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: dl 1
+        id: d1
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-rr-${{ runner.os }}-1
+          path: d1
+      - name: dl 2
+        id: d2
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-rr-${{ runner.os }}-2
+          path: d2
+      - name: dl all
+        id: da
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sr-rr-${{ runner.os }}-*
+          path: da
+      - run: rm -rf u
+      - name: cache 1
+        id: c1
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-rr-${{ runner.os }}-${{ github.run_id }}-1
+          path: u
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::attempt=${{ github.run_attempt }}"
+          echo "DIFF::d1=${{ steps.d1.outcome }}/$(cat d1/v.txt 2>/dev/null)"
+          echo "DIFF::d2=${{ steps.d2.outcome }}/$(cat d2/v.txt 2>/dev/null)"
+          echo "DIFF::da=${{ steps.da.outcome }}/$(cd da 2>/dev/null && find . -type f | LC_ALL=C sort | while read f; do printf '%s:%s|' "$f" "$(cat "$f")"; done)"
+          echo "DIFF::c1=${{ steps.c1.outcome }}/[${{ steps.c1.outputs.cache-hit }}]/$(cat u/v.txt 2>/dev/null)"

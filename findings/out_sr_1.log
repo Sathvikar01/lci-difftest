@@ -1,0 +1,40 @@
+published sr-art1 c760c53d0d
+published sr-cache1 e8d29a83af
+linux sr-art1 done
+win sr-art1 done
+win sr-cache1 done
+linux sr-cache1 done
+gh sr-art1 8 jobs
+gh sr-cache1 10 jobs
+# sr-art1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49206419089
+
+## windows (lci exit 0, 3.8s, 4 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art.yml/up", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art.yml/same", "reason": "skip:os-mismatch"}, {"id": "vars:GITHUB_TOKEN", "kind": "vars", "job": "art.yml/down", "reason": "unsupported:var-not-set"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art.yml/down", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.4s, 4 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art.yml/up", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art.yml/same", "reason": "skip:os-mismatch"}, {"id": "vars:GITHUB_TOKEN", "kind": "vars", "job": "art.yml/down", "reason": "unsupported:var-not-set"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art.yml/down", "reason": "skip:os-mismatch"}]
+
+# sr-cache1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49206425348
+
+## windows (lci exit 0, 2.1s, 5 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cache.yml/save1", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cache.yml/race", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cache.yml/restore", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cache.yml/after", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.4s, 5 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cache.yml/save1", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cache.yml/race", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cache.yml/restore", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cache.yml/after", "reason": "skip:os-mismatch"}]
+

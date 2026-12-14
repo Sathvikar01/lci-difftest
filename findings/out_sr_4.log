@@ -1,0 +1,40 @@
+published sr-art4 767f1f21b1
+published sr-pa cd9feaf472
+win sr-pa done
+win sr-art4 done
+linux sr-art4 done
+gh sr-pa 2 jobs
+linux sr-pa done
+gh sr-art4 4 jobs
+# sr-art4
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207972199
+
+## windows (lci exit 0, 1.6s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art4.yml/up", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art4.yml/down", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.3s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art4.yml/up", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art4.yml/down", "reason": "skip:os-mismatch"}]
+
+# sr-pa
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207979114
+
+## windows (lci exit 0, 0.8s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "scope.yml/scope", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "scope.yml/scope", "reason": "skip:os-mismatch"}]
+

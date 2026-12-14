@@ -1,0 +1,40 @@
+published sr-art2 f10c3337be
+published sr-cache2 8384437086
+linux sr-art2 done
+win sr-cache2 done
+win sr-art2 done
+linux sr-cache2 done
+gh sr-art2 4 jobs
+gh sr-cache2 8 jobs
+# sr-art2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49206867829
+
+## windows (lci exit 0, 4.6s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art2.yml/up", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art2.yml/down", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.8s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art2.yml/up", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art2.yml/down", "reason": "skip:os-mismatch"}]
+
+# sr-cache2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49206876082
+
+## windows (lci exit 1, 2.3s, 4 GitHub jobs)
+
+- `cache2.yml/restore (windows-latest)` marker `q1`: GitHub='success/[true]/a.txt skip.txt ' lci='success/[]/a.txt skip.txt '
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cache2.yml/save", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cache2.yml/failjob", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cache2.yml/coejob", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cache2.yml/restore", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.3s, 4 GitHub jobs)
+
+- `cache2.yml/restore (ubuntu-latest)` marker `q1`: GitHub='success/[true]/a.txt skip.txt ' lci='success/[]/a.txt skip.txt '
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cache2.yml/save", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cache2.yml/failjob", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cache2.yml/coejob", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cache2.yml/restore", "reason": "skip:os-mismatch"}]
+

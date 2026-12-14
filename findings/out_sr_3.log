@@ -1,0 +1,66 @@
+published sr-min-cachebang 8c5c986ec4
+published sr-art3 90f0bed0f5
+published sr-rerun f951fd19e4
+win sr-art3 done
+win sr-min-cachebang done
+linux sr-min-cachebang done
+linux sr-art3 done
+win sr-rerun done
+gh sr-min-cachebang 4 jobs
+linux sr-rerun done
+gh sr-rerun 5 jobs
+gh sr-art3 12 jobs
+# sr-min-cachebang
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207096909
+
+## windows (lci exit 0, 1.6s, 2 GitHub jobs)
+
+- `bang.yml/restore (windows-latest)` marker `files`: GitHub='a.txt ' lci=''
+- `bang.yml/restore (windows-latest)` marker `hit`: GitHub='[true]' lci='[]'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bang.yml/save", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bang.yml/restore", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 2 GitHub jobs)
+
+- `bang.yml/restore (ubuntu-latest)` marker `files`: GitHub='a.txt ' lci=''
+- `bang.yml/restore (ubuntu-latest)` marker `hit`: GitHub='[true]' lci='[]'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "bang.yml/save", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "bang.yml/restore", "reason": "skip:os-mismatch"}]
+
+# sr-art3
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207104455
+
+## windows (lci exit 0, 3.9s, 6 GitHub jobs)
+
+- `art3.yml/call1`: only in lci (success )
+- `art3.yml/call2`: only in lci (success )
+- `art3.yml/down (windows-latest)` marker `art_sr-m-Windows-1`: GitHub='./.h/h.txt=h;./common.txt=n1;./only1.txt=n1;' lci='./common.txt=n2;./only2.txt=n2;'
+- `art3.yml/down (windows-latest)` marker `art_sr-mg1-Windows`: GitHub='./common.txt=n1;./only1.txt=n1;./only2.txt=n2;' lci='./common.txt=n2;./only1.txt=n1;./only2.txt=n2;'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art3.yml/up", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art3.yml/call1/rw", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art3.yml/call2/rw", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art3.yml/merge", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "art3.yml/down", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.5s, 6 GitHub jobs)
+
+- `art3.yml/call1`: only in lci (success )
+- `art3.yml/call2`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art3.yml/up", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art3.yml/call1/rw", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art3.yml/call2/rw", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art3.yml/merge", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "art3.yml/down", "reason": "skip:os-mismatch"}]
+
+# sr-rerun
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49207111549
+
+## windows (lci exit 1, 1.2s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "rerun.yml/up", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "rerun.yml/up", "reason": "skip:os-mismatch"}]
+

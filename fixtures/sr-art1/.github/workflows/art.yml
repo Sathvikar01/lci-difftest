@@ -1,0 +1,271 @@
+name: sr-art1
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  up:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: make files
+        run: |
+          mkdir -p d/sub d/.hd d/empty d/deep/x/y
+          echo a > d/a.txt
+          echo b > d/sub/b.txt
+          echo h > d/.hidden
+          echo hh > d/.hd/h.txt
+          echo sp > "d/sp ace.txt"
+          echo u > "d/ünï.txt"
+          echo l > d/x.log
+          echo y > d/deep/x/y/z.txt
+          mkdir -p "${{ runner.temp }}/srabs"
+          echo abs > "${{ runner.temp }}/srabs/f.txt"
+          mkdir -p e/only
+      - name: u1 plain dir
+        id: u1
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u1-${{ runner.os }}
+          path: d
+      - name: u2 hidden
+        id: u2
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u2-${{ runner.os }}
+          path: d
+          include-hidden-files: true
+      - name: u3 glob and exclude
+        id: u3
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u3-${{ runner.os }}
+          path: |
+            d/**/*.txt
+            !d/sub/**
+            !d/deep/x
+      - name: u4 two files lca
+        id: u4
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u4-${{ runner.os }}
+          path: |
+            d/deep/x/y/z.txt
+            d/sub/b.txt
+      - name: u5 absolute single file
+        id: u5
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u5-${{ runner.os }}
+          path: ${{ runner.temp }}/srabs/f.txt
+      - name: u6 empty dir error
+        id: u6
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u6-${{ runner.os }}
+          path: e
+          if-no-files-found: error
+      - name: u7 missing warn
+        id: u7
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u7-${{ runner.os }}
+          path: nope/
+      - name: u8 again no overwrite
+        id: u8
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u1-${{ runner.os }}
+          path: d/a.txt
+      - name: u9 again overwrite
+        id: u9
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u4-${{ runner.os }}
+          path: d/a.txt
+          overwrite: true
+      - name: u10 retention 91 compression 0
+        id: u10
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u10-${{ runner.os }}
+          path: d/a.txt
+          retention-days: 91
+          compression-level: 0
+      - name: u11 retention 0
+        id: u11
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u11-${{ runner.os }}
+          path: d/a.txt
+          retention-days: 0
+      - name: u12 wildcard no match ignore
+        id: u12
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-u12-${{ runner.os }}
+          path: d/*.none
+          if-no-files-found: ignore
+      - name: report
+        if: always()
+        run: |
+          for s in u1:${{ steps.u1.outcome }}:${{ steps.u1.outputs.artifact-id != '' }}:${{ steps.u1.outputs.artifact-url != '' }}:${{ steps.u1.outputs.artifact-digest != '' }} \
+                   u2:${{ steps.u2.outcome }}:${{ steps.u2.outputs.artifact-id != '' }}:${{ steps.u2.outputs.artifact-url != '' }}:${{ steps.u2.outputs.artifact-digest != '' }} \
+                   u3:${{ steps.u3.outcome }}:${{ steps.u3.outputs.artifact-id != '' }}:${{ steps.u3.outputs.artifact-url != '' }}:${{ steps.u3.outputs.artifact-digest != '' }} \
+                   u4:${{ steps.u4.outcome }}:${{ steps.u4.outputs.artifact-id != '' }}:${{ steps.u4.outputs.artifact-url != '' }}:${{ steps.u4.outputs.artifact-digest != '' }} \
+                   u5:${{ steps.u5.outcome }}:${{ steps.u5.outputs.artifact-id != '' }}:${{ steps.u5.outputs.artifact-url != '' }}:${{ steps.u5.outputs.artifact-digest != '' }} \
+                   u6:${{ steps.u6.outcome }}:${{ steps.u6.outputs.artifact-id != '' }}:${{ steps.u6.outputs.artifact-url != '' }}:${{ steps.u6.outputs.artifact-digest != '' }} \
+                   u7:${{ steps.u7.outcome }}:${{ steps.u7.outputs.artifact-id != '' }}:${{ steps.u7.outputs.artifact-url != '' }}:${{ steps.u7.outputs.artifact-digest != '' }} \
+                   u8:${{ steps.u8.outcome }}:${{ steps.u8.outputs.artifact-id != '' }}:${{ steps.u8.outputs.artifact-url != '' }}:${{ steps.u8.outputs.artifact-digest != '' }} \
+                   u9:${{ steps.u9.outcome }}:${{ steps.u9.outputs.artifact-id != '' }}:${{ steps.u9.outputs.artifact-url != '' }}:${{ steps.u9.outputs.artifact-digest != '' }} \
+                   u10:${{ steps.u10.outcome }}:${{ steps.u10.outputs.artifact-id != '' }}:${{ steps.u10.outputs.artifact-url != '' }}:${{ steps.u10.outputs.artifact-digest != '' }} \
+                   u11:${{ steps.u11.outcome }}:${{ steps.u11.outputs.artifact-id != '' }}:${{ steps.u11.outputs.artifact-url != '' }}:${{ steps.u11.outputs.artifact-digest != '' }} \
+                   u12:${{ steps.u12.outcome }}:${{ steps.u12.outputs.artifact-id != '' }}:${{ steps.u12.outputs.artifact-url != '' }}:${{ steps.u12.outputs.artifact-digest != '' }}; do
+            k=${s%%:*}; v=${s#*:}
+            echo "DIFF::$k=$v"
+          done
+          echo "DIFF::u9_id_changed=${{ steps.u9.outputs.artifact-id != steps.u4.outputs.artifact-id }}"
+          echo "DIFF::u1_digest_len=${#U1D}"
+        env:
+          U1D: ${{ steps.u1.outputs.artifact-digest }}
+
+  same:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        n: [1, 2]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          mkdir -p s
+          echo "leg${{ matrix.n }}" > s/v.txt
+      - name: same name from two legs
+        id: s
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-same-${{ runner.os }}
+          path: s
+      - if: always()
+        run: echo "DIFF::same_outcome=${{ steps.s.outcome }}"
+
+  down:
+    needs: [up, same]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: d1 by name no path
+        id: d1
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-u1-${{ runner.os }}
+      - name: d2 by name relative path
+        id: d2
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-u2-${{ runner.os }}
+          path: r2
+      - name: d3 by name absolute path
+        id: d3
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-u3-${{ runner.os }}
+          path: ${{ runner.temp }}/abs3
+      - name: d4 all no name
+        id: d4
+        uses: actions/download-artifact@v4
+        with:
+          path: all
+      - name: d5 pattern merge
+        id: d5
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sr-u[45]-${{ runner.os }}
+          path: m5
+          merge-multiple: true
+      - name: d6 pattern no merge
+        id: d6
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sr-u[45]-${{ runner.os }}
+          path: n6
+      - name: d7 missing name
+        id: d7
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-nope
+          path: x7
+      - name: d8 pattern no match
+        id: d8
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sr-nomatch-*
+          path: x8
+      - name: d9 token and run-id
+        id: d9
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-u5-${{ runner.os }}
+          path: r9
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+      - name: d10 single pattern match no merge
+        id: d10
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sr-u5-${{ runner.os }}
+          path: r10
+      - name: d11 same-name artifact
+        id: d11
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-same-${{ runner.os }}
+          path: r11
+      - name: report
+        if: always()
+        env:
+          WS: ${{ github.workspace }}
+          TMPD: ${{ runner.temp }}
+        run: |
+          norm() { local p="$1"; p="${p//\\//}"; w="${WS//\\//}"; t="${TMPD//\\//}"; p="${p/#$w/WS}"; p="${p/#$t/TMP}"; echo "$p"; }
+          lst() { if [ -d "$1" ]; then (cd "$1" && find . -type f | LC_ALL=C sort | tr '\n' '|'); else echo none; fi; }
+          echo "DIFF::d1_files=$(lst . | tr '|' '\n' | grep -E '^\./(a\.txt|sub/|\.hidden|\.hd/|sp ace|ünï|x\.log|deep/)' | tr '\n' '|')"
+          echo "DIFF::d2_files=$(lst r2)"
+          echo "DIFF::d3_files=$(lst "$TMPD/abs3")"
+          echo "DIFF::d4_dirs=$(ls all | grep '^sr-.*-${{ runner.os }}$' | LC_ALL=C sort | tr '\n' '|')"
+          echo "DIFF::d4_u4=$(lst all/sr-u4-${{ runner.os }})"
+          echo "DIFF::d5_files=$(lst m5)"
+          echo "DIFF::d6_files=$(lst n6)"
+          echo "DIFF::d9_files=$(lst r9)"
+          echo "DIFF::d10_files=$(lst r10)"
+          echo "DIFF::d11_files=$(lst r11)"
+          echo "DIFF::empty_dir_d2=$([ -d r2/empty ] && echo y || echo n)"
+          for s in d1:${{ steps.d1.outcome }} d2:${{ steps.d2.outcome }} d3:${{ steps.d3.outcome }} d4:${{ steps.d4.outcome }} d5:${{ steps.d5.outcome }} d6:${{ steps.d6.outcome }} d7:${{ steps.d7.outcome }} d8:${{ steps.d8.outcome }} d9:${{ steps.d9.outcome }} d10:${{ steps.d10.outcome }} d11:${{ steps.d11.outcome }}; do
+            echo "DIFF::${s%%:*}_outcome=${s#*:}"
+          done
+          echo "DIFF::d1_path=$(norm '${{ steps.d1.outputs.download-path }}')"
+          echo "DIFF::d2_path=$(norm '${{ steps.d2.outputs.download-path }}')"
+          echo "DIFF::d3_path=$(norm '${{ steps.d3.outputs.download-path }}')"
+          echo "DIFF::d4_path=$(norm '${{ steps.d4.outputs.download-path }}')"
+          echo "DIFF::d7_path=$(norm '${{ steps.d7.outputs.download-path }}')"
+          echo "DIFF::d8_path=$(norm '${{ steps.d8.outputs.download-path }}')"
+          echo "DIFF::d10_path=$(norm '${{ steps.d10.outputs.download-path }}')"

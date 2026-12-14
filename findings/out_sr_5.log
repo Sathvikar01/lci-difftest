@@ -1,0 +1,20 @@
+published sr-pb 920c63f65a
+linux sr-pb done
+win sr-pb done
+gh sr-pb 2 jobs
+# sr-pb
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49208235136
+
+## windows (lci exit 0, 0.9s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "scope.yml/scope", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "scope.yml/scope", "reason": "skip:os-mismatch"}]
+

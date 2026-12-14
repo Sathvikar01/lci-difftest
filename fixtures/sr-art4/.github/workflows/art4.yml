@@ -1,0 +1,133 @@
+name: sr-art4
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  up:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: make files
+        run: |
+          rm -rf k
+          mkdir -p k/real k/deep/one
+          echo x > k/run.sh
+          chmod 755 k/run.sh
+          echo a > k/a.txt
+          echo r > k/real/r.txt
+          echo o > k/deep/one/o.txt
+          if [ "$RUNNER_OS" = Linux ]; then ln -s real k/linkroot; fi
+      - name: w1 exec bit
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-w1-${{ runner.os }}
+          path: k/run.sh
+      - name: w2 symlinked dir as the path
+        id: w2
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-w2-${{ runner.os }}
+          path: k/linkroot
+      - name: w3 file a
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-w3-${{ runner.os }}
+          path: k/a.txt
+      - name: w4 globstar under one dir
+        id: w4
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-w4-${{ runner.os }}
+          path: k/deep/**/o.txt
+      - name: w5 wildcard dir segment
+        id: w5
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-w5-${{ runner.os }}
+          path: k/*/r.txt
+      - name: w6 question mark
+        id: w6
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-w6-${{ runner.os }}
+          path: k/?.txt
+      - name: w7 two dirs no common file root
+        id: w7
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-w7-${{ runner.os }}
+          path: |
+            k/real
+            k/deep/one
+      - run: echo "DIFF::w2=${{ steps.w2.outcome }}"
+  down:
+    needs: up
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: prepare
+        run: |
+          rm -rf o1 o2 o3 dl
+          mkdir -p o1 o2
+          echo old > o1/a.txt
+          chmod 444 o1/a.txt
+          echo old > o2/a.txt
+          echo file > o3
+      - name: x1 exec bit download
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-w1-${{ runner.os }}
+          path: dl
+      - name: x2 over read-only file
+        id: x2
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-w3-${{ runner.os }}
+          path: o1
+      - name: x3 over existing file
+        id: x3
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-w3-${{ runner.os }}
+          path: o2
+      - name: x4 into a path that is a file
+        id: x4
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-w3-${{ runner.os }}
+          path: o3
+      - name: x5 symlinked root artifact
+        id: x5
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sr-w2-${{ runner.os }}
+          path: l5
+      - name: x6 the rest
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sr-w[4567]-${{ runner.os }}
+          path: rest
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::x1_exec=$([ -x dl/run.sh ] && echo y || echo n)"
+          if [ "$RUNNER_OS" = Linux ]; then echo "DIFF::x1_mode=$(stat -c %a dl/run.sh)"; fi
+          echo "DIFF::x2=${{ steps.x2.outcome }}/$(cat o1/a.txt)"
+          echo "DIFF::x3=${{ steps.x3.outcome }}/$(cat o2/a.txt)"
+          echo "DIFF::x4=${{ steps.x4.outcome }}/$([ -f o3 ] && echo file || echo notfile)"
+          echo "DIFF::x5=${{ steps.x5.outcome }}/$(cd l5 2>/dev/null && find . -type f | LC_ALL=C sort | tr '\n' '|')"
+          echo "DIFF::rest=$(cd rest && find . -type f | LC_ALL=C sort | tr '\n' '|')"

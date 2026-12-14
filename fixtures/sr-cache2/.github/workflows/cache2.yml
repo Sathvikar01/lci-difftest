@@ -1,0 +1,287 @@
+name: sr-cache2
+on: push
+defaults:
+  run:
+    shell: bash
+env:
+  RID: ${{ github.run_id }}-${{ github.run_attempt }}
+jobs:
+  save:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: make files
+        run: |
+          rm -rf c
+          mkdir -p c
+          echo a > c/a.txt
+          echo s > c/skip.txt
+      - name: cs1 bang with space
+        id: cs1
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-bang
+          path: |
+            c/*.txt
+            ! c/skip.txt
+      - name: cs2 two lines
+        id: cs2
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-two
+          path: |
+            c/a.txt
+            c/skip.txt
+      - name: cs3 key with blanks
+        id: cs3
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: "  sr-d-${{ runner.os }}-${{ env.RID }}-trim  "
+          path: c
+      - name: cs4 lower key
+        id: cs4
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-low
+          path: c
+      - name: cs5 comment line in path
+        id: cs5
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-cmt
+          path: |
+            c
+            # note
+      - name: k512
+        id: k512
+        run: |
+          k="sr-d-${{ runner.os }}-$RID-"
+          while [ ${#k} -lt 512 ]; do k="${k}x"; done
+          echo "len=${#k}"
+          echo "key=$k" >> "$GITHUB_OUTPUT"
+      - name: cs6 key of 512
+        id: cs6
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ steps.k512.outputs.key }}
+          path: c
+      - name: cs7 plain
+        id: cs7
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-plain
+          path: c
+      - name: cs8 crlf-like trailing tab path
+        id: cs8
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-sp
+          path: "c\t"
+      - name: report
+        if: always()
+        run: echo "DIFF::save=${{ steps.cs1.outcome }} ${{ steps.cs2.outcome }} ${{ steps.cs3.outcome }} ${{ steps.cs4.outcome }} ${{ steps.cs5.outcome }} ${{ steps.cs6.outcome }} ${{ steps.cs7.outcome }} ${{ steps.cs8.outcome }}"
+
+  failjob:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf f1 && mkdir -p f1 && echo f > f1/f.txt
+      - name: cache then fail
+        uses: actions/cache@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-fail
+          path: f1
+      - run: exit 3
+
+  coejob:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf f2 && mkdir -p f2 && echo f > f2/f.txt
+      - name: cache then fail under continue-on-error
+        uses: actions/cache@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-coe
+          path: f2
+      - run: exit 3
+        continue-on-error: true
+      - name: cache whose path is gone at post
+        uses: actions/cache@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-gone
+          path: f3
+      - name: cache saved after a later save of the same key
+        uses: actions/cache@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-dup
+          path: f2
+      - name: explicit save of the same key first
+        uses: actions/cache/save@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-dup
+          path: f2
+
+  restore:
+    needs: [save, failjob, coejob]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf c f1 f2 f3
+      - name: q1 bang without space
+        id: q1
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-bang
+          path: |
+            c/*.txt
+            !c/skip.txt
+      - name: q1b bang with space
+        id: q1b
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-bang
+          path: |
+            c/*.txt
+            ! c/skip.txt
+      - name: q2 swapped order
+        id: q2
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-two
+          path: |
+            c/skip.txt
+            c/a.txt
+      - name: q3 trimmed key
+        id: q3
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-trim
+          path: c
+      - name: q4 upper key lower prefix
+        id: q4
+        uses: actions/cache/restore@v4
+        with:
+          key: SR-D-${{ runner.os }}-${{ env.RID }}-LOW
+          restore-keys: sr-d-${{ runner.os }}-${{ env.RID }}-lo
+          path: c
+      - name: q5 comment path vs plain
+        id: q5
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-cmt
+          path: c
+      - name: q6a dot slash
+        id: q6a
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-plain
+          path: ./c
+      - name: q6b trailing slash
+        id: q6b
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-plain
+          path: c/
+      - name: q6c blank lines
+        id: q6c
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-plain
+          path: |
+
+            c
+
+      - name: q7 eleven restore keys
+        id: q7
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-k0
+          restore-keys: |
+            sr-d-1
+            sr-d-2
+            sr-d-3
+            sr-d-4
+            sr-d-5
+            sr-d-6
+            sr-d-7
+            sr-d-8
+            sr-d-9
+            sr-d-10
+            sr-d-${{ runner.os }}-${{ env.RID }}-plain
+          path: c
+      - name: k512
+        id: k512
+        run: |
+          k="sr-d-${{ runner.os }}-$RID-"
+          while [ ${#k} -lt 512 ]; do k="${k}x"; done
+          echo "len=${#k}"
+          echo "key=$k" >> "$GITHUB_OUTPUT"
+      - name: q8 key of 512
+        id: q8
+        uses: actions/cache/restore@v4
+        with:
+          key: ${{ steps.k512.outputs.key }}
+          path: c
+      - name: q9 tab path vs plain
+        id: q9
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-sp
+          path: c
+      - name: q10 failed job post
+        id: q10
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-fail
+          path: f1
+      - name: q11 continue-on-error job post
+        id: q11
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-coe
+          path: f2
+      - name: q12 gone path
+        id: q12
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-d-${{ runner.os }}-${{ env.RID }}-gone
+          path: f3
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::q1=${{ steps.q1.outcome }}/[${{ steps.q1.outputs.cache-hit }}]/$(ls c 2>/dev/null | tr '\n' ' ')"
+          echo "DIFF::q1b=${{ steps.q1b.outcome }}/[${{ steps.q1b.outputs.cache-hit }}]"
+          echo "DIFF::q2=${{ steps.q2.outcome }}/[${{ steps.q2.outputs.cache-hit }}]"
+          echo "DIFF::q3=${{ steps.q3.outcome }}/[${{ steps.q3.outputs.cache-hit }}]"
+          echo "DIFF::q4=${{ steps.q4.outcome }}/[${{ steps.q4.outputs.cache-hit }}]/[${{ steps.q4.outputs.cache-matched-key != '' }}]"
+          echo "DIFF::q5=${{ steps.q5.outcome }}/[${{ steps.q5.outputs.cache-hit }}]"
+          echo "DIFF::q6=${{ steps.q6a.outputs.cache-hit }}/${{ steps.q6b.outputs.cache-hit }}/${{ steps.q6c.outputs.cache-hit }}"
+          echo "DIFF::q7=${{ steps.q7.outcome }}/[${{ steps.q7.outputs.cache-hit }}]"
+          echo "DIFF::q8=${{ steps.q8.outcome }}/[${{ steps.q8.outputs.cache-hit }}]"
+          echo "DIFF::q9=${{ steps.q9.outcome }}/[${{ steps.q9.outputs.cache-hit }}]"
+          echo "DIFF::q10=${{ steps.q10.outcome }}/[${{ steps.q10.outputs.cache-hit }}]"
+          echo "DIFF::q11=${{ steps.q11.outcome }}/[${{ steps.q11.outputs.cache-hit }}]"
+          echo "DIFF::q12=${{ steps.q12.outcome }}/[${{ steps.q12.outputs.cache-hit }}]"
+          echo "DIFF::f2=$(cat f2/f.txt 2>/dev/null)"

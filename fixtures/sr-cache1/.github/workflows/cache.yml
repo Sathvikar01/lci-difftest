@@ -1,0 +1,294 @@
+name: sr-cache1
+on: push
+defaults:
+  run:
+    shell: bash
+env:
+  RID: ${{ github.run_id }}-${{ github.run_attempt }}
+jobs:
+  save1:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: make files
+        run: |
+          rm -rf c
+          mkdir -p c/sub
+          echo a > c/a.txt
+          echo b > c/sub/b.txt
+          echo h > c/.hid
+      - name: c0 cache miss
+        id: c0
+        uses: actions/cache@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-main
+          path: c
+      - name: s1 save pre-1
+        id: s1
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-pre-1
+          path: c
+      - name: s2 save xos
+        id: s2
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-xos
+          path: c
+          enableCrossOsArchive: true
+      - name: s3 save comma key
+        id: s3
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-a,b
+          path: c
+      - name: s4 save long key
+        id: s4
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+          path: c
+      - name: s5 save pre-1 again
+        id: s5
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-pre-1
+          path: c
+      - name: s6 save hashFiles missing
+        id: s6
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-h-${{ hashFiles('nope/**') }}
+          path: c
+      - name: s7 save path no match
+        id: s7
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-nomatch
+          path: nomatch/
+      - name: s8 save pre-2 other path
+        id: s8
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-pre-2
+          path: c/sub
+      - name: r0 restore in same job
+        id: r0
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-pre-1
+          path: c
+      - name: report
+        if: always()
+        env:
+          M0: ${{ steps.r0.outputs.cache-matched-key }}
+        run: |
+          echo "DIFF::c0=${{ steps.c0.outcome }}/[${{ steps.c0.outputs.cache-hit }}]/[${{ steps.c0.outputs.cache-matched-key }}]/[${{ steps.c0.outputs.cache-primary-key != '' }}]"
+          for s in s1:${{ steps.s1.outcome }} s2:${{ steps.s2.outcome }} s3:${{ steps.s3.outcome }} s4:${{ steps.s4.outcome }} s5:${{ steps.s5.outcome }} s6:${{ steps.s6.outcome }} s7:${{ steps.s7.outcome }} s8:${{ steps.s8.outcome }}; do
+            echo "DIFF::${s%%:*}=${s#*:}"
+          done
+          echo "DIFF::r0=${{ steps.r0.outcome }}/[${{ steps.r0.outputs.cache-hit }}]/[${M0//$RID/X}]"
+
+  race:
+    needs: save1
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        n: [1, 2]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          rm -rf rc
+          mkdir -p rc
+          echo "leg${{ matrix.n }}" > rc/v.txt
+      - name: save same key from two legs
+        id: s
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-race
+          path: rc
+      - if: always()
+        run: echo "DIFF::race=${{ steps.s.outcome }}"
+
+  restore:
+    needs: [save1, race]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf c rc
+      - name: r3 lookup-only
+        id: r3
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-main
+          path: c
+          lookup-only: true
+      - name: after lookup
+        run: echo "DIFF::r3_files=$([ -e c ] && echo present || echo absent)"
+      - name: r1 exact
+        id: r1
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-main
+          path: c
+      - name: list r1
+        run: echo "DIFF::r1_files=$(cd c && find . -type f | LC_ALL=C sort | tr '\n' '|')"
+      - name: r2 prefix with version filter
+        id: r2
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-none
+          restore-keys: sr-c-${{ runner.os }}-${{ env.RID }}-pre-
+          path: c
+      - name: r2b prefix other path
+        id: r2b
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-none
+          restore-keys: sr-c-${{ runner.os }}-${{ env.RID }}-pre-
+          path: c/sub
+      - name: r4 fail on miss
+        id: r4
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-missing
+          path: c
+          fail-on-cache-miss: true
+      - name: r5 cache exact hit
+        id: r5
+        uses: actions/cache@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-main
+          path: c
+      - name: r6 xos restore without flag
+        id: r6
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-xos
+          path: c
+      - name: r6b xos restore with flag
+        id: r6b
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-xos
+          path: c
+          enableCrossOsArchive: true
+      - name: r7 hashFiles key
+        id: r7
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-h-
+          path: c
+      - name: r8 upper case
+        id: r8
+        uses: actions/cache/restore@v4
+        with:
+          key: SR-C-${{ runner.os }}-${{ env.RID }}-MAIN
+          path: c
+      - name: r9 restore key equal to other key
+        id: r9
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-zzz
+          restore-keys: |
+            sr-c-${{ runner.os }}-${{ env.RID }}-nothing
+            sr-c-${{ runner.os }}-${{ env.RID }}-main
+          path: c
+      - name: r10 partial hit then post save
+        id: r10
+        uses: actions/cache@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-partial
+          restore-keys: sr-c-${{ runner.os }}-${{ env.RID }}-ma
+          path: c
+      - name: r12 lookup-only miss then post save
+        id: r12
+        uses: actions/cache@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-lk
+          path: c
+          lookup-only: true
+      - name: r13 race key
+        id: r13
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-race
+          path: rc
+      - name: report
+        if: always()
+        env:
+          K3: ${{ steps.r3.outputs.cache-matched-key }}
+          K1: ${{ steps.r1.outputs.cache-matched-key }}
+          K2: ${{ steps.r2.outputs.cache-matched-key }}
+          K2B: ${{ steps.r2b.outputs.cache-matched-key }}
+          K4: ${{ steps.r4.outputs.cache-matched-key }}
+          P4: ${{ steps.r4.outputs.cache-primary-key }}
+          K5: ${{ steps.r5.outputs.cache-matched-key }}
+          K6: ${{ steps.r6.outputs.cache-matched-key }}
+          K6B: ${{ steps.r6b.outputs.cache-matched-key }}
+          K7: ${{ steps.r7.outputs.cache-matched-key }}
+          K8: ${{ steps.r8.outputs.cache-matched-key }}
+          K9: ${{ steps.r9.outputs.cache-matched-key }}
+          K10: ${{ steps.r10.outputs.cache-matched-key }}
+          K12: ${{ steps.r12.outputs.cache-matched-key }}
+          K13: ${{ steps.r13.outputs.cache-matched-key }}
+        run: |
+          echo "DIFF::r3=${{ steps.r3.outcome }}/[${{ steps.r3.outputs.cache-hit }}]/[${K3//$RID/X}]"
+          echo "DIFF::r1=${{ steps.r1.outcome }}/[${{ steps.r1.outputs.cache-hit }}]/[${K1//$RID/X}]"
+          echo "DIFF::r2=${{ steps.r2.outcome }}/[${{ steps.r2.outputs.cache-hit }}]/[${K2//$RID/X}]"
+          echo "DIFF::r2b=${{ steps.r2b.outcome }}/[${{ steps.r2b.outputs.cache-hit }}]/[${K2B//$RID/X}]"
+          echo "DIFF::r4=${{ steps.r4.outcome }}/[${{ steps.r4.outputs.cache-hit }}]/[${K4//$RID/X}]/[${P4//$RID/X}]"
+          echo "DIFF::r5=${{ steps.r5.outcome }}/[${{ steps.r5.outputs.cache-hit }}]/[${K5//$RID/X}]"
+          echo "DIFF::r6=${{ steps.r6.outcome }}/[${{ steps.r6.outputs.cache-hit }}]/[${K6//$RID/X}]"
+          echo "DIFF::r6b=${{ steps.r6b.outcome }}/[${{ steps.r6b.outputs.cache-hit }}]/[${K6B//$RID/X}]"
+          echo "DIFF::r7=${{ steps.r7.outcome }}/[${{ steps.r7.outputs.cache-hit }}]/[${K7//$RID/X}]"
+          echo "DIFF::r8=${{ steps.r8.outcome }}/[${{ steps.r8.outputs.cache-hit }}]/[${K8//$RID/X}]"
+          echo "DIFF::r9=${{ steps.r9.outcome }}/[${{ steps.r9.outputs.cache-hit }}]/[${K9//$RID/X}]"
+          echo "DIFF::r10=${{ steps.r10.outcome }}/[${{ steps.r10.outputs.cache-hit }}]/[${K10//$RID/X}]"
+          echo "DIFF::r12=${{ steps.r12.outcome }}/[${{ steps.r12.outputs.cache-hit }}]/[${K12//$RID/X}]"
+          echo "DIFF::r13=${{ steps.r13.outcome }}/[${{ steps.r13.outputs.cache-hit }}]/[${K13//$RID/X}]"
+          echo "DIFF::rc_has=$([ -f rc/v.txt ] && echo y || echo n)"
+
+  after:
+    needs: restore
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: a10 post-saved partial key
+        id: a10
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-partial
+          path: c
+      - name: a12 post-saved lookup-only key
+        id: a12
+        uses: actions/cache/restore@v4
+        with:
+          key: sr-c-${{ runner.os }}-${{ env.RID }}-lk
+          path: c
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::a10=${{ steps.a10.outcome }}/[${{ steps.a10.outputs.cache-hit }}]"
+          echo "DIFF::a12=${{ steps.a12.outcome }}/[${{ steps.a12.outputs.cache-hit }}]"

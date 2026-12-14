@@ -1,0 +1,20 @@
+published sr-cache3 4d85bab4de
+win sr-cache3 done
+linux sr-cache3 done
+gh sr-cache3 4 jobs
+# sr-cache3
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49208500049
+
+## windows (lci exit 0, 1.6s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "c3.yml/save", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "c3.yml/restore", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "c3.yml/save", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "c3.yml/restore", "reason": "skip:os-mismatch"}]
+
