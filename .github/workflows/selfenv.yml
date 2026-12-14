@@ -1,0 +1,56 @@
+name: selfenv
+on: push
+jobs:
+  se:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        env:
+          SE: 'yes'
+        if: env.SE == 'yes'
+        shell: bash
+        run: echo "DIFF::a_ran=yes"
+      - id: b
+        env:
+          SE: 'true'
+        continue-on-error: ${{ env.SE == 'true' }}
+        shell: bash
+        run: exit 3
+      - id: c
+        env:
+          SWD: sub
+        working-directory: ${{ env.SWD }}
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::c_wd=$(basename "$PWD")"
+      - id: e
+        name: n-${{ env.SN }}-end
+        env:
+          SN: named
+        shell: bash
+        run: echo "DIFF::e_ran=yes"
+      - id: f
+        uses: ./.github/actions/echo
+        env:
+          SE: step-f
+        with:
+          v: w-${{ env.SE }}
+      - id: g
+        env:
+          SE: 'yes'
+        if: ${{ env.SE != 'yes' }}
+        shell: bash
+        run: echo "DIFF::g_ran=yes"
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::a=${{ steps.a.outcome }}/${{ steps.a.conclusion }}"
+          echo "DIFF::b=${{ steps.b.outcome }}/${{ steps.b.conclusion }}"
+          echo "DIFF::c=${{ steps.c.outcome }}"
+          echo "DIFF::g=${{ steps.g.outcome }}"

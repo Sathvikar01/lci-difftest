@@ -1,0 +1,23 @@
+name: echo
+description: prints its input and env
+inputs:
+  v:
+    default: none
+runs:
+  using: composite
+  steps:
+    - id: i1
+      env:
+        IE: inner
+      if: env.IE == 'inner'
+      shell: bash
+      run: echo "DIFF::${{ inputs.v }}_inner_if=ran"
+    - shell: bash
+      env:
+        IW: ..
+      working-directory: ${{ env.IW }}
+      run: echo "DIFF::${{ inputs.v }}_inner_wd_up=$([ "$PWD" -ef "$GITHUB_WORKSPACE/.." ] && echo yes || echo no)"
+    - shell: bash
+      run: |
+        echo "DIFF::${{ inputs.v }}_i1=${{ steps.i1.outcome }}"
+        echo "DIFF::${{ inputs.v }}_se_env=$SE"
