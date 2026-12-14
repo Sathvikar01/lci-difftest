@@ -1,0 +1,29 @@
+name: rw-min-mergeself
+on: push
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - run: rm -rf s && mkdir -p s/1 s/2 && echo one > s/1/one.txt && echo two > s/2/two.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: cov-all, path: s/1}
+      - uses: actions/upload-artifact@v4
+        with: {name: cov-2, path: s/2}
+  merge:
+    needs: up
+    runs-on: ubuntu-latest
+    steps:
+      # cov-all exists (job up) and matches the pattern.
+      - uses: actions/upload-artifact/merge@v4
+        with: {name: cov-all, pattern: 'cov-*', delete-merged: true}
+  dl:
+    needs: merge
+    runs-on: ubuntu-latest
+    steps:
+      - id: d
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: cov-all, path: got}
+      - run: |
+          echo "DIFF::d=${{ steps.d.outcome }}"
+          echo "DIFF::files=$(cd got 2>/dev/null && ls | tr '\n' ' ')"
