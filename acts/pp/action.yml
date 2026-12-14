@@ -1,0 +1,15 @@
+name: pp
+inputs:
+  k: {description: key}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        s="${GITHUB_ACTION_PATH#"$GITHUB_WORKSPACE"}"
+        s="${s//\\//}"
+        echo "DIFF::p_${{ inputs.k }}=ran"
+        echo "DIFF::ap_${{ inputs.k }}=$s"
+        h="${{ github.action_path }}"
+        h="${h#"$GITHUB_WORKSPACE"}"
+        echo "DIFF::gap_${{ inputs.k }}=${h//\\//}"

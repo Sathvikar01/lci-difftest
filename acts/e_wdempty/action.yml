@@ -1,0 +1,11 @@
+name: e_wdempty
+inputs:
+  wd: {default: ''}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: ${{ inputs.wd }}
+      run: |
+        p="$(pwd)"; w="$(cd "$GITHUB_WORKSPACE" && pwd)"
+        echo "DIFF::e_wdempty_rel=[${p#"$w"}]"

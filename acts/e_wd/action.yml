@@ -1,0 +1,12 @@
+name: e_wd
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: ${{ fromJSON('x') }}
+      run: echo "DIFF::e_wd_body=ran"
+    - shell: bash
+      run: echo "DIFF::e_wd_next=ran"
+    - if: always()
+      shell: bash
+      run: echo "DIFF::e_wd_always=ran"
