@@ -1,0 +1,38 @@
+name: tmo2
+on: push
+jobs:
+  realc:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: ./.github/actions/slow
+        timeout-minutes: 1
+        continue-on-error: true
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::c=${{ steps.c.outcome }}/${{ steps.c.conclusion }}"
+          echo "DIFF::job=${{ job.status }}"
+  inner:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: ./.github/actions/innertmo
+        continue-on-error: true
+      - name: report
+        if: always()
+        shell: bash
+        run: |
+          echo "DIFF::c=${{ steps.c.outcome }}/${{ steps.c.conclusion }}"
+          echo "DIFF::cout=${{ steps.c.outputs.r }}"

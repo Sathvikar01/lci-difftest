@@ -1,0 +1,15 @@
+name: innertmo
+description: inner step with timeout-minutes and continue-on-error
+outputs:
+  r:
+    value: ${{ steps.x.outcome }}-${{ steps.x.conclusion }}
+runs:
+  using: composite
+  steps:
+    - id: x
+      shell: bash
+      continue-on-error: true
+      run: exit 3
+    - shell: bash
+      timeout-minutes: 1
+      run: echo inner-ran

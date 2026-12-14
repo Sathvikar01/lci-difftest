@@ -1,0 +1,7 @@
+name: slow
+description: sleeps past the step timeout
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: sleep 75; echo slow-done
