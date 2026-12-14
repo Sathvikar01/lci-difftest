@@ -1,0 +1,52 @@
+name: serverif
+on: push
+jobs:
+  ji0:
+    runs-on: ubuntu-latest
+    if: "toJSON('<&>') == '\"<&>\"'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::ji0=ran"
+  ji1:
+    runs-on: ubuntu-latest
+    if: "fromJSON('{\"A\":1,\"a\":2}').A == 2"
+    steps:
+      - shell: bash
+        run: echo "DIFF::ji1=ran"
+  ji2:
+    runs-on: ubuntu-latest
+    if: "toJSON(1e-7) == '1E-07'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::ji2=ran"
+  ji3:
+    runs-on: ubuntu-latest
+    if: "format('{0}', fromJSON('{}')) == 'Object'"
+    steps:
+      - shell: bash
+        run: echo "DIFF::ji3=ran"
+  ji4:
+    runs-on: ubuntu-latest
+    if: "fromJSON('[1,]')[0] == 1"
+    steps:
+      - shell: bash
+        run: echo "DIFF::ji4=ran"
+  ji5:
+    runs-on: ubuntu-latest
+    if: "('_' < 'a') == false"
+    steps:
+      - shell: bash
+        run: echo "DIFF::ji5=ran"
+  jx:
+    runs-on: ubuntu-latest
+    continue-on-error: "${{ toJSON('<') != '\"<\"' }}"
+    steps:
+      - shell: bash
+        run: exit 1
+  jxafter:
+    needs: jx
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo "DIFF::jx_result=${{ needs.jx.result }}"
