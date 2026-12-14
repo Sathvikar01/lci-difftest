@@ -1,0 +1,6 @@
+# finding 5, Windows (read-only AGENTS.md)
+# lci "version":"0.0.0-dev+138b83f2"
+init_readonly_agents exit 10 code internal.error | msg rename %TEMP%\rj-scratch\mm\init_ro\.AGENTS.md.tmp-3786837347 %TEMP%\rj-scratch\mm\init_ro\AGENTS.md: Access is denied. | hint open an issue at https://github.com/sankalphs/lci/issues with the output of: lci version --json | details null | stderr b''
+
+# WSL 6a2dd183, root-owned repository
+init --json exit 10 code internal.error | hint open an issue at https://github.com/sankalphs/lci/issues with the output of: lci version --json | msg open /tmp/rj-ref/.AGENTS.md.tmp-4241776327: permission denied | sha None | []

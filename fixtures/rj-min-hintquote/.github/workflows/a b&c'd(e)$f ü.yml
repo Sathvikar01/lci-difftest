@@ -1,0 +1,11 @@
+name: rj-min-hintquote
+on: push
+jobs:
+  fail:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        n: [1, 2]
+    steps:
+      - shell: bash
+        run: echo "leg ${{ matrix.n }}"; exit 1

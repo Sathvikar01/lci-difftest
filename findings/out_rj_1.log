@@ -1,0 +1,38 @@
+# finding 1, Windows lci abdb238b (rj_codes.py, PATH=C:\Windows\System32 for lci)
+## doctor_nogit: exit 3
+{"schema":"lci/v1","command":"doctor","ok":false,"result":{"ok":false,"os":"windows","arch":"amd64","checks":[{"name":"git","ok":false,"required":true,"found":"","version":"","detail":"git not found on PATH","fix":"winget install --id Git.Git -e","requested":"","match":""},{"name":"gh","ok":false,"required":false,"found":"","version":"","detail":"gh not found on PATH; needed for post and push","fix":"winget install --id GitHub.cli -e","requested":"","match":""},{"name":"gh-auth","ok":false,"required":false,"found":"","version":"","detail":"gh not found; needed for post and push","fix":"winget install --id GitHub.cli -e","requested":"","match":""},{"name":"bash","ok":true,"required":false,"found":"C:\\Program Files\\Git\\bin\\bash.exe","version":"5.3.15(1)-release","detail":"chosen from ProgramFiles","fix":"","requested":"","match":""},{"name":"sh","ok":true,"required":false,"found":"C:\\Program Files\\Git\\bin\\sh.exe","version":"","detail":"next to bash","fix":"","requested":"","match":""},{"name":"pwsh","ok":true,"required":false,"found":"C:\\Program Files\\PowerShell\\7\\pwsh.exe","version":"7.6.11","detail":"chosen from ProgramFiles","fix":"","requested":"","match":""},{"name":"powershell","ok":false,"required":false,"found":"","version":"","detail":"powershell not found; it is the fallback default shell when pwsh is missing","fix":"Windows PowerShell is part of Windows; check that %SystemRoot%\\System32\\WindowsPowerShell\\v1.0 is on PATH","requested":"","match":""},{"na
+## plan_nogit: exit 0
+{"schema":"lci/v1","command":"plan","ok":true,"result":{"event":"push","os_policy":"host","host":{"os":"windows","runner_os":"Windows","arch":"X64"},"git":{"branch":"","detached":false,"sha":"","upstream":"","filter_branch":"","diff_base":"","changed_known":false,"changed_files":0},"selection":{"full":true,"workflows":[],"jobs":[],"pulled_in":[]},"workflows":[{"file":"ci.yml","path":".github/workflows/ci.yml","name":"Build","status":"run","reason":"","filter":"none","filter_notes":[],"jobs":[{"key":"ci.yml/pass","id":"pass","name":"pass","line":4,"needs":[],"status":"run","reason":"","if":"","if_result":"","selected":"all","uses":"","fail_fast":true,"max_parallel":0,"matrix_at_run_time":false,"legs":[{"index":0,"name":"pass","matrix":{},"runs_on":["windows-latest"],"label_os":"windows","status":"run","reason":"","steps":[{"index":0,"id":"","name":"Run echo ok","line":7,"kind":"run","uses":"","status":"run","reason":"","if":"","if_result":"","shell":"pwsh","command":"pwsh -command \". '{0}'\"","shell_source":"default:windows","shim":"","action":""}]}]}]}],"order":["ci.yml/pass"],"shimmed":[],"skipped":[],"summary":{"workflows":1,"workflows_skipped":0,"jobs":1,"jobs_run":1,"jobs_skipped":0,"jobs_unsupported":0,"legs":1,"legs_run":1,"legs_substituted":0,"legs_skipped":0,"steps":1,"steps_run":1,"steps_shimmed":0,"steps_skipped":0,"steps_unsupported":0,"steps_if_deferred":0,"jobs_if_deferred":0,"filters_unknown":0,"workflows_filtered":0}}}
+
+## run_nogit: exit 0
+{"schema":"lci/v1","command":"run","ok":true,"result":{"run_id":"20261214T080354Z-6124","event":"push","os_policy":"host","host_os":"windows","sha":"","full":true,"strict":false,"workspace":"shared","workflow_runs":[{"workflow":".github/workflows/ci.yml","run_number":1,"run_attempt":1}],"actions_cache":"run","scheduler":{"mode":"fixed","parallel":1,"memory_headroom_mib":0,"memory_source":"","min_available_mib":-1,"delays":0,"delay_seconds":0},"ok":true,"seconds":1.167,"jobs":[{"key":"ci.yml/pass","id":"pass","name":"pass","status":"success","reason":"","error":"","legs":[{"index":0,"name":"pass","status":"success","reason":"","cached":false,"seconds":1.167,"error":""}]}],"failures":[],"failures_omitted":0,"skipped":[],"shimmed":[],"reused":[],"missing_secrets":[],"gaps":[],"parity":{"status":"complete","gaps":0,"unaccepted":0},"summary":{"jobs":1,"jobs_passed":1,"jobs_failed":0,"jobs_skipped":0,"legs":1,"legs_cached":0,"legs_substituted":0,"legs_reused":0,"steps_run":1,"steps_failed":0,"steps_skipped":0,"shimmed":0,"actions_skipped":0,"version_mismatches":0,"steps_reused":0},"log_dir":"%USERPROFILE%\\AppData\\Local\\lci\\repos\\d024bb0a29f379fb\\runs\\20261214T080354Z-6124","cache":{"off":"no-git","stored":0},"warnings":[]}}
+
+## status_nogit: exit 4
+{"schema":"lci/v1","command":"status","ok":false,"error":{"code":"guard.no_result","message":"%TEMP%\\rj-scratch\\c\\doctor is not a git repository with a commit","hint":"git init and commit, then run: lci run --json"}}
+
+
+# WSL lci 6a2dd183 (PATH without git and bash)
+    hint: lci list --json (pass one of the file names in error.details.matches) | details: {"matches": ["a.yml", "b.yml"], "workflow": "Build"}
+    hint: lci list --json (pass one of the file names in error.details.matches) | details: {"matches": ["a.yml", "b.yml"], "workflow": "Build"}
+    hint: lci run --json (no --job or --workflow), or post only job contexts: lci post --per-job --no-combined | details: {"run_id": "20261214T081034Z-7a9c"}
+    hint: None | details: null
+    hint: lci run --json | details: {"run_sha": "e46c9d4c412d54b30a801794e1c8bf60d8b32ed2", "sha": "da49688cee7db3e24d5a9a011d3a8c4e2d0677e7"}
+    hint: None | details: null
+    hint: git remote -v; pass --remote <name> of a GitHub remote | details: {"remote": "origin"}
+    hint: git fetch origin refs/pull/7/merge refs/pull/7/head, or set merge_commit_sha in the event file to the tested merge commit (github.sha of the run) | details: {"head_sha": "64afb2a33db01ee8e7dc5ee07e37ad7bcc6d0d8b", "merge_sha": "", "pull_request": 7}
+doctor_nogit: exit=3 code=env.doctor_failed 
+    hint: apply the fix field of each failed check in result.checks, then run: lci doctor --json | details: {"failed": ["git"]}
+plan_nogit: exit=0 code=None 
+    hint: None | details: null
+run_nogit: exit=1 code=run.job_failed 
+    hint: read result.failures (job, step, code, error, tail, hint: the logs command, or the workflow field to fix when step is 0), fix the cause, then run: lci run --json | details: {"jobs_failed": 1, "run_id": "20261214T081039Z-2cea"}
+status_nogit: exit=4 code=guard.no_result 
+    hint: git init and commit, then run: lci run --json | details: null
+    hint: read result.failures (job, step, code, error, tail, hint: the logs command, or the workflow field to fix when step is 0), fix the cause, then run: lci run --json | details: {"jobs_failed": 1, "run_id": "20261214T081040Z-5f57"}
+    failures: [{"code": "env.bash_override_missing", "fix": "set LCI_BASH to an existing bash.exe or unset it, then run: lci doctor --json", "error": "shell bash: env.bash_override_missing: LCI_BASH is set to ~/rj-scratch/c/shellstart/notbash.txt, which does not exist (run: lci doctor --json)", "exit_code": -1}]
+    hint: None | details: null
+    hint: install gh, or use --event-file | details: null
+    hint: install gh from https://cli.github.com, then run: gh auth login | details: {"tool": "gh"}
+    hint: None | details: null
+    hint: None | details: null
+    hint: None | details: null

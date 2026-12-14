@@ -1,0 +1,7 @@
+name: rj-min-nogit
+on: push
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

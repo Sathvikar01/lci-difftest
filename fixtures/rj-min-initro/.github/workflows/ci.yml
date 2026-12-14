@@ -1,0 +1,7 @@
+name: rj-min-initro
+on: push
+jobs:
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

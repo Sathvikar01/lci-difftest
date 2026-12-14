@@ -1,0 +1,11 @@
+# finding 3
+## Windows 138b83f2
+failures[0].hint: lci logs t.yml/many --step 1 --run 20261214T081926Z-c26a
+hint + --json: lines 100, first '2', last '##[error]Process completed with exit code 1.', total_lines 101, truncated True
+text mode --tail 5: '... 5 of 101 lines (--tail 0 prints all)\n97\n98\n99\n100\n##[error]Process completed with exit code 1.\n'
+
+## WSL 6a2dd183
+failures[0].hint: lci logs t.yml/many --step 1 --run 20261214T080452Z-578b
+hint + --json: lines 100, first '2', last '##[error]Process completed with exit code 1.', total_lines 101, truncated True
+text mode --tail 5: '... 5 of 101 lines (--tail 0 prints all)\n97\n98\n99\n100\n##[error]Process completed with exit code 1.\n'
+

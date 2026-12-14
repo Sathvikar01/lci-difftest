@@ -1,0 +1,14 @@
+# finding 4, Windows (rj_watch.py, rj_more.py)
+# lci "version":"0.0.0-dev+138b83f2"
+   watch.start {}
+   watch.run {"run": 1, "run_id": "20261214T082352Z-c340", "ok": true}
+   watch.change {}
+   watch.run {"run": 2, "run_id": "", "ok": false, "error": {"code": "config.workflow_invalid", "message": ".github/workflows/ci.yml:3: did not find expected node content", "hint": ""}}
+   ENVELOPE {"ok": false, "error": {"code": "run.job_failed", "message": "the last run of watch failed", "hint": "lci trace --status failure --json", "details": {"run_id": ""}}}
+watch_break exit 1 code run.job_failed | hint lci trace --status failure --json | details {'run_id': ''} | stderr b''
+watch_badyaml exit 2 code config.workflow_invalid | msg .github/workflows/ci.yml:3: did not find expected node content | hint fix the file at error.details.file line error.details.line, then run: lci plan --json | details {"errors": [{"file": ".github/workflows/ci.yml", "line": 3, "message": "did not find expected node content"}], "file": ".github/workflows/ci.yml", "line": 3} | stderr b''
+watch_badyaml_hint exit 2 code usage.no_run | msg no run is stored in %TEMP%\rj-scratch\mm\watch_bad\.git\lci | hint lci run --json | details {"state_dir": "%TEMP%\\rj-scratch\\mm\\watch_bad\\.git\\lci"} | stderr b''
+watch_unknown_job exit 2 code usage.unknown_job | msg no job "nope" in the selected workflows | hint lci list --json (pass a job id or <workflow-file>/<job-id>, listed in error.details.known) | details {"job": "nope", "known": ["ci.yml/ok"]} | stderr b''
+
+# WSL 6a2dd183, root-owned repository (rj_ref.py)
+watch --max-runs 1 --parallel 1 --json exit 1 code run.job_failed | hint lci trace --status failure --json | msg the last run of watch failed | sha None | []

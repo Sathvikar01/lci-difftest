@@ -1,0 +1,8 @@
+name: rj-min-watchbreak
+on: push
+jobs:
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo ok

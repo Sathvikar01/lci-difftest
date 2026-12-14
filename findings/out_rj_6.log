@@ -1,0 +1,17 @@
+# comment candidate #382, WSL lci 6a2dd183, /tmp/rj-ref created and committed by root, no safe.directory
+# columns: command, exit, error.code, hint, message, sha, contract problems
+plan --json exit 3 code env.git_refused | hint git config --global --add safe.directory /tmp/rj-ref, then run the command again | msg git refuses the repository at /tmp/rj-ref: fatal: detected dubious ownership in repository at '/tmp/rj-ref' | sha None | []
+list --json exit 0 code None | hint None | msg  | sha None | []
+run --parallel 1 --json exit 3 code env.git_refused | hint git config --global --add safe.directory /tmp/rj-ref, then run the command again | msg git refuses the repository at /tmp/rj-ref: fatal: detected dubious ownership in repository at '/tmp/rj-ref' | sha None | []
+logs ok --json exit 2 code usage.no_run | hint lci run --json | msg no run is stored in ~/.cache/lci/repos/6e3a8e377afd91d5 | sha None | []
+trace --json exit 2 code usage.no_run | hint lci run --json | msg no run is stored in ~/.cache/lci/repos/6e3a8e377afd91d5 | sha None | []
+status --local --json exit 3 code env.git_refused | hint git config --global --add safe.directory /tmp/rj-ref, then run the command again | msg git refuses the repository at /tmp/rj-ref: fatal: detected dubious ownership in repository at '/tmp/rj-ref' | sha None | []
+status --json exit 3 code env.git_refused | hint git config --global --add safe.directory /tmp/rj-ref, then run the command again | msg git refuses the repository at /tmp/rj-ref: fatal: detected dubious ownership in repository at '/tmp/rj-ref' | sha None | []
+post --json exit 3 code env.git_refused | hint git config --global --add safe.directory /tmp/rj-ref, then run the command again | msg git refuses the repository at /tmp/rj-ref: fatal: detected dubious ownership in repository at '/tmp/rj-ref' | sha None | []
+hook install --json exit 2 code usage.invalid_cwd | hint lci hook install --cwd <repository> | msg /tmp/rj-ref is not in a git repository | sha None | []
+hook uninstall --json exit 2 code usage.invalid_cwd | hint lci hook install --cwd <repository> | msg /tmp/rj-ref is not in a git repository | sha None | []
+cache info --json exit 0 code None | hint None | msg  | sha None | []
+cache clean --json exit 0 code None | hint None | msg  | sha None | []
+init --json exit 10 code internal.error | hint open an issue at https://github.com/sankalphs/lci/issues with the output of: lci version --json | msg open /tmp/rj-ref/.AGENTS.md.tmp-4241776327: permission denied | sha None | []
+watch --max-runs 1 --parallel 1 --json exit 1 code run.job_failed | hint lci trace --status failure --json | msg the last run of watch failed | sha None | []
+doctor --json exit 0 code None | hint None | msg  | sha None | []

@@ -1,0 +1,28 @@
+# finding 2, {"schema":"lci/v1","command":"version","ok":true,"result":{"version":"0.0.0-dev+138b83f2","commit":"138b83f298508e40175176135d135c42393d4d0c","date":"2026-12-13T19:23:05Z","go":"go1.27.4","os":"windows","arch":"amd64","source":"ldflags"}}
+$ lci plan --event-file 'pay dir/x y.json' --json
+exit 2
+{"schema":"lci/v1","command":"plan","ok":false,"error":{"code":"usage.flag_value","message":"flag --event-file wants a webhook payload of an event that lci replays (pull_request, pull_request_review, workflow_run, release, create, delete, issues, issue_comment, label, milestone, repository_dispatch, schedule), or --event <name> with the payload of another event of --event, got \"pay dir/x y.json\"","hint":"lci plan --event-file pay dir/x y.json --event <name> --json","details":{"flag":"--event-file","value":"pay dir/x y.json"}}}
+
+$ lci plan --tag 'a;b' --json
+exit 2
+{"schema":"lci/v1","command":"plan","ok":false,"error":{"code":"usage.flag_value","message":"flag --tag wants an existing tag, got \"a;b\"","hint":"git tag a;b (on the commit to test)","details":{"error":"no tag \"a;b\"","flag":"--tag","value":"a;b"}}}
+
+$ lci plan --tag 'x&y' --json
+exit 2
+{"schema":"lci/v1","command":"plan","ok":false,"error":{"code":"usage.flag_value","message":"flag --tag wants an existing tag, got \"x&y\"","hint":"git tag x&y (on the commit to test)","details":{"error":"no tag \"x&y\"","flag":"--tag","value":"x&y"}}}
+
+
+# logs hint of a job in the workflow file "a b&c'd(e)$f ü.yml" (rj_probe.py names group)
+names_run: exit=1 code=run.job_failed 
+{"hint": "lci logs 'a b&c'\\''d(e)$f ü.yml/fail' --leg 0 --step 1 --run 20261214T075447Z-398a", "job": "a b&c'd(e)$f ü.yml/fail", "leg_name": "Fäil x y & co", "bash_rc": 0, "bash_out": "{\"schema\":\"lci/v1\",\"command\":\"logs\",\"ok\":true,\"result\":{\"run_id\":\"20261214T075447Z-398a\",\"job\":\"a b&c'd(e)$f ü.yml/fail\",\"leg\":0,\"leg_name\":\"Fäil x y & co\",\"step\":1,\"step_name\":\"probe fail\",\"status\":\"failure\",\"reason\":\"\",\"log\":\"a b&c'd(e)$f ü.yml/fail/0/1.log\",\"path\":\"%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\rj-scratch\\\\p\\\\names\\\\.git\\\\lci\\\\runs\\\\20261214T075447Z-398a\\\\a b&c'd(e)$f ü.yml\\\\fail\\", "bash_err": "", "cmd_rc": 1, "cmd_out": "", "ps_rc": 1, "ps_out": "", "ps_err": "The string is missing the terminator: '.\r\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : TerminatorExpectedAtEndOfString\r\n \r\n"}
+{"hint": "lci logs 'a b&c'\\''d(e)$f ü.yml/fail' --leg 1 --step 1 --run 20261214T075447Z-398a", "job": "a b&c'd(e)$f ü.yml/fail", "leg_name": "Fäil ü&z & co", "bash_rc": 0, "bash_out": "{\"schema\":\"lci/v1\",\"command\":\"logs\",\"ok\":true,\"result\":{\"run_id\":\"20261214T075447Z-398a\",\"job\":\"a b&c'd(e)$f ü.yml/fail\",\"leg\":1,\"leg_name\":\"Fäil ü&z & co\",\"step\":1,\"step_name\":\"probe fail\",\"status\":\"failure\",\"reason\":\"\",\"log\":\"a b&c'd(e)$f ü.yml/fail/1/1.log\",\"path\":\"%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\rj-scratch\\\\p\\\\names\\\\.git\\\\lci\\\\runs\\\\20261214T075447Z-398a\\\\a b&c'd(e)$f ü.yml\\\\fail", "bash_err": "", "cmd_rc": 1, "cmd_out": "", "ps_rc": 1, "ps_out": "", "ps_err": "The string is missing the terminator: '.\r\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : TerminatorExpectedAtEndOfString\r\n \r\n"}
+{"hint": "lci logs 'a b&c'\\''d(e)$f ü.yml/fail' --leg 2 --step 1 --run 20261214T075447Z-398a", "job": "a b&c'd(e)$f ü.yml/fail", "leg_name": "Fäil q'r & co", "bash_rc": 0, "bash_out": "{\"schema\":\"lci/v1\",\"command\":\"logs\",\"ok\":true,\"result\":{\"run_id\":\"20261214T075447Z-398a\",\"job\":\"a b&c'd(e)$f ü.yml/fail\",\"leg\":2,\"leg_name\":\"Fäil q'r & co\",\"step\":1,\"step_name\":\"probe fail\",\"status\":\"failure\",\"reason\":\"\",\"log\":\"a b&c'd(e)$f ü.yml/fail/2/1.log\",\"path\":\"%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\rj-scratch\\\\p\\\\names\\\\.git\\\\lci\\\\runs\\\\20261214T075447Z-398a\\\\a b&c'd(e)$f ü.yml\\\\fail\\", "bash_err": "", "cmd_rc": 1, "cmd_out": "", "ps_rc": 1, "ps_out": "", "ps_err": "The string is missing the terminator: '.\r\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : TerminatorExpectedAtEndOfString\r\n \r\n"}
+names_logs_id: exit=0 code=None 
+names_logs_key: exit=0 code=None 
+names_logs_name: exit=2 code=usage.unknown_job 
+names_trace: exit=0 code=None 
+names_plan: exit=0 code=None 
+names_list: exit=0 code=None 
+names_job_flag: exit=0 code=None 
+names_wf_flag: exit=0 code=None 
+names_wf_name: exit=0 code=None 

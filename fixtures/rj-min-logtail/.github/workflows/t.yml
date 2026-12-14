@@ -1,0 +1,8 @@
+name: rj-min-logtail
+on: push
+jobs:
+  many:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: seq 1 100; exit 1
