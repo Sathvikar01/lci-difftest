@@ -1,0 +1,80 @@
+# Upstream: https://github.com/jsr-core/asyncutil .github/workflows/test.yml at 7fae845c (MIT).
+# Changes for the difftest fixture:
+# - on: push without the branch filter (pull_request, workflow_dispatch dropped).
+# - test: matrix os [ubuntu-latest, windows-latest] added (upstream: ubuntu-latest); defaults.run.shell bash;
+#   codecov upload dropped (needs a token).
+# - DENO_DIR under runner.temp (no writes to the real home on lci, ADR 0087).
+# - DIFF:: marker lines added.
+name: Test
+
+env:
+  DENO_VERSION: 1.x
+
+on:
+  push:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: DENO_DIR under runner.temp
+        run: echo "DENO_DIR=$RUNNER_TEMP/deno-dir" >> "$GITHUB_ENV"
+      - uses: denoland/setup-deno@v1
+        id: deno
+        with:
+          deno-version: ${{ env.DENO_VERSION }}
+      - name: Versions
+        run: |
+          echo "DIFF::deno_major=$(deno --version | head -1 | cut -d' ' -f2 | cut -d. -f1)"
+          echo "DIFF::deno_output_major=$(echo '${{ steps.deno.outputs.deno-version }}' | cut -d. -f1)"
+          echo "DIFF::release_channel=${{ steps.deno.outputs.release-channel }}"
+          echo "DIFF::is_canary=${{ steps.deno.outputs.is-canary }}"
+      - name: Format
+        run: |
+          deno fmt --check
+      - name: Lint
+        run: deno lint
+      - name: Type check
+        run: deno task check
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: DENO_DIR under runner.temp
+        run: echo "DENO_DIR=$RUNNER_TEMP/deno-dir" >> "$GITHUB_ENV"
+      - uses: denoland/setup-deno@v1
+        with:
+          deno-version: ${{ env.DENO_VERSION }}
+      - name: Test
+        run: |
+          deno task test:coverage
+        timeout-minutes: 5
+      - run: |
+          deno task coverage --lcov > coverage.lcov
+      - name: Coverage summary
+        if: always()
+        run: |
+          echo "DIFF::lcov_sf=$(grep -c '^SF:' coverage.lcov || true)"
+          echo "DIFF::lcov_lh=$(awk -F: '/^LH:/{s+=$2} END{print s+0}' coverage.lcov)"
+
+  jsr-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: DENO_DIR under runner.temp
+        run: echo "DENO_DIR=$RUNNER_TEMP/deno-dir" >> "$GITHUB_ENV"
+      - uses: denoland/setup-deno@v1
+        with:
+          deno-version: ${{ env.DENO_VERSION }}
+      - name: Publish (dry-run)
+        run: |
+          deno publish --dry-run
