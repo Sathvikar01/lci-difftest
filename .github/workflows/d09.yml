@@ -1,0 +1,5 @@
+name: d09
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd09.yml

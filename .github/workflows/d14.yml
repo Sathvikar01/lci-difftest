@@ -1,0 +1,5 @@
+name: d14
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd14.yml

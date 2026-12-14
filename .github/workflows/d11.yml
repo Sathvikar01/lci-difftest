@@ -1,0 +1,5 @@
+name: d11
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd11.yml

@@ -1,0 +1,5 @@
+name: d01
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd01.yml

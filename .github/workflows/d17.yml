@@ -1,0 +1,5 @@
+name: d17
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd17.yml
