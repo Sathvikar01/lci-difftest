@@ -1,0 +1,17 @@
+name: wenv2
+on: push
+env:
+  W_v: "${{ fromJSON('[]') }}"
+  W_m: "<${{ fromJSON('[]') }}>"
+jobs:
+  w:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          T_v: ${{ toJSON(env.W_v) }}
+        run: "for n in $(compgen -e | grep -E '^(W|J|N|T|M)_' | sort); do v=${!n}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$n\" \"$v\"; done\u000a"

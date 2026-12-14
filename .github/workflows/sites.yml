@@ -1,0 +1,1091 @@
+name: sites
+on: push
+env:
+  W_s00: "${{ 1.0 }}"
+  W_s01: "${{ -0 }}"
+  W_s02: "${{ 1e21 }}"
+  W_s03: "${{ 0.1 }}"
+  W_s04: "${{ fromJSON('0.30000000000000004') }}"
+  W_s05: "${{ fromJSON('1e-7') }}"
+  W_s06: "${{ null }}"
+  W_s07: "${{ true }}"
+  W_s08: "${{ false }}"
+  W_s09: "${{ '' }}"
+  W_s10: "${{ '0' }}"
+  W_s11: "${{ fromJSON('NaN') }}"
+  W_s12: "${{ fromJSON('-0.0') }}"
+  W_s13: "${{ fromJSON('Infinity') }}"
+  W_s14: "${{ Infinity }}"
+  W_s15: "${{ NaN }}"
+  W_s16: "${{ 0x10 }}"
+  W_s17: "${{ github.nope }}"
+  W_s18: "${{ fromJSON('123456789012345678') }}"
+  W_s19: "${{ 1e-400 }}"
+  W_s20: "${{ fromJSON('\"\"') }}"
+  W_s21: "${{ fromJSON('\" \"') }}"
+  W_s22: "${{ fromJSON('\"false\"') }}"
+  W_s23: "${{ -0.0 }}"
+  W_s24: "${{ toJSON(fromJSON('{\"a\":[1]}')) }}"
+  W_s25: "${{ format('{0}', fromJSON('[1]')) }}"
+  W_s26: "${{ ' x ' }}"
+  W_s27: "${{ 'l1\u000al2' }}"
+  W_s28: "${{ 007 }}"
+  W_s29: "${{ .5 }}"
+  W_s30: "${{ 1 == 1 }}"
+  W_s31: "${{ 'a' == 'A' }}"
+  W_s32: "${{ fromJSON('1.50') }}"
+  W_s33: "${{ fromJSON('100') }}"
+  W_s34: "${{ 2147483648 }}"
+  W_s35: "${{ 0.000001 }}"
+  W_s36: "${{ 1e-7 }}"
+jobs:
+  prod:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o_s00: "${{ 1.0 }}"
+      o_s01: "${{ -0 }}"
+      o_s02: "${{ 1e21 }}"
+      o_s03: "${{ 0.1 }}"
+      o_s04: "${{ fromJSON('0.30000000000000004') }}"
+      o_s05: "${{ fromJSON('1e-7') }}"
+      o_s06: "${{ null }}"
+      o_s07: "${{ true }}"
+      o_s08: "${{ false }}"
+      o_s09: "${{ '' }}"
+      o_s10: "${{ '0' }}"
+      o_s11: "${{ fromJSON('NaN') }}"
+      o_s12: "${{ fromJSON('-0.0') }}"
+      o_s13: "${{ fromJSON('Infinity') }}"
+      o_s14: "${{ Infinity }}"
+      o_s15: "${{ NaN }}"
+      o_s16: "${{ 0x10 }}"
+      o_s17: "${{ github.nope }}"
+      o_s18: "${{ fromJSON('123456789012345678') }}"
+      o_s19: "${{ 1e-400 }}"
+      o_s20: "${{ fromJSON('\"\"') }}"
+      o_s21: "${{ fromJSON('\" \"') }}"
+      o_s22: "${{ fromJSON('\"false\"') }}"
+      o_s23: "${{ -0.0 }}"
+      o_s24: "${{ toJSON(fromJSON('{\"a\":[1]}')) }}"
+      o_s25: "${{ format('{0}', fromJSON('[1]')) }}"
+      o_s26: "${{ ' x ' }}"
+      o_s27: "${{ 'l1\u000al2' }}"
+      o_s28: "${{ 007 }}"
+      o_s29: "${{ .5 }}"
+      o_s30: "${{ 1 == 1 }}"
+      o_s31: "${{ 'a' == 'A' }}"
+      o_s32: "${{ fromJSON('1.50') }}"
+      o_s33: "${{ fromJSON('100') }}"
+      o_s34: "${{ 2147483648 }}"
+      o_s35: "${{ 0.000001 }}"
+      o_s36: "${{ 1e-7 }}"
+    env:
+      J_s00: "${{ 1.0 }}"
+      J_s01: "${{ -0 }}"
+      J_s02: "${{ 1e21 }}"
+      J_s03: "${{ 0.1 }}"
+      J_s04: "${{ fromJSON('0.30000000000000004') }}"
+      J_s05: "${{ fromJSON('1e-7') }}"
+      J_s06: "${{ null }}"
+      J_s07: "${{ true }}"
+      J_s08: "${{ false }}"
+      J_s09: "${{ '' }}"
+      J_s10: "${{ '0' }}"
+      J_s11: "${{ fromJSON('NaN') }}"
+      J_s12: "${{ fromJSON('-0.0') }}"
+      J_s13: "${{ fromJSON('Infinity') }}"
+      J_s14: "${{ Infinity }}"
+      J_s15: "${{ NaN }}"
+      J_s16: "${{ 0x10 }}"
+      J_s17: "${{ github.nope }}"
+      J_s18: "${{ fromJSON('123456789012345678') }}"
+      J_s19: "${{ 1e-400 }}"
+      J_s20: "${{ fromJSON('\"\"') }}"
+      J_s21: "${{ fromJSON('\" \"') }}"
+      J_s22: "${{ fromJSON('\"false\"') }}"
+      J_s23: "${{ -0.0 }}"
+      J_s24: "${{ toJSON(fromJSON('{\"a\":[1]}')) }}"
+      J_s25: "${{ format('{0}', fromJSON('[1]')) }}"
+      J_s26: "${{ ' x ' }}"
+      J_s27: "${{ 'l1\u000al2' }}"
+      J_s28: "${{ 007 }}"
+      J_s29: "${{ .5 }}"
+      J_s30: "${{ 1 == 1 }}"
+      J_s31: "${{ 'a' == 'A' }}"
+      J_s32: "${{ fromJSON('1.50') }}"
+      J_s33: "${{ fromJSON('100') }}"
+      J_s34: "${{ 2147483648 }}"
+      J_s35: "${{ 0.000001 }}"
+      J_s36: "${{ 1e-7 }}"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: ran
+        env:
+          T_Ws00: "${{ toJSON(env.W_s00) }}"
+          T_Ws01: "${{ toJSON(env.W_s01) }}"
+          T_Ws02: "${{ toJSON(env.W_s02) }}"
+          T_Ws03: "${{ toJSON(env.W_s03) }}"
+          T_Ws04: "${{ toJSON(env.W_s04) }}"
+          T_Ws05: "${{ toJSON(env.W_s05) }}"
+          T_Ws06: "${{ toJSON(env.W_s06) }}"
+          T_Ws07: "${{ toJSON(env.W_s07) }}"
+          T_Ws08: "${{ toJSON(env.W_s08) }}"
+          T_Ws09: "${{ toJSON(env.W_s09) }}"
+          T_Ws10: "${{ toJSON(env.W_s10) }}"
+          T_Ws11: "${{ toJSON(env.W_s11) }}"
+          T_Ws12: "${{ toJSON(env.W_s12) }}"
+          T_Ws13: "${{ toJSON(env.W_s13) }}"
+          T_Ws14: "${{ toJSON(env.W_s14) }}"
+          T_Ws15: "${{ toJSON(env.W_s15) }}"
+          T_Ws16: "${{ toJSON(env.W_s16) }}"
+          T_Ws17: "${{ toJSON(env.W_s17) }}"
+          T_Ws18: "${{ toJSON(env.W_s18) }}"
+          T_Ws19: "${{ toJSON(env.W_s19) }}"
+          T_Ws20: "${{ toJSON(env.W_s20) }}"
+          T_Ws21: "${{ toJSON(env.W_s21) }}"
+          T_Ws22: "${{ toJSON(env.W_s22) }}"
+          T_Ws23: "${{ toJSON(env.W_s23) }}"
+          T_Ws24: "${{ toJSON(env.W_s24) }}"
+          T_Ws25: "${{ toJSON(env.W_s25) }}"
+          T_Ws26: "${{ toJSON(env.W_s26) }}"
+          T_Ws27: "${{ toJSON(env.W_s27) }}"
+          T_Ws28: "${{ toJSON(env.W_s28) }}"
+          T_Ws29: "${{ toJSON(env.W_s29) }}"
+          T_Ws30: "${{ toJSON(env.W_s30) }}"
+          T_Ws31: "${{ toJSON(env.W_s31) }}"
+          T_Ws32: "${{ toJSON(env.W_s32) }}"
+          T_Ws33: "${{ toJSON(env.W_s33) }}"
+          T_Ws34: "${{ toJSON(env.W_s34) }}"
+          T_Ws35: "${{ toJSON(env.W_s35) }}"
+          T_Ws36: "${{ toJSON(env.W_s36) }}"
+          T_Js00: "${{ toJSON(env.J_s00) }}"
+          T_Js01: "${{ toJSON(env.J_s01) }}"
+          T_Js02: "${{ toJSON(env.J_s02) }}"
+          T_Js03: "${{ toJSON(env.J_s03) }}"
+          T_Js04: "${{ toJSON(env.J_s04) }}"
+          T_Js05: "${{ toJSON(env.J_s05) }}"
+          T_Js06: "${{ toJSON(env.J_s06) }}"
+          T_Js07: "${{ toJSON(env.J_s07) }}"
+          T_Js08: "${{ toJSON(env.J_s08) }}"
+          T_Js09: "${{ toJSON(env.J_s09) }}"
+          T_Js10: "${{ toJSON(env.J_s10) }}"
+          T_Js11: "${{ toJSON(env.J_s11) }}"
+          T_Js12: "${{ toJSON(env.J_s12) }}"
+          T_Js13: "${{ toJSON(env.J_s13) }}"
+          T_Js14: "${{ toJSON(env.J_s14) }}"
+          T_Js15: "${{ toJSON(env.J_s15) }}"
+          T_Js16: "${{ toJSON(env.J_s16) }}"
+          T_Js17: "${{ toJSON(env.J_s17) }}"
+          T_Js18: "${{ toJSON(env.J_s18) }}"
+          T_Js19: "${{ toJSON(env.J_s19) }}"
+          T_Js20: "${{ toJSON(env.J_s20) }}"
+          T_Js21: "${{ toJSON(env.J_s21) }}"
+          T_Js22: "${{ toJSON(env.J_s22) }}"
+          T_Js23: "${{ toJSON(env.J_s23) }}"
+          T_Js24: "${{ toJSON(env.J_s24) }}"
+          T_Js25: "${{ toJSON(env.J_s25) }}"
+          T_Js26: "${{ toJSON(env.J_s26) }}"
+          T_Js27: "${{ toJSON(env.J_s27) }}"
+          T_Js28: "${{ toJSON(env.J_s28) }}"
+          T_Js29: "${{ toJSON(env.J_s29) }}"
+          T_Js30: "${{ toJSON(env.J_s30) }}"
+          T_Js31: "${{ toJSON(env.J_s31) }}"
+          T_Js32: "${{ toJSON(env.J_s32) }}"
+          T_Js33: "${{ toJSON(env.J_s33) }}"
+          T_Js34: "${{ toJSON(env.J_s34) }}"
+          T_Js35: "${{ toJSON(env.J_s35) }}"
+          T_Js36: "${{ toJSON(env.J_s36) }}"
+        run: "for n in $(compgen -e | grep -E '^(W|J|N|T|M)_' | sort); do v=${!n}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$n\" \"$v\"; done\u000a"
+      - name: if00
+        continue-on-error: true
+        if: "fromJSON('NaN')"
+        run: echo "DIFF::if00=ran"
+      - name: if01
+        continue-on-error: true
+        if: "-0"
+        run: echo "DIFF::if01=ran"
+      - name: if02
+        continue-on-error: true
+        if: "'0'"
+        run: echo "DIFF::if02=ran"
+      - name: if03
+        continue-on-error: true
+        if: "' '"
+        run: echo "DIFF::if03=ran"
+      - name: if04
+        continue-on-error: true
+        if: "fromJSON('[]')"
+        run: echo "DIFF::if04=ran"
+      - name: if05
+        continue-on-error: true
+        if: "fromJSON('{}')"
+        run: echo "DIFF::if05=ran"
+      - name: if06
+        continue-on-error: true
+        if: "0.0"
+        run: echo "DIFF::if06=ran"
+      - name: if07
+        continue-on-error: true
+        if: "'false'"
+        run: echo "DIFF::if07=ran"
+      - name: if08
+        continue-on-error: true
+        if: "null"
+        run: echo "DIFF::if08=ran"
+      - name: if09
+        continue-on-error: true
+        if: "fromJSON('-0.0')"
+        run: echo "DIFF::if09=ran"
+      - name: if10
+        continue-on-error: true
+        if: "fromJSON('1e-400')"
+        run: echo "DIFF::if10=ran"
+      - name: if11
+        continue-on-error: true
+        if: "1e-400"
+        run: echo "DIFF::if11=ran"
+      - name: if12
+        continue-on-error: true
+        if: "5e-324"
+        run: echo "DIFF::if12=ran"
+      - name: if13
+        continue-on-error: true
+        if: "0x0"
+        run: echo "DIFF::if13=ran"
+      - name: if14
+        continue-on-error: true
+        if: "'0x0' == 0"
+        run: echo "DIFF::if14=ran"
+      - name: if15
+        continue-on-error: true
+        if: "fromJSON('\"\"')"
+        run: echo "DIFF::if15=ran"
+      - name: if16
+        continue-on-error: true
+        if: "fromJSON('false')"
+        run: echo "DIFF::if16=ran"
+      - name: if17
+        continue-on-error: true
+        if: "format('')"
+        run: echo "DIFF::if17=ran"
+      - name: if18
+        continue-on-error: true
+        if: "toJSON('')"
+        run: echo "DIFF::if18=ran"
+      - name: if19
+        continue-on-error: true
+        if: "join(fromJSON('[]'))"
+        run: echo "DIFF::if19=ran"
+      - name: if20
+        continue-on-error: true
+        if: "github.nope"
+        run: echo "DIFF::if20=ran"
+      - name: if21
+        continue-on-error: true
+        if: "'a' && 0"
+        run: echo "DIFF::if21=ran"
+      - name: if22
+        continue-on-error: true
+        if: "!0 && 'x'"
+        run: echo "DIFF::if22=ran"
+      - name: if23
+        continue-on-error: true
+        if: "Infinity"
+        run: echo "DIFF::if23=ran"
+      - name: if24
+        continue-on-error: true
+        if: "NaN"
+        run: echo "DIFF::if24=ran"
+      - name: if25
+        continue-on-error: true
+        if: "fromJSON('Infinity')"
+        run: echo "DIFF::if25=ran"
+      - name: if26
+        continue-on-error: true
+        if: "'NaN'"
+        run: echo "DIFF::if26=ran"
+      - name: if27
+        continue-on-error: true
+        if: "fromJSON('\"0\"')"
+        run: echo "DIFF::if27=ran"
+      - name: if28
+        continue-on-error: true
+        if: "1 == 1.0 && '0'"
+        run: echo "DIFF::if28=ran"
+      - name: if29
+        continue-on-error: true
+        if: "contains(fromJSON('[]'), null)"
+        run: echo "DIFF::if29=ran"
+      - name: if30
+        continue-on-error: true
+        if: "fromJSON('[]')[0]"
+        run: echo "DIFF::if30=ran"
+      - name: if31
+        continue-on-error: true
+        if: "github.event.nope.x"
+        run: echo "DIFF::if31=ran"
+      - name: if32
+        continue-on-error: true
+        if: "'' || 0"
+        run: echo "DIFF::if32=ran"
+      - name: if33
+        continue-on-error: true
+        if: "0 || ''"
+        run: echo "DIFF::if33=ran"
+      - name: if34
+        continue-on-error: true
+        if: "success() && fromJSON('NaN')"
+        run: echo "DIFF::if34=ran"
+      - name: if35
+        continue-on-error: true
+        if: "always() && 0"
+        run: echo "DIFF::if35=ran"
+      - name: if36
+        continue-on-error: true
+        if: "!cancelled() && '0'"
+        run: echo "DIFF::if36=ran"
+      - name: if37
+        continue-on-error: true
+        if: "always() && fromJSON('[]')"
+        run: echo "DIFF::if37=ran"
+      - name: if38
+        continue-on-error: true
+        if: "${{ 'false' }}"
+        run: echo "DIFF::if38=ran"
+      - name: if39
+        continue-on-error: true
+        if: "${{ '0' }}"
+        run: echo "DIFF::if39=ran"
+      - name: if40
+        continue-on-error: true
+        if: "${{ 0 }}"
+        run: echo "DIFF::if40=ran"
+      - name: if41
+        continue-on-error: true
+        if: "${{ '' }}"
+        run: echo "DIFF::if41=ran"
+      - name: if42
+        continue-on-error: true
+        if: "${{ fromJSON('[]') }}"
+        run: echo "DIFF::if42=ran"
+      - name: if43
+        continue-on-error: true
+        if: "${{ null }}"
+        run: echo "DIFF::if43=ran"
+      - name: if44
+        continue-on-error: true
+        if: " ${{ 0 }} "
+        run: echo "DIFF::if44=ran"
+      - name: if45
+        continue-on-error: true
+        if: "${{ 0 }} && true"
+        run: echo "DIFF::if45=ran"
+      - name: if46
+        continue-on-error: true
+        if: "${{ false }}${{ false }}"
+        run: echo "DIFF::if46=ran"
+      - name: if47
+        continue-on-error: true
+        if: "github.event_name == 'push' && -0"
+        run: echo "DIFF::if47=ran"
+      - name: if48
+        continue-on-error: true
+        if: "toJSON(0) == '0'"
+        run: echo "DIFF::if48=ran"
+      - name: if49
+        continue-on-error: true
+        if: "fromJSON('0.0')"
+        run: echo "DIFF::if49=ran"
+      - name: if50
+        continue-on-error: true
+        if: "fromJSON('[0]')[0]"
+        run: echo "DIFF::if50=ran"
+      - name: if51
+        continue-on-error: true
+        if: "fromJSON('{\"a\":0}').a || fromJSON('{\"a\":0}').*[0]"
+        run: echo "DIFF::if51=ran"
+      - name: if52
+        continue-on-error: true
+        if: "env.UNSET_SU"
+        run: echo "DIFF::if52=ran"
+      - name: if53
+        continue-on-error: true
+        if: "steps.nope.outputs.x"
+        run: echo "DIFF::if53=ran"
+      - name: if54
+        continue-on-error: true
+        if: "matrix.os && 0"
+        run: echo "DIFF::if54=ran"
+      - name: if55
+        continue-on-error: true
+        if: "matrix.nope"
+        run: echo "DIFF::if55=ran"
+      - name: if56
+        continue-on-error: true
+        if: "job.nope"
+        run: echo "DIFF::if56=ran"
+      - name: if57
+        continue-on-error: true
+        if: "steps.ran.outcome == 'Success' && 'x'"
+        run: echo "DIFF::if57=ran"
+      - name: if58
+        continue-on-error: true
+        if: "contains(steps.*.outcome, 'SUCCESS')"
+        run: echo "DIFF::if58=ran"
+      - name: if59
+        continue-on-error: true
+        if: "runner.nope || 0"
+        run: echo "DIFF::if59=ran"
+      - name: c00
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c00
+          v: "${{ 1.0 }}"
+          m: "<${{ 1.0 }}>"
+      - name: c01
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c01
+          v: "${{ -0 }}"
+          m: "<${{ -0 }}>"
+      - name: c02
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c02
+          v: "${{ 1e21 }}"
+          m: "<${{ 1e21 }}>"
+      - name: c03
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c03
+          v: "${{ 0.1 }}"
+          m: "<${{ 0.1 }}>"
+      - name: c04
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c04
+          v: "${{ fromJSON('0.30000000000000004') }}"
+          m: "<${{ fromJSON('0.30000000000000004') }}>"
+      - name: c05
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c05
+          v: "${{ fromJSON('1e-7') }}"
+          m: "<${{ fromJSON('1e-7') }}>"
+      - name: c06
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c06
+          v: "${{ null }}"
+          m: "<${{ null }}>"
+      - name: c07
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c07
+          v: "${{ true }}"
+          m: "<${{ true }}>"
+      - name: c08
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c08
+          v: "${{ false }}"
+          m: "<${{ false }}>"
+      - name: c09
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c09
+          v: "${{ '' }}"
+          m: "<${{ '' }}>"
+      - name: c10
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c10
+          v: "${{ '0' }}"
+          m: "<${{ '0' }}>"
+      - name: c11
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c11
+          v: "${{ fromJSON('NaN') }}"
+          m: "<${{ fromJSON('NaN') }}>"
+      - name: c12
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c12
+          v: "${{ fromJSON('-0.0') }}"
+          m: "<${{ fromJSON('-0.0') }}>"
+      - name: c13
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c13
+          v: "${{ fromJSON('Infinity') }}"
+          m: "<${{ fromJSON('Infinity') }}>"
+      - name: c14
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c14
+          v: "${{ Infinity }}"
+          m: "<${{ Infinity }}>"
+      - name: c15
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c15
+          v: "${{ NaN }}"
+          m: "<${{ NaN }}>"
+      - name: c16
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c16
+          v: "${{ 0x10 }}"
+          m: "<${{ 0x10 }}>"
+      - name: c17
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c17
+          v: "${{ github.nope }}"
+          m: "<${{ github.nope }}>"
+      - name: c18
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c18
+          v: "${{ fromJSON('123456789012345678') }}"
+          m: "<${{ fromJSON('123456789012345678') }}>"
+      - name: c19
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c19
+          v: "${{ 1e-400 }}"
+          m: "<${{ 1e-400 }}>"
+      - name: c20
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c20
+          v: "${{ fromJSON('\"\"') }}"
+          m: "<${{ fromJSON('\"\"') }}>"
+      - name: c21
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c21
+          v: "${{ fromJSON('\" \"') }}"
+          m: "<${{ fromJSON('\" \"') }}>"
+      - name: c22
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c22
+          v: "${{ fromJSON('\"false\"') }}"
+          m: "<${{ fromJSON('\"false\"') }}>"
+      - name: c23
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c23
+          v: "${{ -0.0 }}"
+          m: "<${{ -0.0 }}>"
+      - name: c24
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c24
+          v: "${{ toJSON(fromJSON('{\"a\":[1]}')) }}"
+          m: "<${{ toJSON(fromJSON('{\"a\":[1]}')) }}>"
+      - name: c25
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c25
+          v: "${{ format('{0}', fromJSON('[1]')) }}"
+          m: "<${{ format('{0}', fromJSON('[1]')) }}>"
+      - name: c26
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c26
+          v: "${{ ' x ' }}"
+          m: "<${{ ' x ' }}>"
+      - name: c27
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c27
+          v: "${{ 'l1\u000al2' }}"
+          m: "<${{ 'l1\u000al2' }}>"
+      - name: c28
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c28
+          v: "${{ 007 }}"
+          m: "<${{ 007 }}>"
+      - name: c29
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c29
+          v: "${{ .5 }}"
+          m: "<${{ .5 }}>"
+      - name: c30
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c30
+          v: "${{ 1 == 1 }}"
+          m: "<${{ 1 == 1 }}>"
+      - name: c31
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c31
+          v: "${{ 'a' == 'A' }}"
+          m: "<${{ 'a' == 'A' }}>"
+      - name: c32
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c32
+          v: "${{ fromJSON('1.50') }}"
+          m: "<${{ fromJSON('1.50') }}>"
+      - name: c33
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c33
+          v: "${{ fromJSON('100') }}"
+          m: "<${{ fromJSON('100') }}>"
+      - name: c34
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c34
+          v: "${{ 2147483648 }}"
+          m: "<${{ 2147483648 }}>"
+      - name: c35
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c35
+          v: "${{ 0.000001 }}"
+          m: "<${{ 0.000001 }}>"
+      - name: c36
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c36
+          v: "${{ 1e-7 }}"
+          m: "<${{ 1e-7 }}>"
+      - name: c37
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c37
+          v: "${{ fromJSON('[1,2]') }}"
+          m: "<${{ fromJSON('[1,2]') }}>"
+      - name: c38
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c38
+          v: "${{ fromJSON('{\"a\":1}') }}"
+          m: "<${{ fromJSON('{\"a\":1}') }}>"
+      - name: c39
+        continue-on-error: true
+        uses: ./.github/actions/comp
+        with:
+          k: c39
+          v: "${{ fromJSON('[]') }}"
+          m: "<${{ fromJSON('[]') }}>"
+      - name: n00
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n00
+          v: "${{ 1.0 }}"
+          m: "<${{ 1.0 }}>"
+      - name: n01
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n01
+          v: "${{ -0 }}"
+          m: "<${{ -0 }}>"
+      - name: n02
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n02
+          v: "${{ 1e21 }}"
+          m: "<${{ 1e21 }}>"
+      - name: n03
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n03
+          v: "${{ 0.1 }}"
+          m: "<${{ 0.1 }}>"
+      - name: n04
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n04
+          v: "${{ fromJSON('0.30000000000000004') }}"
+          m: "<${{ fromJSON('0.30000000000000004') }}>"
+      - name: n05
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n05
+          v: "${{ fromJSON('1e-7') }}"
+          m: "<${{ fromJSON('1e-7') }}>"
+      - name: n06
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n06
+          v: "${{ null }}"
+          m: "<${{ null }}>"
+      - name: n07
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n07
+          v: "${{ true }}"
+          m: "<${{ true }}>"
+      - name: n08
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n08
+          v: "${{ false }}"
+          m: "<${{ false }}>"
+      - name: n09
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n09
+          v: "${{ '' }}"
+          m: "<${{ '' }}>"
+      - name: n10
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n10
+          v: "${{ '0' }}"
+          m: "<${{ '0' }}>"
+      - name: n11
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n11
+          v: "${{ fromJSON('NaN') }}"
+          m: "<${{ fromJSON('NaN') }}>"
+      - name: n12
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n12
+          v: "${{ fromJSON('-0.0') }}"
+          m: "<${{ fromJSON('-0.0') }}>"
+      - name: n13
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n13
+          v: "${{ fromJSON('Infinity') }}"
+          m: "<${{ fromJSON('Infinity') }}>"
+      - name: n14
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n14
+          v: "${{ Infinity }}"
+          m: "<${{ Infinity }}>"
+      - name: n15
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n15
+          v: "${{ NaN }}"
+          m: "<${{ NaN }}>"
+      - name: n16
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n16
+          v: "${{ 0x10 }}"
+          m: "<${{ 0x10 }}>"
+      - name: n17
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n17
+          v: "${{ github.nope }}"
+          m: "<${{ github.nope }}>"
+      - name: n18
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n18
+          v: "${{ fromJSON('123456789012345678') }}"
+          m: "<${{ fromJSON('123456789012345678') }}>"
+      - name: n19
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n19
+          v: "${{ 1e-400 }}"
+          m: "<${{ 1e-400 }}>"
+      - name: n20
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n20
+          v: "${{ fromJSON('\"\"') }}"
+          m: "<${{ fromJSON('\"\"') }}>"
+      - name: n21
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n21
+          v: "${{ fromJSON('\" \"') }}"
+          m: "<${{ fromJSON('\" \"') }}>"
+      - name: n22
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n22
+          v: "${{ fromJSON('\"false\"') }}"
+          m: "<${{ fromJSON('\"false\"') }}>"
+      - name: n23
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n23
+          v: "${{ -0.0 }}"
+          m: "<${{ -0.0 }}>"
+      - name: n24
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n24
+          v: "${{ toJSON(fromJSON('{\"a\":[1]}')) }}"
+          m: "<${{ toJSON(fromJSON('{\"a\":[1]}')) }}>"
+      - name: n25
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n25
+          v: "${{ format('{0}', fromJSON('[1]')) }}"
+          m: "<${{ format('{0}', fromJSON('[1]')) }}>"
+      - name: n26
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n26
+          v: "${{ ' x ' }}"
+          m: "<${{ ' x ' }}>"
+      - name: n27
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n27
+          v: "${{ 'l1\u000al2' }}"
+          m: "<${{ 'l1\u000al2' }}>"
+      - name: n28
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n28
+          v: "${{ 007 }}"
+          m: "<${{ 007 }}>"
+      - name: n29
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n29
+          v: "${{ .5 }}"
+          m: "<${{ .5 }}>"
+      - name: n30
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n30
+          v: "${{ 1 == 1 }}"
+          m: "<${{ 1 == 1 }}>"
+      - name: n31
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n31
+          v: "${{ 'a' == 'A' }}"
+          m: "<${{ 'a' == 'A' }}>"
+      - name: n32
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n32
+          v: "${{ fromJSON('1.50') }}"
+          m: "<${{ fromJSON('1.50') }}>"
+      - name: n33
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n33
+          v: "${{ fromJSON('100') }}"
+          m: "<${{ fromJSON('100') }}>"
+      - name: n34
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n34
+          v: "${{ 2147483648 }}"
+          m: "<${{ 2147483648 }}>"
+      - name: n35
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n35
+          v: "${{ 0.000001 }}"
+          m: "<${{ 0.000001 }}>"
+      - name: n36
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n36
+          v: "${{ 1e-7 }}"
+          m: "<${{ 1e-7 }}>"
+      - name: n37
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n37
+          v: "${{ fromJSON('[1,2]') }}"
+          m: "<${{ fromJSON('[1,2]') }}>"
+      - name: n38
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n38
+          v: "${{ fromJSON('{\"a\":1}') }}"
+          m: "<${{ fromJSON('{\"a\":1}') }}>"
+      - name: n39
+        continue-on-error: true
+        uses: ./.github/actions/js
+        with:
+          k: n39
+          v: "${{ fromJSON('[]') }}"
+          m: "<${{ fromJSON('[]') }}>"
+  cons:
+    needs: prod
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - env:
+          N_s00: "${{ needs.prod.outputs.o_s00 }}"
+          N_s01: "${{ needs.prod.outputs.o_s01 }}"
+          N_s02: "${{ needs.prod.outputs.o_s02 }}"
+          N_s03: "${{ needs.prod.outputs.o_s03 }}"
+          N_s04: "${{ needs.prod.outputs.o_s04 }}"
+          N_s05: "${{ needs.prod.outputs.o_s05 }}"
+          N_s06: "${{ needs.prod.outputs.o_s06 }}"
+          N_s07: "${{ needs.prod.outputs.o_s07 }}"
+          N_s08: "${{ needs.prod.outputs.o_s08 }}"
+          N_s09: "${{ needs.prod.outputs.o_s09 }}"
+          N_s10: "${{ needs.prod.outputs.o_s10 }}"
+          N_s11: "${{ needs.prod.outputs.o_s11 }}"
+          N_s12: "${{ needs.prod.outputs.o_s12 }}"
+          N_s13: "${{ needs.prod.outputs.o_s13 }}"
+          N_s14: "${{ needs.prod.outputs.o_s14 }}"
+          N_s15: "${{ needs.prod.outputs.o_s15 }}"
+          N_s16: "${{ needs.prod.outputs.o_s16 }}"
+          N_s17: "${{ needs.prod.outputs.o_s17 }}"
+          N_s18: "${{ needs.prod.outputs.o_s18 }}"
+          N_s19: "${{ needs.prod.outputs.o_s19 }}"
+          N_s20: "${{ needs.prod.outputs.o_s20 }}"
+          N_s21: "${{ needs.prod.outputs.o_s21 }}"
+          N_s22: "${{ needs.prod.outputs.o_s22 }}"
+          N_s23: "${{ needs.prod.outputs.o_s23 }}"
+          N_s24: "${{ needs.prod.outputs.o_s24 }}"
+          N_s25: "${{ needs.prod.outputs.o_s25 }}"
+          N_s26: "${{ needs.prod.outputs.o_s26 }}"
+          N_s27: "${{ needs.prod.outputs.o_s27 }}"
+          N_s28: "${{ needs.prod.outputs.o_s28 }}"
+          N_s29: "${{ needs.prod.outputs.o_s29 }}"
+          N_s30: "${{ needs.prod.outputs.o_s30 }}"
+          N_s31: "${{ needs.prod.outputs.o_s31 }}"
+          N_s32: "${{ needs.prod.outputs.o_s32 }}"
+          N_s33: "${{ needs.prod.outputs.o_s33 }}"
+          N_s34: "${{ needs.prod.outputs.o_s34 }}"
+          N_s35: "${{ needs.prod.outputs.o_s35 }}"
+          N_s36: "${{ needs.prod.outputs.o_s36 }}"
+          T_Ns00: "${{ toJSON(needs.prod.outputs.o_s00) }}"
+          T_Ns01: "${{ toJSON(needs.prod.outputs.o_s01) }}"
+          T_Ns02: "${{ toJSON(needs.prod.outputs.o_s02) }}"
+          T_Ns03: "${{ toJSON(needs.prod.outputs.o_s03) }}"
+          T_Ns04: "${{ toJSON(needs.prod.outputs.o_s04) }}"
+          T_Ns05: "${{ toJSON(needs.prod.outputs.o_s05) }}"
+          T_Ns06: "${{ toJSON(needs.prod.outputs.o_s06) }}"
+          T_Ns07: "${{ toJSON(needs.prod.outputs.o_s07) }}"
+          T_Ns08: "${{ toJSON(needs.prod.outputs.o_s08) }}"
+          T_Ns09: "${{ toJSON(needs.prod.outputs.o_s09) }}"
+          T_Ns10: "${{ toJSON(needs.prod.outputs.o_s10) }}"
+          T_Ns11: "${{ toJSON(needs.prod.outputs.o_s11) }}"
+          T_Ns12: "${{ toJSON(needs.prod.outputs.o_s12) }}"
+          T_Ns13: "${{ toJSON(needs.prod.outputs.o_s13) }}"
+          T_Ns14: "${{ toJSON(needs.prod.outputs.o_s14) }}"
+          T_Ns15: "${{ toJSON(needs.prod.outputs.o_s15) }}"
+          T_Ns16: "${{ toJSON(needs.prod.outputs.o_s16) }}"
+          T_Ns17: "${{ toJSON(needs.prod.outputs.o_s17) }}"
+          T_Ns18: "${{ toJSON(needs.prod.outputs.o_s18) }}"
+          T_Ns19: "${{ toJSON(needs.prod.outputs.o_s19) }}"
+          T_Ns20: "${{ toJSON(needs.prod.outputs.o_s20) }}"
+          T_Ns21: "${{ toJSON(needs.prod.outputs.o_s21) }}"
+          T_Ns22: "${{ toJSON(needs.prod.outputs.o_s22) }}"
+          T_Ns23: "${{ toJSON(needs.prod.outputs.o_s23) }}"
+          T_Ns24: "${{ toJSON(needs.prod.outputs.o_s24) }}"
+          T_Ns25: "${{ toJSON(needs.prod.outputs.o_s25) }}"
+          T_Ns26: "${{ toJSON(needs.prod.outputs.o_s26) }}"
+          T_Ns27: "${{ toJSON(needs.prod.outputs.o_s27) }}"
+          T_Ns28: "${{ toJSON(needs.prod.outputs.o_s28) }}"
+          T_Ns29: "${{ toJSON(needs.prod.outputs.o_s29) }}"
+          T_Ns30: "${{ toJSON(needs.prod.outputs.o_s30) }}"
+          T_Ns31: "${{ toJSON(needs.prod.outputs.o_s31) }}"
+          T_Ns32: "${{ toJSON(needs.prod.outputs.o_s32) }}"
+          T_Ns33: "${{ toJSON(needs.prod.outputs.o_s33) }}"
+          T_Ns34: "${{ toJSON(needs.prod.outputs.o_s34) }}"
+          T_Ns35: "${{ toJSON(needs.prod.outputs.o_s35) }}"
+          T_Ns36: "${{ toJSON(needs.prod.outputs.o_s36) }}"
+        run: "for n in $(compgen -e | grep -E '^(W|J|N|T|M)_' | sort); do v=${!n}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s=%s\\n' \"$n\" \"$v\"; done\u000a"
