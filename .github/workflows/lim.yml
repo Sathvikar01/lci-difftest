@@ -1,0 +1,207 @@
+name: lim
+on: push
+jobs:
+  sout:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: s1
+        shell: python
+        run: |
+          import os
+          M = 1048576
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8', newline='\n') as f:
+              f.write('v1m=' + 'a' * (M - 2) + 'aZ\n')
+              f.write('v1m1=' + 'a' * (M - 1) + 'aZ\n')
+              for i in range(20):
+                  f.write('m%02d=' % i + 'b' * 52428 + 'Y\n')
+          print('wrote')
+      - id: s3
+        run: |
+          {
+            echo "Foo=upper"
+            echo "foo=lower"
+            echo "BAR=1"
+            echo "Mixed=m"
+          } >> "$GITHUB_OUTPUT"
+      - name: read
+        env:
+          J: ${{ toJSON(steps.s3.outputs) }}
+        run: |
+          echo "DIFF::v1m_end=${{ endsWith(steps.s1.outputs.v1m, 'aZ') }}"
+          echo "DIFF::v1m1_end=${{ endsWith(steps.s1.outputs.v1m1, 'aZ') }}"
+          echo "DIFF::m19_end=${{ endsWith(steps.s1.outputs.m19, 'bY') }}"
+          echo "DIFF::m00_start=${{ startsWith(steps.s1.outputs.m00, 'bbb') }}"
+          echo "DIFF::foo_l=${{ steps.s3.outputs.foo }}"
+          echo "DIFF::foo_c=${{ steps.s3.outputs.Foo }}"
+          echo "DIFF::foo_u=${{ steps.s3.outputs.FOO }}"
+          echo "DIFF::bar_l=${{ steps.s3.outputs.bar }}"
+          echo "DIFF::mixed_idx=${{ steps.s3.outputs['MIXED'] }}"
+          echo "DIFF::steps_S3=${{ steps.S3.outputs.foo }}"
+          echo "DIFF::s3json=$(printf '%s' "$J" | tr -d ' \r\n')"
+
+  mask:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      o_plain: ${{ steps.m.outputs.plain }}
+      o_case: ${{ steps.m.outputs.upper }}
+      o_b64: ${{ steps.m.outputs.b64 }}
+      o_json: ${{ steps.m.outputs.json }}
+      o_expr: ${{ steps.m.outputs.expr }}
+      o_url: ${{ steps.m.outputs.url }}
+      o_stop: ${{ steps.m.outputs.stop }}
+      o_stop6: ${{ steps.m.outputs.stop6 }}
+      o_line2: ${{ steps.m.outputs.line2 }}
+      o_pad: ${{ steps.m.outputs.pad }}
+      o_late: ${{ steps.m.outputs.late }}
+      o_ok: ${{ steps.m.outputs.ok }}
+    steps:
+      - id: m
+        run: |
+          echo "::add-mask::rhSecretValue77"
+          echo "::add-mask::rh\"q\\val9"
+          echo "::add-mask::rh'apos'v8"
+          echo "::add-mask::rh space/val+7"
+          echo "::add-mask::ml1rhA%0Aml2rhB"
+          echo "::add-mask::  rhpadded5  "
+          echo "::stop-commands::rhstoptok1"
+          echo "::rhstoptok1::"
+          echo "::stop-commands::rhst6x"
+          echo "::rhst6x::"
+          {
+            echo "plain=pre-rhSecretValue77-post"
+            echo "upper=RHSECRETVALUE77"
+            echo "b64=$(printf '%s' 'rhSecretValue77' | base64)"
+            echo 'json=x rh\"q\\val9 y'
+            echo "expr=x rh''apos''v8 y"
+            echo "url=x rh%20space%2Fval%2B7 y"
+            echo "stop=a-rhstoptok1-b"
+            echo "stop6=a-rhst6x-b"
+            echo "line2=z ml2rhB z"
+            echo "pad=q rhpadded5 q"
+            echo "late=k rhLateMask33 k"
+            echo "ok=fine"
+          } >> "$GITHUB_OUTPUT"
+      - run: echo "::add-mask::rhLateMask33"
+
+  maskc:
+    needs: mask
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: |
+          echo "DIFF::o_plain=${{ needs.mask.outputs.o_plain != '' }}"
+          echo "DIFF::o_case=${{ needs.mask.outputs.o_case != '' }}"
+          echo "DIFF::o_b64=${{ needs.mask.outputs.o_b64 != '' }}"
+          echo "DIFF::o_json=${{ needs.mask.outputs.o_json != '' }}"
+          echo "DIFF::o_expr=${{ needs.mask.outputs.o_expr != '' }}"
+          echo "DIFF::o_url=${{ needs.mask.outputs.o_url != '' }}"
+          echo "DIFF::o_stop=${{ needs.mask.outputs.o_stop != '' }}"
+          echo "DIFF::o_stop6=${{ needs.mask.outputs.o_stop6 != '' }}"
+          echo "DIFF::o_line2=${{ needs.mask.outputs.o_line2 != '' }}"
+          echo "DIFF::o_pad=${{ needs.mask.outputs.o_pad != '' }}"
+          echo "DIFF::o_late=${{ needs.mask.outputs.o_late != '' }}"
+          echo "DIFF::o_ok=${{ needs.mask.outputs.o_ok }}"
+
+  nul:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: w
+        shell: python
+        run: |
+          import os
+          with open(os.environ['GITHUB_OUTPUT'], 'ab') as f:
+              f.write(b'n=a\x00b\n')
+              f.write(b'u=a\xffb\n')
+              f.write(b'u2=c\xe2\x82d\n')
+          with open(os.environ['GITHUB_ENV'], 'ab') as f:
+              f.write(b'RH_E=x\x00y\n')
+              f.write(b'RH_U=p\xfeq\n')
+      - env:
+          N: ${{ steps.w.outputs.n }}
+        run: |
+          echo "DIFF::n_eq_a=${{ steps.w.outputs.n == 'a' }}"
+          echo "DIFF::n_ends_b=${{ endsWith(steps.w.outputs.n, 'b') }}"
+          echo "DIFF::n_env=$N"
+          echo "DIFF::u_eq=${{ steps.w.outputs.u == 'a�b' }}"
+          echo "DIFF::u2_eq=${{ steps.w.outputs.u2 == 'c�d' }}"
+          echo "DIFF::e_env=$RH_E"
+          echo "DIFF::e_ctx_ends=${{ endsWith(env.RH_E, 'y') }}"
+          echo "DIFF::u_env_eq=${{ env.RH_U == 'p�q' }}"
+      - shell: python
+        run: |
+          import os
+          print('DIFF::u_env_hex=' + os.environ.get('RH_U', '<unset>').encode('utf-8', 'surrogateescape').hex())
+          print('DIFF::e_env_py=' + os.environ.get('RH_E', '<unset>'))
+
+  logs:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: big
+        name: big nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+        run: |
+          seq 1 100000
+          echo "::set-output name=after::yes"
+          printf 'last-no-newline'
+      - run: |
+          echo "DIFF::big=${{ steps.big.outcome }}"
+          echo "DIFF::after=${{ steps.big.outputs.after }}"
+
+  path:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - if: runner.os == 'Linux'
+        run: |
+          for i in $(seq 1 1000); do
+            d="$RUNNER_TEMP/rhp/d$i"
+            mkdir -p "$d"
+            printf '#!/bin/sh\necho %s\n' "$i" > "$d/rhwho"
+            chmod +x "$d/rhwho"
+            echo "$d" >> "$GITHUB_PATH"
+          done
+      - if: runner.os == 'Linux'
+        run: |
+          echo "DIFF::who=$(rhwho)"
+          echo "DIFF::n=$(printf '%s' "$PATH" | tr ':' '\n' | grep -c '/rhp/d')"
+          echo "DIFF::first=$(printf '%s' "$PATH" | tr ':' '\n' | head -1 | sed 's#.*/rhp/##')"
+          echo "DIFF::lastp=$(printf '%s' "$PATH" | tr ':' '\n' | grep '/rhp/d' | tail -1 | sed 's#.*/rhp/##')"
