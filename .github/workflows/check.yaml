@@ -1,0 +1,348 @@
+# SG fixture of tox-dev/filelock check.yaml (upstream e0146e84). Changes: push on any branch (tags-ignore kept);
+# test matrix cut to py 3.14/3.13/pypy3.11 x ubuntu-latest/windows-latest with the exclude expression rewritten for
+# these values; -24.04/-2025 labels -> -latest; check (remote reusable) include cut to pkg_meta + type on windows;
+# jobs nfs/smb (sudo, mounts), symlink (HKLM registry), termux (docker), release (needs secrets), hooks dropped;
+# gate needs cut to the jobs kept; background: true of the coverage download and its wait: step removed (lci
+# refuses both keys, finding 1 of findings/sg.md); first step moves caches under runner.temp; DIFF:: markers added.
+name: "🧪 check"
+on:
+  workflow_dispatch:
+  push:
+    tags-ignore: ["**"]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  schedule:
+    - cron: "11 7 * * *"
+    - cron: "51 11 * * 1"
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  test:
+    name: "🧪 Test ${{ matrix.py }} - ${{ matrix.os }}"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        py:
+          - "3.14"
+          - "3.13"
+          - "pypy3.11"
+        os:
+          - ubuntu-latest
+          - windows-latest
+        # macOS keeps 3.15 and 3.15t on every event; the rest run only on the Monday cron.
+        exclude: ${{ fromJSON(github.event.schedule == '51 11 * * 1' && '[{"os":"windows-latest","py":"pypy3.11"}]' || '[{"os":"windows-latest","py":"pypy3.11"},{"os":"windows-latest","py":"3.13"}]') }}
+    steps:
+      - name: sg caches under runner.temp
+        shell: bash
+        run: |
+          t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+          for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+            echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+          echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+          if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+          if [ "$RUNNER_OS" = Linux ]; then
+            mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            mkdir -p "$t/appdata" "$t/localappdata"
+            echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+            echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+          fi
+      - name: "📥 Check out code"
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: "🐍 Install uv"
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: "📦 Install tox"
+        run: uv tool install --python-preference only-managed --python 3.15 tox --with tox-uv
+      - name: "🐍 Install Python ${{ matrix.py }}"
+        run: uv python install --python-preference only-managed ${{ matrix.py }}
+      - name: "📦 Set up test suite"
+        run: tox run -vv --notest --skip-missing-interpreters false -e ${{ matrix.py }}
+        env:
+          UV_PYTHON_PREFERENCE: only-managed
+      # PyPy runs unmeasured: coverage has no JIT path there, so the suite takes 12m rather than 2m and roughly 60 of
+      # its lock, heartbeat and poll deadlines lapse under the added latency, though they pass measured in isolation.
+      # PyPy is not a coverage source either: the 100% gate stays CPython's.
+      - name: "🧪 Run test suite"
+        id: suite
+        run: |
+          if [[ "${{ matrix.py }}" == pypy* ]]; then
+            tox run --skip-pkg-install -e ${{ matrix.py }} --
+          else
+            tox run --skip-pkg-install -e ${{ matrix.py }}
+          fi
+        shell: bash
+        env:
+          PYTEST_ADDOPTS: "-vv --durations=20"
+          UV_PYTHON_PREFERENCE: only-managed
+          DIFF_AGAINST: HEAD
+      - name: "📊 Rename coverage report file"
+        if: ${{ !startsWith(matrix.py, 'pypy') }}
+        run: |
+          import os; import sys
+          os.rename(f".tox/.coverage.${{ matrix.py }}", f".tox/.coverage.${{ matrix.py }}-{sys.platform}")
+        shell: python
+      - name: "📤 Upload coverage data"
+        if: ${{ !startsWith(matrix.py, 'pypy') }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          include-hidden-files: true
+          name: .coverage.${{ matrix.os }}.${{ matrix.py }}
+          path: ".tox/.coverage.*"
+          retention-days: 3
+      - name: markers
+        if: always()
+        shell: bash
+        run: echo "DIFF::suite_${{ matrix.py }}=${{ steps.suite.outcome }}"
+  graalpy:
+    name: "🧪 Test graalpy3.13 - ubuntu-latest (weekly)"
+    # GraalPy 25.4.4 sleeps up to a second for time.sleep(0) with an int, so every GIL yield in the threaded lock tests
+    # could cost a second, and the weekly run exceeded its timeout. The job stays off pull requests and pushes. A weekly
+    # run keeps the capability probes the suite gates on honest on a second runtime. It runs on one Linux job because
+    # those probes are a per-OS answer, and unmeasured, so the 100% gate stays CPython's.
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '51 11 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: sg caches under runner.temp
+        shell: bash
+        run: |
+          t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+          for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+            echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+          echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+          if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+          if [ "$RUNNER_OS" = Linux ]; then
+            mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            mkdir -p "$t/appdata" "$t/localappdata"
+            echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+            echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+          fi
+      - name: "📥 Check out code"
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: "🐍 Install uv"
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: "📦 Install tox"
+        run: uv tool install --python-preference only-managed --python 3.15 tox --with tox-uv
+      - name: "🐍 Install Python"
+        run: uv python install --python-preference only-managed graalpy3.13
+      - name: "📦 Set up test suite"
+        run: tox run -vv --notest --skip-missing-interpreters false -e graalpy3.13
+        env:
+          UV_PYTHON_PREFERENCE: only-managed
+      - name: "🧪 Run test suite"
+        run: tox run --skip-pkg-install -e graalpy3.13 --
+        env:
+          PYTEST_ADDOPTS: "-vv --durations=20"
+          UV_PYTHON_PREFERENCE: only-managed
+  coverage:
+    name: "📊 Combine coverage"
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: sg caches under runner.temp
+        shell: bash
+        run: |
+          t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+          for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+            echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+          echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+          if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+          if [ "$RUNNER_OS" = Linux ]; then
+            mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            mkdir -p "$t/appdata" "$t/localappdata"
+            echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+            echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+          fi
+      - name: "📥 Check out code"
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: "📩 Download coverage data"
+        id: coverage-data
+        uses: actions/download-artifact@v8.0.2
+        with:
+          path: .tox
+          pattern: .coverage.*
+          merge-multiple: true
+      - name: "🐍 Install uv"
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: "📦 Install tox"
+        run: uv tool install --python-preference only-managed --python 3.15 tox --with tox-uv
+      - name: "🏗️ Build package to generate version"
+        run: uv build --python 3.15 --python-preference only-managed --wheel . --out-dir dist
+      - name: "📦 Set up coverage tool"
+        run: tox -e coverage --notest
+        env:
+          UV_PYTHON_PREFERENCE: only-managed
+      - name: "📊 Combine and report coverage"
+        id: comb
+        run: tox -e coverage --skip-pkg-install
+        env:
+          UV_PYTHON_PREFERENCE: only-managed
+      - name: "📤 Upload HTML report"
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: html-report
+          path: .tox/htmlcov
+      - name: markers
+        if: always()
+        run: |
+          echo "DIFF::cov_dl=${{ steps.coverage-data.outcome }}"
+          echo "DIFF::cov_comb=${{ steps.comb.outcome }}"
+          echo "DIFF::cov_files=$(ls -a .tox | grep -c '^\.coverage\.')"
+  check:
+    name: "🔍 Check"
+    uses: tox-dev/github-workflows/.github/workflows/check.yaml@b9f1edf8ded87a4b7cf02bf504b23b3deac0309f # 6.9.0
+    permissions:
+      contents: read
+    with:
+      os: ubuntu-latest
+      include: |
+        [
+          {"env": "pkg_meta"},
+          {"env": "type", "os": "windows-latest"}
+        ]
+  capability:
+    name: "🧪 without ${{ matrix.block }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        block:
+          - fcntl
+          - sqlite3
+    steps:
+      - name: sg caches under runner.temp
+        shell: bash
+        run: |
+          t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+          for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+            echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+          echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+          if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+          if [ "$RUNNER_OS" = Linux ]; then
+            mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            mkdir -p "$t/appdata" "$t/localappdata"
+            echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+            echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+          fi
+      - name: "📥 Check out code"
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: "🐍 Install uv"
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: "🧪 Verify the fallback without ${{ matrix.block }}"
+        env:
+          FILELOCK_BLOCK_MODULE: ${{ matrix.block }}
+        run: |
+          uv venv
+          uv pip install .
+          export PYTHONPATH="$PWD/tasks/capability"
+          .venv/bin/python tasks/capability/assert_fallback.py
+          .venv/bin/python tasks/verify_filesystem.py
+  gate:
+    name: "🚦 ${{ github.event_name == 'pull_request' && 'Required checks pass' || 'Non-PR checks pass' }}"
+    if: ${{ !cancelled() }} # codespell:ignore cancelled
+    needs: [test, graalpy, coverage, check, capability]
+    runs-on: ubuntu-latest
+    steps:
+      - name: sg caches under runner.temp
+        shell: bash
+        run: |
+          t="$RUNNER_TEMP"; s="${SG_HOSTSHARE:-$RUNNER_TEMP}"
+          for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+            echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+          echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+          if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+          if [ "$RUNNER_OS" = Linux ]; then
+            mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            mkdir -p "$t/appdata" "$t/localappdata"
+            echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+            echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+          fi
+      - name: "🚦 Check all jobs passed"
+        uses: tox-dev/github-workflows/required-checks@6.9.0
+        with:
+          needs: ${{ toJSON(needs) }}
+          allow-skipped: graalpy
+      - name: markers
+        if: always()
+        run: |
+          echo "DIFF::gate_needs=${{ needs.test.result }},${{ needs.graalpy.result }},${{ needs.coverage.result }},${{ needs.check.result }},${{ needs.capability.result }}"
