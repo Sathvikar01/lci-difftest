@@ -1,0 +1,37 @@
+published ri-pctpath 5782c027e3
+published ri-symws bb21e9c3a0
+win ri-pctpath done
+win ri-symws done
+linux ri-pctpath done
+linux ri-symws done
+gh ri-pctpath 1 jobs
+gh ri-symws 1 jobs
+# ri-pctpath
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49240065137
+
+## windows (lci exit 0, 0.6s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pct.yml/pct", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+# ri-symws
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49240075989
+
+## windows (lci exit 0, 0.5s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "symws.yml/ws", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `symws.yml/ws` marker `hash_nonempty`: GitHub='n' lci='y'
+- `symws.yml/ws` marker `toplevel_eq_ws`: GitHub='n' lci='y'
+

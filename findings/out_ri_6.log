@@ -1,0 +1,20 @@
+published ri-tmokill ba9d1040b7
+win ri-tmokill done
+gh ri-tmokill 2 jobs
+linux ri-tmokill done
+# ri-tmokill
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49240964812
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "tmo.yml/tmo", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 132.8s, 2 GitHub jobs)
+
+- `tmo.yml/tmo (fgsleep)` marker `bg_alive`: GitHub='y' lci='n'
+- `tmo.yml/tmo (waitint)` marker `bg_alive`: GitHub='y' lci='n'
+- `tmo.yml/tmo (waitint)` marker `waited_alive`: GitHub='y' lci='n'
+

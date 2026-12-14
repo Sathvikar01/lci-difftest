@@ -1,0 +1,18 @@
+published ri-min-latepipe2 de51ccb519
+win ri-min-latepipe2 done
+linux ri-min-latepipe2 done
+gh ri-min-latepipe2 4 jobs
+# ri-min-latepipe2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49240489257
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "latepipe2.yml/long", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "latepipe2.yml/codes", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 95.2s, 4 GitHub jobs)
+
+- `latepipe2.yml/long` marker `long`: GitHub='w15=0 w25=0 w30=0 ' lci='w15=1 w25=1 w30=1 '
+

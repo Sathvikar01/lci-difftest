@@ -1,0 +1,44 @@
+published ri-which 17edf01e7e
+published ri-sig2 38259cbb5b
+win ri-which done
+linux ri-which done
+win ri-sig2 done
+gh ri-which 1 jobs
+gh ri-sig2 7 jobs
+linux ri-sig2 done
+# ri-which
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49239500201
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "which.yml/lookup", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `which.yml/lookup` marker `body_bash`: GitHub=None lci='/usr/bin/bash'
+- `which.yml/lookup` marker `body_py`: GitHub=None lci='ran'
+- `which.yml/lookup` marker `body_rish`: GitHub=None lci='ran'
+- `which.yml/lookup` marker `body_sh`: GitHub=None lci='ran'
+- `which.yml/lookup` marker `o_bash`: GitHub='failure' lci='success'
+- `which.yml/lookup` marker `o_py`: GitHub='failure' lci='success'
+- `which.yml/lookup` marker `o_rish`: GitHub='failure' lci='success'
+- `which.yml/lookup` marker `o_sh`: GitHub='failure' lci='success'
+- `which.yml/lookup` marker `ran_rish`: GitHub=None lci='b'
+
+# ri-sig2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49239507651
+
+## windows (lci exit 0, 0.4s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sig2.yml/sig", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 75.6s, 7 GitHub jobs)
+
+- MATCH
+

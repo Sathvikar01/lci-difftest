@@ -1,0 +1,42 @@
+name: tmo
+on: push
+jobs:
+  tmo:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [waitint, fgsleep]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: step that times out
+        id: s
+        timeout-minutes: 1
+        continue-on-error: true
+        run: |
+          sleep 301 >/dev/null 2>&1 &
+          echo $! > "$RUNNER_TEMP/bgpid"
+          if [ "${{ matrix.case }}" = waitint ]; then
+            sleep 201 >/dev/null 2>&1 &
+            echo $! > "$RUNNER_TEMP/fgpid"
+            wait $!
+          else
+            echo $$ > "$RUNNER_TEMP/shpid"
+            sleep 202
+          fi
+      - name: after timeout
+        if: always()
+        run: |
+          echo "DIFF::outcome=${{ steps.s.outcome }}"
+          b=$(cat "$RUNNER_TEMP/bgpid")
+          if kill -0 "$b" 2>/dev/null; then echo "DIFF::bg_alive=y"; else echo "DIFF::bg_alive=n"; fi
+          if [ -f "$RUNNER_TEMP/fgpid" ]; then
+            f=$(cat "$RUNNER_TEMP/fgpid")
+            if kill -0 "$f" 2>/dev/null; then echo "DIFF::waited_alive=y"; else echo "DIFF::waited_alive=n"; fi
+            kill "$f" 2>/dev/null || true
+          fi
+          if [ -f "$RUNNER_TEMP/shpid" ]; then
+            s=$(cat "$RUNNER_TEMP/shpid")
+            if kill -0 "$s" 2>/dev/null; then echo "DIFF::sh_alive=y"; else echo "DIFF::sh_alive=n"; fi
+          fi
+          kill "$b" 2>/dev/null || true

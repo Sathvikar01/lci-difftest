@@ -1,0 +1,41 @@
+name: latepipe2
+on: push
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: writer at 15, 40, 70 s
+        run: |
+          ( set +e
+            for d in 15 25 30; do
+              sleep $d
+              echo "late-write-$d"; echo "w$d=$?" >> "$RUNNER_TEMP/ri-long"
+            done ) &
+          echo started
+      - name: other step output in between
+        run: |
+          sleep 20
+          echo "middle step"
+      - name: report
+        run: |
+          sleep 55
+          echo "DIFF::long=$(tr '\n' ' ' < "$RUNNER_TEMP/ri-long" 2>/dev/null || echo none)"
+  codes:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [exit3, term, ok]
+    runs-on: ubuntu-latest
+    steps:
+      - name: holder and exit
+        id: s
+        continue-on-error: true
+        run: |
+          sleep 20 &
+          case "${{ matrix.case }}" in
+            exit3) exit 3 ;;
+            term) kill -TERM $$ ;;
+            ok) exit 0 ;;
+          esac
+      - run: echo "DIFF::outcome=${{ steps.s.outcome }}"

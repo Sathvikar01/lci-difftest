@@ -1,0 +1,34 @@
+name: sig2
+on: push
+jobs:
+  sig:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [rtmin, sig64, xfsz, realsegv, execsegv, trapterm, stop]
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: signal
+        id: s
+        timeout-minutes: 1
+        continue-on-error: ${{ matrix.case == 'stop' }}
+        run: |
+          echo "DIFF::start=${{ matrix.case }}"
+          case "${{ matrix.case }}" in
+            rtmin) kill -RTMIN $$ ;;
+            sig64) kill -64 $$ ;;
+            xfsz) ulimit -f 1; head -c 4096 /dev/zero > "$RUNNER_TEMP/big" ;;
+            realsegv|execsegv)
+              printf 'int main(void){volatile int *p = 0; return *p;}\n' > "$RUNNER_TEMP/sv.c"
+              gcc -o "$RUNNER_TEMP/sv" "$RUNNER_TEMP/sv.c"
+              ulimit -c 0
+              if [ "${{ matrix.case }}" = execsegv ]; then exec "$RUNNER_TEMP/sv"; fi
+              "$RUNNER_TEMP/sv" ;;
+            trapterm) trap 'echo "DIFF::trapped=yes"; exit 7' TERM; kill -TERM $$; sleep 1 ;;
+            stop) kill -STOP $$ ;;
+          esac
+          echo "DIFF::survived=${{ matrix.case }}"
+      - name: after
+        if: always()
+        run: echo "DIFF::outcome=${{ steps.s.outcome }}"

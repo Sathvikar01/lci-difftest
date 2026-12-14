@@ -1,0 +1,123 @@
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+lci exit=0
+ok True run 20261214T081600Z-98af
+== latepipe.yml/late step 1
+== latepipe.yml/late step 2
+DIFF::bash=rc=1
+DIFF::py=none
+== latepipe.yml/ok step 1
+== latepipe.yml/ok step 2
+DIFF::control=rc=0
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+lci exit=0
+ok True run 20261214T081632Z-c18a
+== latepipe2.yml/long step 1
+== latepipe2.yml/long step 2
+== latepipe2.yml/long step 3
+DIFF::long=w15=1 w25=1 w30=1 
+== latepipe2.yml/codes:0 step 1
+##[error]Process completed with exit code 3.
+== latepipe2.yml/codes:0 step 2
+DIFF::outcome=failure
+== latepipe2.yml/codes:1 step 1
+##[error]Process completed with exit code 143.
+== latepipe2.yml/codes:1 step 2
+DIFF::outcome=failure
+== latepipe2.yml/codes:2 step 1
+== latepipe2.yml/codes:2 step 2
+DIFF::outcome=success
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+lci exit=1
+ok False run 20261214T081819Z-78f2
+FAIL sig2.yml/sig 1 162
+FAIL sig2.yml/sig 1 192
+FAIL sig2.yml/sig 1 153
+FAIL sig2.yml/sig 1 139
+FAIL sig2.yml/sig 1 139
+== sig2.yml/sig:0 step 1
+DIFF::start=rtmin
+##[error]Process completed with exit code 162.
+== sig2.yml/sig:0 step 2
+DIFF::outcome=failure
+== sig2.yml/sig:1 step 1
+DIFF::start=sig64
+##[error]Process completed with exit code 192.
+== sig2.yml/sig:1 step 2
+DIFF::outcome=failure
+== sig2.yml/sig:2 step 1
+DIFF::start=xfsz
+##[error]Process completed with exit code 153.
+== sig2.yml/sig:2 step 2
+DIFF::outcome=failure
+== sig2.yml/sig:3 step 1
+DIFF::start=realsegv
+##[error]Process completed with exit code 139.
+== sig2.yml/sig:3 step 2
+DIFF::outcome=failure
+== sig2.yml/sig:4 step 1
+DIFF::start=execsegv
+##[error]Process completed with exit code 139.
+== sig2.yml/sig:4 step 2
+DIFF::outcome=failure
+== sig2.yml/sig:5 step 1
+DIFF::start=trapterm
+DIFF::trapped=yes
+##[error]Process completed with exit code 7.
+== sig2.yml/sig:5 step 2
+DIFF::outcome=failure
+== sig2.yml/sig:6 step 1
+DIFF::start=stop
+##[error]The action 'signal' has timed out after 1 minutes.
+== sig2.yml/sig:6 step 2
+DIFF::outcome=failure
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+lci exit=0
+ok True run 20261214T081941Z-501d
+== pct.yml/pct step 1
+DIFF::lang_set=y
+== pct.yml/pct step 2
+DIFF::pp_from=expanded
+DIFF::pp_body=ran
+== pct.yml/pct step 3
+DIFF::pq_from=literal
+DIFF::pq_body=ran
+== pct.yml/pct step 4
+DIFF::pr_from=expanded
+DIFF::pr_body=ran
+== pct.yml/pct step 5
+DIFF::o_pp=success
+DIFF::o_pq=success
+DIFF::o_pr=success
+DIFF::bash_sees_pr=n
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+lci exit=0
+ok True run 20261214T081950Z-a785
+== bg.yml/files step 1
+== bg.yml/files step 2
+##[error]Process completed with exit code 126.
+== bg.yml/files step 3
+##[error]Process completed with exit code 127.
+== bg.yml/files step 4
+== bg.yml/files step 5
+##[error]Process completed with exit code 126.
+== bg.yml/files step 6
+DIFF::ne=failure
+DIFF::crlf=failure
+DIFF::envs=success
+DIFF::mn=failure
+DIFF::crlf_bytes=0000000 # ! / u s r / b i n / e n v b
+DIFF::modes=noexec.sh:644 crlf.sh:755 envs.sh:755 
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+lci exit=1
+ok False run 20261214T082003Z-8b60
+FAIL sig.yml/sig 1 143
+FAIL sig.yml/sig 1 137
+FAIL sig.yml/sig 1 139
+lci 0.0.0-dev+138b83f2 (138b83f298508e40175176135d135c42393d4d0c, 2026-12-13T19:23:05Z, go1.27.4, linux/amd64, ldflags)
+lci exit=1
+ok False run 20261214T082028Z-032b
+FAIL sig2.yml/sig 1 162
+FAIL sig2.yml/sig 1 192
+FAIL sig2.yml/sig 1 153
+FAIL sig2.yml/sig 1 139
+FAIL sig2.yml/sig 1 139

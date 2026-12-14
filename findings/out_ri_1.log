@@ -1,0 +1,25 @@
+published ri-env1 5052add241
+win ri-env1 done
+linux ri-env1 done
+gh ri-env1 20 jobs
+# ri-env1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49238301472, https://github.com/sankalphs/lci-difftest/actions/runs/49238301427, https://github.com/sankalphs/lci-difftest/actions/runs/49238301516
+
+## windows (lci exit 0, 1.0s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bg.yml/bg", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bg.yml/files", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "probe.yml/probe", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sig.yml/sig", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 26.0s, 19 GitHub jobs)
+
+- `bg.yml/bg` marker `writer_done`: GitHub='tail-done' lci='none'
+- `probe.yml/probe (ubuntu-latest)` marker `fds`: GitHub='0 1 142 145 2 3 ' lci='0 1 2 3 '
+- `probe.yml/probe (ubuntu-latest)` marker `ghnames`: GitHub='ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED CI GITHUB_ACTION GITHUB_ACTIONS GITHUB_ACTION_REF GITHUB_ACTION_REPOSITORY GITHUB_ACTOR GITHUB_ACTOR_ID GITHUB_API_URL GITHUB_ARTIFACTS GITHUB_ARTIFACTS_LIST GITHUB_BASE_REF GITHUB_ENV GITHUB_EVENT_NAME GITHUB_EVENT_PATH GITHUB_GRAPHQL_URL GITHUB_HEAD_REF GITHUB_JOB GITHUB_OUTPUT GITHUB_PATH GITHUB_REF GITHUB_REF_NAME GITHUB_REF_PROTECTED GITHUB_REF_TYPE GITHUB_REPOSITORY GITHUB_REPOSITORY_ID GITHUB_REPOSITORY_OWNER GITHUB_REPOSITORY_OWNER_ID GITHUB_RETENTION_DAYS GITHUB_RUN_ATTEMPT GITHUB_RUN_ID GITHUB_RUN_NUMBER GITHUB_SERVER_URL GITHUB_SHA GITHUB_STATE GITHUB_STEP_SUMMARY GITHUB_TRIGGERING_ACTOR GITHUB_WORKFLOW GITHUB_WORKFLOW_REF GITHUB_WORKFLOW_SHA GITHUB_WORKSPACE ImageOS ImageVersion RUNNER_ARCH RUNNER_ENVIRONMENT RUNNER_NAME RUNNER_OS RUNNER_TEMP RUNNER_TOOL_CACHE RUNNER_TRACKING_ID RUNNER_WORKSPACE ' lci='CI GITHUB_ACTION GITHUB_ACTIONS GITHUB_ACTION_REF GITHUB_ACTION_REPOSITORY GITHUB_API_URL GITHUB_ARTIFACTS GITHUB_ARTIFACTS_LIST GITHUB_BASE_REF GITHUB_ENV GITHUB_EVENT_NAME GITHUB_EVENT_PATH GITHUB_GRAPHQL_URL GITHUB_HEAD_REF GITHUB_JOB GITHUB_OUTPUT GITHUB_PATH GITHUB_REF GITHUB_REF_NAME GITHUB_REF_PROTECTED GITHUB_REF_TYPE GITHUB_REPOSITORY GITHUB_REPOSITORY_OWNER GITHUB_RUN_ATTEMPT GITHUB_RUN_ID GITHUB_RUN_NUMBER GITHUB_SERVER_URL GITHUB_SHA GITHUB_STATE GITHUB_STEP_SUMMARY GITHUB_WORKFLOW GITHUB_WORKFLOW_REF GITHUB_WORKFLOW_SHA GITHUB_WORKSPACE RUNNER_ARCH RUNNER_ENVIRONMENT RUNNER_NAME RUNNER_OS RUNNER_TEMP RUNNER_TOOL_CACHE RUNNER_TRACKING_ID RUNNER_WORKSPACE '
+- `probe.yml/probe (ubuntu-latest)` marker `pyfds`: GitHub='0 1 2 3 142 145' lci='0 1 2 3'
+- `probe.yml/probe (ubuntu-latest)` marker `shfds`: GitHub='0 1 142 145 2 255 3 ' lci='0 1 2 255 3 '
+- `probe.yml/probe (ubuntu-latest)` marker `ulimit_s`: GitHub='16384' lci='8192'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "probe.yml/probe", "reason": "skip:os-mismatch"}]
+
