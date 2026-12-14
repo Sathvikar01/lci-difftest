@@ -1,0 +1,14 @@
+name: bashcr
+on: push
+jobs:
+  cr:
+    runs-on: windows-latest
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::bash_cr=$(tr -cd '\r' < "$0" | wc -c | tr -d ' ')"
+          echo "DIFF::bash_bytes=$(wc -c < "$0" | tr -d ' ')"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
