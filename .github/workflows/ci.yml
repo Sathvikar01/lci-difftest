@@ -1,0 +1,131 @@
+name: lj-exit
+on: push
+jobs:
+  exits:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      LJ_X: 'a b'
+      JAVA_TOOL_OPTIONS: -Dlj.x=1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: compile
+        shell: bash
+        run: |
+          mkdir out
+          javac -d out src/Exit.java src/Boom.java src/Props.java 2>&1 | grep -v Picked
+          echo "DIFF::compile_rc=${PIPESTATUS[0]}"
+      - name: bash exit codes
+        shell: bash
+        run: |
+          for n in 0 1 2 42 127 130 255 256 257; do
+            java -cp out Exit $n >/dev/null 2>&1; echo "DIFF::bash_rc_$n=$?"
+          done
+          java src/Exit.java 3 >/dev/null 2>&1; echo "DIFF::source_launch_rc=$?"
+          java -cp out Boom >/dev/null 2>err.txt; echo "DIFF::boom_rc=$?"
+          echo "DIFF::boom_err=$(grep -v Picked err.txt | head -2 | tr -d '\r' | tr '\n' '|')"
+          java -cp out NoSuchClass >/dev/null 2>err.txt; echo "DIFF::nocls_rc=$?"
+          echo "DIFF::nocls_err=$(grep -v Picked err.txt | head -1 | tr -d '\r')"
+          java -version 2>&1 | grep -c 'Picked up' | sed 's/^/DIFF::picked=/'
+          java -cp out Props
+      - name: javac errors
+        shell: bash
+        run: |
+          cd src
+          out=$(javac -d ../out Bad.java 2>&1 | grep -v Picked); rc=${PIPESTATUS[0]}
+          echo "DIFF::javac_rc=$rc"
+          echo "DIFF::javac_lines=$(echo "$out" | tr -d '\r' | wc -l)"
+          echo "$out" | tr -d '\r' | grep -E 'error:|errors?$' | sed 's/^/DIFF::javac_/; s/^DIFF::javac_\(.*\)$/DIFF::javac_msg=\1/' | head -4
+      - name: pipefail tee
+        id: pf
+        continue-on-error: true
+        shell: bash
+        run: |
+          java -cp out Exit 5 | tee tee.txt
+          echo "not reached"
+      - name: sh step
+        id: sh
+        continue-on-error: true
+        shell: sh
+        run: |
+          java -cp out Exit 6
+          echo "not reached"
+      - name: pwsh native fail no stop
+        id: pw1
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          java -cp out Exit 7
+          Write-Output "DIFF::pw_after_lastexit=$LASTEXITCODE"
+      - name: pwsh native fail last
+        id: pw2
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          java -cp out Exit 8
+      - name: cmd fail last
+        id: cm
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: cmd
+        run: java -cp out Exit 9
+      - name: cmd fail then echo
+        id: cm2
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: cmd
+        run: |
+          java -cp out Exit 10
+          echo after
+      - name: python shell exit
+        id: py
+        continue-on-error: true
+        shell: python
+        run: |
+          import subprocess,sys
+          sys.exit(subprocess.call(["java","-cp","out","Exit","11"]))
+      - name: outcomes
+        shell: bash
+        run: |
+          echo "DIFF::pf=${{ steps.pf.outcome }}"
+          echo "DIFF::sh=${{ steps.sh.outcome }}"
+          echo "DIFF::pw1=${{ steps.pw1.outcome }}"
+          echo "DIFF::pw2=${{ steps.pw2.outcome }}"
+          echo "DIFF::cm=${{ steps.cm.outcome }}"
+          echo "DIFF::cm2=${{ steps.cm2.outcome }}"
+          echo "DIFF::py=${{ steps.py.outcome }}"
+
+  planted:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: planted javac failure
+        run: javac -d out src/Bad.java
+      - name: not reached
+        run: echo "DIFF::unreachable=1"
+
+  exitcode:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: planted exit 42
+        run: java src/Exit.java 42
