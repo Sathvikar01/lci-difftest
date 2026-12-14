@@ -1,0 +1,15 @@
+on: push
+jobs:
+  cm:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    uses: ./.github/workflows/mp-callee.yml
+    with:
+      os: ${{ matrix.os }}
+      tag: cm
+  cp:
+    uses: ./.github/workflows/mp-callee.yml
+    with:
+      os: ubuntu-latest
+      tag: cp
