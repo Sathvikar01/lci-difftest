@@ -1,0 +1,37 @@
+on: push
+jobs:
+  m:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: make files
+        run: mkdir -p t; echo a > t/a.txt; echo b > t/b.txt
+      - name: drive of the workspace (Windows), empty on Linux
+        id: drv
+        run: if [ "$RUNNER_OS" = Windows ]; then echo "d=${GITHUB_WORKSPACE:0:2}" >> "$GITHUB_OUTPUT"; fi
+      - id: d1
+        continue-on-error: true
+        run: echo "DIFF::d1=${{ hashFiles(format('{0}t/a.txt', steps.drv.outputs.d)) }}"
+      - id: d2
+        continue-on-error: true
+        run: echo "DIFF::d2=${{ hashFiles(format('{0}t/*', steps.drv.outputs.d)) }}"
+      - id: d3
+        continue-on-error: true
+        run: echo "DIFF::d3=${{ hashFiles(steps.drv.outputs.d || '.') == hashFiles('.') }}"
+      - id: d4
+        continue-on-error: true
+        run: echo "DIFF::d4=${{ hashFiles('t/*') }}"
+      - id: unc
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        run: echo "DIFF::unc=${{ hashFiles('//*/rdshare/x.txt') }}"
+      - name: outcomes
+        if: always()
+        run: echo "DIFF::o=${{ steps.d1.outcome }} ${{ steps.d2.outcome }} ${{ steps.d3.outcome }} ${{ steps.unc.outcome }}"
