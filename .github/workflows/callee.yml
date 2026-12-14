@@ -1,0 +1,17 @@
+name: callee
+on: workflow_call
+jobs:
+  inner:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          echo "DIFF::callee_wf_file=${{ job.workflow_file_path }}"
+          echo "DIFF::callee_wf_ref=${{ job.workflow_ref }}"
+          echo "DIFF::callee_wf_repo=${{ job.workflow_repository }}"
+          echo "DIFF::callee_wf_sha_eq=${{ job.workflow_sha == github.sha }}"
+          echo "DIFF::callee_gh_wf_ref=${{ github.workflow_ref }}"
+          echo "DIFF::callee_crid=${{ case(job.check_run_id > 0, 'pos', 'notpos') }}"
+        shell: bash

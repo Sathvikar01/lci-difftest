@@ -1,0 +1,22 @@
+name: ctx
+on: push
+jobs:
+  own:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        n: [1, 2]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          echo "DIFF::own_${{ matrix.n }}_crid_type=${{ case(job.check_run_id > 0, 'pos', 'notpos') }}"
+          echo "DIFF::own_${{ matrix.n }}_wf_file=${{ job.workflow_file_path }}"
+          echo "DIFF::own_${{ matrix.n }}_wf_repo=${{ job.workflow_repository }}"
+          echo "DIFF::own_${{ matrix.n }}_wf_ref=${{ job.workflow_ref }}"
+          echo "DIFF::own_${{ matrix.n }}_wf_sha_eq=${{ job.workflow_sha == github.sha }}"
+          echo "DIFF::own_${{ matrix.n }}_gh_wf_ref=${{ github.workflow_ref }}"
+          echo "DIFF::own_${{ matrix.n }}_strat=${{ strategy.job-index }}/${{ strategy.job-total }}/${{ strategy.fail-fast }}/${{ strategy.max-parallel }}"
+          echo "DIFF::own_${{ matrix.n }}_env_crid=$( [ -n "$CHECK_RUN_ID" ] && echo set || echo unset )"
+        shell: bash
+  call:
+    uses: ./.github/workflows/callee.yml
