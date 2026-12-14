@@ -1,0 +1,103 @@
+name: rk-forms
+on: push
+jobs:
+  f:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o_plain: ${{ steps.s.outputs.o_plain }}
+      o_b64: ${{ steps.s.outputs.o_b64 }}
+      o_b64nl: ${{ steps.s.outputs.o_b64nl }}
+      o_b64pre: ${{ steps.s.outputs.o_b64pre }}
+      o_tojson: ${{ steps.s.outputs.o_tojson }}
+      o_url: ${{ steps.s.outputs.o_url }}
+      o_urllow: ${{ steps.s.outputs.o_urllow }}
+      o_upper: ${{ steps.s.outputs.o_upper }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: s
+        name: n1 ${{ secrets.RK_DUMMY }}
+        shell: bash
+        env:
+          V: ${{ secrets.RK_DUMMY }}
+          J: ${{ toJSON(secrets.RK_DUMMY) }}
+          F: ${{ format('[{0}]', secrets.RK_DUMMY) }}
+        run: |
+          PY=python3; [ "$RUNNER_OS" = Windows ] && PY=python
+          $PY forms.py s
+          echo "DIFF::s_len=${#V}"
+          echo "DIFF::s_sha=$(printf %s "$V" | sha256sum | cut -c1-12)"
+          echo "DIFF::s_tojson=[$J]"
+          echo "DIFF::s_fmt=$F"
+          printf 'DIFF::s_split=[%s' "${V:0:6}"; printf '%s]\n' "${V:6}"
+          echo "DIFF::s_stderr=[$V]" >&2
+          echo "::group::g[$V]"
+          echo "::endgroup::"
+          echo "::warning title=t[$V],file=f[$V].txt::m[$V]"
+          echo "sum [$V]" >> "$GITHUB_STEP_SUMMARY"
+          printf 'b64 %s\n' "$(printf %s "$V" | base64 -w0)" >> "$GITHUB_STEP_SUMMARY"
+          U=$($PY -c 'import os,urllib.parse;print(urllib.parse.quote(os.environ["V"],safe=""))')
+          {
+            echo "o_plain=$V"
+            echo "o_b64=$(printf %s "$V" | base64 -w0)"
+            echo "o_b64nl=$(echo "$V" | base64 -w0)"
+            echo "o_b64pre=$(printf 'user:%s' "$V" | base64 -w0)"
+            echo "o_tojson=$J"
+            echo "o_url=$U"
+            echo "o_urllow=$(printf %s "$U" | tr 'A-F' 'a-f')"
+            echo "o_upper=${V^^}"
+          } >> "$GITHUB_OUTPUT"
+          echo "E=$V" >> "$GITHUB_ENV"
+      - name: n3 ${{ env.E }}
+        shell: bash
+        run: echo "DIFF::envE=[$E]"
+  am:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: a
+        shell: bash
+        run: |
+          V='am.Q/r+s&t"u<v>'"'"'w 8'
+          echo "::add-mask::$V"
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+      - id: b
+        name: n2 ${{ steps.a.outputs.v }}
+        shell: bash
+        env:
+          V: ${{ steps.a.outputs.v }}
+          J: ${{ toJSON(steps.a.outputs.v) }}
+        run: |
+          PY=python3; [ "$RUNNER_OS" = Windows ] && PY=python
+          $PY forms.py a
+          echo "DIFF::a_tojson=[$J]"
+          echo "::warning title=t[$V],file=f[$V].txt::m[$V]"
+  r:
+    needs: f
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          A: ${{ needs.f.outputs.o_plain }}
+          B: ${{ needs.f.outputs.o_b64 }}
+          C: ${{ needs.f.outputs.o_b64nl }}
+          D: ${{ needs.f.outputs.o_b64pre }}
+          E: ${{ needs.f.outputs.o_tojson }}
+          G: ${{ needs.f.outputs.o_url }}
+          H: ${{ needs.f.outputs.o_urllow }}
+          I: ${{ needs.f.outputs.o_upper }}
+        run: echo "DIFF::outlens=${#A},${#B},${#C},${#D},${#E},${#G},${#H},${#I}"
+  tl:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - shell: bash
+        env:
+          V: ${{ secrets.RK_DUMMY }}
+        run: |
+          PY=python3; [ "$RUNNER_OS" = Windows ] && PY=python
+          $PY forms.py t
+          exit 3

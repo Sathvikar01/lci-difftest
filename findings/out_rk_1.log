@@ -1,0 +1,8 @@
+# rk-min-wdpath: lci abdb238b on Windows, result.json step error and failures (user paths replaced)
+steps[].error: working-directory %TEMP%\lci-difftest-work\fx_rk-min-wdpath-79c623a7\rkpath\a\b does not exist or is not a directory
+failures[].error: working-directory %TEMP%\lci-difftest-work\fx_rk-min-wdpath-79c623a7\rkpath\a\b does not exist or is not a directory
+failures[].tail: ['##[error]working-directory %TEMP%\\lci-difftest-work\\fx_rk-min-wdpath-79c623a7\\rkpath\\a\\b does not exist or is not a directory']
+
+# GitHub run 49246935463 (windows-latest, ubuntu-latest)
+##[error]An error occurred trying to start process 'C:\Program Files\Git\bin\bash.EXE' with working directory 'D:\a\lci-difftest\lci-difftest\***'. The directory name is invalid.
+##[error]An error occurred trying to start process '/usr/bin/bash' with working directory '/home/runner/work/lci-difftest/lci-difftest/***'. No such file or directory

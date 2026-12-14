@@ -1,0 +1,36 @@
+name: rk-ml
+on: push
+jobs:
+  p:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o1: ${{ steps.s.outputs.o1 }}
+      o2: ${{ steps.s.outputs.o2 }}
+      o3: ${{ steps.s.outputs.o3 }}
+      o4: ${{ steps.s.outputs.o4 }}
+      o5: ${{ steps.s.outputs.o5 }}
+    steps:
+      - id: s
+        name: n ${{ secrets.RK_ML }}
+        shell: bash
+        env: {M: "${{ secrets.RK_ML }}", R: "${{ secrets.RK_CR }}", J: "${{ toJSON(secrets.RK_ML) }}"}
+        run: |
+          echo "DIFF::lens=${#M},${#R}"
+          echo "DIFF::joined=[${M//$'\n'/ }]"
+          echo "DIFF::rjoined=[$(printf %s "$R" | tr '\r\n' '__')]"
+          echo "DIFF::json=[$J]"
+          echo "DIFF::brace=[a}b]"
+          echo "DIFF::b64=[$(printf %s "$M" | base64 -w0)]"
+          echo "DIFF::line2pad=[  rk-ml-two  ]"
+          echo "::warning title=t}::m}"
+          printf 'sum %s\n' "$M" >> "$GITHUB_STEP_SUMMARY"
+          { echo 'o1={"a":1}'; echo "o2=rk-ml-two"; echo "o3=x rk-cr-one"; echo "o4=$(printf %s "$M" | base64 -w0)"; echo "o5=plain"; } >> "$GITHUB_OUTPUT"
+  r:
+    needs: p
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env: {A: "${{ needs.p.outputs.o1 }}", B: "${{ needs.p.outputs.o2 }}", C: "${{ needs.p.outputs.o3 }}", D: "${{ needs.p.outputs.o4 }}", E: "${{ needs.p.outputs.o5 }}"}
+        run: echo "DIFF::outlens=${#A},${#B},${#C},${#D},${#E}"

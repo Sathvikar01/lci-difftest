@@ -1,0 +1,12 @@
+name: rk-wdvar
+on: push
+jobs:
+  w:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {id: a, continue-on-error: true, working-directory: "${{ secrets.RK_W1 }}", shell: bash, run: echo "DIFF::w1_ran=yes"}
+      - {id: b, continue-on-error: true, working-directory: "${{ secrets.RK_W2 }}", shell: bash, run: echo "DIFF::w2_ran=yes"}
+      - {id: c, continue-on-error: true, working-directory: "${{ secrets.RK_W3 }}", shell: bash, run: echo "DIFF::w3_ran=yes"}
+      - shell: bash
+        run: echo "DIFF::outcomes=${{ steps.a.outcome }},${{ steps.b.outcome }},${{ steps.c.outcome }}"

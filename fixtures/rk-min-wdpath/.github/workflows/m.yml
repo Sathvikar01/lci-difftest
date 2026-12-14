@@ -1,0 +1,10 @@
+name: rk-min-wdpath
+on: push
+jobs:
+  w:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - working-directory: ${{ secrets.RK_PATH }}
+        shell: bash
+        run: echo "DIFF::ran=yes"

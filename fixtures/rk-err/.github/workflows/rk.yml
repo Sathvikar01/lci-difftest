@@ -1,0 +1,56 @@
+name: rk-err
+on: push
+jobs:
+  wd:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: w
+        continue-on-error: true
+        working-directory: ${{ secrets.RK_PATH }}
+        shell: bash
+        run: echo "DIFF::wd_ran=yes"
+      - id: c
+        continue-on-error: true
+        working-directory: ${{ secrets.RK_WDC }}
+        shell: bash
+        run: echo "DIFF::wdc_ran=yes"
+      - shell: bash
+        run: echo "DIFF::wd_outcome=${{ steps.w.outcome }},${{ steps.c.outcome }}"
+  wdf:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - working-directory: ${{ secrets.RK_PATH }}
+        shell: bash
+        run: echo "DIFF::wdf_ran=yes"
+  ex1:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        timeout-minutes: ${{ secrets.RK_DUMMY }}
+        run: echo "DIFF::ex1_ran=yes"
+  ex2:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        continue-on-error: ${{ secrets.RK_DUMMY }}
+        run: echo "DIFF::ex2_ran=yes"
+  ex3:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          X: ${{ fromJSON(secrets.RK_DUMMY) }}
+        run: echo "DIFF::ex3_ran=yes"
+  ex4:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          X: ${{ fromJSON(format('{{"a":{0}}}', secrets.RK_DUMMY)) }}
+        run: echo "DIFF::ex4_ran=yes"

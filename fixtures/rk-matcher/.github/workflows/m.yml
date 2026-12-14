@@ -1,0 +1,13 @@
+name: rk-matcher
+on: push
+jobs:
+  m:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - {id: a, continue-on-error: true, shell: bash, env: {S: "${{ secrets.RK_PATH }}"}, run: 'echo "::add-matcher::$S"'}
+      - {id: b, continue-on-error: true, shell: bash, env: {S: "${{ secrets.RK_W1 }}"}, run: 'echo "::add-matcher::$S"'}
+      - {id: c, continue-on-error: true, shell: bash, env: {S: "${{ secrets.RK_W3 }}"}, run: 'echo "::add-matcher::$S"'}
+      - {id: d, continue-on-error: true, shell: bash, env: {S: "${{ secrets.RK_WDC }}"}, run: 'echo "::add-matcher::$S"'}
+      - shell: bash
+        run: echo "DIFF::outcomes=${{ steps.a.outcome }},${{ steps.b.outcome }},${{ steps.c.outcome }},${{ steps.d.outcome }}"

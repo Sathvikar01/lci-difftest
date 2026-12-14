@@ -1,0 +1,13 @@
+# rk-min-matcherslash: lci main 138b83f2 and 5b2d0a9 in WSL (secret RK_W1=rkw1dir/)
+=== lci-main-linux lci 0.0.0-dev+138b83f2 (138b83f298508e40
+ANN Unable to process command '::add-matcher::***' successfully.
+ANN Could not find file '~/difftest-work/fx_rk-min-matcherslash-4733d06d/rkw1dir'.
+LOG ##[error]Unable to process command '::add-matcher::***' successfully. | ##[error]Could not find file '~/difftest-work/fx_rk-min-matcherslash-4733d06d/rkw1dir'. | 
+=== lci-old-linux lci 0.0.0-dev+5b2d0a9d (5b2d0a9df5d29ff1
+LOG ::add-matcher::*** | 
+
+# GitHub run 49247881070
+##[error]Unable to process command '::add-matcher::***' successfully.
+##[error]Could not find file '/home/runner/work/lci-difftest/lci-difftest/***'.
+##[error]Unable to process command '::add-matcher::***' successfully.
+##[error]Could not find file 'D:\a\lci-difftest\lci-difftest\rkw1dir\'.
