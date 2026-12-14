@@ -1,0 +1,131 @@
+free commit MB 20361 13:26:21
+win rg-pluggy2 done
+free commit MB 20455 13:26:48
+linux rg-pluggy2 done (private tool cache)
+free commit MB 19539 13:28:36
+win rg-installer done
+free commit MB 20840 13:35:28
+linux rg-installer done (private tool cache)
+free commit MB 19384 13:37:44
+win rg-zipp done
+free commit MB 21531 13:42:27
+linux rg-zipp done (private tool cache)
+free commit MB 19562 13:45:42
+win rg-micromark done
+free commit MB 22098 13:53:42
+linux rg-micromark done (private tool cache)
+# rg-pluggy2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49238090273
+
+## windows (lci exit 0, 0.4s, 2 GitHub jobs)
+
+- `test.yml/test`: only in lci (skipped skip:needs-skipped)
+- `test.yml/test (windows-py312)`: only on GitHub (success)
+- `test.yml/test (windows-py313, 3.13, windows-latest, py313)`: only on GitHub (success)
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "test.yml/check-package", "reason": "skip:os-mismatch"}, {"id": "job:test.yml/test", "kind": "job", "job": "test.yml/test", "reason": "skip:needs-skipped"}]
+
+## linux (lci exit 0, 96.0s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "test.yml/test", "reason": "skip:os-mismatch"}]
+
+# rg-installer
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49237585133
+
+## windows (lci exit 0, 400.5s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:Ubuntu-latest", "kind": "runs-on", "job": "ci.yml/tests", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 125.7s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:Windows-latest", "kind": "runs-on", "job": "ci.yml/tests", "reason": "skip:os-mismatch"}]
+
+# rg-zipp
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49237593089
+
+## windows (lci exit 1, 271.8s, 2 GitHub jobs)
+
+- `main.yml/collateral`: only in lci (skipped skip:needs-skipped)
+- `main.yml/test`: only in lci (failure )
+- `main.yml/test (3.12, windows-latest) / run`: conclusion GitHub=success lci=failure
+- `main.yml/test (3.12, windows-latest) / run`: steps differ
+  - GitHub: [['rg caches under runner.temp', 'success'], ['Run actions/checkout@v4', 'success'], ['Setup Python', 'success'], ['Install tox', 'success'], ['Run', 'success'], ['Run ', 'skipped'], ['difftest markers', 'success']]
+  - lci:    [['rg caches under runner.temp', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Setup Python', 'success', ''], ['Install tox', 'success', ''], ['Run', 'failure', ''], ['Run', 'skipped', 'skip:previous-failure'], ['difftest markers', 'success', '']]
+- `main.yml/test (3.12, windows-latest) / run`: failing exit codes GitHub=[] lci=[1]
+- `main.yml/test (3.12, windows-latest) / run` marker `windows-latest-3.12-_plain`: GitHub='success' lci='failure'
+- `main.yml/test (3.13, windows-latest) / run`: conclusion GitHub=success lci=cancelled cancelled:fail-fast
+- `main.yml/test (3.13, windows-latest) / run`: steps differ
+  - GitHub: [['rg caches under runner.temp', 'success'], ['Run actions/checkout@v4', 'success'], ['Setup Python', 'success'], ['Install tox', 'success'], ['Run', 'success'], ['Run ', 'skipped'], ['difftest markers', 'success']]
+  - lci:    []
+- `main.yml/test (3.13, windows-latest) / run` marker `windows-latest-3.13-_job_coe`: GitHub='false' lci=None
+- `main.yml/test (3.13, windows-latest) / run` marker `windows-latest-3.13-_named`: GitHub='skipped' lci=None
+- `main.yml/test (3.13, windows-latest) / run` marker `windows-latest-3.13-_origin_main`: GitHub='yes' lci=None
+- `main.yml/test (3.13, windows-latest) / run` marker `windows-latest-3.13-_plain`: GitHub='success' lci=None
+- `main.yml/test (3.13, windows-latest) / run` marker `windows-latest-3.13-_py_major`: GitHub='3.13' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/test/run", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/collateral/run", "reason": "skip:os-mismatch"}, {"id": "job:main.yml/collateral", "kind": "job", "job": "main.yml/collateral", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/check", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 178.2s, 5 GitHub jobs)
+
+- `main.yml/check`: conclusion GitHub=success lci=failure
+- `main.yml/check`: steps differ
+  - GitHub: [['Decide whether the needed jobs succeeded or failed', 'success'], ['difftest markers', 'success']]
+  - lci:    [['Decide whether the needed jobs succeeded or failed', 'failure', ''], ['difftest markers', 'success', '']]
+- `main.yml/check`: failing exit codes GitHub=[] lci=[1]
+- `main.yml/check` marker `alls_green`: GitHub='success' lci='failure'
+- `main.yml/check` marker `needs_test`: GitHub='success' lci='failure'
+- `main.yml/collateral`: only in lci (success )
+- `main.yml/collateral (docs) / run` marker `ubuntu-latest-3.x-docs_py_major`: GitHub='3.15' lci='3.14'
+- `main.yml/test`: only in lci (failure )
+- `main.yml/test (3.12, ubuntu-latest) / run`: conclusion GitHub=success lci=failure
+- `main.yml/test (3.12, ubuntu-latest) / run`: steps differ
+  - GitHub: [['rg caches under runner.temp', 'success'], ['Run actions/checkout@v4', 'success'], ['Setup Python', 'success'], ['Install tox', 'success'], ['Run', 'success'], ['Run ', 'skipped'], ['difftest markers', 'success']]
+  - lci:    [['rg caches under runner.temp', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Setup Python', 'success', ''], ['Install tox', 'success', ''], ['Run', 'failure', ''], ['Run', 'skipped', 'skip:previous-failure'], ['difftest markers', 'success', '']]
+- `main.yml/test (3.12, ubuntu-latest) / run`: failing exit codes GitHub=[] lci=[2]
+- `main.yml/test (3.12, ubuntu-latest) / run` marker `ubuntu-latest-3.12-_plain`: GitHub='success' lci='failure'
+- `main.yml/test (3.13, ubuntu-latest) / run`: conclusion GitHub=success lci=cancelled cancelled:fail-fast
+- `main.yml/test (3.13, ubuntu-latest) / run`: steps differ
+  - GitHub: [['rg caches under runner.temp', 'success'], ['Run actions/checkout@v4', 'success'], ['Setup Python', 'success'], ['Install tox', 'success'], ['Run', 'success'], ['Run ', 'skipped'], ['difftest markers', 'success']]
+  - lci:    []
+- `main.yml/test (3.13, ubuntu-latest) / run` marker `ubuntu-latest-3.13-_job_coe`: GitHub='false' lci=None
+- `main.yml/test (3.13, ubuntu-latest) / run` marker `ubuntu-latest-3.13-_named`: GitHub='skipped' lci=None
+- `main.yml/test (3.13, ubuntu-latest) / run` marker `ubuntu-latest-3.13-_origin_main`: GitHub='yes' lci=None
+- `main.yml/test (3.13, ubuntu-latest) / run` marker `ubuntu-latest-3.13-_plain`: GitHub='success' lci=None
+- `main.yml/test (3.13, ubuntu-latest) / run` marker `ubuntu-latest-3.13-_py_major`: GitHub='3.13' lci=None
+- `main.yml/test (3.16, ubuntu-latest) / run`: conclusion GitHub=success lci=cancelled cancelled:fail-fast
+- `main.yml/test (3.16, ubuntu-latest) / run`: steps differ
+  - GitHub: [['rg caches under runner.temp', 'success'], ['Run actions/checkout@v4', 'success'], ['Setup Python', 'success'], ['Install tox', 'success'], ['Run', 'success'], ['Run ', 'skipped'], ['difftest markers', 'success']]
+  - lci:    []
+- `main.yml/test (3.16, ubuntu-latest) / run` marker `ubuntu-latest-3.16-_job_coe`: GitHub='true' lci=None
+- `main.yml/test (3.16, ubuntu-latest) / run` marker `ubuntu-latest-3.16-_named`: GitHub='skipped' lci=None
+- `main.yml/test (3.16, ubuntu-latest) / run` marker `ubuntu-latest-3.16-_origin_main`: GitHub='yes' lci=None
+- `main.yml/test (3.16, ubuntu-latest) / run` marker `ubuntu-latest-3.16-_plain`: GitHub='success' lci=None
+- `main.yml/test (3.16, ubuntu-latest) / run` marker `ubuntu-latest-3.16-_py_major`: GitHub='3.16' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/test/run", "reason": "skip:os-mismatch"}]
+
+# rg-micromark
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49237605021
+
+## windows (lci exit 0, 469.9s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/main", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 395.3s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/main", "reason": "skip:os-mismatch"}]
+

@@ -1,0 +1,6 @@
+gh rg-mdl-bug 36 jobs
+gh rg-rbenv2-bug 3 jobs
+gh rg-pluggy2-bug 5 jobs
+gh rg-installer-bug 4 jobs
+gh rg-zipp-bug 7 jobs
+gh rg-micromark-bug 4 jobs

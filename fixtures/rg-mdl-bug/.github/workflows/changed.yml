@@ -1,0 +1,62 @@
+# RG fixture of DavidAnson/markdownlint-cli2-action changed.yml (upstream 43213749). Changes: actions pinned by
+# SHA (tj-actions/changed-files v47, markdownlint-cli2-action v25); os matrix; DIFF:: markers;
+# files_ignore: test/** added (the fixture is one root commit: every file counts as changed).
+on: [push, pull_request]
+
+jobs:
+  lint:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - uses: tj-actions/changed-files@24d32ffd492484c1d75e0c0b894501ddb9d30d62 # v47
+      id: changed-files
+      with:
+        files: '**/*.md'
+        files_ignore: 'test/**'
+        separator: ","
+    - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25
+      id: lint
+      if: steps.changed-files.outputs.any_changed == 'true'
+      with:
+        globs: ${{ steps.changed-files.outputs.all_changed_files }}
+        separator: ","
+    - name: difftest markers
+      if: always()
+      shell: bash
+      run: |
+        echo "DIFF::changed_${{ runner.os }}_any=${{ steps.changed-files.outputs.any_changed }}"
+        echo "DIFF::changed_${{ runner.os }}_count=${{ steps.changed-files.outputs.all_changed_files_count }}"
+        echo "DIFF::changed_${{ runner.os }}_files=${{ steps.changed-files.outputs.all_changed_files }}"
+        echo "DIFF::changed_${{ runner.os }}_added=${{ steps.changed-files.outputs.added_files_count }}"
+        echo "DIFF::changed_${{ runner.os }}_outcome=${{ steps.changed-files.outcome }}"
+        echo "DIFF::changed_${{ runner.os }}_lint=${{ steps.lint.outcome }}"

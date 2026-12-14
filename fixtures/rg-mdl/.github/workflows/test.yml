@@ -1,0 +1,599 @@
+name: Test markdownlint-cli2-action
+
+# RG fixture of DavidAnson/markdownlint-cli2-action test.yml (upstream 43213749). Changes: every job gets
+# strategy.matrix.os [ubuntu-latest, windows-latest] (upstream: ubuntu-latest only); DIFF:: markers added; test-script setup-node gets
+# node-version: 24 (upstream: none, uses the image node).
+
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - 'dependabot/**'
+  workflow_dispatch:
+
+jobs:
+  test-script:
+    name: Run test script
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+    - run: npm clean-install
+    - run: npm run test
+  no-globs:
+    name: No globs (README.md, 0 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - uses: ./
+  one-glob-file:
+    name: One glob (test/errors.md, 3 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - uses: ./
+      with:
+        globs: test/errors.md
+      continue-on-error: true
+      id: test
+    - run: exit 1
+      if: steps.test.outcome != 'failure'
+    - run: echo "DIFF::${{ github.job }}_${{ runner.os }}_outcome=${{ steps.test.outcome }}"
+      if: always()
+      shell: bash
+  one-glob-pattern:
+    name: One glob (README.md, 0 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - uses: ./
+      with:
+        globs: '*.md'
+  two-globs:
+    name: Two globs (README.md and test/errors.md, 3 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - uses: ./
+      with:
+        globs: |
+          *.md
+          test/*.md
+      continue-on-error: true
+      id: test
+    - run: exit 1
+      if: steps.test.outcome != 'failure'
+    - run: echo "DIFF::${{ github.job }}_${{ runner.os }}_outcome=${{ steps.test.outcome }}"
+      if: always()
+      shell: bash
+  separator:
+    name: Separator (README.md and test/errors.md, 3 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - uses: ./
+      with:
+        globs: '*.md,test/*.md'
+        separator: ','
+      continue-on-error: true
+      id: test
+    - run: exit 1
+      if: steps.test.outcome != 'failure'
+    - run: echo "DIFF::${{ github.job }}_${{ runner.os }}_outcome=${{ steps.test.outcome }}"
+      if: always()
+      shell: bash
+  config:
+    name: config (test/errors.md, 2 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - run: rm .markdownlint.json
+    - uses: ./
+      with:
+        config: 'config/test.markdownlint.jsonc'
+        globs: 'test/*.md'
+      continue-on-error: true
+      id: test
+    - run: exit 1
+      if: steps.test.outcome != 'failure'
+    - run: echo "DIFF::${{ github.job }}_${{ runner.os }}_outcome=${{ steps.test.outcome }}"
+      if: always()
+      shell: bash
+  config-invalid:
+    name: config (invalid configuration file, fails)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - uses: ./
+      with:
+        config: 'invalid.markdownlint.jsonc'
+        globs: 'test/*.md'
+      continue-on-error: true
+      id: test
+    - run: exit 1
+      if: steps.test.outcome != 'failure'
+    - run: echo "DIFF::${{ github.job }}_${{ runner.os }}_outcome=${{ steps.test.outcome }}"
+      if: always()
+      shell: bash
+  package-json:
+    name: package.json (test/errors.md, 2 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - run: rm .markdownlint.json
+    - uses: ./
+      with:
+        config: 'config/package.json'
+        configPointer: '/markdownlint-cli2'
+        globs: 'test/*.md'
+      continue-on-error: true
+      id: test
+    - run: exit 1
+      if: steps.test.outcome != 'failure'
+    - run: echo "DIFF::${{ github.job }}_${{ runner.os }}_outcome=${{ steps.test.outcome }}"
+      if: always()
+      shell: bash
+  pyproject-toml:
+    name: pyproject.toml (test/errors.md, 2 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - run: rm .markdownlint.json
+    - uses: ./
+      with:
+        config: 'config/pyproject.toml'
+        configPointer: '/tool/markdownlint-cli2'
+        globs: 'test/*.md'
+      continue-on-error: true
+      id: test
+    - run: exit 1
+      if: steps.test.outcome != 'failure'
+    - run: echo "DIFF::${{ github.job }}_${{ runner.os }}_outcome=${{ steps.test.outcome }}"
+      if: always()
+      shell: bash
+  fix-true:
+    name: fix-true (test/errors.md, 0 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - uses: ./
+      with:
+        fix: true
+        globs: 'test/*.md'
+  fix-false:
+    name: fix-false (test/errors.md, 3 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - uses: ./
+      with:
+        fix: false
+        globs: 'test/*.md'
+      continue-on-error: true
+      id: test
+    - run: exit 1
+      if: steps.test.outcome != 'failure'
+    - run: echo "DIFF::${{ github.job }}_${{ runner.os }}_outcome=${{ steps.test.outcome }}"
+      if: always()
+      shell: bash
+  rules-pass:
+    name: custom rules (README.md, 0 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - run: rm .markdownlint.json
+    - uses: ./
+      with:
+        config: 'config/custom-rules-pass.markdownlint-cli2.jsonc'
+        globs: 'README.md'
+  rules-fail:
+    name: custom rules (README.md, 2 errors)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - run: rm .markdownlint.json
+    - uses: ./
+      with:
+        config: 'config/custom-rules-fail.markdownlint-cli2.jsonc'
+        globs: 'README.md'
+      continue-on-error: true
+      id: test
+    - run: exit 1
+      if: steps.test.outcome != 'failure'
+    - run: echo "DIFF::${{ github.job }}_${{ runner.os }}_outcome=${{ steps.test.outcome }}"
+      if: always()
+      shell: bash

@@ -1,0 +1,119 @@
+free commit MB 23362
+win rg-pfgs-ff done
+win rg-pfgs-ff done
+linux rg-pfgs-ff done
+linux rg-pfgs-ff done
+# rg-pfgs-ff
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49265718737
+
+## windows (lci exit 1, 19.0s, 1 GitHub jobs)
+
+- `pf.yml/pf (windows-latest)`: conclusion GitHub=success lci=failure
+- `pf.yml/pf (windows-latest)`: steps differ
+  - GitHub: [['rg caches under runner.temp', 'success'], ['Run actions/checkout@v4', 'success'], ['Run dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36', 'success'], ['Run actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea', 'success'], ['difftest markers', 'success']]
+  - lci:    [['rg caches under runner.temp', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Run dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36', 'success', ''], ['Run actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea', 'failure', ''], ['difftest markers', 'skipped', 'skip:previous-failure']]
+- `pf.yml/pf (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `pf.yml/pf (windows-latest)` marker `Windows_added`: GitHub='data/fixture.txt data/keep.txt data/mod.txt data/new.txt data/side.txt data/sub/deep.txt' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_changes`: GitHub='["data","md","added_data","deleted_any"]' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_data`: GitHub='true' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_data_count`: GitHub='6' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_data_files`: GitHub='data/fixture.txt data/keep.txt data/mod.txt data/new.txt data/side.txt data/sub/deep.txt' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_deleted`: GitHub='' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_deleted_any_count`: GitHub='21334' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_before_zero`: GitHub='false' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_commits`: GitHub='3' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_event`: GitHub='push' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_node`: GitHub='24' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_platform`: GitHub='win32' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_ref_fx`: GitHub='yes' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_repo`: GitHub='sankalphs/lci-difftest' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_result`: GitHub='ret-push' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_sha_ok`: GitHub='true' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_var`: GitHub='from-script' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_md`: GitHub='true' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_md_count`: GitHub='1526' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_outcomes`: GitHub='success,success' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pf.yml/pf", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 13.3s, 1 GitHub jobs)
+
+- `pf.yml/pf (ubuntu-latest)`: conclusion GitHub=success lci=failure
+- `pf.yml/pf (ubuntu-latest)`: steps differ
+  - GitHub: [['rg caches under runner.temp', 'success'], ['Run actions/checkout@v4', 'success'], ['Run dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36', 'success'], ['Run actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea', 'success'], ['difftest markers', 'success']]
+  - lci:    [['rg caches under runner.temp', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Run dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36', 'success', ''], ['Run actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea', 'failure', ''], ['difftest markers', 'skipped', 'skip:previous-failure']]
+- `pf.yml/pf (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pf.yml/pf", "reason": "skip:os-mismatch"}]
+
+free commit MB 23106
+win rg-pfgs-new done
+win rg-pfgs-new done
+linux rg-pfgs-new done
+linux rg-pfgs-new done
+# rg-pfgs-new
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49265754771
+
+## windows (lci exit 1, 16.6s, 1 GitHub jobs)
+
+- `pf.yml/pf (windows-latest)`: conclusion GitHub=success lci=failure
+- `pf.yml/pf (windows-latest)`: steps differ
+  - GitHub: [['rg caches under runner.temp', 'success'], ['Run actions/checkout@v4', 'success'], ['Run dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36', 'success'], ['Run actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea', 'success'], ['difftest markers', 'success']]
+  - lci:    [['rg caches under runner.temp', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Run dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36', 'success', ''], ['Run actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea', 'failure', ''], ['difftest markers', 'skipped', 'skip:previous-failure']]
+- `pf.yml/pf (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `pf.yml/pf (windows-latest)` marker `Windows_added`: GitHub='data/fixture.txt data/keep.txt data/mod.txt data/new.txt data/side.txt data/sub/deep.txt' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_changes`: GitHub='["data","md","added_data","deleted_any"]' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_data`: GitHub='true' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_data_count`: GitHub='6' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_data_files`: GitHub='data/fixture.txt data/keep.txt data/mod.txt data/new.txt data/side.txt data/sub/deep.txt' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_deleted`: GitHub='' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_deleted_any_count`: GitHub='21334' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_before_zero`: GitHub='true' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_commits`: GitHub='3' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_event`: GitHub='push' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_node`: GitHub='24' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_platform`: GitHub='win32' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_ref_fx`: GitHub='yes' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_repo`: GitHub='sankalphs/lci-difftest' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_result`: GitHub='ret-push' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_sha_ok`: GitHub='true' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_gs_var`: GitHub='from-script' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_md`: GitHub='true' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_md_count`: GitHub='1526' lci=None
+- `pf.yml/pf (windows-latest)` marker `Windows_outcomes`: GitHub='success,success' lci=None
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pf.yml/pf", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 11.8s, 1 GitHub jobs)
+
+- `pf.yml/pf (ubuntu-latest)`: conclusion GitHub=success lci=failure
+- `pf.yml/pf (ubuntu-latest)`: steps differ
+  - GitHub: [['rg caches under runner.temp', 'success'], ['Run actions/checkout@v4', 'success'], ['Run dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36', 'success'], ['Run actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea', 'success'], ['difftest markers', 'success']]
+  - lci:    [['rg caches under runner.temp', 'success', ''], ['Run actions/checkout@v4', 'success', ''], ['Run dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36', 'success', ''], ['Run actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea', 'failure', ''], ['difftest markers', 'skipped', 'skip:previous-failure']]
+- `pf.yml/pf (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_added`: GitHub='data/fixture.txt data/keep.txt data/mod.txt data/new.txt data/side.txt data/sub/deep.txt' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_changes`: GitHub='["data","md","added_data","deleted_any"]' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_data`: GitHub='true' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_data_count`: GitHub='6' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_data_files`: GitHub='data/fixture.txt data/keep.txt data/mod.txt data/new.txt data/side.txt data/sub/deep.txt' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_deleted`: GitHub='' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_deleted_any_count`: GitHub='21334' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_before_zero`: GitHub='true' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_commits`: GitHub='3' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_event`: GitHub='push' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_node`: GitHub='24' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_platform`: GitHub='linux' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_ref_fx`: GitHub='yes' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_repo`: GitHub='sankalphs/lci-difftest' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_result`: GitHub='ret-push' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_sha_ok`: GitHub='true' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_gs_var`: GitHub='from-script' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_md`: GitHub='true' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_md_count`: GitHub='1526' lci=None
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_outcomes`: GitHub='success,success' lci=None
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pf.yml/pf", "reason": "skip:os-mismatch"}]
+
+BATCH4 done

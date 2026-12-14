@@ -1,0 +1,65 @@
+published rg-min-bigenv d888465846
+free commit MB 22828 16:18:07
+win rg-min-bigenv done
+free commit MB 22671 16:18:26
+linux rg-min-bigenv done (private tool cache)
+gh rg-min-bigenv 2 jobs
+# rg-min-bigenv
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49268750169
+
+## windows (lci exit 0, 2.4s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "bigenv.yml/big", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.3s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "bigenv.yml/big", "reason": "skip:os-mismatch"}]
+
+free commit MB 21591
+win rg-pfgs-ff done
+linux rg-pfgs-ff done
+# rg-pfgs-ff
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49268349774
+
+## windows (lci exit 0, 20.2s, 1 GitHub jobs)
+
+- `pf.yml/pf (windows-latest)` marker `Windows_deleted_any_count`: GitHub='21412' lci='21472'
+- `pf.yml/pf (windows-latest)` marker `Windows_md_count`: GitHub='1544' lci='1545'
+
+lci gaps: [{"id": "vars:GITHUB_TOKEN", "kind": "vars", "job": "pf.yml/pf", "reason": "unsupported:var-not-set"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pf.yml/pf", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 14.7s, 1 GitHub jobs)
+
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_deleted_any_count`: GitHub='21412' lci='21472'
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_md_count`: GitHub='1544' lci='1545'
+
+lci gaps: [{"id": "vars:GITHUB_TOKEN", "kind": "vars", "job": "pf.yml/pf", "reason": "unsupported:var-not-set"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pf.yml/pf", "reason": "skip:os-mismatch"}]
+
+free commit MB 23132
+win rg-pfgs-new done
+linux rg-pfgs-new done
+# rg-pfgs-new
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49268385824
+
+## windows (lci exit 0, 21.6s, 1 GitHub jobs)
+
+- `pf.yml/pf (windows-latest)` marker `Windows_deleted_any_count`: GitHub='21412' lci='21472'
+- `pf.yml/pf (windows-latest)` marker `Windows_md_count`: GitHub='1544' lci='1545'
+
+lci gaps: [{"id": "vars:GITHUB_TOKEN", "kind": "vars", "job": "pf.yml/pf", "reason": "unsupported:var-not-set"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pf.yml/pf", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 17.8s, 1 GitHub jobs)
+
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_deleted_any_count`: GitHub='21412' lci='21472'
+- `pf.yml/pf (ubuntu-latest)` marker `Linux_md_count`: GitHub='1544' lci='1545'
+
+lci gaps: [{"id": "vars:GITHUB_TOKEN", "kind": "vars", "job": "pf.yml/pf", "reason": "unsupported:var-not-set"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pf.yml/pf", "reason": "skip:os-mismatch"}]
+
+BATCH5 done

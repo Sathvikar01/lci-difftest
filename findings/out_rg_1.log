@@ -1,0 +1,56 @@
+free commit MB 23920 13:16:34
+win rg-rbenv2 done
+free commit MB 19766 13:20:29
+linux rg-rbenv2 done (private tool cache)
+free commit MB 20975 13:21:16
+win rg-mdl done
+free commit MB 21885 13:24:31
+linux rg-mdl done (private tool cache)
+# rg-rbenv2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49238077282, https://github.com/sankalphs/lci-difftest/actions/runs/49238077313
+
+## windows (lci exit 1, 225.4s, 1 GitHub jobs)
+
+- `ci.yml/build (windows-latest)` marker `Windows_bin_rbenv_link`: GitHub='link' lci='nolink'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ci.yml/build", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "lint.yml/shellcheck", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 34.4s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ci.yml/build", "reason": "skip:os-mismatch"}]
+
+# rg-mdl
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49237562014, https://github.com/sankalphs/lci-difftest/actions/runs/49237562072, https://github.com/sankalphs/lci-difftest/actions/runs/49237562039, https://github.com/sankalphs/lci-difftest/actions/runs/49237562003
+
+## windows (lci exit 0, 184.9s, 18 GitHub jobs)
+
+- `test.yml/One glob (test/errors.md, 3 errors) (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/Separator (README.md and test/errors.md, 3 errors) (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/Two globs (README.md and test/errors.md, 3 errors) (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/config (invalid configuration file, fails) (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/config (test/errors.md, 2 errors) (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/custom rules (README.md, 2 errors) (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/fix-false (test/errors.md, 3 errors) (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/package.json (test/errors.md, 2 errors) (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/pyproject.toml (test/errors.md, 2 errors) (windows-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "changed.yml/lint", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "checkers.yml/linkcheck", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "checkers.yml/spellcheck", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "example.yml/lint", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "test.yml/test-script", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind
+
+## linux (lci exit 0, 67.5s, 18 GitHub jobs)
+
+- `test.yml/One glob (test/errors.md, 3 errors) (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/Separator (README.md and test/errors.md, 3 errors) (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/Two globs (README.md and test/errors.md, 3 errors) (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/config (invalid configuration file, fails) (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/config (test/errors.md, 2 errors) (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/custom rules (README.md, 2 errors) (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/fix-false (test/errors.md, 3 errors) (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/package.json (test/errors.md, 2 errors) (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+- `test.yml/pyproject.toml (test/errors.md, 2 errors) (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "changed.yml/lint", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "checkers.yml/linkcheck", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "checkers.yml/spellcheck", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "example.yml/lint", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "test.yml/test-script", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest",
+

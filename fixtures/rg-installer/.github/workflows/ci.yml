@@ -1,0 +1,92 @@
+name: CI
+
+# RG fixture of pypa/installer ci.yml (upstream d8b9c446). Changes: matrix cut to os [Windows, Ubuntu] x
+# python ["3.12", "3.13"] (MacOS and the pypy include dropped); first step moves caches under runner.temp;
+# DIFF:: markers added; release.yml dropped. The capitalized `${{ matrix.os }}-latest` labels stay as upstream.
+on: [push, pull_request, workflow_dispatch]
+
+env:
+  FORCE_COLOR: 1
+
+concurrency:
+  # prettier-ignore
+  group: >-
+    ${{ github.workflow }}-
+    ${{ github.ref_type }}-
+    ${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  tests:
+    name: tests / ${{ matrix.os }} / ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}-latest
+
+    strategy:
+      matrix:
+        os: [Windows, Ubuntu]
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: rg caches under runner.temp
+        shell: bash
+        run: |
+          t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+          for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+            echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+            echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+          done
+          echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+          echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+          if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+          if [ "$RUNNER_OS" = Linux ]; then
+            mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            mkdir -p "$t/appdata" "$t/localappdata"
+            echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+            echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Get Python to test against
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        id: py
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
+          cache: pip
+
+      - run: pip install nox
+
+      # prettier-ignore
+      - run: >
+          nox
+          -s test-${PYTHON_VERSION}
+          doctest-${PYTHON_VERSION}
+          --error-on-missing-interpreters
+        id: nox
+        shell: bash
+        env:
+          PYTHON_VERSION: ${{ matrix.python-version }}
+
+      - name: difftest markers
+        if: always()
+        shell: bash
+        env:
+          L: ${{ matrix.os }}-${{ matrix.python-version }}
+        run: |
+          echo "DIFF::${L}_nox=${{ steps.nox.outcome }}"
+          echo "DIFF::${L}_py_out=$(echo "${{ steps.py.outputs.python-version }}" | cut -d. -f1,2)"
+          echo "DIFF::${L}_cache_hit=${{ steps.py.outputs.cache-hit }}"
+          echo "DIFF::${L}_runner_os=${{ runner.os }}"
+          echo "DIFF::${L}_sessions=$(ls .nox 2>/dev/null | sort | tr '\n' ' ')"
+          echo "DIFF::${L}_doctest_out=$([ -f build/doctest/output.txt ] && grep -c 'passed' build/doctest/output.txt || echo none)"

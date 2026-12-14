@@ -1,0 +1,26 @@
+name: stdlib
+# RG minimal: which stdlib modules the setup-python interpreter has (jaraco/zipp tests import test.support).
+on: push
+
+jobs:
+  mods:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        py: ['3.12', '3.13']
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.py }}
+      - name: probe
+        shell: bash
+        run: |
+          for m in test test.support test.support.os_helper test.test_zipfile _testcapi _testinternalcapi idlelib tkinter turtledemo ensurepip venv lib2to3 sqlite3 ctypes; do
+            if python -c "import $m" >/dev/null 2>&1; then r=yes; else r=no; fi
+            echo "DIFF::${{ runner.os }}_${{ matrix.py }}_$m=$r"
+          done
+      - name: zipp-style import
+        shell: bash
+        run: python -c "from test.support.os_helper import FakePath, temp_dir; print('ok')"

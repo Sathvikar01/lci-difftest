@@ -1,0 +1,54 @@
+name: CI
+# RG fixture of rbenv/rbenv ci.yml (upstream 305403b9). Changes: matrix os macos-latest -> windows-latest
+# (Git Bash); bash shell named for the Windows leg; DIFF:: markers added; release.yml dropped.
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - name: rg caches under runner.temp
+      shell: bash
+      run: |
+        t="$RUNNER_TEMP"; s="${RG_HOSTSHARE:-$RUNNER_TEMP}"
+        for kv in npm_config_cache=npm-cache YARN_CACHE_FOLDER=yarn-cache npm_config_cache_dir=pnpm-cache npm_config_state_dir=pnpm-state GOCACHE=gocache GOLANGCI_LINT_CACHE=golangci-lint-cache GIT_CONFIG_GLOBAL=gitconfig; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in npm_config_store_dir=pnpm-store pnpm_config_store_dir=pnpm-store GOPATH=gopath GOMODCACHE=gomodcache; do
+          echo "${kv%%=*}=$s/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        for kv in UV_CACHE_DIR=uv-cache UV_TOOL_DIR=uv-tools UV_TOOL_BIN_DIR=uv-tool-bin UV_PYTHON_INSTALL_DIR=uv-python UV_PYTHON_BIN_DIR=uv-python-bin PRE_COMMIT_HOME=pre-commit DENO_DIR=deno-dir PIP_CACHE_DIR=pip-cache VIRTUALENV_OVERRIDE_APP_DATA=venv-appdata XDG_CACHE_HOME=xdg-cache XDG_DATA_HOME=xdg-data XDG_CONFIG_HOME=xdg-config; do
+          echo "${kv%%=*}=$t/${kv#*=}" >> "$GITHUB_ENV"
+        done
+        echo "UV_PYTHON_INSTALL_REGISTRY=0" >> "$GITHUB_ENV"
+        echo "$t/uv-tool-bin" >> "$GITHUB_PATH"; echo "$t/uv-python-bin" >> "$GITHUB_PATH"
+        if [ "$RUNNER_OS" = Windows ] && [ -n "$TEST_RESULTS" ]; then echo "TEST_RESULTS=$t/test-results" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Linux ]; then
+          mkdir -p "$t/home"; echo "HOME=$t/home" >> "$GITHUB_ENV"
+        fi
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$t/appdata" "$t/localappdata"
+          echo "APPDATA=$(cygpath -w "$t/appdata")" >> "$GITHUB_ENV"
+          echo "LOCALAPPDATA=$(cygpath -w "$t/localappdata")" >> "$GITHUB_ENV"
+        fi
+    - uses: actions/checkout@v7
+    - name: Install bats
+      run: git clone --depth 1 --branch v1.10.0 https://github.com/bats-core/bats-core.git bats
+    - name: Run tests
+      id: tests
+      run: PATH="./bats/bin:$PATH" test/run
+    - name: difftest markers
+      if: always()
+      run: |
+        echo "DIFF::${{ runner.os }}_tests=${{ steps.tests.outcome }}"
+        echo "DIFF::${{ runner.os }}_ci_var=${CI:-unset}"
+        echo "DIFF::${{ runner.os }}_bin_rbenv_link=$([ -L bin/rbenv ] && echo link || echo nolink)"
+        echo "DIFF::${{ runner.os }}_run_exec=$([ -x test/run ] && echo yes || echo no)"
+        echo "DIFF::${{ runner.os }}_rbenv_version=$(libexec/rbenv --version 2>&1 | sed 's/-.*//')"
