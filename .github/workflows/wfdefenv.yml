@@ -1,0 +1,17 @@
+name: wfdefenv
+on: push
+env:
+  WDX: sub2
+defaults:
+  run:
+    working-directory: ${{ env.WDX }}
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: echo "DIFF::wfdef=$(basename "$PWD")"

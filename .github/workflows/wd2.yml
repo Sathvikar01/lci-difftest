@@ -1,0 +1,103 @@
+name: wd2
+on: push
+env:
+  WDX: sub2
+jobs:
+  forms:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ${{ env.WDX }}/deep
+    steps:
+      - uses: actions/checkout@v4
+      - name: jobdefexpr
+        shell: bash
+        run: echo "DIFF::jobdef=$(basename "$PWD")"
+      - id: bs
+        name: backslash
+        working-directory: sub2\deep
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::bs=$(basename "$PWD")"
+      - id: dotbs
+        name: dot-backslash
+        working-directory: .\sub2
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::dotbs=$(basename "$PWD")"
+      - id: upper
+        name: upper
+        working-directory: SUB2
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::upper=$(basename "$PWD")"
+      - id: trail
+        name: trailing-sep
+        working-directory: sub2/deep//
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::trail=$(basename "$PWD")"
+      - id: ws
+        name: workspace-dot
+        working-directory: .
+        shell: bash
+        run: echo "DIFF::ws_is_ws=$([ "$PWD" -ef "$GITHUB_WORKSPACE" ] && echo yes || echo no)"
+      - id: home
+        name: tilde
+        working-directory: ~/
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::tilde_is_home=$([ "$PWD" -ef "$HOME" ] && echo yes || echo no)"
+      - id: envvar
+        name: dollar-var
+        working-directory: $RUNNER_TEMP
+        continue-on-error: true
+        shell: bash
+        run: echo "DIFF::dollar=$(basename "$PWD")"
+      - name: report
+        if: always()
+        working-directory: .
+        shell: bash
+        run: |
+          echo "DIFF::o=bs:${{ steps.bs.outcome }} dotbs:${{ steps.dotbs.outcome }} upper:${{ steps.upper.outcome }} trail:${{ steps.trail.outcome }} home:${{ steps.home.outcome }} envvar:${{ steps.envvar.outcome }}"
+  pathov:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - id: b
+        continue-on-error: true
+        env:
+          PATH: /swnope
+        shell: bash
+        run: echo "DIFF::b_path=$PATH"
+      - id: s
+        continue-on-error: true
+        env:
+          PATH: /swnope
+        shell: sh
+        run: echo "DIFF::s_path=$PATH"
+      - id: p
+        continue-on-error: true
+        env:
+          PATH: /swnope
+        shell: python
+        run: |
+          import os
+          print("DIFF::p_path=" + os.environ["PATH"])
+      - id: c
+        continue-on-error: true
+        env:
+          PATH: /swnope
+        shell: bash {0}
+        run: echo "DIFF::c_path=$PATH"
+      - name: report
+        if: always()
+        shell: bash
+        run: echo "DIFF::po=${{ steps.b.outcome }} ${{ steps.s.outcome }} ${{ steps.p.outcome }} ${{ steps.c.outcome }}"
