@@ -1,0 +1,9 @@
+task_cache:
+  - job: ci.yml/shsha
+    inputs: [src/a.txt]
+  - job: ci.yml/dshsha
+    inputs: [src/a.txt]
+  - job: ci.yml/runsha
+    inputs: [src/a.txt]
+  - job: ci.yml/shenv
+    inputs: [src/a.txt]
