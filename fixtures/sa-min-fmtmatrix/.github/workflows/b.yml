@@ -1,0 +1,11 @@
+name: b
+on: push
+jobs:
+  other:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::b_other=ran"

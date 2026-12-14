@@ -120,3 +120,23 @@
 08:55:36   result uh-itsd {'windows': 'MATCH', 'linux': 'DIFF'} []
 08:55:47 fixture ye-ff old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
 08:58:31   win ye-ff: ok 163s
+09:01:17   linux ye-ff: ok 164s
+09:01:17   compare ye-ff: ok 0s
+09:01:17   result ye-ff {'windows': 'MATCH', 'linux': 'MATCH'} []
+09:01:18 fixture vn-min-steptmfrac old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+09:05:20   win vn-min-steptmfrac: ok 240s
+09:09:32   linux vn-min-steptmfrac: ok 251s
+09:09:32   compare vn-min-steptmfrac: ok 0s
+09:09:32   result vn-min-steptmfrac {'windows': 'MATCH', 'linux': 'MATCH'} ['linux:fixed']
+09:09:33 fixture yy-min-pwshwidth old {'windows': 'MATCH', 'linux': 'DIFF'} - -(WSL tool)
+09:09:33   result yy-min-pwshwidth {} []
+09:09:33 fixture zn-py-lib old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+09:18:29   win zn-py-lib: ok 535s
+09:22:12   linux zn-py-lib: ok 221s
+09:22:12   compare zn-py-lib: ok 0s
+09:22:12   result zn-py-lib {'windows': 'MATCH', 'linux': 'DIFF'} []
+09:22:23 fixture v-size520k old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+09:22:36   win v-size520k: ok 12s
+09:22:46   linux v-size520k: ok 8s
+09:22:46   compare v-size520k: ok 0s
+09:22:46   result v-size520k {'windows': 'MATCH', 'linux': 'MATCH'} ['linux:fixed']

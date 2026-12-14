@@ -1,0 +1,155 @@
+09:22:56 fixture tc-min-hashnames old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:23:08   win tc-min-hashnames: ok 11s
+09:23:18   linux tc-min-hashnames: ok 9s
+09:23:18   compare tc-min-hashnames: ok 0s
+09:23:18   result tc-min-hashnames {'windows': 'DIFF', 'linux': 'MATCH'} []
+09:23:19 fixture tc-min-hashsp old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:23:30   win tc-min-hashsp: ok 10s
+09:23:39   linux tc-min-hashsp: ok 8s
+09:23:40   compare tc-min-hashsp: ok 0s
+09:23:40   result tc-min-hashsp {'windows': 'DIFF', 'linux': 'MATCH'} []
+09:23:40 fixture tc-min-rtmode old {'windows': 'MATCH', 'linux': 'DIFF'} - linux
+09:23:55   linux tc-min-rtmode: ok 13s
+09:23:55   compare tc-min-rtmode: ok 0s
+09:23:55   result tc-min-rtmode {'linux': 'DIFF'} []
+09:23:55 fixture tc-perm old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+09:24:11   win tc-perm: ok 14s
+09:24:25   linux tc-perm: ok 13s
+09:24:25   compare tc-perm: ok 0s
+09:24:25   result tc-perm {'windows': 'MATCH', 'linux': 'DIFF'} []
+09:24:26 fixture tc-names-fdcase old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+09:24:37   win tc-names-fdcase: ok 10s
+09:24:47   linux tc-names-fdcase: ok 8s
+09:24:47   compare tc-names-fdcase: ok 0s
+09:24:47   result tc-names-fdcase {'windows': 'MATCH', 'linux': 'MATCH'} []
+09:24:48 fixture uk-case old {'windows': 'MATCH', 'linux': 'MATCH'} win -(WSL tool)
+09:25:01   win uk-case: ok 12s
+09:25:01   compare uk-case: ok 0s
+09:25:01   result uk-case {'windows': 'MATCH'} []
+09:25:02 fixture uk-rtemp old {'windows': 'MATCH', 'linux': 'MATCH'} win -(WSL tool)
+09:25:20   win uk-rtemp: ok 17s
+09:25:20   compare uk-rtemp: ok 0s
+09:25:20   result uk-rtemp {'windows': 'MATCH'} []
+09:25:21 fixture vy-min-actsigned old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+09:25:31   win vy-min-actsigned: ok 9s
+09:25:40   linux vy-min-actsigned: ok 8s
+09:25:40   compare vy-min-actsigned: ok 0s
+09:25:40   result vy-min-actsigned {'windows': 'MATCH', 'linux': 'MATCH'} []
+09:25:41 fixture wc-legenv old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+09:25:57   win wc-legenv: ok 15s
+09:26:13   linux wc-legenv: ok 15s
+09:26:13   compare wc-legenv: ok 0s
+09:26:13   result wc-legenv {'windows': 'MATCH', 'linux': 'MATCH'} []
+09:26:14 fixture xs-ctx old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+09:26:27   win xs-ctx: ok 11s
+09:26:36   linux xs-ctx: ok 8s
+09:26:36   compare xs-ctx: ok 0s
+09:26:37   result xs-ctx {'windows': 'MATCH', 'linux': 'MATCH'} []
+09:26:37 fixture xs-min-coeexpr old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+09:26:47   win xs-min-coeexpr: ok 9s
+09:26:58   linux xs-min-coeexpr: ok 9s
+09:26:58   compare xs-min-coeexpr: ok 0s
+09:26:58   result xs-min-coeexpr {'windows': 'MATCH', 'linux': 'MATCH'} []
+09:26:59 fixture xs-min-perm old {'windows': 'MATCH', 'linux': 'DIFF'} win linux
+09:27:12   win xs-min-perm: ok 11s
+09:27:22   linux xs-min-perm: ok 9s
+09:27:22   compare xs-min-perm: ok 0s
+09:27:22   result xs-min-perm {'windows': 'MATCH', 'linux': 'MATCH'} ['linux:fixed']
+09:27:23 fixture xs-min-winfold old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:27:35   win xs-min-winfold: ok 11s
+09:27:46   linux xs-min-winfold: ok 10s
+09:27:47   compare xs-min-winfold: ok 0s
+09:27:47   result xs-min-winfold {'windows': 'DIFF', 'linux': 'MATCH'} []
+09:27:47 fixture xu-co-misc old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:27:50   win xu-co-misc: FAIL 2s le, os.path.join(ROOT, 'harness', 'local.py'), URL, m['branch'], m['sha'], out]
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'D:\\Coding\\lci-difftest\\harness\\local.py', 'https://github.com/sankalphs/lci-difftest.git', 'fx/xu-co-misc', '6c6f333338d605a4a671dd2b1ab099819f7d553c', 'D:\\Coding\\lci-difftest\\out\\xu-co-misc\\windows.json']' returned non-zero exit status 1.
+
+09:27:54   linux xu-co-misc: FAIL 2s b\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['wsl', '-d', 'Ubuntu-26.04', '--cd', '~', '-e', 'bash', '-c', "export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export DIFFTEST_WORK=$HOME/difftest-work; cd ~; python3 '/mnt/d/Coding/lci-difftest/harness/local.py' 'https://github.com/sankalphs/lci-difftest.git' 'fx/xu-co-misc' '6c6f333338d605a4a671dd2b1ab099819f7d553c' '/mnt/d/Coding/lci-difftest/out/xu-co-misc/linux.json' "]' returned non-zero exit status 1.
+
+09:27:54   result xu-co-misc {} ['windows:NORUN', 'linux:NORUN']
+09:27:54 fixture xu-disc-case old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:27:57   win xu-disc-case: FAIL 2s os.path.join(ROOT, 'harness', 'local.py'), URL, m['branch'], m['sha'], out]
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'D:\\Coding\\lci-difftest\\harness\\local.py', 'https://github.com/sankalphs/lci-difftest.git', 'fx/xu-disc-case', 'fb53290eeb57c6f61bcb28a490024062dcec0fd9', 'D:\\Coding\\lci-difftest\\out\\xu-disc-case\\windows.json']' returned non-zero exit status 1.
+
+09:28:01   linux xu-disc-case: FAIL 3s bprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['wsl', '-d', 'Ubuntu-26.04', '--cd', '~', '-e', 'bash', '-c', "export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export DIFFTEST_WORK=$HOME/difftest-work; cd ~; python3 '/mnt/d/Coding/lci-difftest/harness/local.py' 'https://github.com/sankalphs/lci-difftest.git' 'fx/xu-disc-case' 'fb53290eeb57c6f61bcb28a490024062dcec0fd9' '/mnt/d/Coding/lci-difftest/out/xu-disc-case/linux.json' "]' returned non-zero exit status 1.
+
+09:28:01   result xu-disc-case {} ['windows:NORUN', 'linux:NORUN']
+09:28:02 fixture xu-disc-many old {'windows': 'MATCH', 'linux': 'MATCH'} - linux
+09:28:06   linux xu-disc-many: FAIL 3s bprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['wsl', '-d', 'Ubuntu-26.04', '--cd', '~', '-e', 'bash', '-c', "export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export DIFFTEST_WORK=$HOME/difftest-work; cd ~; python3 '/mnt/d/Coding/lci-difftest/harness/local.py' 'https://github.com/sankalphs/lci-difftest.git' 'fx/xu-disc-many' 'f022c249cfc40e777082cef9711940b4a621aa81' '/mnt/d/Coding/lci-difftest/out/xu-disc-many/linux.json' "]' returned non-zero exit status 1.
+
+09:28:06   result xu-disc-many {} ['linux:NORUN']
+09:28:06 fixture xu-disc-names old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+09:28:09   win xu-disc-names: FAIL 2s .path.join(ROOT, 'harness', 'local.py'), URL, m['branch'], m['sha'], out]
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'D:\\Coding\\lci-difftest\\harness\\local.py', 'https://github.com/sankalphs/lci-difftest.git', 'fx/xu-disc-names', '037676905f550e880d2df33f8a0e816f06f8c660', 'D:\\Coding\\lci-difftest\\out\\xu-disc-names\\windows.json']' returned non-zero exit status 1.
+
+09:28:13   linux xu-disc-names: FAIL 2s rocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['wsl', '-d', 'Ubuntu-26.04', '--cd', '~', '-e', 'bash', '-c', "export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export DIFFTEST_WORK=$HOME/difftest-work; cd ~; python3 '/mnt/d/Coding/lci-difftest/harness/local.py' 'https://github.com/sankalphs/lci-difftest.git' 'fx/xu-disc-names' '037676905f550e880d2df33f8a0e816f06f8c660' '/mnt/d/Coding/lci-difftest/out/xu-disc-names/linux.json' "]' returned non-zero exit status 1.
+
+09:28:13   result xu-disc-names {} ['windows:NORUN', 'linux:NORUN']
+09:28:13 fixture xu-min-lfs old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:28:17   win xu-min-lfs: FAIL 2s le, os.path.join(ROOT, 'harness', 'local.py'), URL, m['branch'], m['sha'], out]
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'D:\\Coding\\lci-difftest\\harness\\local.py', 'https://github.com/sankalphs/lci-difftest.git', 'fx/xu-min-lfs', '5bdd92ce4489c4939026dd55bd90ea7670341fc6', 'D:\\Coding\\lci-difftest\\out\\xu-min-lfs\\windows.json']' returned non-zero exit status 1.
+
+09:28:20   linux xu-min-lfs: FAIL 2s b\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['wsl', '-d', 'Ubuntu-26.04', '--cd', '~', '-e', 'bash', '-c', "export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export DIFFTEST_WORK=$HOME/difftest-work; cd ~; python3 '/mnt/d/Coding/lci-difftest/harness/local.py' 'https://github.com/sankalphs/lci-difftest.git' 'fx/xu-min-lfs' '5bdd92ce4489c4939026dd55bd90ea7670341fc6' '/mnt/d/Coding/lci-difftest/out/xu-min-lfs/linux.json' "]' returned non-zero exit status 1.
+
+09:28:20   result xu-min-lfs {} ['windows:NORUN', 'linux:NORUN']
+09:28:21 fixture xu-min-wfcase old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:28:24   win xu-min-wfcase: FAIL 2s .path.join(ROOT, 'harness', 'local.py'), URL, m['branch'], m['sha'], out]
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'D:\\Coding\\lci-difftest\\harness\\local.py', 'https://github.com/sankalphs/lci-difftest.git', 'fx/xu-min-wfcase', 'cc48f066c44487bd3f2c075791465573c026b646', 'D:\\Coding\\lci-difftest\\out\\xu-min-wfcase\\windows.json']' returned non-zero exit status 1.
+
+09:28:27   linux xu-min-wfcase: FAIL 2s rocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['wsl', '-d', 'Ubuntu-26.04', '--cd', '~', '-e', 'bash', '-c', "export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export DIFFTEST_WORK=$HOME/difftest-work; cd ~; python3 '/mnt/d/Coding/lci-difftest/harness/local.py' 'https://github.com/sankalphs/lci-difftest.git' 'fx/xu-min-wfcase' 'cc48f066c44487bd3f2c075791465573c026b646' '/mnt/d/Coding/lci-difftest/out/xu-min-wfcase/linux.json' "]' returned non-zero exit status 1.
+
+09:28:27   result xu-min-wfcase {} ['windows:NORUN', 'linux:NORUN']
+09:28:28 fixture xu-names-bad old {'linux': 'MATCH'} - linux
+09:28:31   linux xu-names-bad: FAIL 2s bprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['wsl', '-d', 'Ubuntu-26.04', '--cd', '~', '-e', 'bash', '-c', "export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export DIFFTEST_WORK=$HOME/difftest-work; cd ~; python3 '/mnt/d/Coding/lci-difftest/harness/local.py' 'https://github.com/sankalphs/lci-difftest.git' 'fx/xu-names-bad' '096cd0c211e2151e132bc113f3546ca22cd143de' '/mnt/d/Coding/lci-difftest/out/xu-names-bad/linux.json' "]' returned non-zero exit status 1.
+
+09:28:31   result xu-names-bad {} ['linux:NORUN']
+09:28:32 fixture xu-names-case old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+09:28:35   win xu-names-case: FAIL 2s .path.join(ROOT, 'harness', 'local.py'), URL, m['branch'], m['sha'], out]
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', 'D:\\Coding\\lci-difftest\\harness\\local.py', 'https://github.com/sankalphs/lci-difftest.git', 'fx/xu-names-case', '7ce60d0294a5c1c8428b4b42ae0cb17c0c59780e', 'D:\\Coding\\lci-difftest\\out\\xu-names-case\\windows.json']' returned non-zero exit status 1.
+
+09:28:39   linux xu-names-case: FAIL 3s rocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['wsl', '-d', 'Ubuntu-26.04', '--cd', '~', '-e', 'bash', '-c', "export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export DIFFTEST_WORK=$HOME/difftest-work; cd ~; python3 '/mnt/d/Coding/lci-difftest/harness/local.py' 'https://github.com/sankalphs/lci-difftest.git' 'fx/xu-names-case' '7ce60d0294a5c1c8428b4b42ae0cb17c0c59780e' '/mnt/d/Coding/lci-difftest/out/xu-names-case/linux.json' "]' returned non-zero exit status 1.
+
+09:28:39   result xu-names-case {} ['windows:NORUN', 'linux:NORUN']
+09:28:39 fixture xw-min-ifstr old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+09:28:50   win xw-min-ifstr: ok 10s
+09:29:00   linux xw-min-ifstr: ok 10s
+09:29:01   compare xw-min-ifstr: ok 0s
+09:29:01   result xw-min-ifstr {'windows': 'MATCH', 'linux': 'MATCH'} []
+09:29:01 fixture zw-min-taskwip old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:29:14   win zw-min-taskwip: ok 11s
+09:29:23   linux zw-min-taskwip: ok 8s
+09:29:23   compare zw-min-taskwip: ok 0s
+09:29:23   result zw-min-taskwip {'windows': 'DIFF', 'linux': 'MATCH'} []
+09:29:23 fixture xs-big old {'windows': 'MATCH', 'linux': 'MATCH'} win linux
+09:30:45   win xs-big: ok 80s
+09:31:02   linux xs-big: ok 17s
+09:31:02   compare xs-big: ok 0s
+09:31:03   result xs-big {'windows': 'MATCH', 'linux': 'MATCH'} []

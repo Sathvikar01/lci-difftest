@@ -1,0 +1,18 @@
+09:36:26 fixture uu-min-homepath old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:36:57   win uu-min-homepath: ok 30s
+09:37:28   linux uu-min-homepath: ok 30s
+09:37:29   compare uu-min-homepath: ok 0s
+09:37:29   result uu-min-homepath {'windows': 'MATCH', 'linux': 'MATCH'} ['windows:fixed']
+09:37:29 fixture uu-homepath old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+09:37:51   win uu-homepath: ok 21s
+09:37:51   compare uu-homepath: ok 0s
+09:37:51   result uu-homepath {'windows': 'DIFF'} []
+09:37:51 fixture uu-launch2 old {'windows': 'DIFF', 'linux': 'MATCH'} win linux
+09:38:18   win uu-launch2: ok 26s
+09:38:30   linux uu-launch2: ok 12s
+09:38:31   compare uu-launch2: ok 0s
+09:38:31   result uu-launch2 {'windows': 'DIFF', 'linux': 'MATCH'} []
+09:38:31 fixture uu-min-homecase old {'windows': 'DIFF', 'linux': 'MATCH'} win -(WSL tool)
+09:38:44   win uu-min-homecase: ok 12s
+09:38:44   compare uu-min-homecase: ok 0s
+09:38:44   result uu-min-homecase {'windows': 'DIFF'} []

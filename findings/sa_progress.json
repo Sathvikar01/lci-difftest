@@ -1257,12 +1257,14 @@
   "win_ok": true,
   "linux_ok": true,
   "new": {
-   "windows": "DIFF",
+   "windows": "MATCH",
    "linux": "MATCH"
   },
-  "diffs": "# uu-min-homepath\n\nGitHub runs: https://github.com/<user>lphs/lci-difftest/actions/runs/48245445414\n\n## windows (lci exit 0, 0.9s, 1 GitHub jobs)\n\n- `min.yml/homepath` marker `hp_empty`: GitHub='C:\\\\Windows' lci='userprofile'\n- `min.yml/homepath` marker `hp_empty_launcher`: GitHub='C:\\\\Windows' lci='userprofile'\n- `min.yml/homepath` marker `up_empty`: GitHub='empty-home' lci='other'\n- `min.yml/homepath` marker `up_empty_launcher`: GitHub='empty-home' lci='other'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"min.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.1s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"min.yml/homepath\", \"reason\": \"skip:os-mismatch\"}]\n",
-  "ts": "2026-12-13 22:05",
-  "tags": []
+  "diffs": "# uu-min-homepath\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48245445414\n\n## windows (lci exit 0, 0.9s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"min.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.1s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"min.yml/homepath\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:37",
+  "tags": [
+   "windows:fixed"
+  ]
  },
  "j-min-coe-conclusion": {
   "old": {
@@ -3183,8 +3185,8 @@
   "new": {
    "windows": "DIFF"
   },
-  "diffs": "# uu-homepath\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48245241210\n\n## windows (lci exit 0, 3.9s, 1 GitHub jobs)\n\n- `homepath.yml/homepath` marker `hd_only`: GitHub='C:\\\\Windows' lci='<UP>'\n- `homepath.yml/homepath` marker `hp_empty`: GitHub='C:\\\\' lci='<UP>'\n- `homepath.yml/homepath` marker `hp_sys32_slash`: GitHub='C:\\\\Windows\\\\System32\\\\' lci='<UP>'\n- `homepath.yml/homepath` marker `hp_windows`: GitHub='C:\\\\Windows' lci='<UP>'\n- `homepath.yml/homepath` marker `pwsh_home_isset`: GitHub='False' lci='True'\n- `homepath.yml/homepath` marker `up_empty`: GitHub='/d/a/lci-difftest/lci-difftest/=|/d/bin' lci='/c/Users/<user>|<UP>/bin'\n- `homepath.yml/homepath` marker `up_override`: GitHub='C:\\\\uu-profile' lci='C:\\\\Users\\\\<user>'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"homepath.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n",
-  "ts": "2026-12-14 06:37",
+  "diffs": "# uu-homepath\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48245241210\n\n## windows (lci exit 0, 3.7s, 1 GitHub jobs)\n\n- `homepath.yml/homepath` marker `up_empty`: GitHub='/d/a/lci-difftest/lci-difftest/=|/d/bin' lci='/tmp/lci-difftest-work/fx_uu-homepath-a85fecab/=|/c/bin'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"homepath.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:37",
   "tags": []
  },
  "xo-min-bsesc": {
@@ -3421,8 +3423,8 @@
   "new": {
    "windows": "DIFF"
   },
-  "diffs": "# uu-min-homecase\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48245928757\n\n## windows (lci exit 0, 4.6s, 2 GitHub jobs)\n\n- `min.yml/homecase (0)` marker `b_home_keys`: GitHub='HOME|home' lci='HOME'\n- `min.yml/homecase (0)` marker `bm_home_keys`: GitHub='HOME|Home' lci='HOME'\n- `min.yml/homecase (0)` marker `c_home_key`: GitHub='home' lci='HOME'\n- `min.yml/homecase (1)` marker `b_home_keys`: GitHub='HOME|home' lci='HOME'\n- `min.yml/homecase (1)` marker `bm_home_keys`: GitHub='HOME|Home' lci='HOME'\n- `min.yml/homecase (1)` marker `c_home_key`: GitHub='home' lci='HOME'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"min.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n",
-  "ts": "2026-12-14 06:40",
+  "diffs": "# uu-min-homecase\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48245928757\n\n## windows (lci exit 0, 4.0s, 2 GitHub jobs)\n\n- `min.yml/homecase (0)` marker `b_home`: GitHub='C:\\\\uu-lower' lci='<UP>'\n- `min.yml/homecase (0)` marker `bm_home`: GitHub='C:\\\\uu-mixed' lci='<UP>'\n- `min.yml/homecase (1)` marker `b_home`: GitHub='C:\\\\uu-lower' lci='<UP>'\n- `min.yml/homecase (1)` marker `bm_home`: GitHub='C:\\\\uu-mixed' lci='<UP>'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"min.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:38",
   "tags": []
  },
  "yj-min-qerr": {
@@ -3523,8 +3525,8 @@
    "windows": "DIFF",
    "linux": "MATCH"
   },
-  "diffs": "# uu-launch2\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48245706468\n\n## windows (lci exit 0, 4.6s, 2 GitHub jobs)\n\n- `launch2.yml/launch2 (0)` marker `hd_slash`: GitHub='C:\\\\Windows' lci='userprofile'\n- `launch2.yml/launch2 (0)` marker `hp_sys_dot`: GitHub='C:\\\\Windows\\\\System32\\\\' lci='userprofile'\n- `launch2.yml/launch2 (0)` marker `hp_sys_fwd`: GitHub='C:\\\\Windows\\\\System32' lci='userprofile'\n- `launch2.yml/launch2 (0)` marker `hp_wow`: GitHub='C:\\\\Windows\\\\SysWOW64' lci='userprofile'\n- `launch2.yml/launch2 (0)` marker `pcase`: GitHub='plink_protocol=plink' lci='PLINK_PROTOCOL=plink'\n- `launch2.yml/launch2 (1)` marker `hd_slash`: GitHub='C:\\\\Windows' lci='userprofile'\n- `launch2.yml/launch2 (1)` marker `hp_sys_dot`: GitHub='C:\\\\Windows\\\\System32\\\\' lci='userprofile'\n- `launch2.yml/launch2 (1)` marker `hp_sys_fwd`: GitHub='C:\\\\Windows\\\\System32' lci='userprofile'\n- `launch2.yml/launch2 (1)` marker `hp_wow`: GitHub='C:\\\\Windows\\\\SysWOW64' lci='userprofile'\n- `launch2.yml/launch2 (1)` marker `pcase`: GitHub='plink_protocol=plink' lci='PLINK_PROTOCOL=plink'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"launch2.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.1s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"launch2.yml/launch2\", \"reason\": \"skip:os-mismatch\"}]\n",
-  "ts": "2026-12-14 06:42",
+  "diffs": "# uu-launch2\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48245706468\n\n## windows (lci exit 0, 5.0s, 2 GitHub jobs)\n\n- `launch2.yml/launch2 (0)` marker `hcase`: GitHub='C:\\\\uu-lower' lci='<UP>'\n- `launch2.yml/launch2 (0)` marker `pcase`: GitHub='plink_protocol=plink' lci='PLINK_PROTOCOL=plink'\n- `launch2.yml/launch2 (1)` marker `hcase`: GitHub='C:\\\\uu-lower' lci='<UP>'\n- `launch2.yml/launch2 (1)` marker `pcase`: GitHub='plink_protocol=plink' lci='PLINK_PROTOCOL=plink'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"launch2.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.1s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"launch2.yml/launch2\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:38",
   "tags": []
  },
  "uw-clsx-bug": {
@@ -5080,6 +5082,518 @@
   },
   "diffs": "# uh-itsd\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48217303597, https://github.com/sankalphs/lci-difftest/actions/runs/48217303591\n\n## windows (lci exit 0, 63.4s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"pre-commit.yaml/main\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"tests.yaml/tests\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"tests.yaml/typing\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 137.6s, 7 GitHub jobs)\n\n- `tests.yaml/3.10` marker `tox_envs`: GitHub='py3.10 ' lci='py3.10 py3.11 py3.12 py3.13 '\n- `tests.yaml/3.11` marker `tox_envs`: GitHub='py3.11 ' lci='py3.11 py3.12 py3.13 '\n- `tests.yaml/3.12` marker `tox_envs`: GitHub='py3.12 ' lci='py3.12 py3.13 '\n- `tests.yaml/PyPy` marker `python`: GitHub='pypy 3 11' lci='cpython 3 14'\n- `tests.yaml/PyPy` marker `tox_envs`: GitHub='pypy311 ' lci='py3.10 py3.11 py3.12 py3.13 pypy311 '\n- `tests.yaml/typing` marker `python`: GitHub='cpython 3 15' lci='cpython 3 14'\n- `tests.yaml/typing` marker `tox_envs`: GitHub='typing ' lci='py3.10 py3.11 py3.12 py3.13 pypy311 typing '\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"tests.yaml/tests\", \"reason\": \"skip:os-mismatch\"}]\n",
   "ts": "2026-12-14 08:55",
+  "tags": []
+ },
+ "ye-ff": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# ye-ff\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47802168499\n\n## windows (lci exit 1, 151.0s, 27 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/mp1_l\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/mp1b_l\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/mp2f_l\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/coe_l\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/ffx_l\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/stepto\n\n## linux (lci exit 1, 150.3s, 27 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/mp1_w\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/mp1b_w\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/mp2f_w\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/coe_w\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/ffx_w\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ff.yml/\n",
+  "ts": "2026-12-14 09:01",
+  "tags": []
+ },
+ "vn-min-steptmfrac": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "DIFF"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# vn-min-steptmfrac\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48099875355\n\n## windows (lci exit 1, 227.9s, 5 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/f06\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/f06x\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/f14\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/f19\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/ok\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 235.4s, 5 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/f06\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/f06x\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/f14\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/f19\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"frac.yml/ok\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:09",
+  "tags": [
+   "linux:fixed"
+  ]
+ },
+ "yy-min-pwshwidth": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "DIFF"
+  },
+  "wsl": false,
+  "win": false,
+  "wsl_tool": true,
+  "new": {},
+  "diffs": "",
+  "ts": "2026-12-14 09:09",
+  "tags": []
+ },
+ "zn-py-lib": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "DIFF"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "DIFF"
+  },
+  "diffs": "# zn-py-lib\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47716111329\n\n## windows (lci exit 1, 518.2s, 5 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ci.yml/pre-commit\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ci.yml/lint\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ci.yml/test\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ci.yml/nox\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"version:actions/setup-python\", \"kind\": \"version\", \"job\": \"ci.yml/nox\", \"reason\": \"failure:version-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"c\n\n## linux (lci exit 1, 196.0s, 8 GitHub jobs)\n\n- `ci.yml/Final Results` marker `nox`: GitHub='success' lci='failure'\n- `ci.yml/nox (ubuntu-latest)`: conclusion GitHub=success lci=failure\n- `ci.yml/nox (ubuntu-latest)`: steps differ\n  - GitHub: [['Run actions/checkout@v4', 'success'], ['Run actions/setup-python@v5', 'success'], ['Run python -m pip install nox tox', 'success'], ['nox tests on 3.12', 'success'], ['nox (default python)', 'success'], ['tox', 'success'], ['tox py311 (via PATH)', 'success']]\n  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run actions/setup-python@v5', 'success', ''], ['Run python -m pip install nox tox', 'success', ''], ['nox tests on 3.12', 'success', ''], ['nox (default python)', 'success', ''], ['tox', 'success', ''], ['tox py311 (via PATH)', 'failure', '']]\n- `ci.yml/nox (ubuntu-latest)`: failing exit codes GitHub=[] lci=[1]\n- `ci.yml/nox (ubuntu-latest)` marker `py311_on_path`: GitHub='1' lci='no'\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ci.yml/lint\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ci.yml/test\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ci.yml/nox\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"version:actions/setup-python\", \"kind\": \"version\", \"job\": \"ci.yml/nox\", \"reason\": \"failure:version-mismatch\"}]\n",
+  "ts": "2026-12-14 09:22",
+  "tags": []
+ },
+ "v-size520k": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "DIFF"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# v-size520k\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47671064926, https://github.com/sankalphs/lci-difftest/actions/runs/47671063324\n\n## windows (lci exit 1, 3.3s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"tests.yml/green\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"tests.yml/red\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.5s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"tests.yml/green\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"tests.yml/red\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:22",
+  "tags": [
+   "linux:fixed"
+  ]
+ },
+ "tc-min-hashnames": {
+  "old": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "diffs": "# tc-min-hashnames\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48254127356\n\n## windows (lci exit 0, 1.3s, 1 GitHub jobs)\n\n- `hashnames.yml/hash (windows-latest)` marker `h_ddir`: GitHub='e9b13fa893a0712888b981c525831b2a700efad1ced964ef391cdd712cd12d36' lci=''\n- `hashnames.yml/hash (windows-latest)` marker `h_ddirglob`: GitHub='e9b13fa893a0712888b981c525831b2a700efad1ced964ef391cdd712cd12d36' lci=None\n- `hashnames.yml/hash (windows-latest)` marker `h_dot`: GitHub='e9b13fa893a0712888b981c525831b2a700efad1ced964ef391cdd712cd12d36' lci=None\n- `hashnames.yml/hash (windows-latest)` marker `h_nul`: GitHub='e9b13fa893a0712888b981c525831b2a700efad1ced964ef391cdd712cd12d36' lci='5df6e0e2761359d30a8275058e299fcc0381534545f55cf43e41983f5d4c9456'\n- `hashnames.yml/hash (windows-latest)` marker `h_tree`: GitHub='355a3658774b710d37f2b1cef87de827091bdebb6766e27d70d12de648dcb9c6' lci=None\n- `hashnames.yml/hash (windows-latest)` marker `o`: GitHub='success success success success success success success' lci='failure success failure success success success failure'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"hashnames.yml/hash\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"hashnames.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.2s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"hashnames.yml/hash\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:23",
+  "tags": []
+ },
+ "tc-min-hashsp": {
+  "old": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "diffs": "# tc-min-hashsp\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48276200261\n\n## windows (lci exit 0, 0.8s, 1 GitHub jobs)\n\n- `hashsp.yml/hash (windows-latest)` marker `h_star`: GitHub='e9b13fa893a0712888b981c525831b2a700efad1ced964ef391cdd712cd12d36' lci=None\n- `hashsp.yml/hash (windows-latest)` marker `h_tree`: GitHub='e9b13fa893a0712888b981c525831b2a700efad1ced964ef391cdd712cd12d36' lci=None\n- `hashsp.yml/hash (windows-latest)` marker `o`: GitHub='success success' lci='failure failure'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"hashsp.yml/hash\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"hashsp.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.1s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"hashsp.yml/hash\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:23",
+  "tags": []
+ },
+ "tc-min-rtmode": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "DIFF"
+  },
+  "wsl": true,
+  "win": false,
+  "wsl_tool": false,
+  "linux_ok": true,
+  "new": {
+   "linux": "DIFF"
+  },
+  "diffs": "# tc-min-rtmode\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48276207451\n\n## linux (lci exit 1, 0.1s, 2 GitHub jobs)\n\n- `rtmode.yml/mode` marker `rt_mode`: GitHub='755' lci='700'\n",
+  "ts": "2026-12-14 09:23",
+  "tags": []
+ },
+ "tc-perm": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "DIFF"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "DIFF"
+  },
+  "diffs": "# tc-perm\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48254120420\n\n## windows (lci exit 0, 1.2s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"perm.yml/modes\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"perm.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.3s, 2 GitHub jobs)\n\n- `perm.yml/modes (ubuntu-latest)` marker `rt_mode`: GitHub='755' lci='700'\n- `perm.yml/modes (ubuntu-latest)` marker `tmpdir_set`: GitHub='' lci='yes'\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"perm.yml/modes\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:24",
+  "tags": []
+ },
+ "tc-names-fdcase": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# tc-names-fdcase\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48276190542\n\n## windows (lci exit 0, 1.3s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"names.yml/list\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"names.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.3s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"names.yml/list\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:24",
+  "tags": []
+ },
+ "uk-case": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": false,
+  "win": true,
+  "wsl_tool": true,
+  "win_ok": true,
+  "new": {
+   "windows": "MATCH"
+  },
+  "diffs": "# uk-case\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48233309128\n\n## windows (lci exit 1, 3.3s, 5 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"case.yml/wd\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"case.yml/hf\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"case.yml/la-upper\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"case.yml/la-file\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"case.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:25",
+  "tags": []
+ },
+ "uk-rtemp": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": false,
+  "win": true,
+  "wsl_tool": true,
+  "win_ok": true,
+  "new": {
+   "windows": "MATCH"
+  },
+  "diffs": "# uk-rtemp\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48233302066\n\n## windows (lci exit 1, 8.6s, 4 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"rt.yml/wipe\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"rt.yml/rmdir\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"rt.yml/pwipe\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"rt.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:25",
+  "tags": []
+ },
+ "vy-min-actsigned": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# vy-min-actsigned\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/48207616901\n\n## windows (lci exit 0, 0.6s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ci.yml/a\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 0, 0.1s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ci.yml/a\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:25",
+  "tags": []
+ },
+ "wc-legenv": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# wc-legenv\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47987631528\n\n## windows (lci exit 0, 6.8s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"legenv.yml/leg\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"legenv.yml/fails\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 6.2s, 3 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"legenv.yml/leg\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:26",
+  "tags": []
+ },
+ "xs-ctx": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# xs-ctx\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47756687302\n\n## windows (lci exit 0, 3.4s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ctx.yml/ctx\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ctx.yml/later\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"ctx.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.4s, 3 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ctx.yml/ctx\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"ctx.yml/later\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:26",
+  "tags": []
+ },
+ "xs-min-coeexpr": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# xs-min-coeexpr\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47756695852\n\n## windows (lci exit 1, 0.5s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"c.yml/j\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"c.yml/after\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"c.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.2s, 3 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"c.yml/j\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:26",
+  "tags": []
+ },
+ "xs-min-perm": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "DIFF"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# xs-min-perm\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47757365468\n\n## windows (lci exit 0, 0.9s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"m.yml/m\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"m.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.2s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"m.yml/m\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:27",
+  "tags": [
+   "linux:fixed"
+  ]
+ },
+ "xs-min-winfold": {
+  "old": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "diffs": "# xs-min-winfold\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47757411710\n\n## windows (lci exit 0, 2.5s, 1 GitHub jobs)\n\n- `m.yml/m (windows-latest)` marker `f01`: GitHub='' lci='41ac30f633ba4010f8f197a3e0605038e1a9249e20d7090c4c616cb17da50b79'\n- `m.yml/m (windows-latest)` marker `f02`: GitHub='' lci='8d1268b9b9fcccdb02ebeb666c88c8d21cdb706c9fc1626278659b2d7cfb86c0'\n- `m.yml/m (windows-latest)` marker `f03`: GitHub='' lci='899bf13b659833e46133cc3e2a6280351c1aab0c1867d4671da0ba3c903ba5ae'\n- `m.yml/m (windows-latest)` marker `f04`: GitHub='b79778766f20733dd00d4ade4646abde1b48ad2ff06905be94830274ce22f16a' lci='13cfc36b584708a0534c6103db77762cc4dd0927ac8325499379e0ac6fa1dba9'\n- `m.yml/m (windows-latest)` marker `o01`: GitHub='b7bd1a01a72ad162cafb5ee3f8b672bbabfe38e9d782ca20e9d93456647b6c4e' lci='fa703f200310855c8cdd08ca454e540d4304f9496c676bef279e83084a5a53ed'\n- `m.yml/m (windows-latest)` marker `w01`: GitHub='ed895d67acdbf0e3c7b081ed0ca205345d4a83664b2cb63cd4b0136a39d4c662' lci=''\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"m.yml/m\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"m.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.4s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"m.yml/m\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:27",
+  "tags": []
+ },
+ "xu-co-misc": {
+  "old": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": false,
+  "linux_ok": false,
+  "new": {},
+  "diffs": "",
+  "ts": "2026-12-14 09:27",
+  "tags": [
+   "windows:NORUN",
+   "linux:NORUN"
+  ]
+ },
+ "xu-disc-case": {
+  "old": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": false,
+  "linux_ok": false,
+  "new": {},
+  "diffs": "",
+  "ts": "2026-12-14 09:28",
+  "tags": [
+   "windows:NORUN",
+   "linux:NORUN"
+  ]
+ },
+ "xu-disc-many": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": false,
+  "wsl_tool": false,
+  "linux_ok": false,
+  "new": {},
+  "diffs": "",
+  "ts": "2026-12-14 09:28",
+  "tags": [
+   "linux:NORUN"
+  ]
+ },
+ "xu-disc-names": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": false,
+  "linux_ok": false,
+  "new": {},
+  "diffs": "",
+  "ts": "2026-12-14 09:28",
+  "tags": [
+   "windows:NORUN",
+   "linux:NORUN"
+  ]
+ },
+ "xu-min-lfs": {
+  "old": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": false,
+  "linux_ok": false,
+  "new": {},
+  "diffs": "",
+  "ts": "2026-12-14 09:28",
+  "tags": [
+   "windows:NORUN",
+   "linux:NORUN"
+  ]
+ },
+ "xu-min-wfcase": {
+  "old": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": false,
+  "linux_ok": false,
+  "new": {},
+  "diffs": "",
+  "ts": "2026-12-14 09:28",
+  "tags": [
+   "windows:NORUN",
+   "linux:NORUN"
+  ]
+ },
+ "xu-names-bad": {
+  "old": {
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": false,
+  "wsl_tool": false,
+  "linux_ok": false,
+  "new": {},
+  "diffs": "",
+  "ts": "2026-12-14 09:28",
+  "tags": [
+   "linux:NORUN"
+  ]
+ },
+ "xu-names-case": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": false,
+  "linux_ok": false,
+  "new": {},
+  "diffs": "",
+  "ts": "2026-12-14 09:28",
+  "tags": [
+   "windows:NORUN",
+   "linux:NORUN"
+  ]
+ },
+ "xw-min-ifstr": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# xw-min-ifstr\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47772054993\n\n## windows (lci exit 1, 1.0s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"a.yml/t\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"a.yml/f\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.1s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"a.yml/t\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"a.yml/f\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:29",
+  "tags": []
+ },
+ "zw-min-taskwip": {
+  "old": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "DIFF",
+   "linux": "MATCH"
+  },
+  "diffs": "# zw-min-taskwip\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47726985163\n\n## windows (lci exit 1, 0.7s, 3 GitHub jobs)\n\n- `task.yml/lint (windows-latest)`: conclusion GitHub=cancelled lci=failure\n- `task.yml/lint (windows-latest)`: steps differ\n  - GitHub: [['Run actions/checkout@v4', 'cancelled'], ['Run python -c \"import json,os,sys; m=json.loads(os.environ[\\'CTX\\'])[\\'event\\'][\\'head_commit\\'][\\'message\\'].lower(); print(\\'DIFF::wip=\\' + str(\\'wip\\' in m)); sys.exit(\\'wip\\' in m)\"', 'skipped']]\n  - lci:    [['Run actions/checkout@v4', 'success', ''], ['Run python -c \"import json,os,sys; m=json.loads(os.environ[\\'CTX\\'])[\\'event\\'][\\'head_commit\\'][\\'message\\'].lower(); print(\\'DIFF::wip=\\' + str(\\'wip\\' in m)); sys.exit(\\'wip\\' in m)\"', 'failure', '']]\n- `task.yml/lint (windows-latest)`: failing exit codes GitHub=[] lci=[1]\n- `task.yml/lint (windows-latest)` marker `wip`: GitHub=None lci='True'\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"task.yml/lint\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"task.yml/sha\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"task.yml/usesha\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 0.2s, 3 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"task.yml/lint\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"task.yml/sha\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"task.yml/usesha\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:29",
+  "tags": []
+ },
+ "xs-big": {
+  "old": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "wsl": true,
+  "win": true,
+  "wsl_tool": false,
+  "win_ok": true,
+  "linux_ok": true,
+  "new": {
+   "windows": "MATCH",
+   "linux": "MATCH"
+  },
+  "diffs": "# xs-big\n\nGitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/47756679963\n\n## windows (lci exit 0, 72.3s, 1 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"big.yml/big\", \"reason\": \"skip:os-mismatch\"}, {\"id\": \"runs-on:ubuntu-latest\", \"kind\": \"runs-on\", \"job\": \"big.yml/planted\", \"reason\": \"skip:os-mismatch\"}]\n\n## linux (lci exit 1, 4.4s, 2 GitHub jobs)\n\n- MATCH\n\nlci gaps: [{\"id\": \"runs-on:windows-latest\", \"kind\": \"runs-on\", \"job\": \"big.yml/big\", \"reason\": \"skip:os-mismatch\"}]\n",
+  "ts": "2026-12-14 09:31",
   "tags": []
  }
 }

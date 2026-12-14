@@ -12,8 +12,9 @@ import json, os, re, shutil, subprocess, sys, tempfile, time, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TMP = tempfile.gettempdir()
-BK = os.path.join(TMP, 'sa-backup')
-NEW = os.path.join(TMP, 'sa-new')
+SAW = os.environ.get('SA_WORK', 'D:/Coding/sa-work')  # outside %TEMP%: something deleted entries there
+BK = os.path.join(SAW, 'sa-backup')
+NEW = os.path.join(SAW, 'sa-new')
 PROG = os.path.join(ROOT, 'findings', 'sa_progress.json')
 FILES = ('windows.json', 'linux.json', 'report.md', 'summary.json')
 # WSL lost these tools in the 2026-12-10 reset.
