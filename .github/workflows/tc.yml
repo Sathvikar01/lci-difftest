@@ -1,0 +1,46 @@
+name: rv-min-tcmerge
+on: push
+# Maven files go to settings-path under runner.temp on both sides (never ~/.m2).
+jobs:
+  tc:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: homes
+        run: |
+          {
+            echo "MAVEN_OPTS=-Dmaven.repo.local=$RUNNER_TEMP/m2"
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle"
+          } >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = Windows ]; then echo "PY=python" >> "$GITHUB_ENV"; else echo "PY=python3" >> "$GITHUB_ENV"; fi
+      # order: a second call with another id
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/order', mvn-toolchain-id: first}
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/order', mvn-toolchain-id: second}
+      - run: $PY tools/mx.py order "$RUNNER_TEMP/order"
+      # duplicate: a second call with the same id
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/dup'}
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/dup'}
+      - run: $PY tools/mx.py dup "$RUNNER_TEMP/dup"
+      # overwrite-settings false on the second call
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/keep', mvn-toolchain-id: one}
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/keep', mvn-toolchain-id: two, overwrite-settings: 'false'}
+      - run: $PY tools/mx.py keep "$RUNNER_TEMP/keep"
+      # control: v4 appends at the end
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/v4', mvn-toolchain-id: first}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25', settings-path: '${{ runner.temp }}/v4', mvn-toolchain-id: second}
+      - run: $PY tools/mx.py v4 "$RUNNER_TEMP/v4"
