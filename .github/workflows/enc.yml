@@ -1,0 +1,123 @@
+name: enc
+on: push
+jobs:
+  enc:
+    runs-on: windows-latest
+    steps:
+      - {id: e1, continue-on-error: true, shell: powershell, run: '"v=é1" | Out-File -FilePath $env:GITHUB_OUTPUT -Append'}
+      - {id: e2, continue-on-error: true, shell: powershell, run: 'Add-Content -Path $env:GITHUB_OUTPUT -Value "v=é2"'}
+      - {id: e3, continue-on-error: true, shell: powershell, run: '"v=é3" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT'}
+      - {id: e4, continue-on-error: true, shell: powershell, run: '"v=é4" | Out-File -Append -Encoding bigendianunicode $env:GITHUB_OUTPUT'}
+      - {id: e5, continue-on-error: true, shell: powershell, run: '"v=é5" | Out-File -Append -Encoding utf32 $env:GITHUB_OUTPUT'}
+      - {id: e6, continue-on-error: true, shell: powershell, run: '"v=é6" | Out-File -Append -Encoding oem $env:GITHUB_OUTPUT'}
+      - id: e7
+        continue-on-error: true
+        shell: powershell
+        run: |
+          "a=é7" | Out-File -Append $env:GITHUB_OUTPUT
+          cmd /c "echo b=x>>%GITHUB_OUTPUT%"
+      - id: e8
+        continue-on-error: true
+        shell: powershell
+        run: '"v<<EOF","l1é","l2","EOF" | Out-File -Append $env:GITHUB_OUTPUT'
+      - id: e9
+        continue-on-error: true
+        shell: powershell
+        run: |
+          "a=1" | Out-File -Append $env:GITHUB_OUTPUT
+          "b=2" | Out-File -Append $env:GITHUB_OUTPUT
+          "c=3" >> $env:GITHUB_OUTPUT
+      - id: e10
+        continue-on-error: true
+        shell: powershell
+        run: Set-Content -Encoding UTF8 -Path $env:GITHUB_OUTPUT -Value "a=é10","b=2"
+      - id: e11
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          "v=é11" | Out-File -Append -Encoding utf8BOM $env:GITHUB_OUTPUT
+          "w=x" >> $env:GITHUB_OUTPUT
+      - id: e12
+        continue-on-error: true
+        shell: pwsh
+        run: '"v=é12" | Out-File -Append -Encoding unicode $env:GITHUB_OUTPUT'
+      - id: e13
+        continue-on-error: true
+        shell: cmd
+        run: |
+          echo v=é13>>%GITHUB_OUTPUT%
+          echo w=trail >>%GITHUB_OUTPUT%
+          chcp 1252>nul
+          echo x=é13>>%GITHUB_OUTPUT%
+          chcp 65001>nul
+      - id: e14
+        continue-on-error: true
+        shell: cmd
+        run: |
+          >>%GITHUB_OUTPUT% echo v^<^<EOF
+          >>%GITHUB_OUTPUT% echo l1
+          >>%GITHUB_OUTPUT% echo l2
+          >>%GITHUB_OUTPUT% echo EOF
+      - id: e15
+        continue-on-error: true
+        shell: python
+        run: |
+          import os
+          open(os.environ["GITHUB_OUTPUT"], "ab").write(b"v=a\r\r\nw=b\rc\nx=\xef\xbb\xbfbom\n")
+      - id: e16
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_OUTPUT, "v=é16`n", [Text.UnicodeEncoding]::new($false, $false))'
+      - id: e17
+        continue-on-error: true
+        shell: pwsh
+        run: '[IO.File]::AppendAllText($env:GITHUB_OUTPUT, "v=é17`r`n", [Text.UTF32Encoding]::new($true, $true))'
+      - id: n1
+        continue-on-error: true
+        shell: powershell
+        run: |
+          "SLE1=é" | Out-File -Append $env:GITHUB_ENV
+          Add-Content -Path $env:GITHUB_ENV -Value "SLE2=é"
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\slp16", "$env:RUNNER_TEMP\pé" | Out-Null
+          "$env:RUNNER_TEMP\slp16" | Out-File -Append $env:GITHUB_PATH
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:RUNNER_TEMP\pé"
+      - id: n2
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          "SLE3=é" | Out-File -Append -Encoding unicode $env:GITHUB_ENV
+          "SLE4<<EOF`r`nx`r`ny`r`nEOF" | Out-File -Append -Encoding utf8BOM $env:GITHUB_ENV
+      - id: n3
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $p = $env:PATH -split ';'
+          Write-Output "DIFF::n3_p16=$($p -contains "$env:RUNNER_TEMP\slp16")"
+          Write-Output "DIFF::n3_pe=$($p -contains "$env:RUNNER_TEMP\pé")"
+          Write-Output "DIFF::n3_pfffd=$(@($p | Where-Object { $_ -like '*' + [char]0xFFFD + '*' }).Count)"
+          Write-Output "DIFF::n3_first=$($p[0] -replace [regex]::Escape($env:RUNNER_TEMP), 'RT' -replace '[^\x20-\x7e]', '?')"
+      - name: report
+        if: always()
+        shell: python
+        env:
+          PYTHONIOENCODING: utf-8
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          import json, os
+          def a(v):
+              return ascii(v).replace(":", "<c>").replace(",", ";")
+          for sid, st in sorted(json.loads(os.environ["STEPS_JSON"]).items()):
+              print("DIFF::o_%s=%s" % (sid, st["outcome"]))
+              for k, v in sorted(st["outputs"].items()):
+                  print("DIFF::out_%s_%s=%s" % (sid, a(k), a(v)))
+          for k in ("SLE1", "SLE2", "SLE3", "SLE4"):
+              print("DIFF::env_%s=%s" % (k, a(os.environ.get(k))))
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - id: u1
+        run: printf 'v=a\r\r\nw=b\rc\n' >> "$GITHUB_OUTPUT"
+      - env:
+          V: ${{ steps.u1.outputs.v }}
+          W: ${{ steps.u1.outputs.w }}
+        run: python3 -c "import os;print('DIFF::u_v=' + ascii(os.environ['V']) + ascii(os.environ['W']))"
