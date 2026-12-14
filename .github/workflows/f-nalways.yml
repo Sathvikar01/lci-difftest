@@ -1,0 +1,15 @@
+name: f-nalways
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  f-nalways:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: ${{ always() && 'rp-f' || 'rp-f' }}
+    steps:
+      - run: echo "DIFF::f_nalways=ran"

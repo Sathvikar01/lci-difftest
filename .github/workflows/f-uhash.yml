@@ -1,0 +1,17 @@
+name: f-uhash
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  f-uhash:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-f
+      url: https://example.com/${{ hashFiles('README.md') }}
+    steps:
+      - run: echo "DIFF::f_uhash=ran"

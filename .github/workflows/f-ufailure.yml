@@ -1,0 +1,17 @@
+name: f-ufailure
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  f-ufailure:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-f
+      url: ${{ failure() && fromJSON('{') || 'https://example.com/f' }}
+    steps:
+      - run: echo "DIFF::f_ufailure=ran"

@@ -1,0 +1,15 @@
+name: f-nhash
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  f-nhash:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment: rp-f${{ hashFiles('nope-none') }}
+    steps:
+      - run: echo "DIFF::f_nhash=ran"

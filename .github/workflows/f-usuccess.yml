@@ -1,0 +1,17 @@
+name: f-usuccess
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  f-usuccess:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    environment:
+      name: rp-f
+      url: ${{ success() && 'https://example.com/s' || 'https://example.com/t' }}
+    steps:
+      - run: echo "DIFF::f_usuccess=ran"
