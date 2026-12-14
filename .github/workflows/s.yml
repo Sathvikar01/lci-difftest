@@ -1,0 +1,33 @@
+name: rk-short
+on: push
+jobs:
+  p:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o1: ${{ steps.s.outputs.o1 }}
+      o2: ${{ steps.s.outputs.o2 }}
+      o3: ${{ steps.s.outputs.o3 }}
+      o4: ${{ steps.s.outputs.o4 }}
+    steps:
+      - id: s
+        name: n ${{ secrets.RK_S2 }} m
+        shell: bash
+        env: {A: "${{ secrets.RK_S1 }}", B: "${{ secrets.RK_S2 }}", C: "${{ secrets.RK_S3 }}"}
+        run: |
+          echo "DIFF::lens=${#A},${#B},${#C}"
+          echo "DIFF::s1=[x${A}x]"
+          echo "DIFF::s2=[x${B}x]"
+          echo "DIFF::s3=[x${C}x]"
+          echo "DIFF::b64=[$(printf %s "$A" | base64)|$(printf %s "$B" | base64)|$(printf %s "$C" | base64)]"
+          echo "DIFF::url3=[k7%25]"
+          echo "::warning title=t${B}::m${B}"
+          { echo "o1=a${A}b"; echo "o2=a${B}b"; echo "o3=a${C}b"; echo "o4=$(printf %s "$B" | base64)"; } >> "$GITHUB_OUTPUT"
+  r:
+    needs: p
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env: {A: "${{ needs.p.outputs.o1 }}", B: "${{ needs.p.outputs.o2 }}", C: "${{ needs.p.outputs.o3 }}", D: "${{ needs.p.outputs.o4 }}"}
+        run: echo "DIFF::outlens=${#A},${#B},${#C},${#D}"
