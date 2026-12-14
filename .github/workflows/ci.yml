@@ -1,0 +1,13 @@
+name: lj-min-javapath
+on: push
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - shell: bash
+        run: |
+          echo "DIFF::first_is_javahome=$([ "$(echo "$PATH" | cut -d: -f1)" = "$JAVA_HOME/bin" ] && echo y || echo n)"
+          echo "DIFF::java_in_javahome=$([ "$(readlink -f "$(command -v java)")" = "$(readlink -f "$JAVA_HOME/bin/java")" ] && echo y || echo n)"
+          echo "DIFF::javahome_in_path=$(echo "$PATH" | tr ':' '\n' | grep -cxF "$JAVA_HOME/bin")"
