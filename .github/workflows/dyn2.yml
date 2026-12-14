@@ -1,0 +1,156 @@
+name: dyn2
+on: push
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    outputs:
+      dsub: ${{ steps.s.outputs.dsub }}
+      dlit: ${{ steps.s.outputs.dlit }}
+      dobj: ${{ steps.s.outputs.dobj }}
+      dexall: ${{ steps.s.outputs.dexall }}
+      ddup: ${{ steps.s.outputs.ddup }}
+      dnull: ${{ steps.s.outputs.dnull }}
+      dstr: ${{ steps.s.outputs.dstr }}
+      dcase: ${{ steps.s.outputs.dcase }}
+      mp: '1.5'
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo 'dsub={"inner":{"x":[1,2]},"other":1}' >> "$GITHUB_OUTPUT"
+          echo 'dlit={"x":[1,"two"]}' >> "$GITHUB_OUTPUT"
+          echo 'dobj={"cfg":[{"a":"x","b":[1,2]},{"a":"y","b":[]}]}' >> "$GITHUB_OUTPUT"
+          echo 'dexall={"x":[1],"exclude":[{"x":1}],"include":[{"y":2},{"x":3}]}' >> "$GITHUB_OUTPUT"
+          echo 'ddup={"x":["a","a","b"],"include":[{"x":"a","y":1}]}' >> "$GITHUB_OUTPUT"
+          echo 'dnull={"x":[null,"",false,0]}' >> "$GITHUB_OUTPUT"
+          echo 'dstr={"x":[1]}' >> "$GITHUB_OUTPUT"
+          echo 'dcase={"X":["v"],"include":[{"x":"v","Y":1}]}' >> "$GITHUB_OUTPUT"
+  dsub:
+    needs: gen
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.dsub).inner }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::dsub_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.job-total }}|${{ matrix.x }}|${{ matrix.y }}"
+  dlit:
+    needs: gen
+    name: Lit
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.dlit) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::dlit_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.job-total }}|${{ matrix.x }}|${{ matrix.y }}"
+  dobj:
+    needs: gen
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.dobj) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::dobj_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.job-total }}|${{ matrix.x }}|${{ matrix.y }}"
+  dexall:
+    needs: gen
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.dexall) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::dexall_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.job-total }}|${{ matrix.x }}|${{ matrix.y }}"
+  ddup:
+    needs: gen
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.ddup) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::ddup_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.job-total }}|${{ matrix.x }}|${{ matrix.y }}"
+  dnull:
+    needs: gen
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.dnull) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::dnull_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.job-total }}|${{ matrix.x }}|${{ matrix.y }}"
+  dstr:
+    needs: gen
+    strategy:
+      fail-fast: false
+      matrix: ${{ needs.gen.outputs.dstr }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::dstr_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.job-total }}|${{ matrix.x }}|${{ matrix.y }}"
+  dcase:
+    needs: gen
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gen.outputs.dcase) }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::dcase_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.job-total }}|${{ matrix.x }}|${{ matrix.y }}"
+  dmp:
+    needs: gen
+    strategy:
+      max-parallel: ${{ fromJSON(needs.gen.outputs.mp) }}
+      matrix:
+        v: [a, b]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::dmp_${{ matrix.v }}=${{ strategy.max-parallel }}"
+  sexall:
+    strategy:
+      matrix:
+        x: [1]
+        exclude:
+          - x: 1
+        include:
+          - y: 2
+          - x: 3
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          M: ${{ toJSON(matrix) }}
+        run: echo "DIFF::sexall_${{ strategy.job-index }}=$(echo "$M" | tr -d ' \n')|${{ strategy.job-total }}"
+  report:
+    needs: [dsub, dlit, dobj, dexall, ddup, dnull, dstr, dcase, dmp, sexall]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DIFF::res_dsub=${{ needs.dsub.result }}"
+          echo "DIFF::res_dlit=${{ needs.dlit.result }}"
+          echo "DIFF::res_dobj=${{ needs.dobj.result }}"
+          echo "DIFF::res_dexall=${{ needs.dexall.result }}"
+          echo "DIFF::res_ddup=${{ needs.ddup.result }}"
+          echo "DIFF::res_dnull=${{ needs.dnull.result }}"
+          echo "DIFF::res_dstr=${{ needs.dstr.result }}"
+          echo "DIFF::res_dcase=${{ needs.dcase.result }}"
+          echo "DIFF::res_dmp=${{ needs.dmp.result }}"
+          echo "DIFF::res_sexall=${{ needs.sexall.result }}"
