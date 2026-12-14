@@ -1,0 +1,4 @@
+[submodule "nolib"]
+	path = nolib
+	url = ../lci-difftest.git
+	update = none
