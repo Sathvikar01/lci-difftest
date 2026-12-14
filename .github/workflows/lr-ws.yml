@@ -1,0 +1,41 @@
+name: lr-ws
+on: push
+jobs:
+  green:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test -q -p b 2>&1 | grep "test result" | sed 's/finished in.*//'
+        shell: bash
+  ws:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: fail-fast default
+        id: a
+        continue-on-error: true
+        shell: bash
+        run: |
+          cargo test --workspace 2>&1 | grep -E "Running|test result|^test " | sed 's/finished in.*//;s/(.*//;s/Running.*\(a\|b\).*/Running \1/'
+          exit ${PIPESTATUS[0]}
+      - name: no-fail-fast
+        id: n
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          cargo test --workspace --no-fail-fast 2>&1 | Select-String "test result" | ForEach-Object { Write-Output ("DIFF::nff=" + ($_.Line -replace 'finished in.*','')) }
+          exit $LASTEXITCODE
+      - name: ignored
+        shell: bash
+        run: cargo test -p b -q -- --ignored; echo "DIFF::ign_exit=$?"
+      - shell: bash
+        run: echo "DIFF::a=${{ steps.a.outcome }} n=${{ steps.n.outcome }}"
+      - name: final
+        run: cargo test --workspace
