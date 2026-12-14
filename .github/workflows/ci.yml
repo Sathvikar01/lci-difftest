@@ -1,0 +1,125 @@
+{
+ "name": "rt-min-filt-iso",
+ "on": {
+  "push": {
+   "branches": [
+    "fx/**"
+   ]
+  }
+ },
+ "jobs": {
+  "f0": {
+   "strategy": {
+    "fail-fast": false,
+    "matrix": {
+     "os": [
+      "ubuntu-latest",
+      "windows-latest"
+     ]
+    }
+   },
+   "runs-on": "${{ matrix.os }}",
+   "timeout-minutes": 10,
+   "defaults": {
+    "run": {
+     "shell": "bash"
+    }
+   },
+   "steps": [
+    {
+     "name": "write report",
+     "run": "cat > \"$RUNNER_TEMP/r.sh\" <<'RTEOF'\nl=$1; d=${2:-.}\nfx=${GITHUB_REF_NAME#fx/}\ncd \"$d\" 2>/dev/null || { echo \"DIFF::$l.cd=fail\"; exit 0; }\ng() { git \"$@\" 2>/dev/null; }\nj() { tr '\\n' , ; }\ncf='extraheader|^core\\.(symlinks|ignorecase|autocrlf|eol|longpaths|fscache)$'\necho \"DIFF::$l.wt=$(g rev-parse --is-inside-work-tree)\"\necho \"DIFF::$l.count=$(g rev-list --count HEAD)\"\necho \"DIFF::$l.shallow=$(g rev-parse --is-shallow-repository)\"\necho \"DIFF::$l.tags=$(g tag -l \"fxtag-$fx-*\" | sed \"s/^fxtag-$fx-//\" | sort | j)\"\necho \"DIFF::$l.rfv=$(g config --local core.repositoryformatversion)\"\necho \"DIFF::$l.prom=$(g config --local remote.origin.promisor)/$(g config --local remote.origin.partialclonefilter)\"\necho \"DIFF::$l.miss=$(g rev-list --objects --missing=print HEAD | grep -c '^?')\"\necho \"DIFF::$l.cfg=$(g config --local --name-only --list | grep -v -i -E \"$cf\" | sort -u | j)\"\necho \"DIFF::$l.st=$(g status --porcelain | j)\"\necho \"DIFF::$l.br=$(g status -sb | head -1)\"\necho \"DIFF::$l.files=$(ls -A | grep -v '^\\.git$' | sort | j)\"\necho \"DIFF::$l.sparse=$(g config core.sparsecheckout)/$(g config core.sparsecheckoutcone)/$(g ls-files -t | grep -c '^S')\"\necho \"DIFF::$l.sub=$(g submodule status --recursive | awk '{print substr($0,1,1) $2}' | j)\"\nfor s in lib lib/inner nolib shal; do\n  k=${s//\\//_}\n  echo \"DIFF::$l.$k.files=$(ls -A \"$s\" 2>/dev/null | sort | j)\"\n  if [ -e \"$s/.git\" ]; then\n    echo \"DIFF::$l.$k.count=$(git -C \"$s\" rev-list --count HEAD 2>&1)\"\n    echo \"DIFF::$l.$k.shallow=$(git -C \"$s\" rev-parse --is-shallow-repository 2>&1)\"\n    echo \"DIFF::$l.$k.cfg=$(git -C \"$s\" config --local --name-only --list 2>/dev/null | grep -v -i -E \"$cf\" | sort -u | j)\"\n    echo \"DIFF::$l.$k.st=$(git -C \"$s\" status --porcelain 2>/dev/null | j)\"\n  fi\ndone\nexit 0\nRTEOF\n"
+    },
+    {
+     "id": "a",
+     "uses": "actions/checkout@v4",
+     "continue-on-error": true,
+     "with": {
+      "fetch-depth": 0,
+      "filter": "blob:none"
+     }
+    },
+    {
+     "name": "outcome a",
+     "run": "echo \"DIFF::a.outcome=${{ steps.a.outcome }}\"; echo \"DIFF::a.ref=${{ steps.a.outputs.ref }}\"; echo \"DIFF::a.commit_ok=${{ steps.a.outputs.commit == github.sha }}\""
+    },
+    {
+     "name": "report a",
+     "run": "bash \"$RUNNER_TEMP/r.sh\" a"
+    },
+    {
+     "name": "old blob",
+     "run": "echo \"DIFF::a.old=$(git show HEAD~2:hist.txt 2>&1 | head -1)\""
+    }
+   ]
+  },
+  "ftree": {
+   "strategy": {
+    "fail-fast": false,
+    "matrix": {
+     "os": [
+      "ubuntu-latest",
+      "windows-latest"
+     ]
+    }
+   },
+   "runs-on": "${{ matrix.os }}",
+   "timeout-minutes": 10,
+   "defaults": {
+    "run": {
+     "shell": "bash"
+    }
+   },
+   "steps": [
+    {
+     "name": "write report",
+     "run": "cat > \"$RUNNER_TEMP/r.sh\" <<'RTEOF'\nl=$1; d=${2:-.}\nfx=${GITHUB_REF_NAME#fx/}\ncd \"$d\" 2>/dev/null || { echo \"DIFF::$l.cd=fail\"; exit 0; }\ng() { git \"$@\" 2>/dev/null; }\nj() { tr '\\n' , ; }\ncf='extraheader|^core\\.(symlinks|ignorecase|autocrlf|eol|longpaths|fscache)$'\necho \"DIFF::$l.wt=$(g rev-parse --is-inside-work-tree)\"\necho \"DIFF::$l.count=$(g rev-list --count HEAD)\"\necho \"DIFF::$l.shallow=$(g rev-parse --is-shallow-repository)\"\necho \"DIFF::$l.tags=$(g tag -l \"fxtag-$fx-*\" | sed \"s/^fxtag-$fx-//\" | sort | j)\"\necho \"DIFF::$l.rfv=$(g config --local core.repositoryformatversion)\"\necho \"DIFF::$l.prom=$(g config --local remote.origin.promisor)/$(g config --local remote.origin.partialclonefilter)\"\necho \"DIFF::$l.miss=$(g rev-list --objects --missing=print HEAD | grep -c '^?')\"\necho \"DIFF::$l.cfg=$(g config --local --name-only --list | grep -v -i -E \"$cf\" | sort -u | j)\"\necho \"DIFF::$l.st=$(g status --porcelain | j)\"\necho \"DIFF::$l.br=$(g status -sb | head -1)\"\necho \"DIFF::$l.files=$(ls -A | grep -v '^\\.git$' | sort | j)\"\necho \"DIFF::$l.sparse=$(g config core.sparsecheckout)/$(g config core.sparsecheckoutcone)/$(g ls-files -t | grep -c '^S')\"\necho \"DIFF::$l.sub=$(g submodule status --recursive | awk '{print substr($0,1,1) $2}' | j)\"\nfor s in lib lib/inner nolib shal; do\n  k=${s//\\//_}\n  echo \"DIFF::$l.$k.files=$(ls -A \"$s\" 2>/dev/null | sort | j)\"\n  if [ -e \"$s/.git\" ]; then\n    echo \"DIFF::$l.$k.count=$(git -C \"$s\" rev-list --count HEAD 2>&1)\"\n    echo \"DIFF::$l.$k.shallow=$(git -C \"$s\" rev-parse --is-shallow-repository 2>&1)\"\n    echo \"DIFF::$l.$k.cfg=$(git -C \"$s\" config --local --name-only --list 2>/dev/null | grep -v -i -E \"$cf\" | sort -u | j)\"\n    echo \"DIFF::$l.$k.st=$(git -C \"$s\" status --porcelain 2>/dev/null | j)\"\n  fi\ndone\nexit 0\nRTEOF\n"
+    },
+    {
+     "id": "a",
+     "uses": "actions/checkout@v4",
+     "continue-on-error": true,
+     "with": {
+      "filter": "tree:0"
+     }
+    },
+    {
+     "name": "outcome a",
+     "run": "echo \"DIFF::a.outcome=${{ steps.a.outcome }}\"; echo \"DIFF::a.ref=${{ steps.a.outputs.ref }}\"; echo \"DIFF::a.commit_ok=${{ steps.a.outputs.commit == github.sha }}\""
+    },
+    {
+     "name": "report a",
+     "run": "bash \"$RUNNER_TEMP/r.sh\" a"
+    }
+   ]
+  },
+  "planted": {
+   "strategy": {
+    "fail-fast": false,
+    "matrix": {
+     "os": [
+      "ubuntu-latest",
+      "windows-latest"
+     ]
+    }
+   },
+   "runs-on": "${{ matrix.os }}",
+   "timeout-minutes": 10,
+   "defaults": {
+    "run": {
+     "shell": "bash"
+    }
+   },
+   "steps": [
+    {
+     "name": "write report",
+     "run": "cat > \"$RUNNER_TEMP/r.sh\" <<'RTEOF'\nl=$1; d=${2:-.}\nfx=${GITHUB_REF_NAME#fx/}\ncd \"$d\" 2>/dev/null || { echo \"DIFF::$l.cd=fail\"; exit 0; }\ng() { git \"$@\" 2>/dev/null; }\nj() { tr '\\n' , ; }\ncf='extraheader|^core\\.(symlinks|ignorecase|autocrlf|eol|longpaths|fscache)$'\necho \"DIFF::$l.wt=$(g rev-parse --is-inside-work-tree)\"\necho \"DIFF::$l.count=$(g rev-list --count HEAD)\"\necho \"DIFF::$l.shallow=$(g rev-parse --is-shallow-repository)\"\necho \"DIFF::$l.tags=$(g tag -l \"fxtag-$fx-*\" | sed \"s/^fxtag-$fx-//\" | sort | j)\"\necho \"DIFF::$l.rfv=$(g config --local core.repositoryformatversion)\"\necho \"DIFF::$l.prom=$(g config --local remote.origin.promisor)/$(g config --local remote.origin.partialclonefilter)\"\necho \"DIFF::$l.miss=$(g rev-list --objects --missing=print HEAD | grep -c '^?')\"\necho \"DIFF::$l.cfg=$(g config --local --name-only --list | grep -v -i -E \"$cf\" | sort -u | j)\"\necho \"DIFF::$l.st=$(g status --porcelain | j)\"\necho \"DIFF::$l.br=$(g status -sb | head -1)\"\necho \"DIFF::$l.files=$(ls -A | grep -v '^\\.git$' | sort | j)\"\necho \"DIFF::$l.sparse=$(g config core.sparsecheckout)/$(g config core.sparsecheckoutcone)/$(g ls-files -t | grep -c '^S')\"\necho \"DIFF::$l.sub=$(g submodule status --recursive | awk '{print substr($0,1,1) $2}' | j)\"\nfor s in lib lib/inner nolib shal; do\n  k=${s//\\//_}\n  echo \"DIFF::$l.$k.files=$(ls -A \"$s\" 2>/dev/null | sort | j)\"\n  if [ -e \"$s/.git\" ]; then\n    echo \"DIFF::$l.$k.count=$(git -C \"$s\" rev-list --count HEAD 2>&1)\"\n    echo \"DIFF::$l.$k.shallow=$(git -C \"$s\" rev-parse --is-shallow-repository 2>&1)\"\n    echo \"DIFF::$l.$k.cfg=$(git -C \"$s\" config --local --name-only --list 2>/dev/null | grep -v -i -E \"$cf\" | sort -u | j)\"\n    echo \"DIFF::$l.$k.st=$(git -C \"$s\" status --porcelain 2>/dev/null | j)\"\n  fi\ndone\nexit 0\nRTEOF\n"
+    },
+    {
+     "name": "planted failure",
+     "run": "echo \"DIFF::planted=1\"; exit 3"
+    }
+   ]
+  }
+ }
+}
