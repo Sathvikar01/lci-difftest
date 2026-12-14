@@ -1,1 +1,2 @@
-echo "DIFF::ws1=v1"
+echo "DIFF::ws1=v2"
+exit 3
