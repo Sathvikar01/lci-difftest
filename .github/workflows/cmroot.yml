@@ -1,0 +1,33 @@
+name: cmroot
+on: push
+cache-mode: read
+jobs:
+  save:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: mkdir -p rcdir && echo x > rcdir/f.txt
+        shell: bash
+      - uses: actions/cache@v4
+        id: c
+        with:
+          path: rcdir
+          key: rc-cmroot-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: echo "DIFF::cmroot_hit=${{ steps.c.outputs.cache-hit || 'empty' }}"
+        shell: bash
+  restore:
+    needs: save
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/cache/restore@v4
+        id: r
+        with:
+          path: rcdir
+          key: rc-cmroot-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: echo "DIFF::cmroot_restore_hit=${{ steps.r.outputs.cache-hit || 'empty' }}"
+        shell: bash
