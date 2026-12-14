@@ -1,0 +1,312 @@
+name: casev
+on: push
+jobs:
+  c:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      RUV: ruv
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: echo "x=1" >> "$GITHUB_OUTPUT"
+      - id: cC01
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, ''0x10'', ''b'') == 16 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C01=[%s]\n' "$V"
+      - id: cC02
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, fromJSON(''[1,2]''), ''x'')[1] }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C02=[%s]\n' "$V"
+      - id: cC03
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, fromJSON(''{"a":{"b":5}}''), 1).a.b }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C03=[%s]\n' "$V"
+      - id: cC04
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ join(case(true, fromJSON(''[{"a":1},{"a":2}]''), 1).*.a, '','') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C04=[%s]\n' "$V"
+      - id: cC05
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ contains(case(true, fromJSON(''["Ab"]''), ''x''), ''ab'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C05=[%s]\n' "$V"
+      - id: cC06
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, github, ''x'').event_name }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C06=[%s]\n' "$V"
+      - id: cC07
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(false, ''x'', github)[''event_name''] }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C07=[%s]\n' "$V"
+      - id: cC08
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, steps, ''x'').s.outputs.x }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C08=[%s]\n' "$V"
+      - id: cC09
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ !case(false, ''a'', '''') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C09=[%s]\n' "$V"
+      - id: cC10
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, ''a'', ''b'') || ''z'' }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C10=[%s]\n' "$V"
+      - id: cC11
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, '''', ''b'') || ''z'' }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C11=[%s]\n' "$V"
+      - id: cC12
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(case(true, true, false), ''nested-pred'', ''n'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C12=[%s]\n' "$V"
+      - id: cC13
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, ''x'', ''y'') == case(false, ''X'', ''x'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C13=[%s]\n' "$V"
+      - id: cC14
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''[10,20]'')[case(true, 1, 0)] }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C14=[%s]\n' "$V"
+      - id: cC15
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(fromJSON(''[true]'')[0], ''a'', ''b'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C15=[%s]\n' "$V"
+      - id: cC16
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, format(''{0}'', ''q''), format(''{'', 1)) }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C16=[%s]\n' "$V"
+      - id: cC17
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(false, format(''{'', 1), ''d'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C17=[%s]\n' "$V"
+      - id: cC18
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(false, ''a'', true, format(''{'', 1), ''d'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C18=[%s]\n' "$V"
+      - id: cC19
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, ''a'', format(''{'', 1), ''b'', ''c'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C19=[%s]\n' "$V"
+      - id: cC20
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, hashFiles(''nope-*''), ''x'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C20=[%s]\n' "$V"
+      - id: cC21
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(hashFiles(''nope-*'') == '''', ''empty'', ''not'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C21=[%s]\n' "$V"
+      - id: cC22
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, null, ''b'') == null }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C22=[%s]\n' "$V"
+      - id: cC23
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(  true  ,  ''a''  , ''b'' ) }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C23=[%s]\n' "$V"
+      - id: cC24
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, ''a,b'', ''c'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C24=[%s]\n' "$V"
+      - id: cC25
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, '')'', ''('') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C25=[%s]\n' "$V"
+      - id: cC26
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, ''it''''s'', ''b'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C26=[%s]\n' "$V"
+      - id: cC27
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(1 == 1 && 2 == 2, ''and'', ''no'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C27=[%s]\n' "$V"
+      - id: cC28
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(false || null, ''a'', ''b'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C28=[%s]\n' "$V"
+      - id: cC29
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(false, ''a'', ''b'') == ''B'' }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C29=[%s]\n' "$V"
+      - id: cC30
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, fromJSON(''[]''), ''x'') == case(true, fromJSON(''[]''), ''x'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C30=[%s]\n' "$V"
+      - id: cC31
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, github.event, ''x'') == github.event }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C31=[%s]\n' "$V"
+      - id: cC32
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, matrix, ''x'') == matrix }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C32=[%s]\n' "$V"
+      - id: cC33
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, 0.1, 0) == 0.1 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C33=[%s]\n' "$V"
+      - id: cC34
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, steps.s, ''x'') == steps.s }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C34=[%s]\n' "$V"
+      - id: cC35
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, true, fromJSON(''x''), 1, 2) }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C35=[%s]\n' "$V"
+      - id: cC36
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(false, true, fromJSON(''x''), 1, 2) }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C36=[%s]\n' "$V"
+      - id: cC37
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(false, ''a'', ''b'')[0] }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C37=[%s]\n' "$V"
+      - id: cC38
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(steps.s.outputs.x == 1, ''num'', ''str'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C38=[%s]\n' "$V"
+      - id: cC39
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(steps.s.outputs.x, ''a'', ''b'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C39=[%s]\n' "$V"
+      - id: cC40
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, toJSON(fromJSON(''{"z":1}'')), ''x'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C40=[%s]\n' "$V"
+      - id: cC41
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(case(true, 1, 2)) }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C41=[%s]\n' "$V"
+      - id: cC42
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(!!steps.s, ''y'', ''n'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C42=[%s]\n' "$V"
+      - id: cC44
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(github.event_name == ''PUSH'', ''ci'', ''cs'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C44=[%s]\n' "$V"
+      - id: cC45
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, 1, 2) == case(true, ''1'', ''2'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C45=[%s]\n' "$V"
+      - id: cC46
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ format(''{0}|{1}'', case(true, ''p'', ''q''), case(false, ''p'', ''q'')) }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C46=[%s]\n' "$V"
+      - id: cC47
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, job, ''x'').status }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C47=[%s]\n' "$V"
+      - id: cC48
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, runner, ''x'').os != '''' }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C48=[%s]\n' "$V"
+      - id: cC49
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, env, ''x'').RUV }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C49=[%s]\n' "$V"
+      - id: cC50
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(true, strategy, ''x'').job-total }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::C50=[%s]\n' "$V"

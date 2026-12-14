@@ -1,0 +1,69 @@
+name: sif
+on: push
+jobs:
+  s:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: f
+        run: exit 1
+      - id: i01
+        if: 'case(failure(), true, false)'
+        run: echo "DIFF::i01=ran"
+      - id: i02
+        if: 'case(success(), true, false)'
+        run: echo "DIFF::i02=ran"
+      - id: i03
+        if: '${{ case(always(), ''x'', '''') }}'
+        run: echo "DIFF::i03=ran"
+      - id: i04
+        if: 'case(true, true, false)'
+        run: echo "DIFF::i04=ran"
+      - id: i05
+        if: 'always() && case(cancelled(), false, true)'
+        run: echo "DIFF::i05=ran"
+      - id: i06
+        if: 'case(failure(), steps.f.outcome, ''n'')'
+        run: echo "DIFF::i06=ran"
+      - id: i07
+        if: 'always() && case(1, true, false)'
+        run: echo "DIFF::i07=ran"
+      - id: i08
+        if: 'always() && case(false, true, fromJSON(''x''))'
+        run: echo "DIFF::i08=ran"
+      - id: i09
+        if: 'always() && (true || case(1, true, false))'
+        run: echo "DIFF::i09=ran"
+      - id: i10
+        if: 'always() && case(true, true, fromJSON(''x''), 1, 2)'
+        run: echo "DIFF::i10=ran"
+      - id: i11
+        if: 'always() && case(false, true, fromJSON(''x''), 1, 2)'
+        run: echo "DIFF::i11=ran"
+      - id: i12
+        if: 'always() && case(false, true, ''abc'' == ''ABC'', ''eq'', ''ne'') == ''eq'''
+        run: echo "DIFF::i12=ran"
+      - id: i13
+        if: 'always() && case(false, ''a'', false, ''b'', '''') == '''''
+        run: echo "DIFF::i13=ran"
+      - id: i14
+        if: 'case(false, true, true, failure(), false)'
+        run: echo "DIFF::i14=ran"
+      - id: i15
+        if: 'case(steps.f.outcome == ''failure'', !cancelled(), false)'
+        run: echo "DIFF::i15=ran"
+      - id: i16
+        if: '${{ case(true, ''false'', ''x'') }}'
+        run: echo "DIFF::i16=ran"
+      - id: i17
+        if: 'case(true, fromJSON(''[]''), false) && always()'
+        run: echo "DIFF::i17=ran"
+      - id: i18
+        if: 'CASE(Failure(), true, false)'
+        run: echo "DIFF::i18=ran"
