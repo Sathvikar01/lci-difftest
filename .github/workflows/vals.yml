@@ -1,0 +1,43 @@
+name: "sx vals2"
+on: push
+env:
+  WG: ${{ github.event_name }}
+  WS: x${{ secrets.SX_NOPE }}y
+  WV: x${{ vars.SX_NOPE }}y
+jobs:
+  Gen:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      o: ${{ steps.s.outputs.o }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "o=out1" >> "$GITHUB_OUTPUT"
+  Build_Job-1:
+    needs: Gen
+    name: "bj ${{ matrix.os }} ${{ strategy.job-index }}/${{ strategy.job-total }} ${{ needs.Gen.outputs.o }} [${{ github.job }}] ${{ github.event_name }} ${{ needs.Gen.result }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      JM: ${{ matrix.os }}
+      JS: ${{ strategy.job-index }}-${{ strategy.job-total }}-${{ strategy.fail-fast }}-${{ strategy.max-parallel }}
+      JN: ${{ needs.Gen.outputs.o }}-${{ needs.Gen.result }}
+      JG: ${{ github.job }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - env:
+          W: ${{ github.workflow }}
+        run: |
+          echo "DIFF::wf_env=$W"
+          echo "DIFF::wf_var=$GITHUB_WORKFLOW"
+          echo "DIFF::job=$GITHUB_JOB|${{ github.job }}"
+          echo "DIFF::wenv=WG=$WG WS=$WS WV=$WV"
+          echo "DIFF::jenv=JS=$JS JN=$JN JG=$JG"
