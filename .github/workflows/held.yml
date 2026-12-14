@@ -1,0 +1,37 @@
+name: held
+on: push
+jobs:
+  held:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # a background python keeps GITHUB_ENV open for append after the step ends
+      - id: py
+        continue-on-error: true
+        shell: bash
+        run: |
+          py=python3; [ "$RUNNER_OS" = Windows ] && py=python
+          "$py" -c 'import os,sys,time; f=open(os.environ["GITHUB_ENV"],"a"); f.write("TH_PY=1\n"); f.flush(); open(sys.argv[1],"w").close(); time.sleep(20)' "$RUNNER_TEMP/r_py" </dev/null >/dev/null 2>&1 &
+          for i in $(seq 1 50); do [ -e "$RUNNER_TEMP/r_py" ] && break; sleep 0.2; done
+      # a pwsh process started with Start-Process keeps GITHUB_OUTPUT open after the step ends
+      - id: ps
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $flag = Join-Path $env:RUNNER_TEMP 'r_ps'
+          $cmd = "`$w = [IO.StreamWriter]::new('$env:GITHUB_OUTPUT', `$true); `$w.Write(""held=1``n""); `$w.Flush(); New-Item -ItemType File '$flag' | Out-Null; Start-Sleep 20; `$w.Close()"
+          $sp = @{ FilePath = 'pwsh'; ArgumentList = @('-NoProfile', '-Command', $cmd) }
+          if (-not $IsWindows) { $sp.RedirectStandardOutput = "$flag.out"; $sp.RedirectStandardError = "$flag.err" }
+          Start-Process @sp
+          foreach ($i in 1..50) { if (Test-Path $flag) { break }; Start-Sleep -Milliseconds 200 }
+          Write-Output "DIFF::ps_ready=$(Test-Path $flag)"
+      - if: always()
+        shell: bash
+        run: |
+          echo "DIFF::outcomes=${{ steps.py.outcome }}-${{ steps.ps.outcome }}"
+          echo "DIFF::th_py=${TH_PY:-unset}"
+          echo "DIFF::held_out=${{ steps.ps.outputs.held }}"
