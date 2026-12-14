@@ -1,0 +1,10 @@
+name: c_drivesw
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions:
+      drives: write
+    steps:
+      - run: echo "DIFF::c_drivesw=ran"

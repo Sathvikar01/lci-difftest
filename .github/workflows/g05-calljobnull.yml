@@ -1,0 +1,12 @@
+name: g05
+on: push
+permissions:
+  contents: read
+jobs:
+  call:
+    permissions:
+    uses: ./.github/workflows/_c_cw.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::g05=plain"

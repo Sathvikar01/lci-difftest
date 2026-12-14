@@ -1,0 +1,10 @@
+name: g12
+on: push
+permissions:
+  contents: >-
+    read
+jobs:
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::g12=plain"

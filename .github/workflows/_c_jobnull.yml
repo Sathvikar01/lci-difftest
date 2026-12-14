@@ -1,0 +1,9 @@
+name: c_jobnull
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions:
+    steps:
+      - run: echo "DIFF::c_jobnull=ran"

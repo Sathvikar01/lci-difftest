@@ -1,0 +1,11 @@
+name: g13
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: sankalphs/lci-difftest/.github/workflows/_c_cw.yml@fx/rq-perm
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::g13=plain"

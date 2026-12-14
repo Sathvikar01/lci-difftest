@@ -1,0 +1,6 @@
+name: o05
+on: push
+jobs:
+  call:
+    permissions: write-all
+    uses: ./.github/workflows/_c_idw.yml

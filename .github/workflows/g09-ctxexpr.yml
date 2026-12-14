@@ -1,0 +1,9 @@
+name: g09
+on: push
+permissions:
+  contents: ${{ github.ref_name }}
+jobs:
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::g09=plain"
