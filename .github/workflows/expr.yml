@@ -1,0 +1,88 @@
+name: c-expr
+on: push
+jobs:
+  expr:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        flavor: [Mint]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: functions
+        run: |
+          echo "DIFF::format=${{ format('{0}-{1}-{0}', 'a', 'b') }}"
+          echo "DIFF::format_braces=${{ format('{{0}} {0}', 'x') }}"
+          echo "DIFF::join_arr=${{ join(fromJSON('["a","b","c"]'), '+') }}"
+          echo "DIFF::join_default=${{ join(fromJSON('["a","b"]')) }}"
+          echo "DIFF::join_str=${{ join('solo', '+') }}"
+          echo "DIFF::contains_ci=${{ contains('Hello World', 'WORLD') }}"
+          echo "DIFF::contains_arr=${{ contains(fromJSON('["x","y"]'), 'Y') }}"
+          echo "DIFF::contains_num=${{ contains(fromJSON('[1,2]'), '2') }}"
+          echo "DIFF::starts=${{ startsWith('Release-1', 'release') }}"
+          echo "DIFF::ends=${{ endsWith('file.TXT', '.txt') }}"
+          echo "DIFF::fj_num=${{ fromJSON('42') }}"
+          echo "DIFF::fj_float=${{ fromJSON('1.50') }}"
+          echo "DIFF::fj_bool=${{ fromJSON('true') }}"
+          echo "DIFF::fj_null=[${{ fromJSON('null') }}]"
+          echo "DIFF::fj_obj=${{ fromJSON('{"k":{"n":3}}').k.n }}"
+          echo "DIFF::fj_index=${{ fromJSON('{"k":"v"}')['K'] }}"
+      - name: literals and coercion
+        run: |
+          echo "DIFF::num_float=${{ 1.50 }}"
+          echo "DIFF::num_hex=${{ 0x10 }}"
+          echo "DIFF::num_exp=${{ 1e3 }}"
+          echo "DIFF::num_neg=${{ -2.5 }}"
+          echo "DIFF::big=${{ 12345678901234567890 }}"
+          echo "DIFF::str_num_eq=${{ '1' == 1 }}"
+          echo "DIFF::null_zero=${{ null == 0 }}"
+          echo "DIFF::empty_false=${{ '' == false }}"
+          echo "DIFF::str_ci_eq=${{ 'ABC' == 'abc' }}"
+          echo "DIFF::nan_eq=${{ 'abc' == 'abc' && 'x' }}"
+          echo "DIFF::or_val=${{ '' || 'fallback' }}"
+          echo "DIFF::and_val=${{ 'a' && 'b' }}"
+          echo "DIFF::not_str=${{ !'x' }}"
+          echo "DIFF::lt_str=${{ 'a' < 'B' }}"
+          echo "DIFF::gt_num_str=${{ '10' > 9 }}"
+          echo "DIFF::bool_print=${{ true }}"
+          echo "DIFF::null_print=[${{ null }}]"
+          echo "DIFF::str_quote=${{ 'it''s' }}"
+          echo "DIFF::obj_missing=[${{ github.event.nope.deeper }}]"
+          echo "DIFF::matrix_flavor=${{ matrix.flavor }}"
+          echo "DIFF::nan_cmp=${{ 'abc' == 0 }}"
+          echo "DIFF::true_eq_1=${{ true == 1 }}"
+          echo "DIFF::str_true_eq=${{ 'true' == true }}"
+      - name: tojson
+        env:
+          MATRIX_JSON: ${{ toJSON(matrix) }}
+          ARR_JSON: ${{ toJSON(fromJSON('[1,"two",null,true]')) }}
+          STR_JSON: ${{ toJSON('he said "hi"') }}
+          NUM_JSON: ${{ toJSON(1.0) }}
+          EMPTY_OBJ: ${{ toJSON(fromJSON('{}')) }}
+          EMPTY_ARR: ${{ toJSON(fromJSON('[]')) }}
+        run: |
+          echo "DIFF::matrix_json=$(printf '%s' "$MATRIX_JSON" | tr '\n' '|')"
+          echo "DIFF::arr_json=$(printf '%s' "$ARR_JSON" | tr '\n' '|')"
+          echo "DIFF::str_json=$STR_JSON"
+          echo "DIFF::num_json=$NUM_JSON"
+          echo "DIFF::empty_obj=$(printf '%s' "$EMPTY_OBJ" | tr '\n' '|')"
+          echo "DIFF::empty_arr=$(printf '%s' "$EMPTY_ARR" | tr '\n' '|')"
+      - name: filters
+        run: |
+          echo "DIFF::filter=${{ join(fromJSON('[{"n":"a"},{"n":"b"},{"m":"c"}]').*.n, ',') }}"
+          echo "DIFF::filter_contains=${{ contains(fromJSON('[{"n":"a"},{"n":"b"}]').*.n, 'b') }}"
+          echo "DIFF::filter_obj=${{ join(fromJSON('{"x":{"n":1},"y":{"n":2}}').*.n, ',') }}"
+      - name: hashfiles
+        run: |
+          echo "DIFF::hash_one=${{ hashFiles('data/one.txt') }}"
+          echo "DIFF::hash_glob=${{ hashFiles('data/**/*.txt') }}"
+          echo "DIFF::hash_two=${{ hashFiles('data/one.txt', 'data/sub/two.txt') }}"
+          echo "DIFF::hash_none=[${{ hashFiles('nomatch/**') }}]"
+          echo "DIFF::hash_neg=${{ hashFiles('data/**', '!data/sub/**') }}"
+      - name: planted
+        run: |
+          test "${{ format('{0}', 1) }}" = "2"
