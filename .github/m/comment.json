@@ -1,0 +1,15 @@
+// problem matcher for MC1
+{
+  "problemMatcher": [
+    {
+      "owner": "mc",
+      "pattern": [
+        {
+          "regexp": "^MC1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}

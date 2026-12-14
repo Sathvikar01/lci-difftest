@@ -1,0 +1,14 @@
+﻿{
+  "problemMatcher": [
+    {
+      "owner": "mb",
+      "pattern": [
+        {
+          "regexp": "^MB1 (.*)$",
+          "message": 1
+        }
+      ],
+      "severity": "notice"
+    }
+  ]
+}
