@@ -1,0 +1,65 @@
+name: sm-misc
+on: push
+jobs:
+  misc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: twice
+        id: tw
+        continue-on-error: true
+        shell: bash -c "test -f {0} && . {0}"
+        run: echo "DIFF::twice=ran"
+      - name: env PATH bash
+        id: pb
+        continue-on-error: true
+        shell: bash
+        env:
+          PATH: /nonexistent
+        run: echo "DIFF::envpath_bash=$BASH"
+      - name: env PATH sh
+        id: psh
+        continue-on-error: true
+        shell: sh
+        env:
+          PATH: /nonexistent
+        run: echo "DIFF::envpath_sh=ran"
+      - name: set PWD
+        run: |
+          echo "PWD=/var/tmp" >> "$GITHUB_ENV"
+          echo "OLDPWD=/var" >> "$GITHUB_ENV"
+          umask 077
+      - name: read PWD bash
+        run: |
+          echo "DIFF::envpwd_bash=$(basename "$PWD")"
+          echo "DIFF::envoldpwd_bash=${OLDPWD:-unset}"
+          echo "DIFF::umask_next=$(umask)"
+      - name: read PWD python
+        shell: python3 {0}
+        run: |
+          import os
+          print("DIFF::envpwd_py=" + os.environ.get("PWD", "unset"))
+          print("DIFF::envoldpwd_py=" + os.environ.get("OLDPWD", "unset"))
+      - name: step env PWD python
+        shell: python3 {0}
+        env:
+          PWD: /etc
+        run: |
+          import os
+          print("DIFF::steppwd_py=" + os.environ.get("PWD", "unset"))
+      - name: scripts kept
+        run: echo "DIFF::scripts=$(ls "$RUNNER_TEMP" | grep -c '\.sh$')"
+      - name: kill 9 self
+        continue-on-error: true
+        run: kill -9 $$
+      - name: hup self
+        continue-on-error: true
+        run: kill -HUP $$
+      - name: pipe self
+        run: |
+          kill -PIPE $$
+          echo "DIFF::pipe_self=survived"
+      - name: report
+        run: |
+          echo "DIFF::tw=${{ steps.tw.outcome }}"
+          echo "DIFF::pb=${{ steps.pb.outcome }}"
+          echo "DIFF::psh=${{ steps.psh.outcome }}"
