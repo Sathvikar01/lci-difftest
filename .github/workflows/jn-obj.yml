@@ -1,0 +1,21 @@
+name: sx jn-obj
+on: push
+jobs:
+  nobj:
+    name: o ${{ fromJSON('{"a":1}') }} ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::nobj_${{ runner.os }}=ran"
+  narr:
+    name: a ${{ fromJSON('[1,2]') }} ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::narr_${{ runner.os }}=ran"
