@@ -1,0 +1,10 @@
+name: rs-st
+description: writes GITHUB_STATE forms, the post prints them
+inputs:
+  mode:
+    description: which file text to write
+    default: a
+runs:
+  using: node24
+  main: main.js
+  post: post.js

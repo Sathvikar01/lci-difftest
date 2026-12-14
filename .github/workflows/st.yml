@@ -1,0 +1,24 @@
+name: st
+on: push
+jobs:
+  st:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [a, b, c, d]
+    name: st-${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        continue-on-error: true
+        uses: ./.github/actions/rs-st
+        with:
+          mode: ${{ matrix.mode }}
+      - if: always()
+        shell: cmd
+        run: echo DIFF::o_${{ matrix.mode }}=${{ steps.s.outcome }}
+  lin:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::lin=ok"
