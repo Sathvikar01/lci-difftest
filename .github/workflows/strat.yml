@@ -1,0 +1,116 @@
+name: ss-strat2
+on: push
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.s.outputs.list }}
+      none: ${{ steps.s.outputs.none }}
+      two: ${{ steps.s.outputs.two }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo 'list=[]' >> "$GITHUB_OUTPUT"
+          echo 'two=["p","q"]' >> "$GITHUB_OUTPUT"
+  # The common "skip when the list is empty" gate on a run-time matrix.
+  gate1:
+    needs: gen
+    if: needs.gen.outputs.list != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        x: ${{ fromJSON(needs.gen.outputs.list) }}
+    steps:
+      - shell: bash
+        run: echo 'DIFF::gate1=ran'
+  gate2:
+    needs: gen
+    if: ${{ needs.gen.outputs.none != '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        x: ${{ fromJSON(needs.gen.outputs.none) }}
+    steps:
+      - shell: bash
+        run: echo 'DIFF::gate2=ran'
+  gate3:
+    needs: gen
+    if: ${{ fromJSON(needs.gen.outputs.two)[0] != null }}
+    name: gate3-${{ matrix.x }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        x: ${{ fromJSON(needs.gen.outputs.two) }}
+    steps:
+      - shell: bash
+        run: echo 'DIFF::gate3=${{ matrix.x }}/${{ strategy.job-index }}/${{ strategy.job-total }}/${{ strategy.max-parallel }}'
+  # strategy context in job-level fields
+  sj:
+    name: sj-${{ strategy.job-index }}-of-${{ strategy.job-total }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ strategy.job-index == 0 }}
+    timeout-minutes: ${{ strategy.job-total }}
+    env:
+      IDX: ${{ strategy.job-index }}
+      FF: ${{ strategy.fail-fast }}
+    outputs:
+      idx: ${{ strategy.job-index }}
+    strategy:
+      fail-fast: false
+      matrix:
+        x: [a, b, c]
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::sj.env=$IDX/$FF/${{ strategy.max-parallel }}"
+          [ "$IDX" != 0 ]
+  sro:
+    name: sro-${{ matrix.x }}
+    runs-on: ${{ strategy.job-index >= 0 && 'ubuntu-latest' || 'nope' }}
+    strategy:
+      matrix:
+        x: [a, b]
+    steps:
+      - shell: bash
+        run: echo 'DIFF::sro=${{ strategy.job-index }}'
+  # needs of a matrix job skipped because its need failed: outputs and result
+  bad:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: exit 1
+  skm:
+    needs: bad
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        x: [a, b]
+    outputs:
+      o: x
+    steps:
+      - shell: bash
+        run: echo hi
+  after:
+    needs: [skm, sj, gate1, gate2, gate3]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          echo 'DIFF::after.skm=${{ needs.skm.result }}/${{ needs.skm.outputs.o }}'
+          echo 'DIFF::after.sj=${{ needs.sj.result }}/${{ needs.sj.outputs.idx }}'
+          echo 'DIFF::after.gates=${{ needs.gate1.result }}/${{ needs.gate2.result }}/${{ needs.gate3.result }}'
+  after2:
+    needs: [gate1]
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo 'DIFF::after2=ran'
+  after3:
+    needs: [gate1]
+    if: ${{ !failure() }}
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: echo 'DIFF::after3=${{ needs.gate1.result }}'
