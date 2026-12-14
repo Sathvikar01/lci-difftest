@@ -1,0 +1,41 @@
+published rf-shells2 b02994b1e8
+published rf-min-pathext 92ba2606ac
+free commit MB before win rf-shells2: 24282
+win rf-shells2 done
+free commit MB before linux rf-shells2: 24627
+linux rf-shells2 done
+free commit MB before win rf-min-pathext: 23293
+win rf-min-pathext done
+free commit MB before linux rf-min-pathext: 21522
+linux rf-min-pathext done
+gh rf-shells2 3 jobs
+gh rf-min-pathext 2 jobs
+# rf-shells2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49235380262
+
+## windows (lci exit 0, 12.1s, 3 GitHub jobs)
+
+- MATCH
+
+## linux (lci exit 0, 0.1s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "shells2.yml/encoding", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "shells2.yml/outputs", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "shells2.yml/posixpath", "reason": "skip:os-mismatch"}]
+
+# rf-min-pathext
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49235387526
+
+## windows (lci exit 0, 2.9s, 2 GitHub jobs)
+
+- `pathext.yml/pwsh` marker `pwsh_picked`: GitHub='cmd' lci=None
+- `pathext.yml/tool` marker `tool_picked`: GitHub='cmd' lci='exe'
+
+## linux (lci exit 0, 0.1s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pathext.yml/tool", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pathext.yml/pwsh", "reason": "skip:os-mismatch"}]
+

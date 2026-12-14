@@ -1,0 +1,93 @@
+published rf-min-short 161452f189
+published rf-jobs 1cd7ad6c4a
+free commit MB before win rf-min-short: 24442
+win rf-min-short done
+free commit MB before linux rf-min-short: 24510
+linux rf-min-short done
+free commit MB before win rf-jobs: 23665
+win rf-jobs done
+free commit MB before linux rf-jobs: 23822
+linux rf-jobs done
+gh rf-min-short 1 jobs
+gh rf-jobs 2 jobs
+# rf-min-short
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49235971337
+
+## windows (lci exit 0, 3.6s, 1 GitHub jobs)
+
+- MATCH
+
+## linux (lci exit 0, 0.1s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "short.yml/short", "reason": "skip:os-mismatch"}]
+
+# rf-jobs
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49235978883
+
+## windows (lci exit 0, 1.9s, 2 GitHub jobs)
+
+- `jobs.yml/b` marker `rt_ab`: GitHub='same' lci='diff'
+- `jobs.yml/b` marker `tmp_ab`: GitHub='same' lci='diff'
+
+## linux (lci exit 0, 0.1s, 0 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jobs.yml/a", "reason": "skip:os-mismatch"}, {"id": "job:jobs.yml/b", "kind": "job", "job": "jobs.yml/b", "reason": "skip:needs-skipped"}]
+
+published rf-casepair 31f909da22
+published rf-casepair-iso be2d0d276c
+warning: the following paths have collided (e.g. case-sensitive paths
+on a case-insensitive filesystem) and only one from the same
+colliding group is in the working tree:
+
+  'README.txt'
+  'Readme.txt'
+win rf-casepair done
+linux rf-casepair done
+warning: the following paths have collided (e.g. case-sensitive paths
+on a case-insensitive filesystem) and only one from the same
+colliding group is in the working tree:
+
+  'README.txt'
+  'Readme.txt'
+win rf-casepair-iso done
+linux rf-casepair-iso done
+gh rf-casepair 2 jobs
+gh rf-casepair-iso 2 jobs
+# rf-casepair
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49236123641
+
+## windows (lci exit 0, 1.0s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "casepair.yml/casepair", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "casepair.yml/casepair", "reason": "skip:os-mismatch"}]
+
+# rf-casepair-iso
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49236130702
+
+## windows (lci exit 0, 1.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "casepair.yml/casepair", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "casepair.yml/casepair", "reason": "skip:os-mismatch"}]
+

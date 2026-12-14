@@ -1,0 +1,89 @@
+name: rf-paths
+on: push
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: pwsh path shapes
+        run: |
+          . ./t/shape.ps1
+          Mark ctx_runner_temp (Shape '${{ runner.temp }}')
+          Mark ctx_tool_cache (Shape '${{ runner.tool_cache }}')
+          Mark ctx_runner_ws (Shape '${{ runner.workspace }}')
+          Mark ctx_workspace (Shape '${{ github.workspace }}')
+          Mark ctx_event_path (Shape '${{ github.event_path }}')
+          Mark ctx_env (Shape '${{ github.env }}')
+          Mark ctx_path (Shape '${{ github.path }}')
+          foreach ($n in 'RUNNER_TEMP','RUNNER_TOOL_CACHE','RUNNER_WORKSPACE','GITHUB_WORKSPACE','GITHUB_ENV','GITHUB_OUTPUT','GITHUB_PATH','GITHUB_STATE','GITHUB_STEP_SUMMARY','GITHUB_EVENT_PATH','TEMP','TMP','USERPROFILE','HOMEDRIVE','HOMEPATH','APPDATA','LOCALAPPDATA','ProgramData','SystemRoot','ComSpec') {
+            Mark "env_$n" (Shape ([Environment]::GetEnvironmentVariable($n)))
+          }
+          Mark pwd (Shape (Get-Location).Path)
+          Mark script (Shape $PSCommandPath)
+          Mark script_ext ([IO.Path]::GetExtension($PSCommandPath))
+          Mark script_in_rt (Rel (Split-Path $PSCommandPath -Parent) $env:RUNNER_TEMP)
+          Mark rel_rt_ctx_env (Rel '${{ runner.temp }}' $env:RUNNER_TEMP)
+          Mark rel_tc_ctx_env (Rel '${{ runner.tool_cache }}' $env:RUNNER_TOOL_CACHE)
+          Mark rel_ws_ctx_env (Rel '${{ github.workspace }}' $env:GITHUB_WORKSPACE)
+          Mark rel_ws_pwd (Rel (Get-Location).Path $env:GITHUB_WORKSPACE)
+          Mark rel_ws_parent_rws (Rel (Split-Path $env:GITHUB_WORKSPACE -Parent) $env:RUNNER_WORKSPACE)
+          Mark rel_env_ctx (Rel '${{ github.env }}' $env:GITHUB_ENV)
+          $fc = Join-Path $env:RUNNER_TEMP '_runner_file_commands'
+          foreach ($n in 'GITHUB_ENV','GITHUB_OUTPUT','GITHUB_PATH','GITHUB_STATE','GITHUB_STEP_SUMMARY') {
+            $v = [Environment]::GetEnvironmentVariable($n)
+            Mark "fcdir_$n" (Rel (Split-Path $v -Parent) $fc)
+            Mark "fcname_$n" ((Split-Path $v -Leaf) -replace '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', 'GUID')
+          }
+          Mark rel_temp_tmp (Rel $env:TEMP $env:TMP)
+          Mark temp_under_rt ([int]$env:TEMP.StartsWith($env:RUNNER_TEMP, 'OrdinalIgnoreCase'))
+          Mark rel_hdhp_up (Rel "$env:HOMEDRIVE$env:HOMEPATH" $env:USERPROFILE)
+          Mark rel_pshome_up (Rel $HOME $env:USERPROFILE)
+          Mark rel_gettemp_temp (Rel ([IO.Path]::GetTempPath()).TrimEnd('\') $env:TEMP.TrimEnd('\'))
+          Mark rt_dirs ((Get-ChildItem -LiteralPath $env:RUNNER_TEMP -Directory -Force | ForEach-Object Name | Sort-Object) -join '|')
+          Mark rt_files ((Get-ChildItem -LiteralPath $env:RUNNER_TEMP -File -Force | ForEach-Object { $_.Name -replace '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', 'GUID' } | Sort-Object) -join '|')
+          Set-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'rf-mark.txt') -Value x
+      - name: runner temp keeps files between steps
+        run: |
+          . ./t/shape.ps1
+          Mark rt_mark_same_job ([int](Test-Path -LiteralPath (Join-Path $env:RUNNER_TEMP 'rf-mark.txt')))
+      - name: cmd shapes
+        shell: cmd
+        run: |
+          if "%CD%"=="%GITHUB_WORKSPACE%" (echo DIFF::cmd_cd=same) else (if /i "%CD%"=="%GITHUB_WORKSPACE%" (echo DIFF::cmd_cd=case) else (echo DIFF::cmd_cd=diff))
+          if "%~dp0"=="%RUNNER_TEMP%\" (echo DIFF::cmd_dp0=same) else (if /i "%~dp0"=="%RUNNER_TEMP%\" (echo DIFF::cmd_dp0=case) else (echo DIFF::cmd_dp0=diff))
+          echo DIFF::cmd_x0=%~x0
+      - name: bash shapes
+        shell: bash
+        run: |
+          . ./t/shape.sh
+          for n in RUNNER_TEMP RUNNER_TOOL_CACHE GITHUB_WORKSPACE GITHUB_ENV GITHUB_PATH TEMP TMP TMPDIR PWD USERPROFILE HOMEDRIVE HOMEPATH; do mark "bash_$n" "$(shape $n)"; done
+          mark bash_0 "$(n=0; p="$0"; shape p)"
+          mark bash_tmp_eq_temp "$([ "$(cygpath -w /tmp)" = "$(cygpath -w "$TEMP")" ] && echo 1 || echo 0)"
+          mark bash_pwd_eq_ws "$([ "$(cygpath -w "$PWD")" = "$GITHUB_WORKSPACE" ] && echo 1 || echo 0)"
+          mark bash_tmpdir_set "${TMPDIR+set}"
+      - name: action path dot
+        uses: ./.github/actions/ap
+        with:
+          tag: dot
+      - name: action path trailing slash
+        uses: ./.github/actions/ap/
+        with:
+          tag: trail
+  win2:
+    needs: win
+    runs-on: windows-latest
+    steps:
+      - name: runner temp cleared between jobs
+        run: |
+          Write-Output "DIFF::rt_mark_next_job=$([int](Test-Path -LiteralPath (Join-Path $env:RUNNER_TEMP 'rf-mark.txt')))"
+          Write-Output "DIFF::rt_dirs2=$((Get-ChildItem -LiteralPath $env:RUNNER_TEMP -Directory -Force | ForEach-Object Name | Sort-Object) -join '|')"
+  lin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash shapes
+        run: |
+          . ./t/shape.sh
+          for n in RUNNER_TEMP RUNNER_TOOL_CACHE GITHUB_WORKSPACE GITHUB_ENV GITHUB_PATH TEMP TMP TMPDIR PWD; do mark "lin_$n" "$(shape $n)"; done
+          mark lin_rt_dirs "$(cd "$RUNNER_TEMP" && find . -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | paste -sd'|')"
+          mark lin_fcdir "$([ "$(dirname "$GITHUB_ENV")" = "$RUNNER_TEMP/_runner_file_commands" ] && echo 1 || echo 0)"

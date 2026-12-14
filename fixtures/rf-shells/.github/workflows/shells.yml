@@ -1,0 +1,288 @@
+name: rf-shells
+on: push
+jobs:
+  prelude:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: pwsh prelude
+        run: |
+          Write-Output "DIFF::eap_default=$ErrorActionPreference"
+          Write-Output "DIFF::script_lines=$((Get-Content -LiteralPath $PSCommandPath).Count)"
+          Write-Output "DIFF::script_first=$((Get-Content -LiteralPath $PSCommandPath -TotalCount 1))"
+          Write-Output "DIFF::script_last=$((Get-Content -LiteralPath $PSCommandPath)[-1])"
+          $b = [IO.File]::ReadAllBytes($PSCommandPath)
+          $bom = ($b[0..2] | ForEach-Object { '{0:x2}' -f $_ }) -join ''
+          $crlf = [int]([IO.File]::ReadAllText($PSCommandPath).Contains("`r`n"))
+          Write-Output "DIFF::script_bom=$bom"
+          Write-Output "DIFF::script_crlf=$crlf"
+      - name: powershell prelude
+        shell: powershell
+        run: |
+          Write-Output "DIFF::eap_ps51=$ErrorActionPreference"
+          Write-Output "DIFF::ps51_script_last=$((Get-Content -LiteralPath $PSCommandPath)[-1])"
+      - id: n1
+        name: native exit 3 then cmdlet (pwsh)
+        continue-on-error: true
+        run: |
+          cmd /c exit 3
+          Write-Output "DIFF::n1_after=1"
+      - id: n2
+        name: native exit 3 then cmdlet (powershell)
+        continue-on-error: true
+        shell: powershell
+        run: |
+          cmd /c exit 3
+          Write-Output "DIFF::n2_after=1"
+      - id: n3
+        name: non-terminating error stops
+        continue-on-error: true
+        run: |
+          Get-Item -LiteralPath .\no-such-file-rf
+          Write-Output "DIFF::n3_after=1"
+      - id: n4
+        name: native fails then native ok
+        continue-on-error: true
+        shell: powershell
+        run: |
+          cmd /c exit 5
+          cmd /c exit 0
+      - id: n5
+        name: explicit exit wins
+        continue-on-error: true
+        run: |
+          cmd /c exit 6
+          exit 0
+      - name: outcomes
+        run: Write-Output "DIFF::outcomes=${{ steps.n1.outcome }}/${{ steps.n2.outcome }}/${{ steps.n3.outcome }}/${{ steps.n4.outcome }}/${{ steps.n5.outcome }}"
+
+  encoding:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: pwsh encodings
+        run: |
+          . ./t/cp.ps1
+          Mark ps_out_cp ([Console]::OutputEncoding.CodePage)
+          Mark ps_in_cp ([Console]::InputEncoding.CodePage)
+          Mark ps_outenc $OutputEncoding.WebName
+          Mark ps_lit_cp (CP 'é€')
+          Mark ps_native_cp (CP ((cmd /c "echo é€") -join ''))
+          Write-Output "DIFF::ps_raw=é€"
+      - name: powershell encodings
+        shell: powershell
+        run: |
+          . ./t/cp.ps1
+          Mark ps51_out_cp ([Console]::OutputEncoding.CodePage)
+          Mark ps51_in_cp ([Console]::InputEncoding.CodePage)
+          Mark ps51_outenc $OutputEncoding.WebName
+          Mark ps51_lit_cp (CP 'é€')
+          Mark ps51_native_cp (CP ((cmd /c "echo ab") -join ''))
+          Write-Output "DIFF::ps51_raw=é€"
+      - name: cmd encodings
+        shell: cmd
+        run: |
+          for /f "tokens=2 delims=:" %%a in ('chcp') do echo DIFF::cmd_cp=%%a
+          echo DIFF::cmd_raw=é€
+          echo é€> "%RUNNER_TEMP%\rf-cmd-e.txt"
+          powershell -NoProfile -Command "Write-Output ('DIFF::cmd_file_bytes=' + (([IO.File]::ReadAllBytes($env:RUNNER_TEMP + '\rf-cmd-e.txt') | ForEach-Object { '{0:x2}' -f $_ }) -join ''))"
+      - name: python encodings
+        shell: python
+        run: |
+          import sys, locale
+          print("DIFF::py_stdout=" + str(sys.stdout.encoding).lower())
+          print("DIFF::py_pref=" + locale.getpreferredencoding(False).lower())
+          print("DIFF::py_fs=" + sys.getfilesystemencoding())
+          print("DIFF::py_utf8mode=" + str(sys.flags.utf8_mode))
+          print("DIFF::py_src=" + ".".join(str(ord(c)) for c in "é€"))
+      - name: bash encodings
+        shell: bash
+        run: |
+          echo "DIFF::bash_raw=é€"
+          echo "DIFF::bash_lang=${LANG-unset}/${LC_ALL-unset}"
+
+  cmdchars:
+    runs-on: windows-latest
+    env:
+      RF_BANG: 'p!q!r'
+      RF_PCT: '50%off%RF_BANG%'
+    steps:
+      - name: cmd percent and bang
+        shell: cmd
+        run: |
+          echo DIFF::pct=100%%
+          echo DIFF::bang=a!b!c
+          set "V=x!y"
+          echo DIFF::bangv=%V%
+          echo DIFF::envbang=%RF_BANG%
+          echo DIFF::envpct=%RF_PCT%
+          echo DIFF::caret=a^^b
+          echo DIFF::expr=${{ '%RF_BANG%' }}
+          echo DIFF::exprpct=${{ '100%' }}x
+          setlocal EnableDelayedExpansion
+          echo DIFF::delayed=!RF_BANG!
+
+  outputs:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: oc
+        name: cmd writes outputs
+        shell: cmd
+        run: |
+          echo k1=v1>>"%GITHUB_OUTPUT%"
+          echo k2=v2 >>"%GITHUB_OUTPUT%"
+          echo k3^<^<EOF>>"%GITHUB_OUTPUT%"
+          echo l1>>"%GITHUB_OUTPUT%"
+          echo l2 >>"%GITHUB_OUTPUT%"
+          echo EOF>>"%GITHUB_OUTPUT%"
+          echo E1=e1 >>"%GITHUB_ENV%"
+      - id: op
+        name: pwsh writes outputs
+        run: |
+          "k4=v4" >> $env:GITHUB_OUTPUT
+          "k5<<EOF","a","b","EOF" | Out-File -Append -FilePath $env:GITHUB_OUTPUT
+          Add-Content -LiteralPath $env:GITHUB_ENV -Value "E2=e2`r"
+      - id: o51
+        name: powershell 5.1 redirect (UTF-16)
+        shell: powershell
+        run: |
+          "k6=é" >> $env:GITHUB_OUTPUT
+          "k7=x" >> $env:GITHUB_OUTPUT
+      - id: o51b
+        name: powershell 5.1 Add-Content (ANSI)
+        shell: powershell
+        run: |
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "k8=é"
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "k8b=z"
+      - id: o51c
+        name: powershell 5.1 Out-File utf8 (BOM)
+        shell: powershell
+        run: |
+          "k9=é" | Out-File -Encoding utf8 -Append -FilePath $env:GITHUB_OUTPUT
+      - id: o51d
+        name: powershell 5.1 mixed encodings in one file
+        shell: powershell
+        run: |
+          "m1=a" | Out-File -Encoding utf8 -Append -FilePath $env:GITHUB_OUTPUT
+          "m2=b" >> $env:GITHUB_OUTPUT
+      - name: report outputs
+        env:
+          K1: ${{ steps.oc.outputs.k1 }}
+          K2: ${{ steps.oc.outputs.k2 }}
+          K3: ${{ steps.oc.outputs.k3 }}
+          K4: ${{ steps.op.outputs.k4 }}
+          K5: ${{ steps.op.outputs.k5 }}
+          K6: ${{ steps.o51.outputs.k6 }}
+          K7: ${{ steps.o51.outputs.k7 }}
+          K8: ${{ steps.o51b.outputs.k8 }}
+          K8B: ${{ steps.o51b.outputs.k8b }}
+          K9: ${{ steps.o51c.outputs.k9 }}
+          M1: ${{ steps.o51d.outputs.m1 }}
+          M2: ${{ steps.o51d.outputs.m2 }}
+          OUTS: ${{ join(steps.o51d.outputs.*, ',') }}
+        run: |
+          . ./t/cp.ps1
+          foreach ($n in 'K1','K2','K3','K4','K5','K6','K7','K8','K8B','K9','M1','M2','E1','E2') { Mark "out_$n" (CP ([Environment]::GetEnvironmentVariable($n))) }
+          Mark out_o51d_keys (CP $env:OUTS)
+
+  workdir:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: wd plain
+        working-directory: wd/sub
+        run: . ../../t/cp.ps1; Mark wd_plain (Tail)
+      - name: wd trailing
+        working-directory: wd/sub/
+        run: . ../../t/cp.ps1; Mark wd_trail (Tail)
+      - name: wd dot
+        working-directory: ./wd/./sub
+        run: . ../../t/cp.ps1; Mark wd_dot (Tail)
+      - name: wd backslash
+        working-directory: wd\sub
+        run: . ../../t/cp.ps1; Mark wd_bs (Tail)
+      - name: wd double
+        working-directory: wd//sub
+        run: . ../../t/cp.ps1; Mark wd_dbl (Tail)
+      - name: wd case
+        working-directory: WD/Sub
+        run: . ../../t/cp.ps1; Mark wd_case (Tail)
+      - name: wd absolute with forward slash
+        working-directory: ${{ github.workspace }}/wd/sub
+        run: . ../../t/cp.ps1; Mark wd_abs (Tail)
+      - name: wd dotdot
+        working-directory: wd/sub/../sub
+        run: . ../../t/cp.ps1; Mark wd_dotdot (Tail)
+      - name: wd case cmd
+        working-directory: WD/Sub
+        shell: cmd
+        run: |
+          call set "T=%%CD:%GITHUB_WORKSPACE%=%%"
+          echo DIFF::wd_case_cmd=%T%
+      - name: wd case bash
+        working-directory: WD/Sub
+        shell: bash
+        run: |
+          w="$(cygpath -u "$GITHUB_WORKSPACE")"
+          t="${PWD#"$w"}"; [ "$t" = "$PWD" ] && t=outside
+          echo "DIFF::wd_case_bash=$t"
+      - name: make long dir
+        run: |
+          $p = $env:GITHUB_WORKSPACE
+          $rel = (1..14 | ForEach-Object { 'd' + ('x' * 18) }) -join '\'
+          New-Item -ItemType Directory -Force -Path (Join-Path $p $rel) | Out-Null
+          "LONGREL=$rel" >> $env:GITHUB_ENV
+          Write-Output "DIFF::long_len_over260=$([int](($p.Length + $rel.Length) -gt 260))"
+      - id: long
+        name: wd longer than 260
+        continue-on-error: true
+        working-directory: ${{ env.LONGREL }}
+        run: . "$env:GITHUB_WORKSPACE\t\cp.ps1"; Mark wd_long_len ((Get-Location).Path.Length -gt 260)
+      - name: long outcome
+        run: Write-Output "DIFF::wd_long_outcome=${{ steps.long.outcome }}"
+
+  lookup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add sbin and a .com copy of cmd
+        run: |
+          Copy-Item -LiteralPath $env:ComSpec -Destination (Join-Path $env:GITHUB_WORKSPACE 'sbin\rfsh.com')
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value (Join-Path $env:GITHUB_WORKSPACE 'sbin')
+      - name: custom shell rfsh (rfsh.cmd and rfsh.com)
+        continue-on-error: true
+        shell: rfsh /D /C echo DIFF::rfsh_picked=com & rem {0}
+        run: echo x
+      - name: custom shell rfsb (bat, cmd, ps1)
+        continue-on-error: true
+        shell: rfsb /D /C echo DIFF::rfsb_picked=other & rem {0}
+        run: echo x
+      - name: cmd lookup rfsb
+        shell: cmd
+        run: call rfsb
+      - name: pwsh lookup rfsh
+        run: Write-Output "DIFF::ps_rfsh=$((Get-Command rfsh -CommandType Application | Select-Object -First 1).Name)"
+      - name: bash adds posix path entry
+        shell: bash
+        run: echo "$PWD/bbin" >> "$GITHUB_PATH"
+      - name: posix entry in pwsh
+        run: |
+          Write-Output "DIFF::posix_entry_first=$([int]($env:PATH.Split(';')[0].StartsWith('/')))"
+          Write-Output "DIFF::posix_ps_found=$([int]($null -ne (Get-Command rfbb.cmd -ErrorAction SilentlyContinue)))"
+      - name: posix entry in cmd
+        shell: cmd
+        run: |
+          where rfbb.cmd >nul 2>nul && echo DIFF::posix_cmd_found=1 || echo DIFF::posix_cmd_found=0
+      - name: posix entry in bash
+        shell: bash
+        run: |
+          echo "DIFF::posix_bash_found=$(command -v rfbb.cmd >/dev/null && echo 1 || echo 0)"
+          echo "DIFF::posix_bash_first=$(echo "$PATH" | cut -d: -f1 | sed 's#.*/##')"
+      - name: custom shell from posix entry
+        id: cs
+        continue-on-error: true
+        shell: rfbb {0}
+        run: echo x
+      - name: custom shell outcome
+        run: Write-Output "DIFF::posix_custom_outcome=${{ steps.cs.outcome }}"

@@ -1,0 +1,28 @@
+name: rf-min-short
+on: push
+jobs:
+  short:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: workspace and cwd
+        run: |
+          $ws = $env:GITHUB_WORKSPACE; $here = (Get-Location).Path
+          Write-Output "DIFF::ws_tilde=$([int]($ws -match '~\d'))"
+          Write-Output "DIFF::cwd_tilde=$([int]($here -match '~\d'))"
+          Write-Output "DIFF::cwd_eq_ws=$([int]($here -eq $ws))"
+          Write-Output "DIFF::cwd_rel_ws=$([IO.Path]::GetRelativePath($ws, $here))"
+          $top = (git rev-parse --show-toplevel) -replace '/', '\'
+          Write-Output "DIFF::gittop_eq_ws=$([int]($top -eq $ws))"
+          $f = (Resolve-Path -LiteralPath 'src\a.txt').Path
+          Write-Output "DIFF::file_rel_ws=$([IO.Path]::GetRelativePath($ws, $f))"
+      - name: runner temp and script
+        run: |
+          $rt = $env:RUNNER_TEMP
+          Write-Output "DIFF::rt_tilde=$([int]($rt -match '~\d'))"
+          Write-Output "DIFF::script_rel_rt=$([IO.Path]::GetRelativePath($rt, (Split-Path $PSCommandPath -Parent)))"
+          Write-Output "DIFF::env_rel_rt=$([IO.Path]::GetRelativePath($rt, (Split-Path (Split-Path $env:GITHUB_ENV -Parent) -Parent)))"
+      - name: hashFiles
+        run: Write-Output "DIFF::hash_set=${{ hashFiles('src/*.txt') != '' }}"
+      - name: node view
+        run: node -e "const p=require('path');console.log('DIFF::node_rel=' + p.relative(process.env.GITHUB_WORKSPACE, process.cwd()) + '|' + p.relative(process.env.GITHUB_WORKSPACE, require('fs').realpathSync.native(process.cwd())))"

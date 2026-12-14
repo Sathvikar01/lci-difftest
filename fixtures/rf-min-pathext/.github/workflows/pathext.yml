@@ -1,0 +1,33 @@
+name: rf-min-pathext
+on: push
+jobs:
+  tool:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: put rftool.exe beside rftool.cmd and add the dir to GITHUB_PATH
+        shell: cmd
+        run: |
+          copy /y "%ComSpec%" "%GITHUB_WORKSPACE%\sbin\rftool.exe" >nul
+          echo %GITHUB_WORKSPACE%\sbin>>"%GITHUB_PATH%"
+      - name: custom shell rftool
+        shell: rftool /D /C echo DIFF::tool_picked=exe& rem {0}
+        run: echo x
+  pwsh:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: put pwsh.exe (a cmd copy) beside pwsh.cmd on GITHUB_PATH
+        shell: cmd
+        run: |
+          mkdir "%RUNNER_TEMP%\pb"
+          copy /y "%ComSpec%" "%RUNNER_TEMP%\pb\pwsh.exe" >nul
+          copy /y sbin\pwsh.cmd "%RUNNER_TEMP%\pb\pwsh.cmd" >nul
+          echo %RUNNER_TEMP%\pb>>"%GITHUB_PATH%"
+      - id: p
+        name: default shell step
+        continue-on-error: true
+        run: Write-Output "DIFF::pwsh_picked=realpwsh"
+      - name: outcome
+        shell: cmd
+        run: echo DIFF::pwsh_outcome=${{ steps.p.outcome }}

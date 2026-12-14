@@ -1,0 +1,161 @@
+name: rf-shells2
+on: push
+jobs:
+  encoding:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: pwsh encodings
+        continue-on-error: true
+        run: |
+          . ./t/cp.ps1
+          Mark ps_out_cp ([Console]::OutputEncoding.CodePage)
+          Mark ps_in_cp ([Console]::InputEncoding.CodePage)
+          Mark ps_outenc $OutputEncoding.WebName
+          Mark ps_lit_cp (Cpt 'é€')
+          Mark ps_native_cp (Cpt ((cmd /c "echo é€") -join ''))
+          Write-Output "DIFF::ps_raw=é€"
+      - name: powershell encodings
+        continue-on-error: true
+        shell: powershell
+        run: |
+          . ./t/cp.ps1
+          Mark ps51_out_cp ([Console]::OutputEncoding.CodePage)
+          Mark ps51_in_cp ([Console]::InputEncoding.CodePage)
+          Mark ps51_outenc $OutputEncoding.WebName
+          Mark ps51_lit_cp (Cpt 'é€')
+          Mark ps51_native_cp (Cpt ((cmd /c "echo é€") -join ''))
+          Write-Output "DIFF::ps51_raw=é€"
+      - name: cmd encodings
+        continue-on-error: true
+        shell: cmd
+        run: |
+          for /f "tokens=2 delims=:" %%a in ('chcp') do echo DIFF::cmd_cp=%%a
+          echo DIFF::cmd_raw=é€
+          echo é€> "%RUNNER_TEMP%\rf-cmd-e.txt"
+          powershell -NoProfile -Command "Write-Output ('DIFF::cmd_file_bytes=' + (([IO.File]::ReadAllBytes($env:RUNNER_TEMP + '\rf-cmd-e.txt') | ForEach-Object { '{0:x2}' -f $_ }) -join ''))"
+      - name: python encodings
+        continue-on-error: true
+        shell: python
+        run: |
+          import sys, locale
+          print("DIFF::py_stdout=" + str(sys.stdout.encoding).lower())
+          print("DIFF::py_pref=" + locale.getpreferredencoding(False).lower())
+          print("DIFF::py_utf8mode=" + str(sys.flags.utf8_mode))
+          print("DIFF::py_src=" + ".".join(str(ord(c)) for c in "é€"))
+      - name: bash encodings
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::bash_raw=é€"
+          echo "DIFF::bash_lang=${LANG-unset}/${LC_ALL-unset}"
+
+  outputs:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: oc
+        name: cmd writes outputs
+        continue-on-error: true
+        shell: cmd
+        run: |
+          echo k1=v1>>"%GITHUB_OUTPUT%"
+          echo k2=v2 >>"%GITHUB_OUTPUT%"
+          echo E1=e1 >>"%GITHUB_ENV%"
+      - id: oh
+        name: cmd writes a heredoc output
+        continue-on-error: true
+        shell: cmd
+        run: |
+          >>"%GITHUB_OUTPUT%" echo k3^<^<EOF
+          >>"%GITHUB_OUTPUT%" echo l1
+          >>"%GITHUB_OUTPUT%" echo l2
+          >>"%GITHUB_OUTPUT%" echo EOF
+          powershell -NoProfile -Command "Write-Output ('DIFF::oh_bytes=' + (([IO.File]::ReadAllBytes($env:GITHUB_OUTPUT) | ForEach-Object { '{0:x2}' -f $_ }) -join ''))"
+      - id: op
+        name: pwsh writes outputs
+        continue-on-error: true
+        run: |
+          "k4=v4" >> $env:GITHUB_OUTPUT
+          "k5<<EOF","a","b","EOF" | Out-File -Append -FilePath $env:GITHUB_OUTPUT
+          Add-Content -LiteralPath $env:GITHUB_ENV -Value "E2=e2`r"
+      - id: o51
+        name: powershell 5.1 redirect (UTF-16)
+        continue-on-error: true
+        shell: powershell
+        run: |
+          "k6=é" >> $env:GITHUB_OUTPUT
+          "k7=x" >> $env:GITHUB_OUTPUT
+      - id: o51b
+        name: powershell 5.1 Add-Content (ANSI)
+        continue-on-error: true
+        shell: powershell
+        run: |
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "k8=é"
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "k8b=z"
+      - id: o51c
+        name: powershell 5.1 Out-File utf8 (BOM)
+        continue-on-error: true
+        shell: powershell
+        run: |
+          "k9=é" | Out-File -Encoding utf8 -Append -FilePath $env:GITHUB_OUTPUT
+      - id: o51d
+        name: powershell 5.1 mixed encodings in one file
+        continue-on-error: true
+        shell: powershell
+        run: |
+          "m1=a" | Out-File -Encoding utf8 -Append -FilePath $env:GITHUB_OUTPUT
+          "m2=b" >> $env:GITHUB_OUTPUT
+      - name: report outputs
+        if: always()
+        env:
+          K1: ${{ steps.oc.outputs.k1 }}
+          K2: ${{ steps.oc.outputs.k2 }}
+          K3: ${{ steps.oh.outputs.k3 }}
+          K4: ${{ steps.op.outputs.k4 }}
+          K5: ${{ steps.op.outputs.k5 }}
+          K6: ${{ steps.o51.outputs.k6 }}
+          K7: ${{ steps.o51.outputs.k7 }}
+          K8: ${{ steps.o51b.outputs.k8 }}
+          K8B: ${{ steps.o51b.outputs.k8b }}
+          K9: ${{ steps.o51c.outputs.k9 }}
+          M1: ${{ steps.o51d.outputs.m1 }}
+          M2: ${{ steps.o51d.outputs.m2 }}
+          OUTS: ${{ join(steps.o51d.outputs.*, ',') }}
+        run: |
+          . ./t/cp.ps1
+          foreach ($n in 'K1','K2','K3','K4','K5','K6','K7','K8','K8B','K9','M1','M2','E1','E2') { Mark "out_$n" (Cpt ([Environment]::GetEnvironmentVariable($n))) }
+          Mark out_o51d_keys (Cpt $env:OUTS)
+          Mark outcomes "${{ steps.oc.outcome }}/${{ steps.oh.outcome }}/${{ steps.op.outcome }}/${{ steps.o51.outcome }}/${{ steps.o51b.outcome }}/${{ steps.o51c.outcome }}/${{ steps.o51d.outcome }}"
+
+  posixpath:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash adds posix path entry
+        shell: bash
+        run: echo "$PWD/bbin" >> "$GITHUB_PATH"
+      - name: posix entry in pwsh
+        continue-on-error: true
+        run: |
+          Write-Output "DIFF::posix_entry_first=$([int]($env:PATH.Split(';')[0].StartsWith('/')))"
+          Write-Output "DIFF::posix_ps_found=$([int]($null -ne (Get-Command rfbb.cmd -ErrorAction SilentlyContinue)))"
+      - name: posix entry in cmd
+        continue-on-error: true
+        shell: cmd
+        run: |
+          where rfbb.cmd >nul 2>nul && echo DIFF::posix_cmd_found=1 || echo DIFF::posix_cmd_found=0
+          exit /b 0
+      - name: posix entry in bash
+        continue-on-error: true
+        shell: bash
+        run: |
+          echo "DIFF::posix_bash_found=$(command -v rfbb.cmd >/dev/null && echo 1 || echo 0)"
+      - name: custom shell from posix entry
+        id: cs
+        continue-on-error: true
+        shell: rfbb {0}
+        run: echo x
+      - name: custom shell outcome
+        if: always()
+        run: Write-Output "DIFF::posix_custom_outcome=${{ steps.cs.outcome }}"

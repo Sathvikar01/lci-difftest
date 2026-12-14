@@ -1,0 +1,293 @@
+== base: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+  paths.yml/win2: status=success markers=2 gh=2
+== Path: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+  paths.yml/win2: status=success markers=2 gh=2
+== lowdrive: exit 0 cwd-shape=low
+  paths.yml/win: status=success markers=83 gh=83
+  paths.yml/win2: status=success markers=2 gh=2
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Temp\rf-scratch\rf_manual.py", line 101, in <module>
+    run(fx, v, lci)
+  File "%USERPROFILE%\AppData\Local\Temp\rf-scratch\rf_manual.py", line 67, in run
+    p = subprocess.run([lci, 'run', '--json', '--no-cache', '--parallel', '1', '--os-policy', 'strict'], cwd=cwd, env=env,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+NotADirectoryError: [WinError 267] The directory name is invalid
+== short: exit 0 cwd-shape=short
+  paths.yml/win: status=success markers=83 gh=83
+    ap_dot_ctx: gh='drv=U fs=1 bs=1 trail=0 tilde=0 dot=1 dbl=0 ex=d' lci='drv=U fs=1 bs=1 trail=0 tilde=1 dot=1 dbl=0 ex=d'
+    ap_dot_env: gh='drv=U fs=1 bs=1 trail=0 tilde=0 dot=1 dbl=0 ex=d' lci='drv=U fs=1 bs=1 trail=0 tilde=1 dot=1 dbl=0 ex=d'
+    ap_dot_pwd: gh='same' lci='diff'
+    ap_trail_ctx: gh='drv=U fs=1 bs=1 trail=1 tilde=0 dot=1 dbl=0 ex=d' lci='drv=U fs=1 bs=1 trail=1 tilde=1 dot=1 dbl=0 ex=d'
+    ap_trail_env: gh='drv=U fs=1 bs=1 trail=1 tilde=0 dot=1 dbl=0 ex=d' lci='drv=U fs=1 bs=1 trail=1 tilde=1 dot=1 dbl=0 ex=d'
+    ap_trail_pwd: gh='same' lci='diff'
+    bash_GITHUB_WORKSPACE: gh='form=winU trail=0 tilde=0 ex=d' lci='form=winU trail=0 tilde=1 ex=d'
+    ctx_runner_ws: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    ctx_workspace: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    env_GITHUB_WORKSPACE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    env_RUNNER_WORKSPACE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    env_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    rel_gettemp_temp: gh='diff' lci='same'
+    rel_ws_pwd: gh='same' lci='diff'
+  paths.yml/win2: status=success markers=2 gh=2
+== tmpshort: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    bash_0: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winU trail=0 tilde=1 ex=f'
+    bash_GITHUB_ENV: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winU trail=0 tilde=1 ex=f'
+    bash_GITHUB_PATH: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winU trail=0 tilde=1 ex=f'
+    bash_RUNNER_TEMP: gh='form=winU trail=0 tilde=0 ex=d' lci='form=winU trail=0 tilde=1 ex=d'
+    bash_TEMP: gh='form=posix trail=0 tilde=0 ex=d' lci='form=posix trail=0 tilde=1 ex=d'
+    bash_TMP: gh='form=posix trail=0 tilde=0 ex=d' lci='form=posix trail=0 tilde=1 ex=d'
+    ctx_env: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    ctx_event_path: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    ctx_path: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    ctx_runner_temp: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    env_GITHUB_ENV: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_EVENT_PATH: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_OUTPUT: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_PATH: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_STATE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_STEP_SUMMARY: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_RUNNER_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    script_in_rt: gh='same' lci='diff'
+  paths.yml/win2: status=success markers=2 gh=2
+== tmplow: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    bash_0: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winL trail=0 tilde=0 ex=f'
+    bash_GITHUB_ENV: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winL trail=0 tilde=0 ex=f'
+    bash_GITHUB_PATH: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winL trail=0 tilde=0 ex=f'
+    bash_RUNNER_TEMP: gh='form=winU trail=0 tilde=0 ex=d' lci='form=winL trail=0 tilde=0 ex=d'
+    ctx_env: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    ctx_event_path: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    ctx_path: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    ctx_runner_temp: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_GITHUB_ENV: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_EVENT_PATH: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_OUTPUT: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_PATH: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_STATE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_STEP_SUMMARY: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_RUNNER_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    rel_gettemp_temp: gh='diff' lci='same'
+    script_in_rt: gh='same' lci='case'
+  paths.yml/win2: status=success markers=2 gh=2
+== tmptrail: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    env_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    rel_gettemp_temp: gh='diff' lci='same'
+  paths.yml/win2: status=success markers=2 gh=2
+== tmpslash: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    env_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    rel_gettemp_temp: gh='diff' lci='same'
+  paths.yml/win2: status=success markers=2 gh=2
+== tcshort: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    bash_RUNNER_TOOL_CACHE: gh='form=winU trail=0 tilde=0 ex=d' lci='form=winU trail=0 tilde=1 ex=d'
+    ctx_tool_cache: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    env_RUNNER_TOOL_CACHE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    env_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    rel_gettemp_temp: gh='diff' lci='same'
+  paths.yml/win2: status=success markers=2 gh=2
+== tclow: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    bash_RUNNER_TOOL_CACHE: gh='form=winU trail=0 tilde=0 ex=d' lci='form=winL trail=0 tilde=0 ex=d'
+    ctx_tool_cache: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_RUNNER_TOOL_CACHE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    rel_gettemp_temp: gh='diff' lci='same'
+  paths.yml/win2: status=success markers=2 gh=2
+== tctrail: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    env_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    rel_gettemp_temp: gh='diff' lci='same'
+  paths.yml/win2: status=success markers=2 gh=2
+== tcslash: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    env_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_TMP: gh='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    rel_gettemp_temp: gh='diff' lci='same'
+  paths.yml/win2: status=success markers=2 gh=2
+### main 138b83f2 build
+== base: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+  paths.yml/win2: status=success markers=2 gh=2
+== short: exit 0 cwd-shape=short
+  paths.yml/win: status=success markers=83 gh=83
+    ap_dot_ctx: gh='drv=U fs=1 bs=1 trail=0 tilde=0 dot=1 dbl=0 ex=d' lci='drv=U fs=1 bs=1 trail=0 tilde=1 dot=1 dbl=0 ex=d'
+    ap_dot_env: gh='drv=U fs=1 bs=1 trail=0 tilde=0 dot=1 dbl=0 ex=d' lci='drv=U fs=1 bs=1 trail=0 tilde=1 dot=1 dbl=0 ex=d'
+    ap_dot_pwd: gh='same' lci='diff'
+    ap_trail_ctx: gh='drv=U fs=1 bs=1 trail=1 tilde=0 dot=1 dbl=0 ex=d' lci='drv=U fs=1 bs=1 trail=1 tilde=1 dot=1 dbl=0 ex=d'
+    ap_trail_env: gh='drv=U fs=1 bs=1 trail=1 tilde=0 dot=1 dbl=0 ex=d' lci='drv=U fs=1 bs=1 trail=1 tilde=1 dot=1 dbl=0 ex=d'
+    ap_trail_pwd: gh='same' lci='diff'
+    bash_GITHUB_WORKSPACE: gh='form=winU trail=0 tilde=0 ex=d' lci='form=winU trail=0 tilde=1 ex=d'
+    ctx_runner_ws: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    ctx_workspace: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    env_GITHUB_WORKSPACE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    env_RUNNER_WORKSPACE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    rel_ws_pwd: gh='same' lci='diff'
+  paths.yml/win2: status=success markers=2 gh=2
+== tmpshort: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    bash_0: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winU trail=0 tilde=1 ex=f'
+    bash_GITHUB_ENV: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winU trail=0 tilde=1 ex=f'
+    bash_GITHUB_PATH: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winU trail=0 tilde=1 ex=f'
+    bash_RUNNER_TEMP: gh='form=winU trail=0 tilde=0 ex=d' lci='form=winU trail=0 tilde=1 ex=d'
+    bash_TEMP: gh='form=posix trail=0 tilde=0 ex=d' lci='form=posix trail=0 tilde=1 ex=d'
+    bash_TMP: gh='form=posix trail=0 tilde=0 ex=d' lci='form=posix trail=0 tilde=1 ex=d'
+    ctx_env: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    ctx_event_path: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    ctx_path: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    ctx_runner_temp: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    env_GITHUB_ENV: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_EVENT_PATH: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_OUTPUT: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_PATH: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_STATE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_GITHUB_STEP_SUMMARY: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=f'
+    env_RUNNER_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=U fs=0 bs=1 trail=0 tilde=1 dot=0 dbl=0 ex=d'
+    script_in_rt: gh='same' lci='diff'
+  paths.yml/win2: status=success markers=2 gh=2
+== tmplow: exit 0 cwd-shape=plain
+  paths.yml/win: status=success markers=83 gh=83
+    bash_0: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winL trail=0 tilde=0 ex=f'
+    bash_GITHUB_ENV: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winL trail=0 tilde=0 ex=f'
+    bash_GITHUB_PATH: gh='form=winU trail=0 tilde=0 ex=f' lci='form=winL trail=0 tilde=0 ex=f'
+    bash_RUNNER_TEMP: gh='form=winU trail=0 tilde=0 ex=d' lci='form=winL trail=0 tilde=0 ex=d'
+    ctx_env: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    ctx_event_path: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    ctx_path: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    ctx_runner_temp: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    env_GITHUB_ENV: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_EVENT_PATH: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_OUTPUT: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_PATH: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_STATE: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_GITHUB_STEP_SUMMARY: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=f'
+    env_RUNNER_TEMP: gh='drv=U fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d' lci='drv=L fs=0 bs=1 trail=0 tilde=0 dot=0 dbl=0 ex=d'
+    script_in_rt: gh='same' lci='case'
+  paths.yml/win2: status=success markers=2 gh=2
+### rf-min-short installed
+== short: exit 0 cwd-shape=short
+  short.yml/short: status=success markers=11 gh=11
+    cwd_eq_ws: gh='1' lci='0'
+    gittop_eq_ws: gh='1' lci='0'
+    node_rel: gh='|' lci='..\\..\\rf-scratch\\clone_rf-min-short_longname|..\\..\\rf-scratch\\clone_rf-min-short_longname'
+    ws_tilde: gh='0' lci='1'
+== tmpshort: exit 0 cwd-shape=plain
+  short.yml/short: status=success markers=11 gh=11
+    rt_tilde: gh='0' lci='1'
+== tmplow: exit 0 cwd-shape=plain
+  short.yml/short: status=success markers=11 gh=11
+### rf-min-short main
+== short: exit 0 cwd-shape=short
+  short.yml/short: status=success markers=11 gh=11
+    cwd_eq_ws: gh='1' lci='0'
+    gittop_eq_ws: gh='1' lci='0'
+    node_rel: gh='|' lci='..\\..\\rf-scratch\\clone_rf-min-short_longname|..\\..\\rf-scratch\\clone_rf-min-short_longname'
+    ws_tilde: gh='0' lci='1'
+== tmpshort: exit 0 cwd-shape=plain
+  short.yml/short: status=success markers=11 gh=11
+    rt_tilde: gh='0' lci='1'
+### rf-jobs main
+== base: exit 0 cwd-shape=plain
+  jobs.yml/a: status=success markers=0 gh=0
+  jobs.yml/b: status=success markers=6 gh=6
+    tmp_ab: gh='same' lci='diff'
+### rf-envcase installed
+== Path: exit 0 cwd-shape=plain
+  envcase.yml/envcase (ubuntu-latest): status=skipped markers=0 gh=12
+    expr_dup2: gh='2' lci='None'
+    expr_s1: gh='job/step/wf' lci='None'
+    expr_s2: gh='job/' lci='None'
+    expr_s3: gh='//wf' lci='None'
+    names_dup: gh='DUP_X=2 Dup_X=1 ' lci='None'
+    names_dup2: gh='DUP_X=2 DUP_x=stepdup Dup_X=1 ' lci='None'
+    names_mix: gh='Mix_A=wfa mix_a=genv ' lci='None'
+    names_ps: gh='WF_VAR=job WF_var=pstep Wf_Var=wf' lci='None'
+    names_s1: gh='WF_VAR=job Wf_Var=wf wf_var=step ' lci='None'
+    names_s2: gh='WF_VAR=job Wf_Var=wf ' lci='None'
+    names_s3: gh='WF_VAR=job Wf_Var=wf wF_vAR=genv ' lci='None'
+    ps_upper: gh='job' lci='None'
+  envcase.yml/envcase (windows-latest): status=success markers=24 gh=24
+### rf-envcase main
+== base: exit 0 cwd-shape=plain
+  envcase.yml/envcase (ubuntu-latest): status=skipped markers=0 gh=12
+    expr_dup2: gh='2' lci='None'
+    expr_s1: gh='job/step/wf' lci='None'
+    expr_s2: gh='job/' lci='None'
+    expr_s3: gh='//wf' lci='None'
+    names_dup: gh='DUP_X=2 Dup_X=1 ' lci='None'
+    names_dup2: gh='DUP_X=2 DUP_x=stepdup Dup_X=1 ' lci='None'
+    names_mix: gh='Mix_A=wfa mix_a=genv ' lci='None'
+    names_ps: gh='WF_VAR=job WF_var=pstep Wf_Var=wf' lci='None'
+    names_s1: gh='WF_VAR=job Wf_Var=wf wf_var=step ' lci='None'
+    names_s2: gh='WF_VAR=job Wf_Var=wf ' lci='None'
+    names_s3: gh='WF_VAR=job Wf_Var=wf wF_vAR=genv ' lci='None'
+    ps_upper: gh='job' lci='None'
+  envcase.yml/envcase (windows-latest): status=success markers=24 gh=24
+    lp_names: gh='Path' lci='PATH'
+== Path: exit 0 cwd-shape=plain
+  envcase.yml/envcase (ubuntu-latest): status=skipped markers=0 gh=12
+    expr_dup2: gh='2' lci='None'
+    expr_s1: gh='job/step/wf' lci='None'
+    expr_s2: gh='job/' lci='None'
+    expr_s3: gh='//wf' lci='None'
+    names_dup: gh='DUP_X=2 Dup_X=1 ' lci='None'
+    names_dup2: gh='DUP_X=2 DUP_x=stepdup Dup_X=1 ' lci='None'
+    names_mix: gh='Mix_A=wfa mix_a=genv ' lci='None'
+    names_ps: gh='WF_VAR=job WF_var=pstep Wf_Var=wf' lci='None'
+    names_s1: gh='WF_VAR=job Wf_Var=wf wf_var=step ' lci='None'
+    names_s2: gh='WF_VAR=job Wf_Var=wf ' lci='None'
+    names_s3: gh='WF_VAR=job Wf_Var=wf wF_vAR=genv ' lci='None'
+    ps_upper: gh='job' lci='None'
+  envcase.yml/envcase (windows-latest): status=success markers=24 gh=24
+### main build on shell fixtures
+== base: exit 1 cwd-shape=plain
+  shells.yml/prelude: status=success markers=11 gh=11
+  shells.yml/encoding: status=failure markers=3 gh=3
+  shells.yml/cmdchars: status=success markers=9 gh=9
+  shells.yml/outputs: status=failure markers=0 gh=0
+  shells.yml/workdir: status=success markers=12 gh=12
+  shells.yml/lookup: status=failure markers=6 gh=6
+    rfsh_picked: gh='cmd' lci='com '
+== base: exit 0 cwd-shape=plain
+  shells2.yml/encoding: status=success markers=15 gh=15
+  shells2.yml/outputs: status=success markers=17 gh=17
+  shells2.yml/posixpath: status=success markers=5 gh=5
+== base: exit 0 cwd-shape=plain
+  pathext.yml/tool: status=success markers=1 gh=1
+    tool_picked: gh='cmd' lci='exe'
+  pathext.yml/pwsh: status=success markers=1 gh=2
+    pwsh_picked: gh='cmd' lci='None'
+warning: the following paths have collided (e.g. case-sensitive paths
+on a case-insensitive filesystem) and only one from the same
+colliding group is in the working tree:
+
+  'README.txt'
+  'Readme.txt'
+== base: exit 0 cwd-shape=plain
+  casepair.yml/casepair (ubuntu-latest): status=skipped markers=0 gh=5
+    content_README.txt: gh='upper-E' lci='None'
+    content_Readme.txt: gh='lower-e' lci='None'
+    ls_files: gh='2' lci='None'
+    names: gh='README.txt|Readme.txt' lci='None'
+    status: gh='' lci='None'
+  casepair.yml/casepair (windows-latest): status=success markers=5 gh=5
