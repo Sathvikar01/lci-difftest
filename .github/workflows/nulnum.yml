@@ -1,0 +1,33 @@
+name: nulnum
+on: push
+jobs:
+  step:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - env:
+          A: ${{ fromJSON('"12\u0000"') == 12 }}
+          B: ${{ fromJSON('"1.5\u0000\u0000"') < 2 }}
+          C: ${{ fromJSON('[10,20,30]')[fromJSON('"1\u0000"')] }}
+          D: ${{ fromJSON('"12\u0000 "') == 12 }}
+          E: ${{ fromJSON('"12"') == 12 }}
+        run: |
+          echo "DIFF::a=$A"
+          echo "DIFF::b=$B"
+          echo "DIFF::c=$C"
+          echo "DIFF::d=$D"
+          echo "DIFF::e=$E"
+  jobif:
+    if: fromJSON('"12\u0000"') == 12
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::jobif=ran"
