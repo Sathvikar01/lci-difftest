@@ -1,0 +1,137 @@
+name: so-js1
+on: push
+jobs:
+  ids:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: sankalphs/lci-difftest/probe@fx/so-act
+        with:
+          tag: r1
+      - uses: sankalphs/lci-difftest/probe@fx/so-act
+        with:
+          tag: r2
+      - id: pr4
+        uses: sankalphs/lci-difftest/probe@fx/so-act
+        env:
+          GITHUB_ACTION_PATH: user-ap
+          GITHUB_ACTION_REPOSITORY: user-ar
+          GITHUB_ACTION_REF: user-af
+          GITHUB_ACTION: user-ga
+        with:
+          tag: r4
+      - uses: sankalphs/lci-difftest/probe@baa8e2d264e5360d095bad85655293fb1f88fe95
+        with:
+          tag: s1
+      - uses: ./.github/actions/probe
+        with:
+          tag: l1
+      - uses: ./.github/actions/probe
+        env:
+          GITHUB_ACTION_PATH: user-ap
+          GITHUB_ACTION_REPOSITORY: user-ar
+          GITHUB_ACTION_REF: user-af
+          GITHUB_ACTION: user-ga
+        with:
+          tag: l2
+      - name: report run step
+        shell: bash
+        run: |
+          echo "DIFF::run_ga=$GITHUB_ACTION"
+          echo "DIFF::run_expr_action=${{ github.action }}"
+          echo "DIFF::run_pr4_o=${{ steps.pr4.outputs.o }}"
+          echo "DIFF::run_gar=${GITHUB_ACTION_REPOSITORY-<unset>}"
+          echo "DIFF::run_gaf=${GITHUB_ACTION_REF-<unset>}"
+          for n in ACTIONS_RUNTIME_TOKEN ACTIONS_RUNTIME_URL ACTIONS_RESULTS_URL ACTIONS_CACHE_URL ACTIONS_CACHE_SERVICE_V2 ACTIONS_ID_TOKEN_REQUEST_URL GITHUB_TOKEN ACTIONS_ORCHESTRATION_ID ACTIONS_CACHE_MODE; do
+            if [ -z "${!n+x}" ]; then s=unset; elif [ -z "${!n}" ]; then s=empty; else s=set; fi
+            echo "DIFF::run_env_$n=$s"
+          done
+  envfile:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          {
+            echo "GITHUB_ACTION_PATH=fromenv-ap"
+            echo "GITHUB_ACTION_REPOSITORY=fromenv-ar"
+            echo "GITHUB_ACTION_REF=fromenv-af"
+            echo "GITHUB_ACTION=fromenv-ga"
+          } >> "$GITHUB_ENV"
+      - uses: sankalphs/lci-difftest/probe@fx/so-act
+        with:
+          tag: e1
+      - uses: ./.github/actions/probe
+        with:
+          tag: e2
+      - shell: bash
+        run: |
+          echo "DIFF::erun_ga=$GITHUB_ACTION"
+          echo "DIFF::erun_gar=${GITHUB_ACTION_REPOSITORY-<unset>}"
+          echo "DIFF::erun_gaf=${GITHUB_ACTION_REF-<unset>}"
+          echo "DIFF::erun_gap=${GITHUB_ACTION_PATH-<unset>}"
+  casing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: SankalpHS/LCI-Difftest/probe@fx/so-act
+        with:
+          tag: c1
+      - uses: sankalphs/lci-difftest/probe@fx/so-act
+        with:
+          tag: c2
+      - uses: sankalphs/lci-difftest/ok@fx/so-act
+        with:
+          tag: c3
+  life:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: sankalphs/lci-difftest/ok@fx/so-act
+        with:
+          tag: k0
+      - id: f
+        continue-on-error: true
+        uses: sankalphs/lci-difftest/fail@fx/so-act
+        with:
+          tag: f1
+      - uses: sankalphs/lci-difftest/ok@fx/so-act
+        with:
+          tag: k1
+      - shell: bash
+        run: echo "DIFF::life_f=${{ steps.f.outcome }}/${{ steps.f.conclusion }}"
+  life2:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: sankalphs/lci-difftest/ok@fx/so-act
+        with:
+          tag: k2
+      - uses: sankalphs/lci-difftest/probe@fx/so-act
+        with:
+          tag: p2
+      - id: f
+        uses: sankalphs/lci-difftest/fail@fx/so-act
+        with:
+          tag: f2
+      - if: always()
+        uses: sankalphs/lci-difftest/ok@fx/so-act
+        with:
+          tag: k3
