@@ -1,0 +1,26 @@
+name: longshell
+on: push
+jobs:
+  t:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: |
+          $d = Join-Path $env:RUNNER_TEMP "deep\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij\abcdefghijabcdefghijabcdefghij"
+          New-Item -ItemType Directory -Force $d | Out-Null
+          Set-Content -Encoding ascii -Path (Join-Path $d "sltL.cmd") -Value "@echo DIFF::ran_sltL=1"
+          $d >> $env:GITHUB_PATH
+          Write-Output "DIFF::dirlen_gt260=$($d.Length -gt 260)"
+      - id: l
+        continue-on-error: true
+        shell: sltL {0}
+        run: echo x
+      - if: always()
+        shell: pwsh
+        run: |
+          Write-Output "DIFF::outcome=${{ steps.l.outcome }}"
+          Remove-Item -Recurse -Force (Join-Path $env:RUNNER_TEMP "deep")
+  ctl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::u=1"
