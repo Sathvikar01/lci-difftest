@@ -1,0 +1,15 @@
+name: comp
+inputs:
+  k: {required: true}
+  v: {required: false}
+  m: {required: false}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        V: ${{ inputs.v }}
+        T: ${{ toJSON(inputs.v) }}
+        M: ${{ inputs.m }}
+        K: ${{ inputs.k }}
+      run: "for p in V T M; do v=${!p}; v=${v//$'\\r'/\\\\r}; v=${v//$'\\n'/\\\\n}; printf 'DIFF::%s_%s=%s\\n' \"$K\" \"$p\" \"$v\"; done\u000a"
