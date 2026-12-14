@@ -1,0 +1,38 @@
+name: sr-art3-lib
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  rw:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          rm -rf rw
+          mkdir -p rw
+          echo "${{ inputs.tag }}" > rw/${{ inputs.tag }}.txt
+      - name: upload in callee
+        id: u
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-rw-${{ runner.os }}-${{ inputs.tag }}
+          path: rw
+      - name: same name from both calls
+        id: s
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-rwsame-${{ runner.os }}
+          path: rw
+      - if: always()
+        run: echo "DIFF::rw=${{ steps.u.outcome }} ${{ steps.s.outcome }}"

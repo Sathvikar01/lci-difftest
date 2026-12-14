@@ -1,0 +1,115 @@
+name: sr-art3
+on: push
+defaults:
+  run:
+    shell: bash
+jobs:
+  up:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        n: [1, 2]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          rm -rf m
+          mkdir -p m/.h
+          echo "n${{ matrix.n }}" > m/common.txt
+          echo "n${{ matrix.n }}" > m/only${{ matrix.n }}.txt
+          echo h > m/.h/h.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sr-m-${{ runner.os }}-${{ matrix.n }}
+          path: m
+          include-hidden-files: true
+
+  call1:
+    uses: ./.github/workflows/lib.yml
+    with:
+      tag: a
+  call2:
+    uses: ./.github/workflows/lib.yml
+    with:
+      tag: b
+
+  merge:
+    needs: [up, call1, call2]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: g1 merge flat
+        id: g1
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: sr-mg1-${{ runner.os }}
+          pattern: sr-m-${{ runner.os }}-*
+      - name: g2 merge separate dirs with hidden
+        id: g2
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: sr-mg2-${{ runner.os }}
+          pattern: sr-m-${{ runner.os }}-*
+          separate-directories: true
+          include-hidden-files: true
+      - name: g3 merge no match
+        id: g3
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: sr-mg3-${{ runner.os }}
+          pattern: sr-none-*
+      - name: g4 merge into an existing name of another job
+        id: g4
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: sr-m-${{ runner.os }}-1
+          pattern: sr-m-${{ runner.os }}-2
+      - name: g5 merge reusable outputs and delete
+        id: g5
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: sr-mg5-${{ runner.os }}
+          pattern: sr-rw-${{ runner.os }}-*
+          delete-merged: true
+      - name: g6 merge same name twice in job
+        id: g6
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: sr-mg1-${{ runner.os }}
+          pattern: sr-m-${{ runner.os }}-1
+      - name: report
+        if: always()
+        run: |
+          echo "DIFF::g=${{ steps.g1.outcome }} ${{ steps.g2.outcome }} ${{ steps.g3.outcome }} ${{ steps.g4.outcome }} ${{ steps.g5.outcome }} ${{ steps.g6.outcome }}"
+          echo "DIFF::gid=${{ steps.g1.outputs.artifact-id != '' }} ${{ steps.g3.outputs.artifact-id != '' }} ${{ steps.g4.outputs.artifact-id != '' }} ${{ steps.g6.outputs.artifact-id != '' }}"
+
+  down:
+    needs: merge
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: rm -rf all
+      - name: all
+        uses: actions/download-artifact@v4
+        with:
+          path: all
+      - name: report
+        run: |
+          echo "DIFF::names=$(ls all | grep -- '-${{ runner.os }}' | LC_ALL=C sort | tr '\n' '|')"
+          for d in all/sr-mg*-${{ runner.os }} all/sr-m-${{ runner.os }}-1; do
+            n=$(basename "$d")
+            echo "DIFF::art_$n=$(cd "$d" && find . -type f | LC_ALL=C sort | while read f; do printf '%s=%s;' "$f" "$(cat "$f")"; done)"
+          done
