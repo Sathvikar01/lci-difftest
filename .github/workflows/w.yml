@@ -1,0 +1,21 @@
+name: sq-wf-dircase
+on: push
+jobs:
+  call_u:
+    uses: sankalphs/lci-difftest/.GitHub/Workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: sq-wf-dircase
+      os: ubuntu-latest
+  call_w:
+    uses: sankalphs/lci-difftest/.GitHub/Workflows/sq-callee.yml@fx/sq-wflib
+    with:
+      tag: sq-wf-dircase
+      os: windows-latest
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::plain=ran"
