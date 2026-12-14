@@ -1,0 +1,76 @@
+build: installed
+published rs-st1 8ac80a4668
+win rs-st1 done
+linux rs-st1 done
+gh rs-st1 5 jobs
+# rs-st1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49274257476
+
+## windows (lci exit 0, 3.3s, 4 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "st.yml/lin", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "st.yml/st", "reason": "skip:os-mismatch"}]
+
+build: main
+win rs-cmd1 done
+win rs-fc1 done
+win rs-st1 done
+linux rs-cmd1 done
+linux rs-fc1 done
+linux rs-st1 done
+# rs-cmd1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49273863097, https://github.com/sankalphs/lci-difftest/actions/runs/49273862978
+
+## windows (lci exit 0, 5.0s, 3 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "cmd.yml/lin", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "defs.yml/lin", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 2 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "cmd.yml/win", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defs.yml/wdef", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "defs.yml/wjob", "reason": "skip:os-mismatch"}]
+
+# rs-fc1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49273874253
+
+## windows (lci exit 0, 1.4s, 1 GitHub jobs)
+
+- `fc.yml/fc (windows-latest)` marker `o`: GitHub='success,failure,failure,' lci='failure,failure,failure,'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "fc.yml/fc", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `fc.yml/fc (ubuntu-latest)` marker `o`: GitHub='success,failure,failure,' lci='failure,failure,failure,'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "fc.yml/fc", "reason": "skip:os-mismatch"}]
+
+# rs-st1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49274257476
+
+## windows (lci exit 0, 2.1s, 4 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "st.yml/lin", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- MATCH
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "st.yml/st", "reason": "skip:os-mismatch"}]
+

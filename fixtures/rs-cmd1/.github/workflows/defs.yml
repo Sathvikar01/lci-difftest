@@ -1,0 +1,41 @@
+name: defs
+on: push
+defaults:
+  run:
+    shell: cmd
+jobs:
+  wdef:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: |
+          call "%GITHUB_WORKSPACE%\rs_hash.cmd" "%~f0" defa
+          echo DIFF::defs_x0=%~x0
+          set /p V=<src\version.txt
+          echo DIFF::defs_ver=%V%
+      - id: b
+        shell: bash
+        run: echo "DIFF::defs_b=${0##*.}"
+      - id: c
+        continue-on-error: true
+        run: |
+          dir nosuchfile >nul 2>&1
+          echo DIFF::defs_c_el=%ERRORLEVEL%
+      - if: always()
+        shell: bash
+        run: echo "DIFF::defs_o=${{ steps.a.outcome }},${{ steps.b.outcome }},${{ steps.c.outcome }}"
+  wjob:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - run: Write-Output "DIFF::wjob=$($PSVersionTable.PSEdition)"
+  lin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: echo "DIFF::defs_lin=ok"

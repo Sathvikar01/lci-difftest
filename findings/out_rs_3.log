@@ -1,0 +1,40 @@
+build: main
+published rs-min-pathdir af6046681a
+win rs-min-pathdir done
+linux rs-min-pathdir done
+gh rs-min-pathdir 2 jobs
+# rs-min-pathdir
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49275039753
+
+## windows (lci exit 0, 0.9s, 1 GitHub jobs)
+
+- `pd.yml/pd (windows-latest)` marker `o`: GitHub='success,failure' lci='failure,failure'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pd.yml/pd", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `pd.yml/pd (ubuntu-latest)` marker `o`: GitHub='success,failure' lci='failure,failure'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pd.yml/pd", "reason": "skip:os-mismatch"}]
+
+build: installed
+win rs-min-pathdir done
+linux rs-min-pathdir done
+# rs-min-pathdir
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49275039753
+
+## windows (lci exit 0, 0.7s, 1 GitHub jobs)
+
+- `pd.yml/pd (windows-latest)` marker `o`: GitHub='success,failure' lci='failure,failure'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "pd.yml/pd", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 1 GitHub jobs)
+
+- `pd.yml/pd (ubuntu-latest)` marker `o`: GitHub='success,failure' lci='failure,failure'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "pd.yml/pd", "reason": "skip:os-mismatch"}]
+
