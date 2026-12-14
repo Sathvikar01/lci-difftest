@@ -1,0 +1,18 @@
+name: summ
+description: step summary inside a composite action
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        o=$(cat "$RUNNER_TEMP/yc-sum-outer")
+        echo "DIFF::in1_same_as_outer_prev=$([ "$o" = "$GITHUB_STEP_SUMMARY" ] && echo yes || echo no)"
+        echo "DIFF::in1_size=$(wc -c < "$GITHUB_STEP_SUMMARY" | tr -d ' ')"
+        echo "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/yc-sum-in1"
+        echo "### inner 1" >> "$GITHUB_STEP_SUMMARY"
+    - shell: bash
+      run: |
+        echo "DIFF::in2_same_as_in1=$([ "$(cat "$RUNNER_TEMP/yc-sum-in1")" = "$GITHUB_STEP_SUMMARY" ] && echo yes || echo no)"
+        echo "DIFF::in2_size=$(wc -c < "$GITHUB_STEP_SUMMARY" | tr -d ' ')"
+        echo "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/yc-sum-in2"
+        echo "### inner 2" >> "$GITHUB_STEP_SUMMARY"

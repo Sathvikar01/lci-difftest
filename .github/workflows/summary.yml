@@ -1,0 +1,75 @@
+name: summary
+on: push
+jobs:
+  sum:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: a
+        run: |
+          echo "DIFF::a_exists=$([ -f "$GITHUB_STEP_SUMMARY" ] && echo yes || echo no)|size=$(wc -c < "$GITHUB_STEP_SUMMARY" | tr -d ' ')"
+          echo "DIFF::a_envctx=[${{ env.GITHUB_STEP_SUMMARY }}]"
+          case "$GITHUB_STEP_SUMMARY" in *\\*) s=backslash;; */*) s=slash;; *) s=none;; esac
+          echo "DIFF::a_sep=$s"
+          echo "DIFF::a_base_prefix=$(basename "$GITHUB_STEP_SUMMARY" | sed 's/[0-9a-f-]*$//')"
+          echo "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/yc-sum-a"
+          printf '# a\n\033[31mred\033[0m é 漢 🙂\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: b
+        run: |
+          a=$(cat "$RUNNER_TEMP/yc-sum-a")
+          echo "DIFF::b_new_path=$([ "$a" != "$GITHUB_STEP_SUMMARY" ] && echo yes || echo no)"
+          echo "DIFF::b_size=$(wc -c < "$GITHUB_STEP_SUMMARY" | tr -d ' ')"
+          echo "DIFF::b_same_dir=$([ "$(dirname "$a")" = "$(dirname "$GITHUB_STEP_SUMMARY")" ] && echo yes || echo no)"
+          echo "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/yc-sum-b"
+          rm -f "$GITHUB_STEP_SUMMARY"
+      - name: c
+        run: |
+          echo "DIFF::c_exists=$([ -f "$GITHUB_STEP_SUMMARY" ] && echo yes || echo no)"
+          echo "DIFF::c_new_path=$([ "$(cat "$RUNNER_TEMP/yc-sum-b")" != "$GITHUB_STEP_SUMMARY" ] && echo yes || echo no)"
+          echo "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/yc-sum-outer"
+          echo "## c" >> "$GITHUB_STEP_SUMMARY"
+      - name: composite
+        uses: ./.github/actions/summ
+      - name: after composite
+        run: |
+          echo "DIFF::d_new_path=$([ "$(cat "$RUNNER_TEMP/yc-sum-in2")" != "$GITHUB_STEP_SUMMARY" ] && echo yes || echo no)"
+          echo "DIFF::d_size=$(wc -c < "$GITHUB_STEP_SUMMARY" | tr -d ' ')"
+      - name: pwsh view
+        shell: pwsh
+        run: |
+          $p = $env:GITHUB_STEP_SUMMARY
+          Write-Output "DIFF::pwsh_exists=$(Test-Path -LiteralPath $p -PathType Leaf)"
+          Add-Content -LiteralPath $p -Value "## pwsh"
+          Write-Output "DIFF::pwsh_size=$((Get-Item -LiteralPath $p).Length -gt 0)"
+      - name: fail with summary
+        id: f
+        continue-on-error: true
+        run: |
+          echo "## failed step" >> "$GITHUB_STEP_SUMMARY"
+          exit 5
+      - run: echo "DIFF::f=${{ steps.f.outcome }}"
+  override:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      GITHUB_STEP_SUMMARY: yc-override
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: job env
+        run: echo "DIFF::ov_job=$([ "$GITHUB_STEP_SUMMARY" = yc-override ] && echo override || echo runner)"
+      - name: step env
+        env:
+          GITHUB_STEP_SUMMARY: yc-step
+        run: echo "DIFF::ov_step=$([ "$GITHUB_STEP_SUMMARY" = yc-step ] && echo override || echo runner)"
