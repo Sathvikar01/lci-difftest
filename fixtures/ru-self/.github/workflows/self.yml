@@ -1,0 +1,52 @@
+name: self
+on: push
+jobs:
+  s:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: me1
+        continue-on-error: ${{ steps.me1 == null }}
+        run: exit 1
+      - id: me2
+        if: always()
+        continue-on-error: ${{ toJSON(steps.me2) == 'null' }}
+        run: exit 1
+      - id: me3
+        if: always()
+        continue-on-error: ${{ steps.me3 != null && steps.me3.outputs.k == 'v' }}
+        run: |
+          echo "k=v" >> "$GITHUB_OUTPUT"
+          exit 1
+      - id: me4
+        if: always()
+        continue-on-error: ${{ !contains(toJSON(steps), '"me4"') }}
+        run: exit 1
+      - id: me5
+        if: always()
+        continue-on-error: ${{ steps.me5.outputs == null }}
+        run: exit 1
+      - id: me6
+        if: always()
+        continue-on-error: ${{ !contains(steps.*.outputs, steps.me6.outputs) && steps.me6 == null }}
+        run: exit 1
+      - id: me7
+        if: always()
+        continue-on-error: ${{ toJSON(steps.me7) == '{}' || steps.me7 == null }}
+        run: exit 1
+      - id: rep
+        if: always()
+        run: |
+          echo "DIFF::o1=${{ steps.me1.outcome }}/${{ steps.me1.conclusion }}"
+          echo "DIFF::o2=${{ steps.me2.outcome }}/${{ steps.me2.conclusion }}"
+          echo "DIFF::o3=${{ steps.me3.outcome }}/${{ steps.me3.conclusion }}"
+          echo "DIFF::o4=${{ steps.me4.outcome }}/${{ steps.me4.conclusion }}"
+          echo "DIFF::o5=${{ steps.me5.outcome }}/${{ steps.me5.conclusion }}"
+          echo "DIFF::o6=${{ steps.me6.outcome }}/${{ steps.me6.conclusion }}"
+          echo "DIFF::o7=${{ steps.me7.outcome }}/${{ steps.me7.conclusion }}"

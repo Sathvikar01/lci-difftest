@@ -1,0 +1,15 @@
+name: echo
+inputs:
+  v:
+    required: false
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        V: ${{ inputs.v }}
+        CV: ${{ case(inputs.v == 'W1', 'cw1', 'cw2') }}
+      run: printf 'DIFF::with=[%s]\nDIFF::cwith=[%s]\n' "$V" "$CV"
+    - shell: bash
+      if: case(inputs.v == 'w1', true, false)
+      run: echo "DIFF::cif=ran"

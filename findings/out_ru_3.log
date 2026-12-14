@@ -1,0 +1,33 @@
+# out_ru_3: ru-case1 + ru-case2 (Windows abdb238b, WSL 6a2dd183)
+# ru-case1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49277660148, https://github.com/sankalphs/lci-difftest/actions/runs/49277660185, https://github.com/sankalphs/lci-difftest/actions/runs/49277660014, https://github.com/sankalphs/lci-difftest/actions/runs/49277660015
+
+## windows (lci exit 1, 13.8s, 12 GitHub jobs)
+
+- `casev.yml/c (windows-latest)` marker `C40`: GitHub='[{/c/Users/runneradmin  "z": 1/c/Users/runneradmin}|]' lci='[{%USERPROFILE%  "z": 1%USERPROFILE%}|]'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "casev.yml/c", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "jerr.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sif.yml/s", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sites.yml/a", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sites.yml/fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sites.yml/j1", "rea
+
+## linux (lci exit 1, 0.6s, 12 GitHub jobs)
+
+- `casev.yml/c (ubuntu-latest)` marker `C40`: GitHub='[{/home/runner  "z": 1/home/runner}|]' lci='[{~  "z": 1~}|]'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "casev.yml/c", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "jerr.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sif.yml/s", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sites.yml/a", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sites.yml/fail", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sites.yml/j1"
+# ru-case2
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49278315209
+
+## windows (lci exit 0, 3.9s, 3 GitHub jobs)
+
+- `sites2.yml/call`: only in lci (skipped skip:needs-skipped)
+- `sites2.yml/m (windows-latest)`: failing exit codes GitHub=[4] lci=[]
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sites2.yml/call/c", "reason": "skip:os-mismatch"}, {"id": "job:sites2.yml/call", "kind": "job", "job": "sites2.yml/call", "reason": "skip:needs-skipped"}, {"id": "job:sites2.yml/after", "kind": "job", "job": "sites2.yml/after", "reason": "skip:needs-skipped"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sites2.yml/m", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sites2.yml/jcoe", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "sites2.
+
+## linux (lci exit 0, 0.2s, 5 GitHub jobs)
+
+- `sites2.yml/call`: only in lci (success )
+- `sites2.yml/m (ubuntu-latest)`: failing exit codes GitHub=[4] lci=[]
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sites2.yml/m", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sites2.yml/jcoe", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "sites2.yml/jcoe2", "reason": "skip:os-mismatch"}]

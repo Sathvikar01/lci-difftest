@@ -1,0 +1,24 @@
+name: selfnull
+on: push
+jobs:
+  s:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: test
+        continue-on-error: ${{ steps.test == null }}
+        run: exit 1
+      - id: test2
+        if: always()
+        continue-on-error: ${{ toJSON(steps.test2) == 'null' }}
+        run: exit 1
+      - if: always()
+        run: |
+          echo "DIFF::test=${{ steps.test.outcome }}/${{ steps.test.conclusion }}"
+          echo "DIFF::test2=${{ steps.test2.outcome }}/${{ steps.test2.conclusion }}"

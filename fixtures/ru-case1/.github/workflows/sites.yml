@@ -1,0 +1,117 @@
+name: sites
+on: push
+env:
+  WFV: ${{ case(github.event_name == 'push', 'p', 'o') }}
+jobs:
+  a:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ case(matrix.os == 'ubuntu-latest', 'ubuntu-latest', 'windows-latest') }}
+    timeout-minutes: ${{ case(true, 7, 9) }}
+    continue-on-error: ${{ case(false, true, false) }}
+    concurrency:
+      group: ${{ case(true, 'ru-g1', 'ru-g2') }}-${{ github.sha }}-${{ matrix.os }}
+    env:
+      JV: ${{ case(matrix.os == 'ubuntu-latest', 'lin', 'win') }}
+    outputs:
+      o: ${{ case(steps.s.outputs.x == '1', 'one', 'other') }}
+      p: ${{ case(steps.s.outputs.x == '2', 'two', steps.s.outputs.x) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: echo "x=1" >> "$GITHUB_OUTPUT"
+      - name: env
+        env:
+          SV: ${{ case(env.JV == 'LIN', 'up', 'down') }}
+        run: printf 'DIFF::wfv=[%s]\nDIFF::jv=[%s]\nDIFF::sv=[%s]\n' "$WFV" "$JV" "$SV"
+      - name: wd
+        working-directory: ${{ case(true, 'sub', '.') }}
+        run: printf 'DIFF::wd=[%s]\n' "$(basename "$PWD")"
+      - name: comp
+        uses: ./.github/actions/echo
+        with:
+          v: ${{ case(steps.s.outputs.x == '1', 'w1', 'w2') }}
+      - name: tmo
+        timeout-minutes: ${{ case(true, 3, 5) }}
+        run: echo "DIFF::tmo=ok"
+      - name: coe
+        id: coe
+        continue-on-error: ${{ case(true, true, false) }}
+        run: exit 3
+      - name: rep
+        if: always()
+        run: echo "DIFF::coe=${{ steps.coe.outcome }}/${{ steps.coe.conclusion }}"
+  fail:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: exit 1
+  j1:
+    needs: fail
+    if: case(failure(), true, false)
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::j1=ran"
+  j2:
+    needs: fail
+    if: ${{ case(always(), 'x', '') }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::j2=ran"
+  j3:
+    needs: a
+    if: case(needs.a.outputs.o == 'one', true, false)
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::j3=ran-${{ needs.a.outputs.o }}-${{ needs.a.outputs.p }}"
+  j4:
+    if: case(github.event_name == 'push', 'x', '')
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::j4=ran"
+  j7:
+    if: case(true, false, true)
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::j7=ran"
+  j8:
+    name: n-${{ case(matrix.os == 'ubuntu-latest', 'u', 'w') }}-${{ case(false, 'a', 'B') }}-${{ matrix.v }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: ${{ fromJSON(case(true, '[1,2]', '[3]')) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::j8-${{ matrix.v }}=ran"
+  j9:
+    needs: fail
+    if: always() && case(needs.fail.result == 'failure', true, false)
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::j9=ran"

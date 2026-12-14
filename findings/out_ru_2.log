@@ -1,0 +1,91 @@
+# out_ru_2: ru-self + ru-min-selfnull with main 138b83f2 (Windows + WSL)
+# ru-self
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49277669209
+
+## windows (lci exit 1, 0.9s, 1 GitHub jobs)
+
+- `self.yml/s (windows-latest)`: conclusion GitHub=success lci=failure
+- `self.yml/s (windows-latest)`: steps differ
+  - GitHub: [['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "k=v" >> "$GITHUB_OUTPUT"', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "DIFF::o1=failure/success"', 'success']]
+  - lci:    [['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run echo "k=v" >> "$GITHUB_OUTPUT"', 'success', 'failure:continue-on-error'], ['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run echo "DIFF::o1=failure/failure"', 'success', '']]
+- `self.yml/s (windows-latest)` marker `o1`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (windows-latest)` marker `o2`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (windows-latest)` marker `o4`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (windows-latest)` marker `o5`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (windows-latest)` marker `o6`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (windows-latest)` marker `o7`: GitHub='failure/success' lci='failure/failure'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "self.yml/s", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 1 GitHub jobs)
+
+- `self.yml/s (ubuntu-latest)`: conclusion GitHub=success lci=failure
+- `self.yml/s (ubuntu-latest)`: steps differ
+  - GitHub: [['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "k=v" >> "$GITHUB_OUTPUT"', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "DIFF::o1=failure/success"', 'success']]
+  - lci:    [['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run echo "k=v" >> "$GITHUB_OUTPUT"', 'success', 'failure:continue-on-error'], ['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run echo "DIFF::o1=failure/failure"', 'success', '']]
+- `self.yml/s (ubuntu-latest)` marker `o1`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (ubuntu-latest)` marker `o2`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (ubuntu-latest)` marker `o4`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (ubuntu-latest)` marker `o5`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (ubuntu-latest)` marker `o6`: GitHub='failure/success' lci='failure/failure'
+- `self.yml/s (ubuntu-latest)` marker `o7`: GitHub='failure/success' lci='failure/failure'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "self.yml/s", "reason": "skip:os-mismatch"}]
+# ru-min-selfnull
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49278306590
+
+## windows (lci exit 1, 0.6s, 1 GitHub jobs)
+
+- `selfnull.yml/s (windows-latest)`: conclusion GitHub=success lci=failure
+- `selfnull.yml/s (windows-latest)`: steps differ
+  - GitHub: [['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "DIFF::test=failure/success"', 'success']]
+  - lci:    [['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run echo "DIFF::test=failure/failure"', 'success', '']]
+- `selfnull.yml/s (windows-latest)` marker `test`: GitHub='failure/success' lci='failure/failure'
+- `selfnull.yml/s (windows-latest)` marker `test2`: GitHub='failure/success' lci='failure/failure'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "selfnull.yml/s", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 1 GitHub jobs)
+
+- `selfnull.yml/s (ubuntu-latest)`: conclusion GitHub=success lci=failure
+- `selfnull.yml/s (ubuntu-latest)`: steps differ
+  - GitHub: [['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "DIFF::test=failure/success"', 'success']]
+  - lci:    [['Run exit 1', 'failure', ''], ['Run exit 1', 'failure', ''], ['Run echo "DIFF::test=failure/failure"', 'success', '']]
+- `selfnull.yml/s (ubuntu-latest)` marker `test`: GitHub='failure/success' lci='failure/failure'
+- `selfnull.yml/s (ubuntu-latest)` marker `test2`: GitHub='failure/success' lci='failure/failure'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "selfnull.yml/s", "reason": "skip:os-mismatch"}]
+
+# same fixtures on 6a2dd183/abdb238b (installed builds)
+# ru-self
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49277669209
+
+## windows (lci exit 1, 1.0s, 1 GitHub jobs)
+
+- `self.yml/s (windows-latest)`: conclusion GitHub=success lci=failure
+- `self.yml/s (windows-latest)`: steps differ
+  - GitHub: [['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "k=v" >> "$GITHUB_OUTPUT"', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "DIFF::o1=failure/success"', 'success']]
+  - lci:    [['Run exit 1', 'success', 'failure:continue-on-error'], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run echo "k=v" >> "$GITHUB_OUTPUT"', 'failure', ''], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run echo "DIFF::o1=failure/success"', 'success', '']]
+- `self.yml/s (windows-latest)` marker `o3`: GitHub='failure/success' lci='failure/failure'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "self.yml/s", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 1 GitHub jobs)
+
+- `self.yml/s (ubuntu-latest)`: conclusion GitHub=success lci=failure
+- `self.yml/s (ubuntu-latest)`: steps differ
+  - GitHub: [['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "k=v" >> "$GITHUB_OUTPUT"', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run exit 1', 'success'], ['Run echo "DIFF::o1=failure/success"', 'success']]
+  - lci:    [['Run exit 1', 'success', 'failure:continue-on-error'], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run echo "k=v" >> "$GITHUB_OUTPUT"', 'failure', ''], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run exit 1', 'success', 'failure:continue-on-error'], ['Run echo "DIFF::o1=failure/success"', 'success', '']]
+- `self.yml/s (ubuntu-latest)` marker `o3`: GitHub='failure/success' lci='failure/failure'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "self.yml/s", "reason": "skip:os-mismatch"}]
+
+# ru-min-selfnull on 6a2dd183/abdb238b (installed builds): Windows MATCH, Linux MATCH; lci legs:
+windows selfnull.yml/s (ubuntu-latest) skipped {}
+windows selfnull.yml/s (windows-latest) success {'test': 'failure/success', 'test2': 'failure/success'}
+linux selfnull.yml/s (ubuntu-latest) success {'test': 'failure/success', 'test2': 'failure/success'}
+linux selfnull.yml/s (windows-latest) skipped {}
+# Note: out/ru-self and out/ru-min-selfnull now hold the 138b83f2 legs.

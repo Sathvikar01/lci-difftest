@@ -1,0 +1,92 @@
+# out_ru_1: ru-num1 + ru-min-nulnum (Windows abdb238b, WSL 6a2dd183)
+# ru-num1
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49277650728
+
+## windows (lci exit 0, 3.7s, 1 GitHub jobs)
+
+- `num.yml/c (windows-latest)` marker `N01`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N02`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N05`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N06`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N09`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N11`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N12`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N13`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N14`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N15`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N16`: GitHub='[num|]' lci='[nan|]'
+- `num.yml/c (windows-latest)` marker `N28`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N29`: GitHub='[20|]' lci='[|]'
+- `num.yml/c (windows-latest)` marker `N32`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N33`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N35`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N38`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (windows-latest)` marker `N39`: GitHub='[true|]' lci='[false|]'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "num.yml/c", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.4s, 1 GitHub jobs)
+
+- `num.yml/c (ubuntu-latest)` marker `N01`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N02`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N05`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N06`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N09`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N11`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N12`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N13`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N14`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N15`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N16`: GitHub='[num|]' lci='[nan|]'
+- `num.yml/c (ubuntu-latest)` marker `N28`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N29`: GitHub='[20|]' lci='[|]'
+- `num.yml/c (ubuntu-latest)` marker `N32`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N33`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N35`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N38`: GitHub='[true|]' lci='[false|]'
+- `num.yml/c (ubuntu-latest)` marker `N39`: GitHub='[true|]' lci='[false|]'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "num.yml/c", "reason": "skip:os-mismatch"}]
+# ru-min-nulnum
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49278298722
+
+## windows (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `nulnum.yml/step (windows-latest)` marker `a`: GitHub='true' lci='false'
+- `nulnum.yml/step (windows-latest)` marker `b`: GitHub='true' lci='false'
+- `nulnum.yml/step (windows-latest)` marker `c`: GitHub='20' lci=''
+- `nulnum.yml/step (windows-latest)` marker `d`: GitHub='true' lci='false'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "nulnum.yml/step", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `nulnum.yml/step (ubuntu-latest)` marker `a`: GitHub='true' lci='false'
+- `nulnum.yml/step (ubuntu-latest)` marker `b`: GitHub='true' lci='false'
+- `nulnum.yml/step (ubuntu-latest)` marker `c`: GitHub='20' lci=''
+- `nulnum.yml/step (ubuntu-latest)` marker `d`: GitHub='true' lci='false'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "nulnum.yml/step", "reason": "skip:os-mismatch"}]
+
+# out_ru_4: ru-min-nulout (Windows abdb238b, WSL 6a2dd183)
+# ru-min-nulout
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49279342791
+
+## windows (lci exit 0, 0.5s, 1 GitHub jobs)
+
+- `nulout.yml/s (windows-latest)` marker `a`: GitHub='true' lci='false'
+- `nulout.yml/s (windows-latest)` marker `b`: GitHub='true' lci='false'
+- `nulout.yml/s (windows-latest)` marker `d`: GitHub='20' lci='30'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "nulout.yml/s", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `nulout.yml/s (ubuntu-latest)` marker `a`: GitHub='true' lci='false'
+- `nulout.yml/s (ubuntu-latest)` marker `b`: GitHub='true' lci='false'
+- `nulout.yml/s (ubuntu-latest)` marker `d`: GitHub='20' lci='30'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "nulout.yml/s", "reason": "skip:os-mismatch"}]

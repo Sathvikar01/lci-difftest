@@ -1,0 +1,59 @@
+name: sites2
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/callee.yml
+    with:
+      s: ${{ case(true, 'a', 'b') }}
+      n: ${{ case(true, 5, 6) }}
+      b: ${{ case(false, true, false) }}
+  after:
+    needs: call
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::callout=${{ needs.call.outputs.out }}"
+  m:
+    strategy:
+      max-parallel: ${{ case(true, 1, 2) }}
+      fail-fast: ${{ case(true, false, true) }}
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ case(matrix.os == 'windows-latest', fromJSON('["windows-latest"]'), fromJSON('["ubuntu-latest"]')) }}
+    cancel-timeout-minutes: ${{ case(true, 2, 3) }}
+    concurrency:
+      group: ru-m-${{ github.sha }}-${{ matrix.os }}
+      cancel-in-progress: ${{ case(true, false, true) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          H1: ${{ hashFiles(case(true, 'README.md', 'x')) == hashFiles('README.md') }}
+          H2: ${{ hashFiles(case(false, 'README.md', 'nope-*')) }}
+          T1: ${{ case(true, '2', 5) }}
+        run: printf 'DIFF::h1=[%s]\nDIFF::h2=[%s]\nDIFF::t1=[%s]\n' "$H1" "$H2" "$T1"
+      - timeout-minutes: ${{ case(true, '2', 5) }}
+        run: echo "DIFF::tmostr=ran"
+      - id: comp
+        uses: ./.github/actions/c2
+        with:
+          v: ${{ case(true, 'w1', 'w2') }}
+      - run: echo "DIFF::compout=${{ steps.comp.outputs.o }}"
+  jcoe:
+    continue-on-error: ${{ case(true, true, false) }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: exit 1
+  jcoe2:
+    needs: jcoe
+    if: always()
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::jcoe=${{ needs.jcoe.result }}"

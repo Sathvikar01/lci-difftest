@@ -1,0 +1,266 @@
+name: num
+on: push
+jobs:
+  c:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - id: cN00
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N00=[%s]\n' "$V"
+      - id: cN01
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12\u0000"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N01=[%s]\n' "$V"
+      - id: cN02
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12\u0000\u0000"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N02=[%s]\n' "$V"
+      - id: cN03
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\u000012"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N03=[%s]\n' "$V"
+      - id: cN04
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12\u0000x"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N04=[%s]\n' "$V"
+      - id: cN05
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"1.5\u0000"'') == 1.5 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N05=[%s]\n' "$V"
+      - id: cN06
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"1e2\u0000"'') == 100 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N06=[%s]\n' "$V"
+      - id: cN07
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"0x1F\u0000"'') == 31 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N07=[%s]\n' "$V"
+      - id: cN08
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"Infinity\u0000"'') == Infinity }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N08=[%s]\n' "$V"
+      - id: cN09
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''" 12\u0000 "'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N09=[%s]\n' "$V"
+      - id: cN10
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12 \u0000"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N10=[%s]\n' "$V"
+      - id: cN11
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"-0\u0000"'') == 0 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N11=[%s]\n' "$V"
+      - id: cN12
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12\u0000"'') < 13 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N12=[%s]\n' "$V"
+      - id: cN13
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12\u0000"'') > 11 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N13=[%s]\n' "$V"
+      - id: cN14
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''["12\u0000"]'')[0] == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N14=[%s]\n' "$V"
+      - id: cN15
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ format(''{0}'', fromJSON(''"12\u0000"'') == 12) }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N15=[%s]\n' "$V"
+      - id: cN16
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ case(fromJSON(''"12\u0000"'') == 12, ''num'', ''nan'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N16=[%s]\n' "$V"
+      - id: cN17
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\u0000"'') == 0 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N17=[%s]\n' "$V"
+      - id: cN18
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12\u0000"'') == ''12'' }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N18=[%s]\n' "$V"
+      - id: cN19
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\t12\n"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N19=[%s]\n' "$V"
+      - id: cN20
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\u000b12"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N20=[%s]\n' "$V"
+      - id: cN21
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\u000c12\r"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N21=[%s]\n' "$V"
+      - id: cN22
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\u001c12"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N22=[%s]\n' "$V"
+      - id: cN23
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\u0085 12"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N23=[%s]\n' "$V"
+      - id: cN24
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12\u2028"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N24=[%s]\n' "$V"
+      - id: cN25
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\u200b12"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N25=[%s]\n' "$V"
+      - id: cN26
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\ufeff12"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N26=[%s]\n' "$V"
+      - id: cN27
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\u180e12"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N27=[%s]\n' "$V"
+      - id: cN28
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12\u0000"'') == fromJSON(''12'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N28=[%s]\n' "$V"
+      - id: cN29
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''[10,20,30]'')[fromJSON(''"1\u0000"'')] }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N29=[%s]\n' "$V"
+      - id: cN30
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''[10,20,30]'')[''1''] }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N30=[%s]\n' "$V"
+      - id: cN31
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ toJSON(fromJSON(''"12\u0000"'')) }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N31=[%s]\n' "$V"
+      - id: cN32
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"1\u0000"'') == true }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N32=[%s]\n' "$V"
+      - id: cN33
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"0\u0000"'') == false }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N33=[%s]\n' "$V"
+      - id: cN34
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"NaN\u0000"'') == fromJSON(''"NaN"'') }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N34=[%s]\n' "$V"
+      - id: cN35
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"12\u0000"'') <= 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N35=[%s]\n' "$V"
+      - id: cN36
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"\u00a012\u3000"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N36=[%s]\n' "$V"
+      - id: cN37
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"0o17\u0000"'') == 15 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N37=[%s]\n' "$V"
+      - id: cN38
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''"+12\u0000"'') == 12 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N38=[%s]\n' "$V"
+      - id: cN39
+        if: always()
+        continue-on-error: true
+        env:
+          V: '${{ fromJSON(''".5\u0000"'') == 0.5 }}|'
+        run: V="${V//$'\n'/~}"; printf 'DIFF::N39=[%s]\n' "$V"
+      - id: tmo1
+        if: always()
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON('"5\u0000"') }}
+        run: echo "DIFF::tmo1=ran"
+      - id: tmo2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON('"5"') }}
+        run: echo "DIFF::tmo2=ran"
+      - if: always()
+        run: |
+          echo "DIFF::tmo=${{ steps.tmo1.outcome }}/${{ steps.tmo2.outcome }}"
