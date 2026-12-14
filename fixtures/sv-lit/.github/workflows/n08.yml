@@ -1,0 +1,8 @@
+name: n08
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-number.yml
+    with:
+      v: -.inf
+

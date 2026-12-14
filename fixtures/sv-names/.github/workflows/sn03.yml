@@ -1,0 +1,5 @@
+name: sn03
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_sn03.yml

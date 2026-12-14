@@ -1,0 +1,46 @@
+name: c-if
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+jobs:
+  r:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::${{ inputs.tag }}_r=ran"
+  f:
+    needs: r
+    if: failure()
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::${{ inputs.tag }}_f=ran"
+  s:
+    needs: r
+    if: success()
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::${{ inputs.tag }}_s=ran"
+  al:
+    needs: r
+    if: ${{ always() && !cancelled() }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::${{ inputs.tag }}_al=ran"

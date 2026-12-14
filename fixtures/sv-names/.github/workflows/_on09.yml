@@ -1,0 +1,19 @@
+name: _on09
+on:
+  workflow_call:
+    inputs:
+      i1:
+        type: string
+        default: d
+    outputs:
+      a$:
+        value: x
+    secrets:
+      s1:
+        required: false
+jobs:
+  inner:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "x"

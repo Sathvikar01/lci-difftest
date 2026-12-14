@@ -1,0 +1,44 @@
+name: c-coll
+on:
+  workflow_call:
+    outputs:
+      o:
+        value: ${{ jobs.pre.outputs.v }}
+      r:
+        value: ${{ jobs.pre.result }}
+jobs:
+  pre:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      v: ${{ steps.s.outputs.v }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "v=callee" >> "$GITHUB_OUTPUT"
+  x:
+    needs: pre
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          N: ${{ toJSON(needs) }}
+        run: |
+          echo "DIFF::x_pre_v=${{ needs.pre.outputs.v }}"
+          echo "DIFF::x_keys=${{ join(needs.*.result, ',') }}"
+          echo "DIFF::x_haspre=${{ contains(toJSON(needs), 'caller') }}"
+  y:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::y_needs=${{ toJSON(needs) }}"
+          echo "DIFF::y_pre=${{ needs.pre.outputs.v }}"

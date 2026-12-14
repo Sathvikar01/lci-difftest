@@ -1,0 +1,19 @@
+name: _in03
+on:
+  workflow_call:
+    inputs:
+      -a:
+        type: string
+        default: d
+    outputs:
+      o1:
+        value: x
+    secrets:
+      s1:
+        required: false
+jobs:
+  inner:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "x"

@@ -1,0 +1,34 @@
+name: sv-coll
+on: push
+jobs:
+  pre:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    outputs:
+      v: ${{ steps.s.outputs.v }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "v=caller" >> "$GITHUB_OUTPUT"
+  call:
+    needs: pre
+    uses: ./.github/workflows/c-coll.yml
+  x:
+    needs: [pre, call]
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::top_pre_v=${{ needs.pre.outputs.v }}"
+          echo "DIFF::top_call_o=${{ needs.call.outputs.o }}"
+          echo "DIFF::top_call_r=${{ needs.call.outputs.r }}"
+          echo "DIFF::top_keys=${{ join(needs.*.result, ',') }}"
+  bad:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 5

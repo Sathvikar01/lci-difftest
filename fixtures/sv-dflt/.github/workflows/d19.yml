@@ -1,0 +1,5 @@
+name: d19
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd19.yml

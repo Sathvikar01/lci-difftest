@@ -1,0 +1,5 @@
+name: d15
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd15.yml

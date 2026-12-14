@@ -1,0 +1,32 @@
+name: c-us
+on:
+  workflow_call:
+    inputs:
+      u1:
+        type: string
+      u2:
+        type: string
+      u4:
+        type: string
+      u5:
+        type: string
+      u6:
+        type: string
+jobs:
+  show:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          U1: ${{ toJSON(inputs.u1) }}
+          U2: ${{ toJSON(inputs.u2) }}
+          U4: ${{ toJSON(inputs.u4) }}
+          U5: ${{ toJSON(inputs.u5) }}
+          U6: ${{ toJSON(inputs.u6) }}
+        run: |
+          for v in U1 U2 U4 U5 U6; do
+            echo "DIFF::$v=${!v}"
+          done

@@ -1,0 +1,8 @@
+name: u04
+on: workflow_call
+jobs:
+  x:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo u04

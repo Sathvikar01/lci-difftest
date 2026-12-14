@@ -1,0 +1,25 @@
+== publish
+published sv-min-mxout 1250bb257f
+== win
+win sv-min-mxout done
+== linux
+linux sv-min-mxout done
+== gh
+gh sv-min-mxout 10 jobs
+== compare
+# sv-min-mxout
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49222172356
+
+## windows (lci exit 1, 0.7s, 5 GitHub jobs)
+
+- `main.yml/call`: only in lci (failure )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/call/j1", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/call/j2", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/after", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.1s, 5 GitHub jobs)
+
+- `main.yml/call`: only in lci (failure )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/call/j1", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/call/j2", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/after", "reason": "skip:os-mismatch"}]
+

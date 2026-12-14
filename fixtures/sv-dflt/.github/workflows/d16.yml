@@ -1,0 +1,5 @@
+name: d16
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd16.yml

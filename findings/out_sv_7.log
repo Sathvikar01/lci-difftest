@@ -1,0 +1,52 @@
+gh sv-lit 43 jobs
+gh sv-litr 0 jobs
+win sv-mx done
+linux sv-mx done
+win sv-coll done
+linux sv-coll done
+win sv-str done
+linux sv-str done
+windows d50.yml 0   104 legs
+windows l50.yml 0   102 legs
+windows l51.yml 2 config.workflow_invalid .github/workflows/l51.yml:111: job c51: a workflow can call at most 50 unique reusable workflows, nested calls included 0 legs
+windows n50.yml 0   101 legs
+windows n51.yml 2 config.workflow_invalid .github/workflows/_hub50.yml:102: job c50: a workflow can call at most 50 unique reusable workflows, nested calls included 0 legs
+linux d50.yml 0   104 legs
+linux l50.yml 0   102 legs
+linux l51.yml 2 config.workflow_invalid .github/workflows/l51.yml:111: job c51: a workflow can call at most 50 unique reusable workflows, nested calls included 0 legs
+linux n50.yml 0   101 legs
+linux n51.yml 2 config.workflow_invalid .github/workflows/_hub50.yml:102: job c50: a workflow can call at most 50 unique reusable workflows, nested calls included 0 legs
+gh sv-mx 19 jobs
+gh sv-coll 11 jobs
+gh sv-str 2 jobs
+gh sv-lim 156 jobs in 5 runs
+runs 5 files 5
+# sv-lim (xk_tool cmp)
+
+## windows
+
+- **d50.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213769292):
+  - JOB ok: GitHub=['success', 'success'] lci=['skipped', 'success']
+- **l50.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213769303):
+  - JOB ok: GitHub=['success', 'success'] lci=['skipped', 'success']
+- **l51.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213768589):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/l51.yml:111: job c51: a workflow can call at most 50 unique reusable workflows, nested calls included)
+- **n50.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213769353):
+  - JOB ok: GitHub=['success', 'success'] lci=['skipped', 'success']
+- **n51.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213768805):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_hub50.yml:102: job c50: a workflow can call at most 50 unique reusable workflows, nested calls included)
+
+## linux
+
+- **d50.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213769292):
+  - JOB ok: GitHub=['success', 'success'] lci=['skipped', 'success']
+- **l50.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213769303):
+  - JOB ok: GitHub=['success', 'success'] lci=['skipped', 'success']
+- **l51.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213768589):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/l51.yml:111: job c51: a workflow can call at most 50 unique reusable workflows, nested calls included)
+- **n50.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213769353):
+  - JOB ok: GitHub=['success', 'success'] lci=['skipped', 'success']
+- **n51.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/49213768805):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_hub50.yml:102: job c50: a workflow can call at most 50 unique reusable workflows, nested calls included)
+
+summary {'windows': 5, 'linux': 5}

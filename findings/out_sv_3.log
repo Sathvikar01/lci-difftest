@@ -1,0 +1,78 @@
+published sv-dflt 6c4b77bb1d
+win sv-dflt done
+linux sv-dflt done
+gh sv-dflt 22 jobs
+# sv-dflt
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213303419, https://github.com/sankalphs/lci-difftest/actions/runs/49213303313, https://github.com/sankalphs/lci-difftest/actions/runs/49213303222, https://github.com/sankalphs/lci-difftest/actions/runs/49213303348, https://github.com/sankalphs/lci-difftest/actions/runs/49213303232, https://github.com/sankalphs/lci-difftest/actions/runs/49213303479, https://github.com/sankalphs/lci-difftest/actions/runs/49213303416, https://github.com/sankalphs/lci-difftest/actions/runs/49213303300, https://github.com/sankalphs/lci-difftest/actions/runs/49213303434, https://github.com/sankalphs/lci-difftest/actions/runs/49213303309, https://github.com/sankalphs/lci-difftest/actions/runs/49213303297, https://github.com/sankalphs/lci-difftest/actions/runs/49213303333, https://github.com/sankalphs/lci-difftest/actions/runs/49213303285, https://github.com/sankalphs/lci-difftest/actions/runs/49213303247, https://github.com/sankalphs/lci-difftest/actions/runs/49213303273, https://github.com/sankalphs/lci-difftest/actions/runs/49213303625, https://github.com/sankalphs/lci-difftest/actions/runs/49213303319, https://github.com/sankalphs/lci-difftest/actions/runs/49213303265, https://github.com/sankalphs/lci-difftest/actions/runs/49213303239, https://github.com/sankalphs/lci-difftest/actions/runs/49213303295
+
+## windows (lci exit 0, 2.4s, 11 GitHub jobs)
+
+- `d00.yml/call`: only in lci (success )
+- `d00.yml/call / show (windows-latest)`: only in lci (success )
+- `d01.yml/call`: only in lci (success )
+- `d01.yml/call / show (windows-latest)`: only in lci (success )
+- `d02.yml/call`: only in lci (success )
+- `d02.yml/call / show (windows-latest)`: only in lci (success )
+- `d03.yml/call`: only in lci (success )
+- `d04.yml/call`: only in lci (success )
+- `d04.yml/call / show (windows-latest)`: only in lci (success )
+- `d05.yml/call`: only in lci (success )
+- `d05.yml/call / show (windows-latest)`: only in lci (success )
+- `d06.yml/call`: only in lci (success )
+- `d07.yml/call`: only in lci (success )
+- `d08.yml/call`: only in lci (success )
+- `d08.yml/call / show (windows-latest)`: only in lci (success )
+- `d09.yml/call`: only in lci (success )
+- `d09.yml/call / show (windows-latest)`: only in lci (success )
+- `d10.yml/call`: only in lci (success )
+- `d10.yml/call / show (windows-latest)`: only in lci (success )
+- `d11.yml/call`: only in lci (success )
+- `d12.yml/call`: only in lci (success )
+- `d12.yml/call / show (windows-latest)`: only in lci (success )
+- `d13.yml/call`: only in lci (success )
+- `d14.yml/call`: only in lci (success )
+- `d14.yml/call / show (windows-latest)` marker `d14_json`: GitHub='"5"' lci='5'
+- `d15.yml/call`: only in lci (success )
+- `d16.yml/call`: only in lci (success )
+- `d17.yml/call`: only in lci (success )
+- `d18.yml/call`: only in lci (success )
+- `d19.yml/call`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d00.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d01.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d02.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d03.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "d04.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on"
+
+## linux (lci exit 0, 0.5s, 11 GitHub jobs)
+
+- `d00.yml/call`: only in lci (success )
+- `d00.yml/call / show (ubuntu-latest)`: only in lci (success )
+- `d01.yml/call`: only in lci (success )
+- `d01.yml/call / show (ubuntu-latest)`: only in lci (success )
+- `d02.yml/call`: only in lci (success )
+- `d02.yml/call / show (ubuntu-latest)`: only in lci (success )
+- `d03.yml/call`: only in lci (success )
+- `d04.yml/call`: only in lci (success )
+- `d04.yml/call / show (ubuntu-latest)`: only in lci (success )
+- `d05.yml/call`: only in lci (success )
+- `d05.yml/call / show (ubuntu-latest)`: only in lci (success )
+- `d06.yml/call`: only in lci (success )
+- `d07.yml/call`: only in lci (success )
+- `d08.yml/call`: only in lci (success )
+- `d08.yml/call / show (ubuntu-latest)`: only in lci (success )
+- `d09.yml/call`: only in lci (success )
+- `d09.yml/call / show (ubuntu-latest)`: only in lci (success )
+- `d10.yml/call`: only in lci (success )
+- `d10.yml/call / show (ubuntu-latest)`: only in lci (success )
+- `d11.yml/call`: only in lci (success )
+- `d12.yml/call`: only in lci (success )
+- `d12.yml/call / show (ubuntu-latest)`: only in lci (success )
+- `d13.yml/call`: only in lci (success )
+- `d14.yml/call`: only in lci (success )
+- `d14.yml/call / show (ubuntu-latest)` marker `d14_json`: GitHub='"5"' lci='5'
+- `d15.yml/call`: only in lci (success )
+- `d16.yml/call`: only in lci (success )
+- `d17.yml/call`: only in lci (success )
+- `d18.yml/call`: only in lci (success )
+- `d19.yml/call`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d00.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d01.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d02.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d03.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "d04.yml/call/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "ru
+

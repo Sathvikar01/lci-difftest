@@ -1,0 +1,8 @@
+name: n14
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-number.yml
+    with:
+      v: 007
+

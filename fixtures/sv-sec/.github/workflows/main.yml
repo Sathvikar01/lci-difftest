@@ -1,0 +1,26 @@
+name: sv-sec
+on: push
+jobs:
+  k1:
+    uses: ./.github/workflows/c-sec.yml
+    with:
+      tag: k1
+    secrets:
+      MySec: lit-one
+  k4:
+    uses: ./.github/workflows/c-sec.yml
+    with:
+      tag: k4
+    secrets:
+      MYSEC: ${{ github.event_name }}
+      opt: lit-two
+  rep:
+    needs: [k1, k4]
+    if: always()
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::res=${{ needs.k1.result }},${{ needs.k4.result }}"

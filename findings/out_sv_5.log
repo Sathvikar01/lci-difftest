@@ -1,0 +1,376 @@
+windows c01.yml 0   2 legs
+windows c02.yml 0   2 legs
+windows c03.yml 0   2 legs
+windows c04.yml 0   2 legs
+windows c05.yml 0   2 legs
+windows c06.yml 2 config.workflow_invalid .github/workflows/c06.yml:3: job call: input r is required, but not provided while calling 0 legs
+windows c07.yml 2 config.workflow_invalid .github/workflows/c07.yml:3: job call: input r is required, but not provided while calling 0 legs
+windows c08.yml 2 config.workflow_invalid .github/workflows/c08.yml:3: job call: input r is required, but not provided while calling 0 legs
+windows c09.yml 2 config.workflow_invalid .github/workflows/c09.yml:3: job call: input r is required, but not provided while calling 0 legs
+windows c10.yml 0   2 legs
+windows c11.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows c12.yml 0   5 legs
+windows c13.yml 0   5 legs
+windows c14.yml 0   9 legs
+windows c15.yml 0   6 legs
+windows c16.yml 0   6 legs
+windows c17.yml 1 run.job_failed 2 of 5 jobs failed 7 legs
+windows c18.yml 1 run.job_failed 2 of 3 jobs failed 5 legs
+windows c18b.yml 0   5 legs
+windows c19.yml 0   5 legs
+windows c20.yml 1 run.job_failed 1 of 10 jobs failed 10 legs
+windows c21.yml 0   2 legs
+windows c22.yml 0   3 legs
+windows c23.yml 0   3 legs
+windows c24.yml 0   3 legs
+windows c25.yml 0   6 legs
+windows c26.yml 0   2 legs
+windows c27.yml 0   2 legs
+windows c28.yml 0   2 legs
+windows c29.yml 0   3 legs
+linux c01.yml 0   2 legs
+linux c02.yml 0   2 legs
+linux c03.yml 0   2 legs
+linux c04.yml 0   2 legs
+linux c05.yml 0   2 legs
+linux c06.yml 2 config.workflow_invalid .github/workflows/c06.yml:3: job call: input r is required, but not provided while calling 0 legs
+linux c07.yml 2 config.workflow_invalid .github/workflows/c07.yml:3: job call: input r is required, but not provided while calling 0 legs
+linux c08.yml 2 config.workflow_invalid .github/workflows/c08.yml:3: job call: input r is required, but not provided while calling 0 legs
+linux c09.yml 2 config.workflow_invalid .github/workflows/c09.yml:3: job call: input r is required, but not provided while calling 0 legs
+linux c10.yml 0   2 legs
+linux c11.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux c12.yml 0   5 legs
+linux c13.yml 0   5 legs
+linux c14.yml 0   9 legs
+linux c15.yml 0   6 legs
+linux c16.yml 0   6 legs
+linux c17.yml 1 run.job_failed 2 of 5 jobs failed 7 legs
+linux c18.yml 1 run.job_failed 2 of 3 jobs failed 5 legs
+linux c18b.yml 0   5 legs
+linux c19.yml 0   5 legs
+linux c20.yml 1 run.job_failed 1 of 10 jobs failed 10 legs
+linux c21.yml 0   2 legs
+linux c22.yml 0   3 legs
+linux c23.yml 0   3 legs
+linux c24.yml 0   3 legs
+linux c25.yml 0   6 legs
+linux c26.yml 0   2 legs
+linux c27.yml 0   2 legs
+linux c28.yml 0   2 legs
+linux c29.yml 0   3 legs
+# yb-fuzz1 (xk_tool cmp)
+
+## windows
+
+- **c06.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360626):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/c06.yml:3: job call: input r is required, but not provided while calling)
+- **c07.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360797):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/c07.yml:3: job call: input r is required, but not provided while calling)
+- **c08.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360545):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/c08.yml:3: job call: input r is required, but not provided while calling)
+- **c09.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360690):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/c09.yml:3: job call: input r is required, but not provided while calling)
+- **c12.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360817):
+  - MARK c12.keys: GitHub={"Upper": "up", "o1": "ax", "o10": "jobs.a.outputs.x=ax", "o11": "z-ay", "o12": "g-", "o13": "true", "o14": "{\n  \"result\": \"success\",\n  \"outputs\": {\n    \"x\": \"ax\",\n    \"y\": \"ay\"\n  }\n}", "o15": "ax", "o16": "[\n  \"ax\"\n]", "o17": "pre ax mid z-ay post", "o2": "ax", "o3": "success", "o4": "lit-value", "o5": "c12-push", "o6": "skipped", "o7": "{\n  \"x\": \"ax\",\n  \"y\": \"ay\"\n}", "o8": "[\n  \"success\",\n  \"skipped\",\n  \"success\"\n]", "o9": "ax"} lci={"Upper": "up", "o1": "ax", "o10": "jobs.a.outputs.x=ax", "o11": "z-ay", "o12": "g-call", "o13": "true", "o14": "{\n  \"outputs\": {\n    \"x\": \"ax\",\n    \"y\": \"ay\"\n  },\n  \"result\": \"success\"\n}", "o15": "ax", "o16": "[\n  \"ax\"\n]", "o17": "pre ax mid z-ay post", "o2": "ax", "o3": "success", "o4": "lit-value", "o5": "c12-push", "o6": "skipped", "o7": "{\n  \"x\": \"ax\",\n  \"y\": \"ay\"\n}", "o8": "[\n  \"success\",\n  \"skipped\",\n  \"success\"\n]", "o9": "ax"}
+  - MARK c12.o12: GitHub=g- lci=g-call
+- **c13.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360627):
+  - MARK c13.L2.wref: GitHub=sankalphs/lci-difftest/.github/workflows/c13.yml@refs/heads/fx/yb-fuzz1 lci=
+- **c14.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360813):
+  - MARK c14.L4.wref: GitHub=sankalphs/lci-difftest/.github/workflows/c14.yml@refs/heads/fx/yb-fuzz1 lci=
+- **c18.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360447):
+  - JOB mx/one: GitHub=['failure'] lci=['cancelled', 'cancelled', 'failure']
+- **c21.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360476):
+  - MARK c21.ghwref: GitHub=sankalphs/lci-difftest/.github/workflows/c21.yml@refs/heads/fx/yb-fuzz1 lci=
+  - MARK c21.wref: GitHub=sankalphs/lci-difftest/.github/workflows/c21.yml@refs/heads/fx/yb-fuzz1 lci=
+  - JOB call/ctx: GitHub=[] lci=['success']
+  - JOB call/n-c21: GitHub=['success'] lci=[]
+- **c29.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360630):
+  - JOB Call/Inner: GitHub=['success'] lci=[]
+  - JOB call/inner: GitHub=[] lci=['success']
+
+## linux
+
+- **c06.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360626):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/c06.yml:3: job call: input r is required, but not provided while calling)
+- **c07.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360797):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/c07.yml:3: job call: input r is required, but not provided while calling)
+- **c08.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360545):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/c08.yml:3: job call: input r is required, but not provided while calling)
+- **c09.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360690):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/c09.yml:3: job call: input r is required, but not provided while calling)
+- **c12.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360817):
+  - MARK c12.keys: GitHub={"Upper": "up", "o1": "ax", "o10": "jobs.a.outputs.x=ax", "o11": "z-ay", "o12": "g-", "o13": "true", "o14": "{\n  \"result\": \"success\",\n  \"outputs\": {\n    \"x\": \"ax\",\n    \"y\": \"ay\"\n  }\n}", "o15": "ax", "o16": "[\n  \"ax\"\n]", "o17": "pre ax mid z-ay post", "o2": "ax", "o3": "success", "o4": "lit-value", "o5": "c12-push", "o6": "skipped", "o7": "{\n  \"x\": \"ax\",\n  \"y\": \"ay\"\n}", "o8": "[\n  \"success\",\n  \"skipped\",\n  \"success\"\n]", "o9": "ax"} lci={"Upper": "up", "o1": "ax", "o10": "jobs.a.outputs.x=ax", "o11": "z-ay", "o12": "g-call", "o13": "true", "o14": "{\n  \"outputs\": {\n    \"x\": \"ax\",\n    \"y\": \"ay\"\n  },\n  \"result\": \"success\"\n}", "o15": "ax", "o16": "[\n  \"ax\"\n]", "o17": "pre ax mid z-ay post", "o2": "ax", "o3": "success", "o4": "lit-value", "o5": "c12-push", "o6": "skipped", "o7": "{\n  \"x\": \"ax\",\n  \"y\": \"ay\"\n}", "o8": "[\n  \"success\",\n  \"skipped\",\n  \"success\"\n]", "o9": "ax"}
+  - MARK c12.o12: GitHub=g- lci=g-call
+- **c13.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360627):
+  - MARK c13.L2.wref: GitHub=sankalphs/lci-difftest/.github/workflows/c13.yml@refs/heads/fx/yb-fuzz1 lci=
+- **c14.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360813):
+  - MARK c14.L4.wref: GitHub=sankalphs/lci-difftest/.github/workflows/c14.yml@refs/heads/fx/yb-fuzz1 lci=
+- **c18.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360447):
+  - JOB mx/one: GitHub=['failure'] lci=['cancelled', 'cancelled', 'failure']
+- **c21.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360476):
+  - MARK c21.ghwref: GitHub=sankalphs/lci-difftest/.github/workflows/c21.yml@refs/heads/fx/yb-fuzz1 lci=
+  - MARK c21.wref: GitHub=sankalphs/lci-difftest/.github/workflows/c21.yml@refs/heads/fx/yb-fuzz1 lci=
+  - JOB call/ctx: GitHub=[] lci=['success']
+  - JOB call/n-c21: GitHub=['success'] lci=[]
+- **c29.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778360630):
+  - JOB Call/Inner: GitHub=['success'] lci=[]
+  - JOB call/inner: GitHub=[] lci=['success']
+
+summary {'windows': 15, 'linux': 15}
+windows b01.yml 2 config.workflow_invalid .github/workflows/b01.yml:3: job call: error parsing called workflow "./.github/workflows/_nope.yml": workflow was not found 0 legs
+windows b02.yml 2 config.workflow_invalid .github/workflows/b02.yml:3: job call: error parsing called workflow "./.github/workflows/sub/_sub.yml": workflow was not found 0 legs
+windows b03.yml 2 config.workflow_invalid .github/workflows/b03.yml:3: job call: invalid value workflow reference "./.github/workflows/_ok.yml@main": cannot specify version when calling local workflows 0 legs
+windows b04.yml 2 config.workflow_invalid .github/workflows/b04.yml:3: job call: invalid value workflow reference ".github/workflows/_ok.yml": no version specified 0 legs
+windows b05.yml 2 config.workflow_invalid .github/workflows/b05.yml:3: job call: error parsing called workflow "./.github/workflows/_okcase.yml": workflow was not found 0 legs
+windows b06.yml 2 config.workflow_invalid .github/workflows/b06.yml:3: job call: error parsing called workflow "./.github/workflows/../workflows/_ok.yml": workflow was not found 0 legs
+windows b07.yml 2 config.workflow_invalid .github/workflows/b07.yml:3: job call: invalid value workflow reference "./.github//workflows/_ok.yml": no version specified 0 legs
+windows b08.yml 2 config.workflow_invalid .github/workflows/b08.yml:3: job call: invalid value workflow reference "./.github/workflows/_up.YML": workflow file should have either a '.yml' or '.yaml' file 0 legs
+windows b09.yml 2 config.workflow_invalid .github/workflows/b09.yml:3: job call: invalid value workflow reference "./other/_out.yml": no version specified 0 legs
+windows b10.yml 0   3 legs
+windows b11.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b12.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b13.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b14.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b15.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b16.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b17.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b18.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b19.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b20.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b21.yml 2 config.workflow_invalid .github/workflows/_b21.yml:4: on.workflow_call.inputs.i: Required property is missing: type 0 legs
+windows b22.yml 2 config.workflow_invalid .github/workflows/_b22.yml:4: Unknown Property options (column 25) 0 legs
+windows b23.yml 2 config.workflow_invalid .github/workflows/_b23.yml:4: Expected string got String (column 17) 0 legs
+windows b24.yml 2 config.workflow_invalid .github/workflows/_b24.yml:4: on.workflow_call.inputs.i: default "abc" does not fit type number 0 legs
+windows b25.yml 2 config.workflow_invalid .github/workflows/_b25.yml:4: on.workflow_call.inputs.i: default "maybe" does not fit type boolean 0 legs
+windows b26.yml 2 config.workflow_invalid .github/workflows/_b26.yml:4: Expected string got environment (column 17) 0 legs
+windows b27.yml 2 config.workflow_invalid .github/workflows/_b27.yml:4: Unrecognized named-value: 'env' (column 34) 0 legs
+windows b28.yml 2 config.workflow_invalid .github/workflows/_b28.yml:4: Unexpected value 'maybe' (column 35) 0 legs
+windows b29.yml 2 config.workflow_invalid .github/workflows/_b29.yml:4: on.workflow_call.outputs.o: Required property is missing: value 0 legs
+windows b30.yml 2 config.workflow_invalid .github/workflows/_b30.yml:4: Unrecognized named-value: 'needs' (column 18) 0 legs
+windows b31.yml 0   3 legs
+windows b32.yml 2 config.workflow_invalid .github/workflows/_b32.yml:4: Unrecognized named-value: 'steps' (column 18) 0 legs
+windows b33.yml 2 config.workflow_invalid .github/workflows/_b33.yml:4: Unrecognized named-value: 'env' (column 18) 0 legs
+windows b34.yml 2 config.workflow_invalid .github/workflows/_b34.yml:3: No jobs defined in `jobs` 0 legs
+windows b35.yml 2 config.workflow_invalid .github/workflows/_b35.yml:8: did not find expected node content 0 legs
+windows b36.yml 2 config.workflow_invalid .github/workflows/b36.yml:3: job self: reusable workflow calls form a cycle: .github/workflows/b36.yml -> .github/workflows/b36.yml 0 legs
+windows b37.yml 2 config.workflow_invalid .github/workflows/_b37b.yml:4: job y: reusable workflow calls form a cycle: .github/workflows/_b37a.yml -> .github/workflows/_b37b.yml -> .github/workflows/_b37 0 legs
+windows b38.yml 2 config.workflow_invalid .github/workflows/_b38mid.yml:4: job mid: invalid secret, other is not defined in the referenced workflow 0 legs
+windows b39.yml 2 config.workflow_invalid .github/workflows/_b39mid.yml:4: job mid: input need is required, but not provided while calling 0 legs
+windows b40.yml 2 config.workflow_invalid .github/workflows/_b40mid.yml:4: job mid: invalid input, extra is not defined in the referenced workflow 0 legs
+windows b41.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b42.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b43.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b44.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b45.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b46.yml 2 config.workflow_invalid .github/workflows/_b46.yml:5: 'a' is already defined 0 legs
+windows b47.yml 0   3 legs
+windows b48.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b49.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b50.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows b51.yml 0   3 legs
+windows b52.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+windows sub 2 config.no_workflows no workflow files in %TEMP%\sv-psosou13\.github\workflows 0 legs
+linux b01.yml 2 config.workflow_invalid .github/workflows/b01.yml:3: job call: error parsing called workflow "./.github/workflows/_nope.yml": workflow was not found 0 legs
+linux b02.yml 2 config.workflow_invalid .github/workflows/b02.yml:3: job call: error parsing called workflow "./.github/workflows/sub/_sub.yml": workflow was not found 0 legs
+linux b03.yml 2 config.workflow_invalid .github/workflows/b03.yml:3: job call: invalid value workflow reference "./.github/workflows/_ok.yml@main": cannot specify version when calling local workflows 0 legs
+linux b04.yml 2 config.workflow_invalid .github/workflows/b04.yml:3: job call: invalid value workflow reference ".github/workflows/_ok.yml": no version specified 0 legs
+linux b05.yml 2 config.workflow_invalid .github/workflows/b05.yml:3: job call: error parsing called workflow "./.github/workflows/_okcase.yml": workflow was not found 0 legs
+linux b06.yml 2 config.workflow_invalid .github/workflows/b06.yml:3: job call: error parsing called workflow "./.github/workflows/../workflows/_ok.yml": workflow was not found 0 legs
+linux b07.yml 2 config.workflow_invalid .github/workflows/b07.yml:3: job call: invalid value workflow reference "./.github//workflows/_ok.yml": no version specified 0 legs
+linux b08.yml 2 config.workflow_invalid .github/workflows/b08.yml:3: job call: invalid value workflow reference "./.github/workflows/_up.YML": workflow file should have either a '.yml' or '.yaml' file 0 legs
+linux b09.yml 2 config.workflow_invalid .github/workflows/b09.yml:3: job call: invalid value workflow reference "./other/_out.yml": no version specified 0 legs
+linux b10.yml 0   3 legs
+linux b11.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b12.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b13.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b14.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b15.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b16.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b17.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b18.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b19.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b20.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b21.yml 2 config.workflow_invalid .github/workflows/_b21.yml:4: on.workflow_call.inputs.i: Required property is missing: type 0 legs
+linux b22.yml 2 config.workflow_invalid .github/workflows/_b22.yml:4: Unknown Property options (column 25) 0 legs
+linux b23.yml 2 config.workflow_invalid .github/workflows/_b23.yml:4: Expected string got String (column 17) 0 legs
+linux b24.yml 2 config.workflow_invalid .github/workflows/_b24.yml:4: on.workflow_call.inputs.i: default "abc" does not fit type number 0 legs
+linux b25.yml 2 config.workflow_invalid .github/workflows/_b25.yml:4: on.workflow_call.inputs.i: default "maybe" does not fit type boolean 0 legs
+linux b26.yml 2 config.workflow_invalid .github/workflows/_b26.yml:4: Expected string got environment (column 17) 0 legs
+linux b27.yml 2 config.workflow_invalid .github/workflows/_b27.yml:4: Unrecognized named-value: 'env' (column 34) 0 legs
+linux b28.yml 2 config.workflow_invalid .github/workflows/_b28.yml:4: Unexpected value 'maybe' (column 35) 0 legs
+linux b29.yml 2 config.workflow_invalid .github/workflows/_b29.yml:4: on.workflow_call.outputs.o: Required property is missing: value 0 legs
+linux b30.yml 2 config.workflow_invalid .github/workflows/_b30.yml:4: Unrecognized named-value: 'needs' (column 18) 0 legs
+linux b31.yml 0   3 legs
+linux b32.yml 2 config.workflow_invalid .github/workflows/_b32.yml:4: Unrecognized named-value: 'steps' (column 18) 0 legs
+linux b33.yml 2 config.workflow_invalid .github/workflows/_b33.yml:4: Unrecognized named-value: 'env' (column 18) 0 legs
+linux b34.yml 2 config.workflow_invalid .github/workflows/_b34.yml:3: No jobs defined in `jobs` 0 legs
+linux b35.yml 2 config.workflow_invalid .github/workflows/_b35.yml:8: did not find expected node content 0 legs
+linux b36.yml 2 config.workflow_invalid .github/workflows/b36.yml:3: job self: reusable workflow calls form a cycle: .github/workflows/b36.yml -> .github/workflows/b36.yml 0 legs
+linux b37.yml 2 config.workflow_invalid .github/workflows/_b37b.yml:4: job y: reusable workflow calls form a cycle: .github/workflows/_b37a.yml -> .github/workflows/_b37b.yml -> .github/workflows/_b37 0 legs
+linux b38.yml 2 config.workflow_invalid .github/workflows/_b38mid.yml:4: job mid: invalid secret, other is not defined in the referenced workflow 0 legs
+linux b39.yml 2 config.workflow_invalid .github/workflows/_b39mid.yml:4: job mid: input need is required, but not provided while calling 0 legs
+linux b40.yml 2 config.workflow_invalid .github/workflows/_b40mid.yml:4: job mid: invalid input, extra is not defined in the referenced workflow 0 legs
+linux b41.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b42.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b43.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b44.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b45.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b46.yml 2 config.workflow_invalid .github/workflows/_b46.yml:5: 'a' is already defined 0 legs
+linux b47.yml 0   3 legs
+linux b48.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b49.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b50.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux b51.yml 0   3 legs
+linux b52.yml 1 run.job_failed 1 invalid workflow file(s); 0 of 0 jobs failed 0 legs
+linux sub 2 config.no_workflows no workflow files in /tmp/sv-bpxtiee8/.github/workflows 0 legs
+# yb-bad1 (xk_tool cmp)
+
+## windows
+
+- _b21.yml: only on GitHub
+- _b22.yml: only on GitHub
+- _b26.yml: only on GitHub
+- _b27.yml: only on GitHub
+- _b28.yml: only on GitHub
+- _b29.yml: only on GitHub
+- _b30.yml: only on GitHub
+- _b32.yml: only on GitHub
+- _b33.yml: only on GitHub
+- _b34.yml: only on GitHub
+- _b35.yml: only on GitHub
+- _b46.yml: only on GitHub
+- **b01.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440157):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b01.yml:3: job call: error parsing called workflow "./.github/workflows/_nope.yml": workflow was not found)
+- **b02.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778369886):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b02.yml:3: job call: error parsing called workflow "./.github/workflows/sub/_sub.yml": workflow was not found)
+- **b03.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778387946):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b03.yml:3: job call: invalid value workflow reference "./.github/workflows/_ok.yml@main": cannot specify version when calling local )
+- **b04.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778399761):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b04.yml:3: job call: invalid value workflow reference ".github/workflows/_ok.yml": no version specified)
+- **b05.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440205):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b05.yml:3: job call: error parsing called workflow "./.github/workflows/_okcase.yml": workflow was not found)
+- **b06.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778401627):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b06.yml:3: job call: error parsing called workflow "./.github/workflows/../workflows/_ok.yml": workflow was not found)
+- **b07.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778371545):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b07.yml:3: job call: invalid value workflow reference "./.github//workflows/_ok.yml": no version specified)
+- **b08.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778389912):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b08.yml:3: job call: invalid value workflow reference "./.github/workflows/_up.YML": workflow file should have either a '.yml' or '.)
+- **b09.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778427072):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b09.yml:3: job call: invalid value workflow reference "./other/_out.yml": no version specified)
+- **b21.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440099):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b21.yml:4: on.workflow_call.inputs.i: Required property is missing: type)
+- **b22.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440054):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b22.yml:4: Unknown Property options (column 25))
+- **b23.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440313):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b23.yml:4: Expected string got String (column 17))
+- **b24.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440209):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b24.yml:4: on.workflow_call.inputs.i: default "abc" does not fit type number)
+- **b25.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440518):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b25.yml:4: on.workflow_call.inputs.i: default "maybe" does not fit type boolean)
+- **b26.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778439967):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b26.yml:4: Expected string got environment (column 17))
+- **b27.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440111):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b27.yml:4: Unrecognized named-value: 'env' (column 34))
+- **b28.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440126):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b28.yml:4: Unexpected value 'maybe' (column 35))
+- **b29.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440084):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b29.yml:4: on.workflow_call.outputs.o: Required property is missing: value)
+- **b30.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440040):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b30.yml:4: Unrecognized named-value: 'needs' (column 18))
+- **b32.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440079):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b32.yml:4: Unrecognized named-value: 'steps' (column 18))
+- **b33.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440394):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b33.yml:4: Unrecognized named-value: 'env' (column 18))
+- **b34.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440056):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b34.yml:3: No jobs defined in `jobs`)
+- **b35.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440177):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b35.yml:8: did not find expected node content)
+- **b36.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440425):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b36.yml:3: job self: reusable workflow calls form a cycle: .github/workflows/b36.yml -> .github/workflows/b36.yml)
+- **b37.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440166):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b37b.yml:4: job y: reusable workflow calls form a cycle: .github/workflows/_b37a.yml -> .github/workflows/_b37b.yml -> .github/work)
+- **b38.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440463):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b38mid.yml:4: job mid: invalid secret, other is not defined in the referenced workflow)
+- **b39.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440306):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b39mid.yml:4: job mid: input need is required, but not provided while calling)
+- **b40.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440745):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b40mid.yml:4: job mid: invalid input, extra is not defined in the referenced workflow)
+- **b46.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440214):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b46.yml:5: 'a' is already defined)
+- sub: only on lci
+
+## linux
+
+- _b21.yml: only on GitHub
+- _b22.yml: only on GitHub
+- _b26.yml: only on GitHub
+- _b27.yml: only on GitHub
+- _b28.yml: only on GitHub
+- _b29.yml: only on GitHub
+- _b30.yml: only on GitHub
+- _b32.yml: only on GitHub
+- _b33.yml: only on GitHub
+- _b34.yml: only on GitHub
+- _b35.yml: only on GitHub
+- _b46.yml: only on GitHub
+- **b01.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440157):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b01.yml:3: job call: error parsing called workflow "./.github/workflows/_nope.yml": workflow was not found)
+- **b02.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778369886):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b02.yml:3: job call: error parsing called workflow "./.github/workflows/sub/_sub.yml": workflow was not found)
+- **b03.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778387946):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b03.yml:3: job call: invalid value workflow reference "./.github/workflows/_ok.yml@main": cannot specify version when calling local )
+- **b04.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778399761):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b04.yml:3: job call: invalid value workflow reference ".github/workflows/_ok.yml": no version specified)
+- **b05.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440205):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b05.yml:3: job call: error parsing called workflow "./.github/workflows/_okcase.yml": workflow was not found)
+- **b06.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778401627):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b06.yml:3: job call: error parsing called workflow "./.github/workflows/../workflows/_ok.yml": workflow was not found)
+- **b07.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778371545):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b07.yml:3: job call: invalid value workflow reference "./.github//workflows/_ok.yml": no version specified)
+- **b08.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778389912):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b08.yml:3: job call: invalid value workflow reference "./.github/workflows/_up.YML": workflow file should have either a '.yml' or '.)
+- **b09.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778427072):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b09.yml:3: job call: invalid value workflow reference "./other/_out.yml": no version specified)
+- **b21.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440099):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b21.yml:4: on.workflow_call.inputs.i: Required property is missing: type)
+- **b22.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440054):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b22.yml:4: Unknown Property options (column 25))
+- **b23.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440313):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b23.yml:4: Expected string got String (column 17))
+- **b24.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440209):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b24.yml:4: on.workflow_call.inputs.i: default "abc" does not fit type number)
+- **b25.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440518):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b25.yml:4: on.workflow_call.inputs.i: default "maybe" does not fit type boolean)
+- **b26.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778439967):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b26.yml:4: Expected string got environment (column 17))
+- **b27.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440111):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b27.yml:4: Unrecognized named-value: 'env' (column 34))
+- **b28.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440126):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b28.yml:4: Unexpected value 'maybe' (column 35))
+- **b29.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440084):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b29.yml:4: on.workflow_call.outputs.o: Required property is missing: value)
+- **b30.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440040):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b30.yml:4: Unrecognized named-value: 'needs' (column 18))
+- **b32.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440079):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b32.yml:4: Unrecognized named-value: 'steps' (column 18))
+- **b33.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440394):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b33.yml:4: Unrecognized named-value: 'env' (column 18))
+- **b34.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440056):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b34.yml:3: No jobs defined in `jobs`)
+- **b35.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440177):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b35.yml:8: did not find expected node content)
+- **b36.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440425):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/b36.yml:3: job self: reusable workflow calls form a cycle: .github/workflows/b36.yml -> .github/workflows/b36.yml)
+- **b37.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440166):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b37b.yml:4: job y: reusable workflow calls form a cycle: .github/workflows/_b37a.yml -> .github/workflows/_b37b.yml -> .github/work)
+- **b38.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440463):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b38mid.yml:4: job mid: invalid secret, other is not defined in the referenced workflow)
+- **b39.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440306):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b39mid.yml:4: job mid: input need is required, but not provided while calling)
+- **b40.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440745):
+  - RUN GitHub=startup_failure lci=error:2:config.workflow_invalid (.github/workflows/_b40mid.yml:4: job mid: invalid input, extra is not defined in the referenced workflow)
+- **b46.yml** (https://github.com/sankalphs/lci-difftest/actions/runs/47778440214):
+  - RUN GitHub=failure lci=error:2:config.workflow_invalid (.github/workflows/_b46.yml:5: 'a' is already defined)
+- sub: only on lci
+
+summary {'windows': 42, 'linux': 42}

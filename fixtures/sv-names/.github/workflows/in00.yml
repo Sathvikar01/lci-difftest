@@ -1,0 +1,5 @@
+name: in00
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_in00.yml

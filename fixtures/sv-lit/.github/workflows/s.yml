@@ -1,0 +1,34 @@
+name: s
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-string.yml
+    with:
+      s00: 0x10
+      s01: 1.0
+      s02: 1e3
+      s03: .inf
+      s04: -0
+      s05: 007
+      s06: True
+      s07: ~
+      s08: 0o17
+      s09: 1_000
+      s10: 12345678901234567890
+      s11: 0.1e1
+      s12: .5
+      s13: -.inf
+      s14: .NaN
+      s15: +1
+      s16: 1E3
+      s17: 010
+      s18: 1:30
+      s19: yes
+      s20: on
+      s21: 0x1p4
+      s22: 1.50
+      s23: -0.0
+      s24: 1e400
+      s25: TRUE
+      s26: 0xFF
+

@@ -1,0 +1,5 @@
+name: on09
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_on09.yml

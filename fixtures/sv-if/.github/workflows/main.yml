@@ -1,0 +1,74 @@
+name: sv-if
+on: push
+jobs:
+  pre:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: exit 1
+  ok:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo ok
+  cA:
+    needs: pre
+    if: always()
+    uses: ./.github/workflows/c-if.yml
+    with:
+      tag: A
+  cB:
+    needs: pre
+    uses: ./.github/workflows/c-if.yml
+    with:
+      tag: B
+  cC:
+    needs: pre
+    if: failure()
+    uses: ./.github/workflows/c-if.yml
+    with:
+      tag: C
+  cD:
+    needs: ok
+    if: ${{ false }} && ${{ false }}
+    uses: ./.github/workflows/c-if.yml
+    with:
+      tag: D
+  cE:
+    needs: ok
+    if: ${{ needs.ok.result }} == 'nope'
+    uses: ./.github/workflows/c-if.yml
+    with:
+      tag: E
+  cG:
+    needs: cB
+    if: always()
+    uses: ./.github/workflows/c-if.yml
+    with:
+      tag: G
+  cH:
+    needs: cC
+    uses: ./.github/workflows/c-if.yml
+    with:
+      tag: H
+  rep:
+    needs: [cA, cB, cC, cD, cE, cG, cH]
+    if: always()
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::A=${{ needs.cA.result }}"
+          echo "DIFF::B=${{ needs.cB.result }}"
+          echo "DIFF::C=${{ needs.cC.result }}"
+          echo "DIFF::D=${{ needs.cD.result }}"
+          echo "DIFF::E=${{ needs.cE.result }}"
+          echo "DIFF::G=${{ needs.cG.result }}"
+          echo "DIFF::H=${{ needs.cH.result }}"

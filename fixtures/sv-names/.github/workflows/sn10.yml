@@ -1,0 +1,5 @@
+name: sn10
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_sn10.yml

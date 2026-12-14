@@ -1,0 +1,35 @@
+== publish
+published sv-min-us 4bd4e6dbb2
+== win
+win sv-min-us done
+== linux
+linux sv-min-us done
+== gh
+gh sv-min-us 2 jobs
+== compare
+# sv-min-us
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49221082740
+
+## windows (lci exit 0, 0.6s, 1 GitHub jobs)
+
+- `main.yml/call`: only in lci (success )
+- `main.yml/call / show (windows-latest)` marker `U1`: GitHub='"1_000"' lci='"1000"'
+- `main.yml/call / show (windows-latest)` marker `U2`: GitHub='"1_0.5"' lci='"10.5"'
+- `main.yml/call / show (windows-latest)` marker `U4`: GitHub='"0x_10"' lci='"16"'
+- `main.yml/call / show (windows-latest)` marker `U5`: GitHub='"2026-10-12"' lci='"2026-10-12 00:00:00 +0000 UTC"'
+- `main.yml/call / show (windows-latest)` marker `U6`: GitHub='"-1_0"' lci='"-10"'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/call/show", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 1 GitHub jobs)
+
+- `main.yml/call`: only in lci (success )
+- `main.yml/call / show (ubuntu-latest)` marker `U1`: GitHub='"1_000"' lci='"1000"'
+- `main.yml/call / show (ubuntu-latest)` marker `U2`: GitHub='"1_0.5"' lci='"10.5"'
+- `main.yml/call / show (ubuntu-latest)` marker `U4`: GitHub='"0x_10"' lci='"16"'
+- `main.yml/call / show (ubuntu-latest)` marker `U5`: GitHub='"2026-10-12"' lci='"2026-10-12 00:00:00 +0000 UTC"'
+- `main.yml/call / show (ubuntu-latest)` marker `U6`: GitHub='"-1_0"' lci='"-10"'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/call/show", "reason": "skip:os-mismatch"}]
+

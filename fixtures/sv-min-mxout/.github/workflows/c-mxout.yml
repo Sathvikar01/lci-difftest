@@ -1,0 +1,35 @@
+name: c-mxout
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+      v:
+        type: string
+    outputs:
+      r:
+        value: ${{ jobs.j1.result }}
+      x:
+        value: ${{ jobs.j1.outputs.x }}
+      y:
+        value: ${{ jobs.j2.outputs.y }}
+jobs:
+  j1:
+    runs-on: ${{ inputs.os }}
+    outputs:
+      x: ${{ steps.s.outputs.x }}
+    steps:
+      - id: s
+        shell: bash
+        run: |
+          echo "x=${{ inputs.v }}" >> "$GITHUB_OUTPUT"
+          echo "DIFF::j1_${{ inputs.v }}=ran"
+          test "${{ inputs.v }}" != a
+  j2:
+    runs-on: ${{ inputs.os }}
+    outputs:
+      y: ${{ steps.s.outputs.y }}
+    steps:
+      - id: s
+        shell: bash
+        run: echo "y=${{ inputs.v }}" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,5 @@
+name: d07
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd07.yml

@@ -1,0 +1,5 @@
+name: d06
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd06.yml

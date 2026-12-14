@@ -1,0 +1,60 @@
+published sv-out 6e3fad851a
+published sv-if f33eac4a90
+win sv-out done
+win sv-if done
+linux sv-out done
+linux sv-if done
+gh sv-out 19 jobs
+gh sv-if 43 jobs
+# sv-out
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49212996396
+
+## windows (lci exit 1, 4.6s, 9 GitHub jobs)
+
+- `main.yml/call`: only in lci (success )
+- `main.yml/call / c`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/call/a", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/call/b", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/call/my-jobs", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/call/jobs", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/call/_u", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on"
+
+## linux (lci exit 1, 0.2s, 9 GitHub jobs)
+
+- `main.yml/call`: only in lci (success )
+- `main.yml/call / c`: only in lci (success )
+- `main.yml/planted (ubuntu-latest)`: conclusion GitHub=cancelled lci=failure
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/call/a", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/call/b", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/call/my-jobs", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/call/jobs", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/call/_u", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "ru
+
+# sv-if
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213002078
+
+## windows (lci exit 1, 3.0s, 18 GitHub jobs)
+
+- `main.yml/cA`: only in lci (success )
+- `main.yml/cA / f (windows-latest)`: only in lci (skipped skip:if-false)
+- `main.yml/cC`: only in lci (success )
+- `main.yml/cC / f (windows-latest)`: only in lci (skipped skip:if-false)
+- `main.yml/cD`: only in lci (success )
+- `main.yml/cE`: only in lci (success )
+- `main.yml/cE / f (windows-latest)`: only in lci (skipped skip:if-false)
+- `main.yml/cG`: only in lci (success )
+- `main.yml/cG / f (windows-latest)`: only in lci (skipped skip:if-false)
+- `main.yml/pre (windows-latest)`: conclusion GitHub=cancelled lci=failure
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/pre", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/cA/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/cA/f", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/cA/s", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/cA/a
+
+## linux (lci exit 1, 0.3s, 18 GitHub jobs)
+
+- `main.yml/cA`: only in lci (success )
+- `main.yml/cA / f (ubuntu-latest)`: only in lci (skipped skip:if-false)
+- `main.yml/cC`: only in lci (success )
+- `main.yml/cC / f (ubuntu-latest)`: only in lci (skipped skip:if-false)
+- `main.yml/cD`: only in lci (success )
+- `main.yml/cE`: only in lci (success )
+- `main.yml/cE / f (ubuntu-latest)`: only in lci (skipped skip:if-false)
+- `main.yml/cG`: only in lci (success )
+- `main.yml/cG / f (ubuntu-latest)`: only in lci (skipped skip:if-false)
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/pre", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/cA/r", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/cA/f", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/cA/s", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.ym
+

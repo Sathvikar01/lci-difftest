@@ -1,0 +1,56 @@
+name: sv-out
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-out.yml
+  rep:
+    needs: call
+    if: always()
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        env:
+          R: ${{ needs.call.result }}
+          O01: ${{ needs.call.outputs.o01 }}
+          O02: ${{ needs.call.outputs.o02 }}
+          O03: ${{ needs.call.outputs.o03 }}
+          O04: ${{ needs.call.outputs.o04 }}
+          O05: ${{ needs.call.outputs.o05 }}
+          O06: ${{ needs.call.outputs.o06 }}
+          O07: ${{ needs.call.outputs.o07 }}
+          O08: ${{ needs.call.outputs.o08 }}
+          O09: ${{ needs.call.outputs.o09 }}
+          O10: ${{ needs.call.outputs.o10 }}
+          O11: ${{ needs.call.outputs.o11 }}
+          O12: ${{ needs.call.outputs.o12 }}
+          O13: ${{ needs.call.outputs.o13 }}
+          O14: ${{ needs.call.outputs.o14 }}
+          O15: ${{ needs.call.outputs.o15 }}
+          O16: ${{ needs.call.outputs.o16 }}
+          O17: ${{ needs.call.outputs.o17 }}
+          O18: ${{ needs.call.outputs.o18 }}
+          O19: ${{ needs.call.outputs.o19 }}
+          O20: ${{ needs.call.outputs.o20 }}
+          O21: ${{ needs.call.outputs.o21 }}
+          O22: ${{ needs.call.outputs.o22 }}
+          O23: ${{ needs.call.outputs.o23 }}
+          O24: ${{ needs.call.outputs.o24 }}
+          O25: ${{ needs.call.outputs.o25 }}
+          O26: ${{ needs.call.outputs.o26 }}
+          K: ${{ join(needs.*.result, ',') }}
+        run: |
+          echo "DIFF::result=$R"
+          for v in O01 O02 O03 O04 O05 O06 O07 O08 O09 O10 O11 O12 O13 O14 O15 O16 O17 O18 O19 O20 O21 O22 O23 O24 O25 O26; do
+            echo "DIFF::$v=${!v}"
+          done
+          echo "DIFF::needsres=$K"
+  planted:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: exit 2

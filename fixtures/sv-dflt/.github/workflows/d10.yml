@@ -1,0 +1,5 @@
+name: d10
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/cd10.yml

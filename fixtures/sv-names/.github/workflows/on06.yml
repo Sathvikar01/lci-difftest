@@ -1,0 +1,5 @@
+name: on06
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_on06.yml

@@ -1,0 +1,5 @@
+name: in08
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_in08.yml

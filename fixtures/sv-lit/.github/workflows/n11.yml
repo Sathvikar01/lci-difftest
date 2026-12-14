@@ -1,0 +1,8 @@
+name: n11
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/c-number.yml
+    with:
+      v: 0x10
+

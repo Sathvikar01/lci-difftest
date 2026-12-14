@@ -1,0 +1,26 @@
+published sv-sec f3d7819de2
+win sv-sec done
+linux sv-sec done
+gh sv-sec 10 jobs
+# sv-sec
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49213456144, https://github.com/sankalphs/lci-difftest/actions/runs/49213455999, https://github.com/sankalphs/lci-difftest/actions/runs/49213456102
+
+## windows (lci exit 0, 0.7s, 5 GitHub jobs)
+
+- `main.yml/k1`: only in lci (success )
+- `main.yml/k4`: only in lci (success )
+- `s2.yml/k2`: only in lci (success )
+- `s3.yml/k3`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/k1/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/k4/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "main.yml/rep", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "s2.yml/k2/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "s3.yml/k3/show", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.2s, 5 GitHub jobs)
+
+- `main.yml/k1`: only in lci (success )
+- `main.yml/k4`: only in lci (success )
+- `s2.yml/k2`: only in lci (success )
+- `s3.yml/k3`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/k1/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/k4/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "main.yml/rep", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "s2.yml/k2/show", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "s3.yml/k3/show", "reason": "skip:os-mismatch"}]
+

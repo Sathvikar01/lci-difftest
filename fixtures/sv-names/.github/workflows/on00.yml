@@ -1,0 +1,5 @@
+name: on00
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/_on00.yml

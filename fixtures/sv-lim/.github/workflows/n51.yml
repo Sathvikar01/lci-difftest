@@ -1,0 +1,12 @@
+name: n51
+on: push
+jobs:
+  ok:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "DIFF::n51=ran"
+  h:
+    uses: ./.github/workflows/_hub50.yml

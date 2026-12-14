@@ -1,0 +1,28 @@
+name: sv-min-mxout
+on: push
+jobs:
+  call:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        v: [a, b]
+    uses: ./.github/workflows/c-mxout.yml
+    with:
+      os: ${{ matrix.os }}
+      v: ${{ matrix.v }}
+  after:
+    needs: call
+    if: always()
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::res=${{ needs.call.result }}"
+          echo "DIFF::r=${{ needs.call.outputs.r }}"
+          echo "DIFF::x=${{ needs.call.outputs.x }}"
+          echo "DIFF::y=${{ needs.call.outputs.y }}"

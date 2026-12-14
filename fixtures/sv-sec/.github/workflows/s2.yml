@@ -1,0 +1,9 @@
+name: s2
+on: push
+jobs:
+  k2:
+    uses: ./.github/workflows/c-sec.yml
+    with:
+      tag: k2
+    secrets:
+      mysec: ${{ secrets.SV_NOPE_UNSET }}
