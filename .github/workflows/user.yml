@@ -1,0 +1,13 @@
+on: push
+jobs:
+  show:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: |
+          echo "DIFF::author_username=${{ toJSON(github.event.head_commit.author.username) }}"
+          echo "DIFF::committer_username=${{ toJSON(github.event.commits[0].committer.username) }}"
+          echo "DIFF::username_is_null=${{ github.event.head_commit.author.username == null }}"
