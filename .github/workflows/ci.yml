@@ -1,0 +1,80 @@
+name: lb-bundle
+on: push
+env:
+  NODE_OPTIONS: --network-family-autoselection-attempt-timeout=5000
+defaults:
+  run:
+    shell: bash
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: rb
+        continue-on-error: true
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - name: install
+        run: |
+          echo "DIFF::setup.outcome=${{ steps.rb.outcome }}"
+          bundle config set --local path vendor/bundle
+          bundle install --quiet
+          echo "DIFF::install.rc=$?"
+          test -f Gemfile.lock && echo "DIFF::lock.created=yes"
+      - name: exec
+        run: |
+          . ./t.sh
+          t exec_exit3 'NOPE' bundle exec ruby -e 'exit 3'
+          t exec_abort 'ABORTED' bundle exec ruby -e 'abort "ABORTED"'
+          t exec_raise 'RAISED' bundle exec ruby -e 'raise "RAISED"'
+          t exec_nocmd 'command not found' bundle exec nosuchcmd_lb
+          t exec_rake_default 'rake.ok=1' bundle exec rake
+          t exec_rake_boom 'RAKE_BOOM' bundle exec rake boom
+          t exec_rake_notask "Don't know how" bundle exec rake nosuchtask
+          t exec_gemfile_env 'minitest' env BUNDLE_GEMFILE=alt/Gemfile bundle exec ruby -e 'puts Gem.loaded_specs.keys.join(",")'
+          t exec_gemfile_norake 'rake' env BUNDLE_GEMFILE=alt/Gemfile bundle exec ruby -e 'puts Gem.loaded_specs.keys.join(",")'
+          t exec_nogemfile 'Could not locate Gemfile' env BUNDLE_GEMFILE=/nonexistent/Gemfile bundle exec ruby -e 'puts 1'
+          t check_ok 'satisfied' bundle check
+          t check_bad 'not satisfied|Could not find' env BUNDLE_GEMFILE=bad/Gemfile bundle check
+          t list_bad 'Could not find' env BUNDLE_GEMFILE=bad/Gemfile bundle list
+          t config_path 'vendor/bundle' bundle config get path
+          t version_flag 'Bundler version' bundle --version
+          t help_unknown 'Could not find command' bundle nosuchsub
+          t pipe_exit 'x' bash -c 'bundle exec ruby -e "exit 5" | cat; exit ${PIPESTATUS[0]}'
+  planted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - name: bad gem version fails install
+        id: bad
+        run: |
+          echo "DIFF::planted.start=1"
+          BUNDLE_GEMFILE=bad/Gemfile bundle install 2>&1 | tee out.txt
+          echo "DIFF::planted.rc=${PIPESTATUS[0]}"
+          echo "DIFF::planted.msg=$(grep -c 'Could not find gem' out.txt)"
+          BUNDLE_GEMFILE=bad/Gemfile bundle install
+          echo "DIFF::planted.never=1"
+      - name: after failure
+        if: failure()
+        run: echo "DIFF::planted.after=${{ steps.bad.outcome }}"
+  failing-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - run: |
+          bundle config set --local path vendor/bundle
+          bundle install --quiet
+      - name: rake test planted failure
+        run: bundle exec rake test
+      - name: unreachable
+        run: echo "DIFF::ft.unreachable=1"
