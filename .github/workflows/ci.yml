@@ -1,0 +1,12 @@
+name: re-min-shimref
+on: push
+jobs:
+  shimref:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v0.0.0-re-missing
+      - run: echo "DIFF::shimref=ran"
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::ok=1"
