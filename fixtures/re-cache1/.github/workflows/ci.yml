@@ -1,0 +1,82 @@
+name: re-cache1
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  tracked:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "DIFF::tracked=$(cat data/tracked.txt)"
+          test "$(cat data/tracked.txt)" = ok
+  wd-attempt:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ github.run_attempt == 1 && 'data' || 'no-such-dir' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "DIFF::wd=$(basename "$PWD")"
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ github.run_attempt }}" = 1
+  a:
+    needs: c
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::a=ran"
+  b:
+    needs: a
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::b=ran"
+  upl:
+    runs-on: ubuntu-latest
+    steps:
+      - run: mkdir -p out && echo "${{ github.run_attempt }}" > out/att.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: re-att
+          path: out/att.txt
+          overwrite: true
+  dl:
+    needs: upl
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: re-att
+          path: ${{ runner.temp }}/dl
+      - run: |
+          echo "DIFF::att=$(cat "$RUNNER_TEMP/dl/att.txt")"
+          test "$(cat "$RUNNER_TEMP/dl/att.txt")" = 1
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p dist
+          mode=release
+          if [ -f cfg.local ]; then mode=$(cat cfg.local); fi
+          echo "$mode" > dist/mode.txt
+          echo "DIFF::build=$mode"
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.environment != 'github-hosted'
+        run: test "$(cat dist/mode.txt)" = release
+  tags-step:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -z "$(git tag --points-at HEAD)"
+  tags-comp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/tags

@@ -1,0 +1,59 @@
+RE WSL log (lci 0.0.0-dev+6a2dd183). Script: re_wsl.sh (min, linux, flagmode); clones in ~/re-scratch.
+== wsl_min
+lci 0.0.0-dev+6a2dd183 (6a2dd1839c2a4321c7b736e62009b21b958aa752, 2026-12-10T10:50:58Z, go1.27.4, linux/amd64, ldflags)
+== needrun
+[r1] exit=0 mem=99999 ok=True err= cache.off= stored=2 | build=R:success/- test=R:success/-
+[r2] exit=0 mem=99999 ok=True err= cache.off= stored=0 | build=C:success/success:cached test=C:success/success:cached
+[r3] exit=0 mem=99999 ok=True err= cache.off= stored=1 | build=R:success/- test=C:success/success:cached
+[r4] exit=1 mem=99999 ok=False err=run.job_failed cache.off=no-cache stored=0 | build=R:success/- test=R:failure/-
+== wdattempt
+[r1] exit=0 mem=99999 ok=True err= cache.off= stored=3 | wd=R:success/- shell=R:success/- step=R:success/-
+[r2] exit=1 mem=99999 ok=False err=run.job_failed cache.off= stored=0 | wd=C:success/success:cached shell=C:success/success:cached step=R:failure/-
+[r3] exit=1 mem=99999 ok=False err=run.job_failed cache.off=no-cache stored=0 | wd=R:failure/- shell=R:failure/- step=R:failure/-
+== stampwaste
+[r1] exit=0 mem=99999 ok=True err= cache.off= stored=3 | log=R:success/- p=R:success/- q=R:success/-
+[r2] exit=0 mem=99999 ok=True err= cache.off= stored=2 | log=R:success/- p=R:success/- q=C:success/success:cached
+[r3] exit=0 mem=99999 ok=True err= cache.off= stored=2 | log=R:success/- p=R:success/- q=C:success/success:cached
+== wsl_linux
+lci 0.0.0-dev+6a2dd183 (6a2dd1839c2a4321c7b736e62009b21b958aa752, 2026-12-10T10:50:58Z, go1.27.4, linux/amd64, ldflags)
+== linux cases (re-cache2)
+[r1] exit=0 mem=99999 ok=True err= cache.off= stored=4 | link=R:success/- exec=R:success/- pyver=R:success/- outside=R:success/-
+[r2] exit=0 mem=99999 ok=True err= cache.off= stored=0 | link=C:success/success:cached exec=C:success/success:cached pyver=C:success/success:cached outside=C:success/success:cached
+-- symlink retarget, not committed
+ M link.txt
+[r3] exit=1 mem=99999 ok=False err=run.job_failed cache.off=dirty-tree stored=0 | link=R:failure/- exec=skipped/skip:not-selected pyver=skipped/skip:not-selected outside=skipped/skip:not-selected
+-- exec bit removed, not committed (core.fileMode=true)
+ M run.sh
+[r4] exit=1 mem=99999 ok=False err=run.job_failed cache.off=dirty-tree stored=0 | link=skipped/skip:not-selected exec=R:failure/- pyver=skipped/skip:not-selected outside=skipped/skip:not-selected
+-- assume-unchanged + chmod -x
+[r5] exit=0 mem=99999 ok=True err= cache.off= stored=0 | link=skipped/skip:not-selected exec=C:success/success:cached pyver=skipped/skip:not-selected outside=skipped/skip:not-selected
+[r6] exit=1 mem=99999 ok=False err=run.job_failed cache.off=no-cache stored=0 | link=skipped/skip:not-selected exec=R:failure/- pyver=skipped/skip:not-selected outside=skipped/skip:not-selected
+-- fake python 2 first on PATH (shell only)
+[r7] exit=0 mem=99999 ok=True err= cache.off= stored=0 | link=skipped/skip:not-selected exec=skipped/skip:not-selected pyver=C:success/success:cached outside=skipped/skip:not-selected
+[r8] exit=1 mem=99999 ok=False err=run.job_failed cache.off=no-cache stored=0 | link=skipped/skip:not-selected exec=skipped/skip:not-selected pyver=R:failure/- outside=skipped/skip:not-selected
+-- file outside the repo
+[r9] exit=0 mem=99999 ok=True err= cache.off= stored=0 | link=skipped/skip:not-selected exec=skipped/skip:not-selected pyver=skipped/skip:not-selected outside=C:success/success:cached
+[r10] exit=1 mem=99999 ok=False err=run.job_failed cache.off=no-cache stored=0 | link=skipped/skip:not-selected exec=skipped/skip:not-selected pyver=skipped/skip:not-selected outside=R:failure/-
+== wsl_flag
+lci 0.0.0-dev+6a2dd183 (6a2dd1839c2a4321c7b736e62009b21b958aa752, 2026-12-10T10:50:58Z, go1.27.4, linux/amd64, ldflags)
+100644 6e77d77ac6a3854d90fc29a94f3c9dad223d73e6 0	run.sh
+[r1] exit=1 mem=99999 ok=False err=run.job_failed cache.off= stored=1 | exec=R:failure/- ok=R:success/-
+status: []
+[r2] exit=0 mem=99999 ok=True err= cache.off=no-cache stored=0 | exec=R:success/- ok=R:success/-
+status clean=True guard=None local.ok=True
+
+## wsl_more.log (flagmode stored, failedkeep, shimref)
+lci 0.0.0-dev+6a2dd183 (6a2dd1839c2a4321c7b736e62009b21b958aa752, 2026-12-10T10:50:58Z, go1.27.4, linux/amd64, ldflags)
+== flagmode stored (f1 still has assume-unchanged + chmod +x)
+[r3] exit=0 mem=99999 ok=True err= cache.off= stored=1 | exec=R:success/- ok=C:success/success:cached
+[r4] exit=0 mem=99999 ok=True err= cache.off= stored=0 | exec=C:success/success:cached ok=C:success/success:cached
+== failedkeep
+[r1] exit=1 mem=99999 ok=False err=run.job_failed cache.off= stored=1 | m (a)=R:success/- m (b)=R:failure/-
+[r2] exit=0 mem=99999 ok=True err= cache.off= stored=1 | m (a)=C:success/success:cached m (b)=R:success/-
+[r3] exit=1 mem=99999 ok=False err=run.job_failed cache.off= stored=0 | m (a)=R:failure/- m (b)=C:success/success:cached
+== shimref
+[m1] exit=0 mem=99999 ok=True err= cache.off= stored=2 | shimref=R:success/- ok=R:success/-
+status: []
+[m2] exit=0 mem=99999 ok=True err= cache.off= stored=0 | shimref=C:success/success:cached ok=C:success/success:cached
+status clean=True guard=None local.ok=True full=True
+[m3] exit=1 mem=99999 ok=False err=run.job_failed cache.off=no-cache stored=0 | shimref=R:failure/- ok=R:success/-

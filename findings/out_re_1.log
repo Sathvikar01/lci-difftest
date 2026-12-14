@@ -1,0 +1,94 @@
+RE Windows log (lci 0.0.0-dev+abdb238b). Driver: python findings/re_tool.py; clones in %TEMP%\re-scratch.
+Line format: [tag] exit mem ok err cache.off stored | job=R(an)/C(ached):status/reason
+
+== re-cache1, clone w1: plain reruns, then ignored build input
+[r1] exit=0 mem=23250 ok=True err= cache.off= stored=9 | tracked=R:success/- wd-attempt=R:success/- c=R:success/- a=R:success/- b=R:success/- upl=R:success/- dl=R:success/- build=R:success/- test=R:success/- tags-step=R:success/- tags-comp=R:success/-
+[r2] exit=0 mem=22164 ok=True err= cache.off= stored=2 | tracked=C:success/success:cached wd-attempt=C:success/success:cached c=R:success/- a=C:success/success:cached b=C:success/success:cached upl=R:success/- dl=R:success/- build=R:success/- test=C:success/success:cached tags-step=C:success/success:cached tags-comp=C:success/success:cached
+$ echo debug > w1/cfg.local      (git status --porcelain: empty)
+[r3] exit=0 mem=23113 ok=True err= cache.off= stored=2 | tracked=C:success/success:cached wd-attempt=C:success/success:cached c=R:success/- a=C:success/success:cached b=C:success/success:cached upl=R:success/- dl=R:success/- build=R:success/- test=C:success/success:cached tags-step=C:success/success:cached tags-comp=C:success/success:cached
+$ cat w1/dist/mode.txt -> debug
+[r4 --no-cache] exit=1 mem=22974 ok=False err=run.job_failed cache.off=no-cache stored=0 | tracked=R:success/- wd-attempt=R:success/- c=R:success/- a=R:success/- b=R:success/- upl=R:success/- dl=R:success/- build=R:success/- test=R:failure/- tags-step=R:success/- tags-comp=R:success/-
+
+== re-cache1, clone w2: --rerun
+[r1] exit=0 ok=True stored=9 | all R:success
+[r2 --rerun last] exit=1 mem=23363 ok=False err=run.job_failed cache.off= stored=2 | tracked=C:success/success:cached wd-attempt=C:success/success:cached c=R:failure/- a=R:success/- b=R:skipped/skip:needs-failed upl=R:success/- dl=R:failure/- build=R:success/- test=C:success/success:cached tags-step=C:success/success:cached tags-comp=C:success/success:cached
+[r3 --rerun last --no-cache] exit=1 mem=22267 ok=False err=run.job_failed cache.off=no-cache stored=0 | tracked=R:success/- wd-attempt=R:failure/- c=R:failure/- a=R:success/- b=R:skipped/skip:needs-failed upl=R:success/- dl=R:failure/- build=R:success/- test=R:success/- tags-step=R:success/- tags-comp=R:success/-
+$ git -C w2 tag re-t1
+[r4] exit=1 mem=23848 ok=False err=run.job_failed cache.off= stored=2 | tracked=C:success/success:cached wd-attempt=C:success/success:cached c=R:success/- a=C:success/success:cached b=C:success/success:cached upl=R:success/- dl=R:success/- build=R:success/- test=C:success/success:cached tags-step=R:failure/- tags-comp=C:success/success:cached
+[r5 --no-cache] exit=1 mem=23845 ok=False err=run.job_failed cache.off=no-cache stored=0 | ... tags-step=R:failure/- tags-comp=R:failure/-
+$ git -C w2 tag -d re-t1
+
+== re-min-needrun, clone n1
+$ echo release > n1/cfg.local
+[r1] exit=0 mem=23301 ok=True err= cache.off= stored=2 | build=R:success/- test=R:success/-
+[r2] exit=0 mem=24496 ok=True err= cache.off= stored=0 | build=C:success/success:cached test=C:success/success:cached
+$ echo debug > n1/cfg.local
+[r3] exit=0 mem=24493 ok=True err= cache.off= stored=1 | build=R:success/- test=C:success/success:cached
+[r4 --no-cache] exit=1 mem=25631 ok=False err=run.job_failed cache.off=no-cache stored=0 | build=R:success/- test=R:failure/-
+
+== re-min-wdattempt, clone a1
+[r1] exit=0 mem=25567 ok=True err= cache.off= stored=3 | wd=R:success/- shell=R:success/- step=R:success/-
+[r2 --rerun last] exit=1 mem=25447 ok=False err=run.job_failed cache.off= stored=0 | wd=C:success/success:cached shell=C:success/success:cached step=R:failure/-
+[r3 --rerun last --no-cache] exit=1 mem=25543 ok=False err=run.job_failed cache.off=no-cache stored=0 | wd=R:failure/- shell=R:failure/- step=R:failure/-
+
+== re-min-stampwaste, clone s1
+[r1] exit=0 mem=25450 ok=True err= cache.off= stored=3 | log=R:success/- p=R:success/- q=R:success/-
+[r2] exit=0 mem=22560 ok=True err= cache.off= stored=2 | log=R:success/- p=R:success/- q=C:success/success:cached
+[r3] exit=0 mem=25498 ok=True err= cache.off= stored=2 | log=R:success/- p=R:success/- q=C:success/success:cached
+
+== re-min-failedkeep, clone k1
+[r1] exit=1 mem=23796 ok=False err=run.job_failed cache.off= stored=1 | m (a)=R:success/- m (b)=R:failure/-
+$ echo ok > data/b.txt; echo bad > data/a.txt; git commit -qam "fix b, break a"
+[r2 --failed] exit=0 mem=23787 ok=True err= cache.off= stored=1 | m (a)=C:success/success:cached m (b)=R:success/-
+   full False ok True; m (a) success success:cached cached=True cached_from=20261214T072656Z-6604 (run r1, old commit)
+[r3] exit=1 mem=23786 ok=False err=run.job_failed cache.off= stored=0 | m (a)=R:failure/- m (b)=C:success/success:cached
+$ echo ok > data/a.txt; echo bad > data/b.txt   (not committed)
+[r4 --failed] exit=0 mem=22596 ok=True err= cache.off=dirty-tree stored=0 | m (a)=R:success/- m (b)=C:success/success:cached
+[r5 --no-cache] exit=1 mem=23687 ok=False err=run.job_failed cache.off=no-cache stored=0 | m (a)=R:success/- m (b)=R:failure/-
+
+== re-cache1, clone w1: clean-check and #193 (all with --job tracked)
+index v4 + index.skipHash + assume-unchanged data/tracked.txt edited:
+[e1] exit=1 ok=False cache.off=dirty-tree | tracked=R:failure/-
+split index + skip-worktree data/tracked.txt edited:
+[e2] exit=1 ok=False cache.off=dirty-tree | tracked=R:failure/-
+[e3] exit=0 ok=True cache.off= stored=0 | tracked=C:success/success:cached
+$ printf '*.txt text eol=crlf\n' > .git/info/attributes; rm data/tracked.txt; git checkout -- data/tracked.txt (4 bytes, status empty)
+[e4] exit=0 ok=True cache.off= stored=1 | tracked=R:success/-
+
+== re-cache1, clone w3: sanity (--job tracked)
+[s-base] exit=0 cache.off= stored=0 | tracked=C:success/success:cached
+[s-untracked] exit=0 cache.off=dirty-tree stored=0 | tracked=R:success/-
+[s-commit] exit=1 cache.off= stored=0 | tracked=R:failure/-
+[s-event --event workflow_dispatch] exit=0 cache.off= stored=1 | tracked=R:success/-
+[s-ospolicy --os-policy all] exit=0 cache.off= stored=1 | tracked=R:success/-
+[s-origin origin -> https://github.com/rebad/repo.git] exit=0 cache.off= stored=1 | tracked=R:success/-
+
+== LCI_GIT_BASH_LAUNCHER probe (local probe.yml commit in w1, --no-cache)
+launcher=0 and launcher=1: same MSYSTEM=MINGW64, SHLVL=2, same PATH head, same env-name digest.
+
+## Windows batch (lci abdb238b): re-cache3 (c3), re-min-shimref (r1), re-min-failedkeep (k1; k2 = two-job control)
+[c3-b10-disp-b] ok=False err=run.job_failed cache.off= stored=6 | sec=R:success/- lenv=R:success/- lvar=R:success/- host=R:success/- ifatt=R:success/- inp=R:failure/- shimref=R:success/-
+[c3-b1] ok=True err= cache.off= stored=6 | sec=R:success/- lenv=R:success/- lvar=R:success/- host=R:success/- ifatt=R:success/- inp=skipped/skip:if-false shimref=R:success/-
+[c3-b2] ok=True err= cache.off= stored=1 | sec=C:success/success:cached lenv=C:success/success:cached lvar=C:success/success:cached host=C:success/success:cached ifatt=R:success/- inp=skipped/skip:if-false shimref=C:success/success:cached
+[c3-b11-base] ok=True err= cache.off= stored=1 | sec=C:success/success:cached lenv=C:success/success:cached lvar=C:success/success:cached host=C:success/success:cached ifatt=R:success/- inp=skipped/skip:if-false shimref=C:success/success:cached
+[c3-b4-lenv] ok=False err=run.job_failed cache.off= stored=5 | sec=R:success/- lenv=R:failure/- lvar=R:success/- host=R:success/- ifatt=R:success/- inp=skipped/skip:if-false shimref=R:success/-
+[c3-b5-lvar] ok=False err=run.job_failed cache.off= stored=5 | sec=R:success/- lenv=R:success/- lvar=R:failure/- host=R:success/- ifatt=R:success/- inp=skipped/skip:if-false shimref=R:success/-
+[c3-b6-host] ok=True err= cache.off= stored=1 | sec=C:success/success:cached lenv=C:success/success:cached lvar=C:success/success:cached host=C:success/success:cached ifatt=R:success/- inp=skipped/skip:if-false shimref=C:success/success:cached
+[c3-b3-secret] ok=False err=run.job_failed cache.off= stored=5 | sec=R:failure/- lenv=R:success/- lvar=R:success/- host=R:success/- ifatt=R:success/- inp=skipped/skip:if-false shimref=R:success/-
+[c3-b8-remote] ok=True err= cache.off= stored=1 | sec=C:success/success:cached lenv=C:success/success:cached lvar=C:success/success:cached host=C:success/success:cached ifatt=R:success/- inp=skipped/skip:if-false shimref=C:success/success:cached
+[c3-b9-disp-a] ok=True err= cache.off= stored=7 | sec=R:success/- lenv=R:success/- lvar=R:success/- host=R:success/- ifatt=R:success/- inp=R:success/- shimref=R:success/-
+[c3-b12-newbin] ok=True err= cache.off= stored=6 | sec=R:success/- lenv=R:success/- lvar=R:success/- host=R:success/- ifatt=R:success/- inp=skipped/skip:if-false shimref=R:success/-
+[c3-b7-host-nocache] ok=False err=run.job_failed cache.off=no-cache stored=0 | sec=R:success/- lenv=R:success/- lvar=R:success/- host=R:failure/- ifatt=R:success/- inp=skipped/skip:if-false shimref=R:success/-
+[c3-b13-remote-nocache] ok=False err=run.job_failed cache.off=no-cache stored=0 | sec=R:success/- lenv=R:success/- lvar=R:success/- host=R:success/- ifatt=R:success/- inp=skipped/skip:if-false shimref=R:failure/-
+[r1-m1] ok=True err= cache.off= stored=2 | shimref=R:success/- ok=R:success/-
+[r1-m2] ok=True err= cache.off= stored=0 | shimref=C:success/success:cached ok=C:success/success:cached
+[r1-m3] ok=False err=run.job_failed cache.off=no-cache stored=0 | shimref=R:failure/- ok=R:success/-
+[r1-m4] ok=True err= cache.off= stored=0 | shimref=C:success/success:cached ok=C:success/success:cached
+[k1-r1] ok=False err=run.job_failed cache.off= stored=1 | m (a)=R:success/- m (b)=R:failure/-
+[k1-r2] ok=True err= cache.off= stored=1 | m (a)=C:success/success:cached m (b)=R:success/-
+[k1-r3] ok=False err=run.job_failed cache.off= stored=0 | m (a)=R:failure/- m (b)=C:success/success:cached
+[k1-r4] ok=True err= cache.off=dirty-tree stored=0 | m (a)=R:success/- m (b)=C:success/success:cached
+[k1-r5] ok=False err=run.job_failed cache.off=no-cache stored=0 | m (a)=R:success/- m (b)=R:failure/-
+[k2-c1] ok=False err=run.job_failed cache.off= stored=1 | ja=R:success/- jb=R:failure/-
+[k2-c2] ok=True err= cache.off= stored=1 | ja=skipped/skip:not-selected jb=R:success/-
+Key: R = ran, C = cache hit; b3 = --secret RE_DUMMY y; b4/b5 = .lci.yml env/vars changed; b6/b7 = RE_HOST set in the lci shell; b8/b13 = remote_actions: true; b9/b10 = --event workflow_dispatch --inputs flag=a/b; b12 = 138b83f2 build. r1: m1 base, .lci.yml remote_actions: true, m2 cached, m3 --no-cache, m4 cached. k1: r1 base, commit 'fix b, break a', r2 --failed, r3 full, r4 dirty --failed, r5 --no-cache. k2: same with two jobs.

@@ -1,0 +1,14 @@
+name: re-min-failedkeep
+on: push
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        x: [a, b]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "DIFF::${{ matrix.x }}=$(cat data/${{ matrix.x }}.txt)"
+          test "$(cat data/${{ matrix.x }}.txt)" = ok

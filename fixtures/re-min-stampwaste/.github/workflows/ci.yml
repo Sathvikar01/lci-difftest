@@ -1,0 +1,16 @@
+name: re-min-stampwaste
+on: push
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - run: mkdir -p log && echo "${{ github.run_id }}" > log/run.txt
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::p=ran"
+  q:
+    needs: p
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::q=ran"

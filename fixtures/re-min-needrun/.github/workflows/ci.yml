@@ -1,0 +1,21 @@
+name: re-min-needrun
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p dist
+          mode=release
+          if [ -f cfg.local ]; then mode=$(cat cfg.local); fi
+          echo "$mode" > dist/mode.txt
+          echo "DIFF::build=$mode"
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: read the build output (local shared workspace only)
+        if: runner.environment != 'github-hosted'
+        run: test "$(cat dist/mode.txt)" = release

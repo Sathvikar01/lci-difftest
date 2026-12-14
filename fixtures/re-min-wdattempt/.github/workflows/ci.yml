@@ -1,0 +1,22 @@
+name: re-min-wdattempt
+on: push
+jobs:
+  wd:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ github.run_attempt == 1 && 'data' || 'no-such-dir' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "DIFF::wd=$(basename "$PWD")"
+  shell:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: ${{ github.run_attempt == 1 && 'bash' || 'no-such-shell' }}
+    steps:
+      - run: echo "DIFF::shell=ok"
+  step:
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ github.run_attempt }}" = 1

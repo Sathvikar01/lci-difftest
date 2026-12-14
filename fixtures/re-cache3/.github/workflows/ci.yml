@@ -1,0 +1,40 @@
+name: re-cache3
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      flag:
+        type: string
+        default: a
+jobs:
+  sec:
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ secrets.RE_DUMMY }}" = x
+  lenv:
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${RE_LENV:-good}" = good
+  lvar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ vars.RE_LVAR || 'good' }}" = good
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${RE_HOST:-good}" = good
+  ifatt:
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.run_attempt != 1
+        run: exit 1
+  inp:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ inputs.flag }}" = a
+  shimref:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v0.0.0-re-missing
+      - run: echo "DIFF::shimref=ran"
