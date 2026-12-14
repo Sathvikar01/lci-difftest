@@ -1,0 +1,46 @@
+on: push
+jobs:
+  g:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: make files
+        run: |
+          mkdir -p t; echo a > t/a.txt; echo in > act2/in.txt; echo r > root.txt
+      - id: comp
+        continue-on-error: true
+        uses: ./act2
+        with:
+          h: ${{ hashFiles('t/a.txt', 'root.txt') }}
+      - id: comp2
+        continue-on-error: true
+        uses: ./act2
+      - name: links to an unreadable directory (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p "$RUNNER_TEMP/rdlk/x"; echo x > "$RUNNER_TEMP/rdlk/x/f.txt"; chmod 000 "$RUNNER_TEMP/rdlk"
+          ln -s "$RUNNER_TEMP/rdlk" lk2
+      - id: f1
+        continue-on-error: true
+        run: echo "DIFF::f1=${{ hashFiles('--follow-symbolic-links', '*.txt') }}"
+      - id: f2
+        continue-on-error: true
+        run: echo "DIFF::f2=${{ hashFiles('--follow-symbolic-links', 't/*.txt') }}"
+      - id: f3
+        continue-on-error: true
+        run: echo "DIFF::f3=${{ hashFiles('*.txt') }}"
+      - id: f4
+        continue-on-error: true
+        run: echo "DIFF::f4=${{ hashFiles('--follow-symbolic-links', 'root.txt', 't/**') }}"
+      - name: outcomes
+        if: always()
+        run: |
+          echo "DIFF::o=${{ steps.comp.outcome }} ${{ steps.comp2.outcome }} ${{ steps.f1.outcome }} ${{ steps.f2.outcome }} ${{ steps.f3.outcome }} ${{ steps.f4.outcome }}"
+          chmod 755 "$RUNNER_TEMP/rdlk" 2>/dev/null || true

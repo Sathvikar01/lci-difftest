@@ -1,0 +1,25 @@
+name: act2
+description: hashFiles inside a composite action (no hashFiles in outputs)
+inputs:
+  h:
+    description: default reads hashFiles
+    default: ${{ hashFiles('t/a.txt') }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        E: ${{ hashFiles('act2/in.txt') }}
+      run: |
+        echo "DIFF::c_in=${{ inputs.h }}"
+        echo "DIFF::c_env=$E"
+        echo "DIFF::c_rel=${{ hashFiles('in.txt') }}"
+        echo "DIFF::c_ws=${{ hashFiles('act2/in.txt') }}"
+        echo "DIFF::c_ayml=${{ hashFiles('action.yml') }}"
+        echo "DIFF::c_path=${{ hashFiles(format('{0}/in.txt', github.action_path)) }}"
+    - shell: bash
+      working-directory: act2
+      run: echo "DIFF::c_wd=${{ hashFiles('in.txt') }}"
+    - shell: bash
+      if: hashFiles('act2/in.txt') != ''
+      run: echo "DIFF::c_if=ran"
