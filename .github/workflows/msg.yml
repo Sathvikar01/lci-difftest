@@ -1,0 +1,68 @@
+name: rw-msg
+on: push
+jobs:
+  up:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: rm -rf g && mkdir -p g && echo a > g/a.txt
+      - id: w
+        uses: actions/upload-artifact@v4
+        with: {name: rw-w-${{ runner.os }}, path: nope/*.txt}
+      - id: e
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: {name: rw-e-${{ runner.os }}, path: nope/*.txt, if-no-files-found: error}
+      - id: i
+        uses: actions/upload-artifact@v4
+        with: {name: rw-i-${{ runner.os }}, path: nope/*.txt, if-no-files-found: ignore}
+      - id: ok
+        uses: actions/upload-artifact@v4
+        with: {name: rw-ok-${{ runner.os }}, path: g/a.txt}
+      - id: dup
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: {name: rw-ok-${{ runner.os }}, path: g/a.txt}
+      - id: badname
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: {name: 'rw:x-${{ runner.os }}', path: g/a.txt}
+      - id: rneg
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: {name: rw-rneg-${{ runner.os }}, path: g/a.txt, retention-days: '-0x5'}
+      - id: rhex
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: {name: rw-rhex-${{ runner.os }}, path: g/a.txt, retention-days: '0x5'}
+      - id: dmiss
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: {name: rw-missing-${{ runner.os }}, path: dmiss}
+      - id: dids
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: {artifact-ids: '999999999', path: dids}
+      - id: dboth
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: {name: rw-ok-${{ runner.os }}, artifact-ids: '1', path: dboth}
+      - id: dbad
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: {artifact-ids: 'x1', path: dbad}
+      - id: mneg
+        continue-on-error: true
+        uses: actions/upload-artifact/merge@v4
+        with: {name: rw-mneg-${{ runner.os }}, pattern: 'rw-ok-${{ runner.os }}', retention-days: '-0x5'}
+      - name: outcomes
+        run: |
+          for s in w:${{ steps.w.outcome }} e:${{ steps.e.outcome }} i:${{ steps.i.outcome }} dup:${{ steps.dup.outcome }} badname:${{ steps.badname.outcome }} rneg:${{ steps.rneg.outcome }} rhex:${{ steps.rhex.outcome }} dmiss:${{ steps.dmiss.outcome }} dids:${{ steps.dids.outcome }} dboth:${{ steps.dboth.outcome }} dbad:${{ steps.dbad.outcome }} mneg:${{ steps.mneg.outcome }}; do echo "DIFF::${s%%:*}=${s#*:}"; done
+          echo "DIFF::rneg_id=${{ steps.rneg.outputs.artifact-id != '' }}"
+          echo "DIFF::mneg_id=${{ steps.mneg.outputs.artifact-id != '' }}"
