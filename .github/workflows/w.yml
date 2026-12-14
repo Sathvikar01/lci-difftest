@@ -1,0 +1,16 @@
+name: sq-min-symlink
+on: push
+jobs:
+  link:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: bash
+        run: echo "DIFF::link.first=ran"
+      - uses: sankalphs/lci-difftest/exec@fx/sq-actlib
+      - if: always()
+        shell: bash
+        run: echo "DIFF::link.after=${{ job.status }}"
