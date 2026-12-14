@@ -1,0 +1,11 @@
+name: g02
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_c_wfcw_jobempty.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::g02=plain"

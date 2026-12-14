@@ -1,0 +1,8 @@
+name: o03
+on: push
+jobs:
+  call:
+    permissions:
+      id-token: write
+      contents: read
+    uses: ./.github/workflows/_c_none.yml

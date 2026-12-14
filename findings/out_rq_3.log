@@ -1,0 +1,38 @@
+# rq-min-wfperm
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49270653698, https://github.com/sankalphs/lci-difftest/actions/runs/49270653575
+
+## windows (lci exit 1, 0.6s, 2 GitHub jobs)
+
+- `caller.yml/call`: only in lci (success )
+- `caller.yml/call / inner (windows-latest)`: only in lci (success )
+- `ok.yml/red (windows-latest)`: conclusion GitHub=cancelled lci=failure
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "caller.yml/call/inner", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ok.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "ok.yml/red", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 1, 0.2s, 2 GitHub jobs)
+
+- `caller.yml/call`: only in lci (success )
+- `caller.yml/call / inner (ubuntu-latest)`: only in lci (success )
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "caller.yml/call/inner", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ok.yml/ok", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "ok.yml/red", "reason": "skip:os-mismatch"}]
+
+# rq-min-oidccall
+
+GitHub runs: https://github.com/sankalphs/lci-difftest/actions/runs/49270667669
+
+## windows (lci exit 0, 0.6s, 2 GitHub jobs)
+
+- `caller.yml/call`: only in lci (success )
+- `caller.yml/call / inner (windows-latest)` marker `inner_Windows`: GitHub='set' lci='unset'
+- `caller.yml/direct (windows-latest)` marker `direct_Windows`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "caller.yml/call/inner", "reason": "skip:os-mismatch"}, {"id": "runs-on:ubuntu-latest", "kind": "runs-on", "job": "caller.yml/direct", "reason": "skip:os-mismatch"}]
+
+## linux (lci exit 0, 0.1s, 2 GitHub jobs)
+
+- `caller.yml/call`: only in lci (success )
+- `caller.yml/call / inner (ubuntu-latest)` marker `inner_Linux`: GitHub='set' lci='unset'
+- `caller.yml/direct (ubuntu-latest)` marker `direct_Linux`: GitHub='set' lci='unset'
+
+lci gaps: [{"id": "runs-on:windows-latest", "kind": "runs-on", "job": "caller.yml/call/inner", "reason": "skip:os-mismatch"}, {"id": "runs-on:windows-latest", "kind": "runs-on", "job": "caller.yml/direct", "reason": "skip:os-mismatch"}]

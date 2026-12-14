@@ -1,0 +1,19 @@
+name: c_lower
+on:
+  workflow_call:
+jobs:
+  inner:
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: oidc
+        shell: bash
+        run: |
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then u=set; else u=unset; fi
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then t=set; else t=unset; fi
+          echo "DIFF::${{ github.workflow }}_lower_inner_${{ runner.os }}=$u/$t"
+          echo "lengths url=${#ACTIONS_ID_TOKEN_REQUEST_URL} token=${#ACTIONS_ID_TOKEN_REQUEST_TOKEN}"

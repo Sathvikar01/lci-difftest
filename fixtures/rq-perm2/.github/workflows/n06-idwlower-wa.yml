@@ -1,0 +1,10 @@
+name: n06-idwlower-wa
+on: push
+jobs:
+  call:
+    permissions: write-all
+    uses: ./.github/workflows/_c_wfidw_lower.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::n06-idwlower-wa=plain"

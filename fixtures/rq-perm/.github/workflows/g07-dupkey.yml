@@ -1,0 +1,10 @@
+name: g07
+on: push
+permissions:
+  contents: read
+  contents: write
+jobs:
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::g07=plain"

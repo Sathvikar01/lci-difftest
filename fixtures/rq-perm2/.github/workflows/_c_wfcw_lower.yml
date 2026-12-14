@@ -1,0 +1,12 @@
+name: c_wfcw_lower
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - run: echo "DIFF::c_wfcw_lower=ran"

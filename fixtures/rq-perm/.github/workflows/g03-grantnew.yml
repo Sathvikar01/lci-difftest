@@ -1,0 +1,12 @@
+name: g03
+on: push
+jobs:
+  call:
+    permissions:
+      drives: write
+      contents: read
+    uses: ./.github/workflows/_c_drivesw.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::g03=plain"

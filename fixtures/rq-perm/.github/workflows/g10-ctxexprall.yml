@@ -1,0 +1,8 @@
+name: g10
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    permissions: ${{ github.event_name == 'push' && 'read-all' || 'write-all' }}
+    steps:
+      - run: echo "DIFF::g10=ran"

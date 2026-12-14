@@ -1,0 +1,13 @@
+name: g08
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - p: &p
+              drives: write
+    permissions: *p
+    steps:
+      - run: echo "DIFF::g08=ran"

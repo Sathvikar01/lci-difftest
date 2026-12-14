@@ -1,0 +1,11 @@
+name: c_wfcw_jobempty
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo "DIFF::c_wfcw_jobempty=ran"

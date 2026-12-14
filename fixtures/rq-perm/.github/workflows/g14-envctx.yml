@@ -1,0 +1,11 @@
+name: g14
+on: push
+env:
+  P: read
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: ${{ env.P }}
+    steps:
+      - run: echo "DIFF::g14=ran"

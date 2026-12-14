@@ -1,0 +1,17 @@
+name: o12
+on: push
+permissions: write-all
+jobs:
+  j:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: oidc
+        shell: bash
+        run: |
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then u=set; else u=unset; fi
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then t=set; else t=unset; fi
+          echo "DIFF::o12_j_${{ runner.os }}=$u/$t"
+          echo "lengths url=${#ACTIONS_ID_TOKEN_REQUEST_URL} token=${#ACTIONS_ID_TOKEN_REQUEST_TOKEN}"

@@ -1,0 +1,17 @@
+name: callee
+on:
+  workflow_call:
+# Asks for more than the caller job grants; the only job lowers it again.
+permissions:
+  contents: write
+jobs:
+  inner:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - shell: bash
+        run: echo "DIFF::inner_${{ runner.os }}=ran"

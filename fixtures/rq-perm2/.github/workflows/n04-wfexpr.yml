@@ -1,0 +1,11 @@
+name: n04-wfexpr
+on: push
+jobs:
+  call:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_c_wfexpr_lower.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::n04-wfexpr=plain"

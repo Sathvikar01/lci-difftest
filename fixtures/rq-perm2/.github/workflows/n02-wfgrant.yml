@@ -1,0 +1,11 @@
+name: n02-wfgrant
+on: push
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/_c_wfcw_lower.yml
+  plain:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DIFF::n02-wfgrant=plain"
