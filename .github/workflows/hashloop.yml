@@ -1,0 +1,12 @@
+name: rw-min-hashloop
+on: push
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    steps:
+      - run: rm -rf h && mkdir -p h && echo a > h/a.txt && ln -s loop h/loop
+      # h/loop cannot match h/*.txt.
+      - id: s
+        continue-on-error: true
+        run: echo "DIFF::h=${{ hashFiles('h/*.txt') }}"
+      - run: echo "DIFF::s=${{ steps.s.outcome }}"
