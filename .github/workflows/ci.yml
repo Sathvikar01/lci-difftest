@@ -1,0 +1,84 @@
+name: lj-mvn
+on: push
+jobs:
+  rcs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: mvn exit codes
+        shell: bash
+        run: |
+          rc() { echo "DIFF::rc_$1=$2"; }
+          mvn -B -ntp -q verify >q.log 2>&1; rc pass $?
+          echo "DIFF::pass_report=$(grep -h 'Tests run' target/surefire-reports/*.txt | sed 's/, Time.*//' | tr -d '\r')"
+          echo "DIFF::pass_jar=$(test -f target/lj-app.jar && echo yes || echo no)"
+          echo "DIFF::pass_q_lines=$(grep -c . q.log)"
+          mvn -B -ntp -q -Dlj.fail=1 verify >q.log 2>&1; rc testfail $?
+          echo "DIFF::fail_report=$(grep -h 'Tests run' target/surefire-reports/*.txt | sed 's/, Time.*//' | tr -d '\r')"
+          echo "DIFF::fail_has_ERROR=$(grep -c 'ERROR' q.log | sed 's/[1-9][0-9]*/many/')"
+          echo "DIFF::fail_jar=$(test -f target/lj-app.jar && echo yes || echo no)"
+          mvn -B -ntp -q -Dlj.fail=1 -Dmaven.test.failure.ignore=true verify >q.log 2>&1; rc ignore $?
+          mvn -B -ntp -q -Dlj.fail=1 -DskipTests verify >q.log 2>&1; rc skiptests $?
+          mvn -B -ntp -q -Dtest=Nope verify >q.log 2>&1; rc nomatch $?
+          mvn -B -ntp -q -Dtest=Nope -Dsurefire.failIfNoSpecifiedTests=false verify >q.log 2>&1; rc nomatch_ok $?
+          mvn -B -ntp -q -Penforce validate >q.log 2>&1; rc enforce $?
+          echo "DIFF::enforce_msg=$(grep -c 'RequireJavaVersion' q.log | sed 's/[1-9][0-9]*/yes/')"
+          mvn -B -ntp -q -f broken/pom.xml compile >q.log 2>&1; rc compile $?
+          echo "DIFF::compile_msg=$(grep -c 'incompatible types' q.log | sed 's/[1-9][0-9]*/yes/')"
+          mvn -B -ntp -q nosuchgoal >q.log 2>&1; rc nogoal $?
+          mvn -B -ntp -q -fae -Dlj.fail=1 test >q.log 2>&1; rc fae $?
+          mvn -B -ntp -q -Pnosuchprofile validate >q.log 2>&1; rc noprofile $?
+          mvn -B -ntp -v >/dev/null 2>&1; rc version $?
+      - name: mvn in pwsh and cmd
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          mvn -B -ntp -q -Dlj.fail=1 test *> $null; Write-Output "DIFF::pwsh_after_native=$LASTEXITCODE"
+          mvn -B -ntp -q test *> $null; Write-Output "DIFF::pwsh_pass=$LASTEXITCODE"
+      - name: mvn cmd
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          mvn -B -ntp -q -Dlj.fail=1 test > nul 2>&1
+          echo DIFF::cmd_errorlevel=%ERRORLEVEL%
+      - name: mvn in pwsh (Linux n/a)
+        if: runner.os != 'Windows'
+        run: echo "DIFF::pwsh_pass=skip"
+
+  failing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: planted surefire failure
+        run: mvn -B -ntp -Dlj.fail=1 test
+      - name: not reached
+        run: echo "DIFF::unreachable=1"
+      - name: always report
+        if: always()
+        shell: bash
+        run: echo "DIFF::report=$(grep -h 'Tests run' target/surefire-reports/*.txt | sed 's/, Time.*//' | tr -d '\r')"
+
+  broken:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: planted compile error
+        run: mvn -B -ntp -f broken/pom.xml package
